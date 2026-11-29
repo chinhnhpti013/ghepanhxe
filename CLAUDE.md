@@ -571,7 +571,7 @@ nên sửa app là test theo ngay.
 | `test.mjs` | hàm tiện ích · đọc ZIP · Word/Excel → PDF (pdf-lib **giả lập**, ghi lại mọi lệnh vẽ) |
 | `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) — 20 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
-| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** — 37 mục |
+| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** — 38 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3 **và 4** có id thật · mọi `onclick=` có hàm thật |
 
@@ -833,6 +833,19 @@ như trắng trơn thì phân vị dưới cũng rơi vào phần giấy, không
 2000×2800 cần `Float64` mới đủ chính xác cho tổng tích phân (tổng tới ~1,4 tỷ, vượt xa 24 bit
 của `Float32`) → tốn 45MB.
 
+#### Thẻ ✍️ Ký · ghi chú · đóng dấu (`#scSignCard`) — đừng bỏ đi
+
+Việc ký phải có **một thẻ riêng trên màn hình chính**, hiện/ẩn cùng lúc với lưới trang
+(`scSignRender()`, gọi từ `scRender()`): ô chọn trang `#scSignPg` · nút `scSignOpen()` →
+`scPlOpen(i)` · nút `scSignClear()` (xoá `page.ovs` của trang đang chọn) · chip `#scSignTag`
+đếm số vật đã đặt.
+
+> **Bẫy đã sửa.** Trước đó đường vào duy nhất sau khi nạp file là nút `✍️` nhỏ trong
+> lưới 6 nút của từng thẻ trang, trong khi `#scEmpty` — **chỗ duy nhất nói rằng app có
+> chức năng ký** — lại tắt đi ngay khi có trang. Người dùng báo đúng câu đó:
+> *"nạp file thì chức năng Ký, ghi chú, đóng dấu lại bị ẩn mất"*. Nút `✍️` của từng trang
+> nay mang class **`.sg`** (chữ màu `--brand`, đậm) để không lẫn vào 6 nút xám.
+
 #### Vật đặt lên trang (`page.ovs`) — ký · ghi chú · dấu · ngày
 Toạ độ ghi theo **tỉ lệ trang (0..1)**, không theo điểm ảnh, nhờ vậy đổi độ phân giải trang
 quét thì chữ ký vẫn nằm đúng chỗ. Khoá bắt đầu bằng `_` (`_img`, `_ar`) là **tạm** — ảnh đã
@@ -929,6 +942,8 @@ Class chính: `.sc-grid` / `.sc-pg` / `.sc-pv` / `.sc-a` (lưới trang) · `.sc
   **không có hover** để mà biết. Hai nút xóa còn lại (*🗑 Xóa hết trang*, *🗑 Xóa* trong
   🗂 Tài liệu đã lưu) dùng **`btn-r`** — đúng nếp của mọi nút xóa khác trong dự án
   (`delGdv` · `delRecord` · `deleteSelected`).
+- **Nút `✍️` của mỗi trang mang class `.sg`** (`color:var(--brand);font-weight:800`) —
+  đó là đường tắt tới việc duy nhất của màn hình này không phải là xử lý ảnh.
 - `.sc-ov` dùng **màu cố định tối** như `.cam` và `.sig-ov` — ảnh giấy tờ phải nằm trên nền tối
   mới nhìn rõ mép giấy; **đổi hệ màu sáng/tối không phải sửa khối này**.
 - `z-index` của `.sc-ov` là **920**: trên `.ov` (900) nhưng **dưới `.sig-ov` (950)**, để bảng ký

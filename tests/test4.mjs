@@ -823,6 +823,39 @@ try {
   ok('chữ ký điện tử được nhớ trong máy, ký trùng không nhân đôi', l.length + ' chữ ký đã lưu');
 } catch (e) { bad('chữ ký điện tử', e); }
 
+console.log('\n== Thẻ Ký · ghi chú · đóng dấu ở màn hình chính ==');
+try {
+  // #scEmpty (chỗ duy nhất nói rằng còn ký được) tắt đi ngay khi có trang, nên thẻ này
+  // PHẢI hiện lên cùng lúc với lưới trang — người dùng từng báo "nạp file xong là
+  // mất chức năng ký" khi đường vào duy nhất là nút ✍️ nhỏ trong lưới 6 nút.
+  ev('scRender()');
+  if (ev("$('scSignCard').style.display") !== '')
+    throw new Error('có trang mà thẻ ký vẫn ẩn');
+  const opts = ev("$('scSignPg').innerHTML");
+  const nOpt = (opts.match(/<option/g) || []).length;
+  if (nOpt !== ev('scn.pages.length'))
+    throw new Error('droplist trang thiếu mục: ' + nOpt + '/' + ev('scn.pages.length'));
+  const tag = ev("$('scSignTag').textContent");
+  if (!/vật trên/.test(tag)) throw new Error('chip không đếm vật đã đặt: ' + tag);
+
+  // Mở bằng nút của thẻ: phải mở đúng trang đang chọn trong droplist
+  vals.scSignPg = '0';
+  await ev('scSignOpen()');
+  if (ev('scPl.idx') !== 0) throw new Error('scSignOpen mở sai trang: ' + ev('scPl.idx'));
+  ev('scPlClose()');
+
+  // Bỏ hết vật trên trang đang chọn
+  const before = ev('scn.pages[0].ovs.length');
+  if (!before) throw new Error('phép thử sai — trang 1 lẽ ra còn 1 vật từ phép thử trước');
+  await ev('scSignClear()');
+  if (ev('scn.pages[0].ovs.length') !== 0) throw new Error('bỏ vật không ăn');
+  if (ev('scn.pdf') !== null) throw new Error('phải xoá bộ nhớ bản PDF đã dựng');
+  if (ev("$('scSignTag').textContent") !== 'chưa ký trang nào')
+    throw new Error('chip không trở về trạng thái trống: ' + ev("$('scSignTag').textContent"));
+  ok('thẻ hiện khi có trang · mở đúng trang · bỏ hết vật',
+     'droplist ' + nOpt + ' trang · chip trước đó: ' + tag);
+} catch (e) { bad('thẻ Ký · ghi chú · đóng dấu', e); }
+
 console.log('\n== Xoay trang ==');
 try {
   const w0 = ev('scn.pages[0].sw'), h0 = ev('scn.pages[0].sh');

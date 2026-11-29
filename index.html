@@ -1154,6 +1154,9 @@ main > .foot{margin-top:auto}
 /* Nút xóa phải ĐỎ + ĐẬM sẵn, không chỉ khi hover: 6 nút cùng một màu xám thì người
    dùng không nhận ra đâu là nút phá, và trên cảm ứng thì không có hover để mà biết. */
 .sc-a .x{color:var(--red);font-weight:800;font-size:.9rem}
+/* Nút ký cũng phải nổi lên: đó là đường tắt tới việc duy nhất của màn hình này
+   không phải là xử lý ảnh — xem thẻ #scSignCard. */
+.sc-a .sg{color:var(--brand);font-weight:800}
 .sc-a .x:hover:not(:disabled){background:var(--red-soft);color:var(--red)}
 
 /* ── Giới thiệu các việc làm được, chỉ hiện lúc chưa có trang nào ── */
@@ -1963,7 +1966,7 @@ main > .foot{margin-top:auto}
           <div><span class="fi">📄</span><b>Ghép thành PDF</b>
             <span>Nhiều trang liên tiếp thành một file A4 để lưu, gửi email hay in. Xuất ảnh JPG cũng được.</span></div>
           <div><span class="fi">✍️</span><b>Ký · ghi chú · đóng dấu</b>
-            <span>Vẽ chữ ký rồi kéo vào đúng chỗ trên trang. Chữ ký được nhớ lại trong máy để dùng tiếp.</span></div>
+            <span>Vẽ chữ ký rồi kéo vào đúng chỗ trên trang — có thẻ riêng “Ký · ghi chú · đóng dấu”. Chữ ký được nhớ lại trong máy.</span></div>
           <div><span class="fi">🔍</span><b>Nhận dạng chữ (OCR)</b>
             <span>Đọc chữ tiếng Việt thành văn bản sao chép được — xuất .txt, Word, hoặc PDF tìm kiếm được.</span></div>
           <div><span class="fi">📤</span><b>Lưu &amp; chia sẻ</b>
@@ -2004,6 +2007,36 @@ main > .foot{margin-top:auto}
       </div>
 
       <div class="sc-grid" id="scGrid"></div>
+    </div>
+  </div>
+
+  <!-- ── Ký · ghi chú · đóng dấu ──
+       PHẢI là một thẻ riêng. Trước đây đường vào duy nhất sau khi nạp file là nút ✍️
+       nhỏ trong lưới 6 nút của từng trang, mà khối giới thiệu #scEmpty (chỗ nói
+       "nạp trang xong còn ký được nữa") lại tắt đi ngay khi có trang — người dùng
+       báo "nạp file xong là mất chức năng ký". Đừng bỏ thẻ này đi. -->
+  <div class="card" id="scSignCard" style="display:none">
+    <div class="card-hd"><span class="ico">✍️</span>Ký · ghi chú · đóng dấu
+      <span class="sp"></span>
+      <span class="tag" id="scSignTag"></span></div>
+    <div class="card-bd">
+      <div class="tz-note" style="margin-bottom:14px">
+        Vẽ chữ ký rồi <b>kéo vào đúng chỗ</b> trên trang; thêm được cả <b>ghi chú, con dấu
+        và ngày</b>. Chữ ký được <b>nhớ lại trong máy</b> để lần sau dùng tiếp. Những vật này
+        <b>không nung vào ảnh trang</b> — sửa lại hay bỏ đi lúc nào cũng được, kể cả sau khi
+        đổi bộ lọc hay cắt lại viền.
+      </div>
+      <div class="tz-opt">
+        <div class="fg"><label for="scSignPg">Ký vào trang nào</label>
+          <select id="scSignPg"></select></div>
+      </div>
+      <div class="sc-exp" style="margin-top:14px">
+        <button class="btn btn-p btn-lg" onclick="scSignOpen()">✍️ Mở màn hình ký trang này</button>
+        <button class="btn btn-r" onclick="scSignClear()">🗑 Bỏ hết vật trên trang này</button>
+      </div>
+      <div class="tz-note" style="margin-top:14px">
+        Cách nhanh hơn: bấm <b>✍️</b> ngay dưới ảnh nhỏ của trang cần ký.
+      </div>
     </div>
   </div>
 
@@ -2473,7 +2506,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-11-29a';
+const APP_BUILD   = '2026-11-29b';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -9907,6 +9940,7 @@ function scRender() {
   $('scPagesTag').textContent = `${done}/${n} trang đã xử lý`;
   const tot = scn.pages.reduce((s, p) => s + (p.out ? p.out.size : 0), 0);
   $('scExpTag').textContent = done ? `${done} trang · ảnh ${fmtBytes(tot)}` : 'chờ xử lý xong';
+  scSignRender();
 
   const filtOpts = p => Object.keys(SC_FILTS).map(k =>
     `<option value="${k}"${p.filt === k ? ' selected' : ''}>${esc(SC_FILTS[k])}</option>`).join('');
@@ -9933,7 +9967,7 @@ function scRender() {
         <button onclick="scMove(${i},-1)" ${i === 0 ? 'disabled' : ''} title="Lên trước">◀</button>
         <button onclick="scCropOpen(${i})" title="Cắt viền &amp; chỉnh thẳng">✂️</button>
         <button onclick="scRot(${i})" title="Xoay 90°">↻</button>
-        <button onclick="scPlOpen(${i})" title="Ký · ghi chú · đóng dấu${nOv ? ` (đang có ${nOv} vật)` : ''}">✍️${nOv ? '<sup>' + nOv + '</sup>' : ''}</button>
+        <button class="sg" onclick="scPlOpen(${i})" title="Ký · ghi chú · đóng dấu${nOv ? ` (đang có ${nOv} vật)` : ''}">✍️${nOv ? '<sup>' + nOv + '</sup>' : ''}</button>
         <button class="x" onclick="scDel(${i})" title="Xóa trang này">🗑</button>
         <button onclick="scMove(${i},1)" ${i === n - 1 ? 'disabled' : ''} title="Xuống sau">▶</button>
       </div>
@@ -10456,6 +10490,49 @@ function scCropDone() {
 //  sửa lại hay bỏ đi lúc nào cũng được. Chúng chỉ in lên bản sao khi xuất file.
 // ════════════════════════════════════════════════════════
 const scPl = { idx: -1, base: null, ovs: [], sel: -1, drag: null };
+
+/** Thẻ ✍️ Ký · ghi chú · đóng dấu ở màn hình chính — gọi từ scRender().
+ *  Nó phải hiện CÙNG LÚC với lưới trang: khối giới thiệu #scEmpty (chỗ duy
+ *  nhất nói rằng còn ký được) tắt đi ngay khi có trang, nên nếu không có thẻ
+ *  này thì đường vào duy nhất là nút ✍️ nhỏ trong lưới 6 nút của từng trang
+ *  — người dùng báo đúng lỗi đó: "nạp file xong là mất chức năng ký". */
+function scSignRender() {
+  const n = scn.pages.length;
+  $('scSignCard').style.display = n ? '' : 'none';
+  if (!n) return;
+  const sel = $('scSignPg');
+  const keep = sel.value;                       // giữ trang đang chọn khi vẽ lại
+  sel.innerHTML = scn.pages.map((p, i) => {
+    const k = (p.ovs || []).length;
+    return `<option value="${i}">Trang ${i + 1}${k ? ` — đang có ${k} vật` : ''} · ${esc(p.name)}</option>`;
+  }).join('');
+  sel.value = (keep !== '' && +keep >= 0 && +keep < n) ? keep : '0';
+  const tot = scn.pages.reduce((s, p) => s + (p.ovs || []).length, 0);
+  const pgs = scn.pages.filter(p => (p.ovs || []).length).length;
+  $('scSignTag').textContent = tot
+    ? `${tot} vật trên ${pgs} trang`
+    : 'chưa ký trang nào';
+}
+
+function scSignOpen() {
+  const i = parseInt($('scSignPg').value, 10);
+  if (!(i >= 0)) { toast('Chưa có trang nào để ký', 'w'); return; }
+  scPlOpen(i);
+}
+
+async function scSignClear() {
+  const i = parseInt($('scSignPg').value, 10);
+  const p = scPageAt(i);
+  if (!p) return;
+  const k = (p.ovs || []).length;
+  if (!k) { toast('Trang này chưa có vật nào đặt lên', 'w'); return; }
+  if (!confirm(`Bỏ hết ${k} vật đã đặt trên trang ${i + 1}?`)) return;
+  p.ovs = [];
+  scn.pdf = null;                               // bỏ bộ nhớ bản PDF đã dựng
+  try { await scMakeThumb(p); } catch (e) { console.warn(e); }
+  scRender();
+  toast('Trang không còn vật nào đặt lên', 'o');
+}
 
 async function scPlOpen(i) {
   const p = scPageAt(i);
