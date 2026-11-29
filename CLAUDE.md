@@ -571,7 +571,7 @@ nên sửa app là test theo ngay.
 | `test.mjs` | hàm tiện ích · đọc ZIP · Word/Excel → PDF (pdf-lib **giả lập**, ghi lại mọi lệnh vẽ) |
 | `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) — 20 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
-| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** — 38 mục |
+| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) — 41 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3 **và 4** có id thật · mọi `onclick=` có hàm thật |
 
@@ -859,8 +859,33 @@ Màn hình đặt vật (`#scPlaceOv`) dùng Pointer Events; bắt điểm bằn
 toạ độ của vật đã nghiêng** rồi so với khung bao, và dò **từ vật trên cùng xuống**.
 
 **Chữ ký điện tử** nhớ trong `localStorage` (`pti_sign_list`, tối đa `SC_SIGMAX` = 6).
-Dùng chung bảng ký `#sigModal` của biên bản qua `openSign('scan')`; `sigConfirm()` có nhánh
-`who === 'scan'` gọi `scSigDone(url)` và **thoát sớm**, không đụng gì tới object `bb`.
+Có **hai đường vào**, cả hai cùng kết thúc ở `scSigDone(url)` (nhớ vào máy → vẽ lại
+droplist → đặt luôn lên trang đang mở):
+- **Vẽ tay** — dùng chung bảng ký `#sigModal` của biên bản qua `openSign('scan')`;
+  `sigConfirm()` có nhánh `who === 'scan'` gọi `scSigDone(url)` và **thoát sớm**, không đụng
+  gì tới object `bb`.
+- **Tải ảnh có sẵn** (`#scSigFile` → `scSigUpload()` → `scSigFromFile()`) — xem ngay dưới.
+
+**`scSigFromFile(file)` — ảnh chữ ký có sẵn → PNG nền TRONG SUỐT, cắt sát nét.**
+Chữ ký vẽ trong app vốn là PNG nền trong suốt, còn ảnh người dùng có sẵn thường là ảnh
+chụp / scan chữ ký trên giấy **trắng** — đặt nguyên tấm đó lên trang quét thì khối trắng
+che mất chữ bên dưới, nên **phải bỏ nền trước khi nhớ vào máy**.
+
+| Bước | Cách làm |
+|---|---|
+| Ảnh đã có alpha (> 2% điểm trong suốt) | giữ nguyên, chỉ cắt sát |
+| Ảnh đầy đủ (JPG / PNG nền trắng) | alpha = `(SC_SIG_HI − L/nền) / (SC_SIG_HI − SC_SIG_LO)` với **nền CỤC BỘ** từ `scBg()` |
+| Cắt sát | `scSigTrim(cv)` — khung bao điểm có alpha > 8, cộng 4% lề (đúng việc `sigExport()` làm cho nét vẽ) |
+| File nặng | `SC_SIG_KB` = 900KB — vượt thì thu nhỏ ×0,72 rồi xuất lại, tối đa 4 lượt (localStorage chỉ ~5MB) |
+
+> **Dùng nền CỤC BỘ, đừng dùng một ngưỡng chung cho cả ảnh.** Ảnh chụp bằng điện thoại
+> luôn tối dần về một bên (bóng tay, bóng máy); ngưỡng chung sẽ giữ lại cả vệt bóng đó
+> thành mảng xám đục dán lên trang. `tests/test4.mjs` dựng đúng một ảnh có bóng
+> (`#FFFFFF` → `#B9B4AA`) và đòi alpha ở vùng bóng phải bằng 0.
+
+Màu nét mực **giữ đúng nguyên bản** (bút xanh vẫn ra xanh), chỉ kênh alpha đổi — cùng
+một nguyên tắc với bộ lọc `cbw`. `scPlAdd('sig')` **luôn hiện `#scPlSigRow`** kể cả khi
+chưa lưu chữ ký nào, kẽo đóng bảng vẽ rồi là không còn thấy nút *Tải ảnh chữ ký* ở đâu.
 
 #### Xem & phóng to trang đã lọc (`#scPvOv`)
 

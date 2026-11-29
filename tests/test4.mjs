@@ -823,6 +823,95 @@ try {
   ok('chữ ký điện tử được nhớ trong máy, ký trùng không nhân đôi', l.length + ' chữ ký đã lưu');
 } catch (e) { bad('chữ ký điện tử', e); }
 
+console.log('\n== Tải ảnh chữ ký có sẵn ==');
+
+/** Ảnh chụp chữ ký trên giấy: nền sáng + BÓNG TỐI dần sang một bên + nét mực đậm.
+ *  Bóng là thứ bắt buộc phải có trong phép thử: một ngưỡng chung cho cả ảnh sẽ
+ *  để lại nửa tấm bóng thành mảng xám đục — phải tính theo nền CỤC BỘ mới sạch. */
+function sigPhoto(w, h, pen) {
+  const cv = Canvas.createCanvas(w, h);
+  const x = cv.getContext('2d');
+  const gr = x.createLinearGradient(0, 0, w, 0);
+  gr.addColorStop(0, '#FFFFFF');
+  gr.addColorStop(1, '#B9B4AA');                      // bóng tay ở mép phải
+  x.fillStyle = gr; x.fillRect(0, 0, w, h);
+  x.strokeStyle = pen || '#101010';
+  x.lineWidth = Math.max(5, Math.round(w / 70));
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath();
+  x.moveTo(w * .28, h * .66);
+  x.bezierCurveTo(w * .38, h * .30, w * .50, h * .84, w * .60, h * .40);
+  x.lineTo(w * .72, h * .60);
+  x.stroke();
+  return cv;
+}
+const alphaOf = async (url) => {
+  const im = await Canvas.loadImage(url);
+  const oc = Canvas.createCanvas(im.width, im.height);
+  const ox = oc.getContext('2d');
+  ox.drawImage(im, 0, 0);
+  const d = ox.getImageData(0, 0, im.width, im.height).data;
+  let amax = 0, opaque = 0, n = im.width * im.height;
+  for (let i = 0; i < n; i++) {
+    const a = d[i * 4 + 3];
+    if (a > amax) amax = a;
+    if (a > 200) opaque++;
+  }
+  return { w: im.width, h: im.height, corner: d[3], amax, opaque, data: d };
+};
+
+try {
+  const cv = sigPhoto(620, 300);
+  globalThis.__sf = new File([cv.toBuffer('image/jpeg', { quality: .92 })],
+                             'chu-ky.jpg', { type: 'image/jpeg' });
+  const url = await ev('scSigFromFile(__sf)');
+  if (!url || String(url).indexOf('data:image/png') !== 0)
+    throw new Error('không ra PNG: ' + String(url).slice(0, 40));
+  const r = await alphaOf(url);
+  // cắt sát nét: nét chỉ nằm trong khoảng 28–72% bề ngang, cộng 4% lề → phải < 60% ảnh gốc
+  if (!(r.w < 620 * .62)) throw new Error('không cắt sát nét ký: ' + r.w + '×' + r.h);
+  if (r.corner > 12) throw new Error('nền giấy chưa thành trong suốt: alpha góc = ' + r.corner);
+  if (r.amax < 250)  throw new Error('nét mực không đặc: alpha lớn nhất = ' + r.amax);
+  if (!(r.opaque > 300)) throw new Error('nét mực quá ít điểm đặc: ' + r.opaque);
+  // vùng bóng tối (mép phải, giữa chiều cao) cũng phải trong suốt
+  const iR = (((r.h >> 1) * r.w) + (r.w - 2)) * 4 + 3;
+  if (r.data[iR] > 20) throw new Error('vệt bóng bị giữ lại thành mảng đục: alpha = ' + r.data[iR]);
+  ok('ảnh chụp chữ ký trên giấy → PNG nền trong suốt, cắt sát nét',
+     `${r.w}×${r.h} · alpha góc ${r.corner} · bóng ${r.data[iR]} · ${r.opaque} điểm đặc`);
+} catch (e) { bad('scSigFromFile — ảnh chụp trên giấy', e); }
+
+try {
+  // Ảnh ĐÃ có nền trong suốt (PNG) thì giữ nguyên nét, chỉ cắt sát
+  const cv = Canvas.createCanvas(500, 260);
+  const x = cv.getContext('2d');
+  x.strokeStyle = '#0D47A1'; x.lineWidth = 8; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(150, 170); x.lineTo(260, 90); x.lineTo(330, 160); x.stroke();
+  globalThis.__sf = new File([cv.toBuffer('image/png')], 'ky.png', { type: 'image/png' });
+  const url = await ev('scSigFromFile(__sf)');
+  const r = await alphaOf(url);
+  if (r.corner > 8) throw new Error('nền trong suốt bị làm đục: ' + r.corner);
+  if (r.amax < 250) throw new Error('nét mực bị làm mờ: ' + r.amax);
+  if (!(r.w < 300))  throw new Error('không cắt sát: ' + r.w + '×' + r.h);
+  ok('PNG nền trong suốt → giữ nguyên nét, chỉ cắt sát', `${r.w}×${r.h}`);
+} catch (e) { bad('scSigFromFile — PNG nền trong suốt', e); }
+
+try {
+  // Nút ⬆️ Tải ảnh chữ ký: phải nhớ vào máy như chữ ký vẽ tay, và chỉ nhận ảnh
+  const n0 = ev('scSigList().length');
+  const cv = sigPhoto(400, 220, '#17365D');
+  globalThis.__sf = new File([cv.toBuffer('image/png')], 'ky-2.png', { type: 'image/png' });
+  await ev('scSigUpload(__sf)');
+  const l = ev('scSigList()');
+  if (l.length !== n0 + 1) throw new Error('không nhớ vào máy: ' + n0 + ' → ' + l.length);
+  if (String(l[0]).indexOf('data:image/png') !== 0)
+    throw new Error('chữ ký mới nhất không phải PNG');
+  globalThis.__sf = new File([Buffer.from('x')], 'chu-ky.pdf', { type: 'application/pdf' });
+  await ev('scSigUpload(__sf)');
+  if (ev('scSigList().length') !== n0 + 1) throw new Error('đuôi file lạ vẫn được nhận');
+  ok('nút Tải ảnh chữ ký nhớ vào máy · đuôi file lạ bị từ chối',
+     n0 + ' → ' + l.length + ' chữ ký đã lưu');
+} catch (e) { bad('scSigUpload', e); }
+
 console.log('\n== Thẻ Ký · ghi chú · đóng dấu ở màn hình chính ==');
 try {
   // #scEmpty (chỗ duy nhất nói rằng còn ký được) tắt đi ngay khi có trang, nên thẻ này
