@@ -274,9 +274,10 @@ td{color:var(--text-2)}
 
   <h3>Và một máy quét giấy tờ</h3>
   <p>Mục <b>4 · Quét tài liệu</b> biến điện thoại hoặc webcam thành máy quét: chụp tờ giấy đặt
-     trên bàn, ứng dụng <b>tự tìm mép giấy, cắt viền, bẻ thẳng tờ chụp xiên và làm rõ chữ</b>,
-     rồi ghép nhiều trang thành một PDF, <b>ký và đóng dấu</b> lên trang, hoặc
-     <b>nhận dạng chữ</b> thành văn bản sao chép được — xem mục <a href="#quet">C</a>.</p>
+     trên bàn, ứng dụng <b>làm rõ chữ</b>, rồi ghép nhiều trang thành một PDF,
+     <b>ký và đóng dấu</b> lên trang, hoặc <b>nhận dạng chữ</b> thành văn bản sao chép được.
+     Trang mới nạp <b>giữ trọn ảnh gốc</b>; cần <b>cắt viền và bẻ thẳng</b> tờ chụp xiên thì
+     bấm <b>✂️</b> — xem mục <a href="#quet">C</a>.</p>
 
   <div class="note">
     🔒 <b>Toàn bộ ảnh được xử lý ngay trên máy của bạn.</b> Web app không tải ảnh, thông tin
@@ -1144,13 +1145,14 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
   <h2 class="sec">🔍 C · Quét tài liệu (màn hình 4)</h2>
 
   <p>Mục <b>4 · Quét tài liệu</b> biến điện thoại hoặc webcam thành <b>máy quét giấy tờ</b>:
-     chụp một tờ giấy đặt trên bàn, ứng dụng <b>tự tìm 4 mép giấy, cắt bỏ phần bàn, bẻ thẳng
-     tờ giấy chụp xiên và làm rõ chữ</b>, rồi ghép nhiều trang thành một file PDF.
+     chụp một tờ giấy đặt trên bàn, ứng dụng <b>làm rõ chữ</b> rồi ghép nhiều trang thành một
+     file PDF. Trang mới nạp luôn <b>giữ TRỌN ảnh gốc</b> — bấm <b>✂️</b> khi muốn
+     <b>cắt bỏ phần bàn và bẻ thẳng</b> tờ giấy chụp xiên.
      Cũng như mục 3, đây là một tab riêng — <b>vào bất cứ lúc nào</b>, không cần nhập thông tin
      hồ sơ, không làm mất ảnh đang làm dở ở bước 1.</p>
 
   <div class="note">
-    🔒 <b>Ảnh giấy tờ không rời khỏi máy bạn.</b> Tìm mép giấy, bẻ thẳng, làm rõ, ghép PDF và
+    🔒 <b>Ảnh giấy tờ không rời khỏi máy bạn.</b> Cắt viền, bẻ thẳng, làm rõ, ghép PDF và
     ký đều chạy ngay trong trình duyệt. Khác hẳn các app quét tài liệu trên điện thoại —
     chúng tải ảnh lên máy chủ của hãng — nên <b>dùng được cho giấy tờ có thông tin khách hàng</b>.
   </div>
@@ -1166,12 +1168,14 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
             và là cách <b>duy nhất</b> chạy được khi trang mở bằng <code>http://</code> trong mạng nội bộ.</li>
         <li><b>🖼 Chọn ảnh</b> — ảnh đã chụp sẵn trong máy (<code>.jpg</code> · <code>.png</code>).</li>
         <li><b>📄 Nạp PDF</b> — mỗi trang PDF thành một trang quét, để làm rõ, ký hay đóng dấu
-            lên một file PDF có sẵn. Trang PDF được giữ <b>trọn vẹn</b>: ứng dụng
-            <b>không cắt viền</b> ở đây, vì trang PDF vốn đã là một tờ giấy đầy đủ — cắt chỉ có
-            thể ăn nhầm vào đường kẻ hay khung chữ bên trong. Cần cắt thì bấm <b>✂️</b> rồi
-            kéo tay 4 góc.</li>
+            lên một file PDF có sẵn.</li>
       </ul>
       Kéo thả file vào khung cũng được.</li>
+    <li><b>Mọi trang mới nạp đều giữ TRỌN ảnh gốc</b> — ứng dụng <b>không tự cắt viền</b>.
+        Dò mép giấy tự động rất hay cắt thiếu (mép giấy nhạt, giấy sáng màu trên mặt bàn sáng,
+        bóng đổ ở góc, ảnh đã là bản scan sẵn…), mà <b>cắt mất một góc giấy thì không lấy lại
+        được</b>, còn để nguyên cả ảnh thì chỉ thừa một viền. Bạn nhìn thấy đủ ảnh gốc trước,
+        rồi mới cắt: bấm <b>✂️</b> ở trang đó (xem <a href="#q-cat">C2</a>).</li>
     <li>Mỗi trang được xử lý xong sẽ hiện ảnh nhỏ trong lưới, kèm kích thước trang
         (ví dụ <code>1654×2339</code>). Số đo <b>màu vàng</b> nghĩa là trang hơi nhỏ, in A4 có thể rỗ —
         nên chụp lại gần hơn hoặc nâng <b>Độ phân giải</b>.</li>
@@ -1191,12 +1195,14 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
     <tr><td>Kéo <b>4 ô vuông</b> giữa cạnh</td>
         <td>Dời cả một cạnh một lúc — nhanh hơn kéo hai góc khi tờ giấy chỉ lệch nhẹ.</td></tr>
     <tr><td><b>🔍 Tự nhận diện</b></td>
-        <td>Tìm lại mép giấy. Không thấy mép rõ ràng thì ứng dụng <b>báo ra và giữ nguyên</b>,
-            chứ không cắt bừa.</td></tr>
+        <td>Nhờ ứng dụng tìm 4 mép giấy. <b>Đây là đường duy nhất</b> bật việc dò tự động cho
+            một trang — nạp trang vào thì ứng dụng không tự dò. Không thấy mép rõ ràng thì nó
+            <b>báo ra và giữ nguyên</b>, chứ không cắt bừa. Dò xong vẫn kéo tay lại được.</td></tr>
     <tr><td><b>⬛ Cả ảnh</b></td>
         <td>Bỏ cắt viền, giữ trọn tấm ảnh. Dùng khi tờ giấy chiếm kín khung hình.</td></tr>
     <tr><td><b>↻ Xoay</b></td>
-        <td>Xoay ảnh 90°. Xoay xong ứng dụng <b>tự tìm lại mép giấy</b> trên khung mới.</td></tr>
+        <td>Xoay ảnh 90°. Xoay xong trang trở lại <b>trọn ảnh</b> trên khung mới — kéo lại 4 góc
+            hoặc bấm <b>🔍 Tự nhận diện</b>.</td></tr>
   </table>
   </div>
   <p>Vùng <b>tối màu</b> là phần sẽ bị cắt bỏ — nhìn là biết ngay trang in ra gồm những gì.
@@ -1207,11 +1213,11 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
     so với xử lý lại từ đầu.
   </div>
   <div class="tip">
-    💡 <b>Nạp lại một tấm ảnh đã là bản scan</b> (tờ giấy phủ kín khung hình, không còn thấy
-    mặt bàn) thì ứng dụng <b>giữ nguyên cả ảnh</b>, không cắt. Mép giấy thật phải có
-    <b>giấy sáng ở trong, mặt bàn tối ở ngoài</b>; đường kẻ bảng hay khung chữ nằm giữa trang
-    có giấy trắng cả hai bên nên <b>không bị nhầm là mép giấy</b> — nhờ vậy phần dưới trang
-    (con dấu, chữ ký) không bị cắt mất. Cần cắt bớt thật thì kéo tay 4 góc.
+    💡 <b>Khi bấm 🔍 Tự nhận diện</b>, ứng dụng chỉ nhận một đường là mép giấy khi
+    <b>phía trong sáng như giấy, phía ngoài tối như mặt bàn</b>. Nhờ vậy đường kẻ bảng hay
+    khung chữ nằm giữa trang (giấy trắng cả hai bên) <b>không bị nhầm là mép giấy</b> — phần
+    dưới trang, chỗ có con dấu và chữ ký, không bị cắt mất. Ảnh <b>đã là bản scan</b> (tờ giấy
+    phủ kín khung hình) thì không còn mép nào để tìm, ứng dụng <b>giữ nguyên cả ảnh</b>.
   </div>
 
   <h3 id="q-loc">C3. Làm rõ nội dung</h3>
@@ -1220,14 +1226,16 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:24%">Bộ lọc</th><th>Hợp với</th></tr>
-    <tr><td><b>Tự động</b> <i>(mặc định)</i></td>
+    <tr><td><b>Tự động</b></td>
         <td>Hầu hết giấy tờ: xoá bóng tay và vệt sáng đèn, <b>nền ra trắng, chữ ra đen</b>.</td></tr>
     <tr><td><b>Xám</b></td><td>Giấy tờ có ảnh hoặc chữ ký bút chì — giữ sắc độ mềm hơn.</td></tr>
     <tr><td><b>Đen trắng</b></td>
         <td>Văn bản thuần chữ: nét gọn nhất và <b>file nhẹ nhất</b>. Cũng là lựa chọn
             dễ đọc nhất cho <b>nhận dạng chữ OCR</b>.</td></tr>
-    <tr><td><b>Màu — giữ màu</b></td>
+    <tr><td><b>Màu — giữ màu</b> <i>(mặc định của trang mới)</i></td>
         <td>Giấy tờ có con dấu đỏ, ảnh màu, chữ ký mực xanh — bỏ bóng mà vẫn giữ màu.
+            Là <b>mặc định</b> vì nó không ép nền ra trắng, nên không bao giờ ăn mất nét chữ
+            nhạt, con dấu hay mực bút.
             Giữ cả sắc độ mềm, nên nền hơi ngà chứ không trắng tinh.</td></tr>
     <tr><td><b>Màu — nét rõ</b></td>
         <td><b>Nền ra trắng tinh, nét sắc đúng bằng Đen trắng, còn chữ thì giữ nguyên bản:</b>

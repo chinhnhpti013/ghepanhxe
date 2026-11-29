@@ -1151,7 +1151,10 @@ main > .foot{margin-top:auto}
 .sc-a button sup{font-size:.58rem;font-weight:800;color:var(--brand)}
 .sc-a button:hover:not(:disabled){background:var(--brand-soft);color:var(--brand)}
 .sc-a button:disabled{opacity:.3;cursor:not-allowed}
-.sc-a .x:hover{background:var(--red-soft);color:var(--red)}
+/* Nút xóa phải ĐỎ + ĐẬM sẵn, không chỉ khi hover: 6 nút cùng một màu xám thì người
+   dùng không nhận ra đâu là nút phá, và trên cảm ứng thì không có hover để mà biết. */
+.sc-a .x{color:var(--red);font-weight:800;font-size:.9rem}
+.sc-a .x:hover:not(:disabled){background:var(--red-soft);color:var(--red)}
 
 /* ── Giới thiệu các việc làm được, chỉ hiện lúc chưa có trang nào ── */
 #scEmpty{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
@@ -1244,7 +1247,8 @@ main > .foot{margin-top:auto}
 .sc-it{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;
   border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:.74rem;cursor:pointer}
 .sc-it.on{border-color:#F2C86A;background:rgba(242,200,106,.2)}
-.sc-it button{border:none;background:none;color:#F2847E;cursor:pointer;font-size:.86rem;padding:0 2px}
+.sc-it button{border:none;background:none;color:#FF8A80;cursor:pointer;font-size:.95rem;
+  font-weight:800;padding:0 2px}
 
 /* Thanh bước có 4 mục kể từ khi thêm màn hình 4 → nhãn PHỤ bỏ từ ≤760px.
    Nhưng TÊN MỤC thì KHÔNG BAO GIỜ BỎ: 4 cái tên là bản đồ duy nhất của app, chỉ còn
@@ -1911,9 +1915,11 @@ main > .foot{margin-top:auto}
     <div class="card-bd">
       <div class="tipbox" style="margin-bottom:18px">
         <div class="tz-note">
-          Chụp hoặc chọn ảnh giấy tờ — ứng dụng <b>tự tìm mép giấy, cắt viền, chỉnh thẳng và làm rõ
-          chữ</b>, rồi ghép thành một file PDF. Chạy <b>hoàn toàn trong máy bạn</b>, file không được
-          tải lên internet.
+          Chụp hoặc chọn ảnh giấy tờ — ứng dụng <b>làm rõ chữ</b> rồi ghép thành một file PDF.
+          Trang mới nạp <b>giữ TRỌN ảnh gốc, không tự cắt viền</b> (để không mất góc giấy); muốn
+          cắt viền &amp; chỉnh thẳng thì bấm <b>✂️</b> ở trang đó rồi kéo 4 góc, hoặc bấm
+          <b>🔍 Tự nhận diện</b>. Chạy <b>hoàn toàn trong máy bạn</b>, file không được tải lên
+          internet.
         </div>
       </div>
 
@@ -1951,7 +1957,7 @@ main > .foot{margin-top:auto}
         <div class="sc-feat-h">Nạp trang xong thì làm được tiếp những việc này</div>
         <div class="sc-feat">
           <div><span class="fi">✂️</span><b>Cắt viền &amp; chỉnh thẳng</b>
-            <span>Tự tìm 4 mép giấy, bẻ thẳng tờ chụp xiên. Kéo tay lại 4 góc được, có kính lúp.</span></div>
+            <span>Bấm ✂️ rồi kéo 4 góc (có kính lúp), hoặc 🔍 để tự tìm mép giấy — bẻ thẳng cả tờ chụp xiên.</span></div>
           <div><span class="fi">✨</span><b>Làm rõ chữ</b>
             <span>Xoá bóng tay và vệt sáng đèn: nền ra trắng, chữ ra đen. 5 bộ lọc chọn theo loại giấy tờ.</span></div>
           <div><span class="fi">📄</span><b>Ghép thành PDF</b>
@@ -1977,15 +1983,16 @@ main > .foot{margin-top:auto}
         <div class="fsec-h"><span class="n">1</span>Làm cho tất cả các trang
           <span class="sp"></span><span class="tag">áp dụng một lượt</span></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-n btn-sm" onclick="scRedetectAll()">🔍 Nhận diện mép giấy lại</button>
+          <button class="btn btn-n btn-sm" onclick="scRedetectAll()" title="Ứng dụng tìm 4 mép tờ giấy rồi cắt — trang mới nạp vốn giữ trọn ảnh gốc">🔍 Tự tìm mép giấy &amp; cắt viền</button>
           <button class="btn btn-n btn-sm" onclick="scFullAll()">⬛ Bỏ cắt viền (giữ cả ảnh)</button>
           <button class="btn btn-n btn-sm" onclick="scRotAll()">↻ Xoay tất cả 90°</button>
-          <button class="btn btn-n btn-sm" onclick="scClearAll()">🗑 Xóa hết trang</button>
+          <button class="btn btn-r btn-sm" onclick="scClearAll()">🗑 Xóa hết trang</button>
         </div>
         <div class="tz-opt" style="margin-top:14px">
           <div class="fg"><label>Bộ lọc làm rõ cho tất cả</label>
             <!-- Danh sách bộ lọc do scFillFiltSelects() dựng từ SC_FILTS — đừng viết tay -->
-            <select id="scFiltAll" onchange="scFiltAllApply()"></select></div>
+            <select id="scFiltAll" onchange="scFiltAllApply()"></select>
+            <span class="hint">trang mới nạp dùng <b>Màu — giữ màu, bỏ bóng tối</b></span></div>
           <div class="fg"><label>Độ phân giải trang quét</label>
             <select id="scQual" onchange="scReprocAll()">
               <option value="1400">Nhẹ — cạnh dài 1400px (~150 DPI A4)</option>
@@ -2466,7 +2473,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-11-28j';
+const APP_BUILD   = '2026-11-29a';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -8794,6 +8801,12 @@ const SC_EDGE_OUT  = .85;   // ngoài phải tối hơn mức giấy (phân vị
 const SC_EDGE_IN   = .72;   // trong phải sáng ít nhất bấy nhiêu lần mức giấy
 const SC_EDGE_OFF  = .022;  // khoảng cách lấy mẫu hai bên đường, theo cạnh ngắn ảnh thu nhỏ
 
+/* Bộ lọc của trang MỚI nạp. "Màu — giữ màu, bỏ bóng tối" là lựa chọn an toàn nhất:
+   nó không ép nền ra trắng nên không ăn mất nét chữ nhạt, con dấu đỏ hay mực bút xanh —
+   thứ mà giấy tờ xe (đăng ký, đăng kiểm, bảo hiểm) lúc nào cũng có. Muốn làm rõ mạnh hơn
+   thì đổi bộ lọc ở từng trang hoặc ở ô "Bộ lọc làm rõ cho tất cả". */
+const SC_FILT_DEF = 'color';
+
 const SC_FILTS = {
   auto:  'Tự động — làm rõ chữ, nền trắng',
   gray:  'Xám — đen trắng mềm',
@@ -9636,6 +9649,22 @@ function scWarpDrop() {
   _scWarpCache = null;
 }
 
+/** 4 góc của trang lúc MỚI nạp (hoặc sau khi xoay).
+ *
+ *  MẶC ĐỊNH LÀ GIỮ TRỌN ẢNH GỐC — KHÔNG tự dò mép giấy. Dò tự động rất hay cắt
+ *  thiếu: mép giấy nhạt hơn đường kẻ bên trong, giấy sáng màu trên mặt bàn sáng,
+ *  bóng đổ ở góc, ảnh đã là bản scan sẵn phủ kín khung hình… — và cắt mất một góc
+ *  giấy thì không lấy lại được, trong khi để nguyên cả ảnh thì chỉ thừa một viền.
+ *  Người dùng nhìn thấy đủ ảnh gốc trước, rồi mới cắt: bấm ✂️ kéo tay 4 góc hoặc
+ *  bấm 🔍 Tự nhận diện trong màn hình đó, hoặc 🔍 Tự tìm mép giấy & cắt viền cho mọi
+ *  trang. Hai đường ấy đặt `page.det = true` — cờ dùng MỘT lượt rồi tự hạ.
+ *  Trang đến từ file PDF thì không bao giờ dò (vốn đã là tờ giấy chữ nhật đầy đủ). */
+function scInitQuad(page, cv) {
+  const want = !!page.det && !page.pdf;
+  page.det = false;
+  return (want ? scDetectQuad(cv) : null) || scFullQuad(cv.width, cv.height);
+}
+
 /** Dựng lại page.out (ảnh trang đã cắt viền, chỉnh thẳng, làm rõ) và ảnh nhỏ. */
 async function scProcess(page, onProg) {
   const target = parseInt($('scQual').value, 10) || 2000;
@@ -9651,11 +9680,7 @@ async function scProcess(page, onProg) {
   if (!warped) {
     const cv = await scSrcCv(page);
     page.sw = cv.width; page.sh = cv.height;
-    // Trang đến từ file PDF thì KHÔNG dò mép giấy: trang PDF vốn đã là một tờ giấy
-    // chữ nhật đầy đủ, dò mép chỉ có thể cắt nhầm vào đường kẻ hay khung chữ bên
-    // trong. Muốn cắt thật thì bấm ✂️ rồi kéo tay (nút 🔍 Tự nhận diện vẫn chạy).
-    if (!page.quad)
-      page.quad = (page.pdf ? null : scDetectQuad(cv)) || scFullQuad(cv.width, cv.height);
+    if (!page.quad) page.quad = scInitQuad(page, cv);
     const sz = scOutSize(page.quad, target);
     key = scWarpKey(page, sz);
     // Giữ NGUYÊN XI khi không phải cắt mà khổ ra cũng đúng bằng ảnh nguồn — đây là
@@ -9779,13 +9804,13 @@ function scTouch(p) {
 function scMkPage(file, fromPdf) {
   return {
     id: uid(), name: file.name || 'trang.jpg', src: file, pdf: !!fromPdf,
-    rot: 0, quad: null, filt: scDefFilt(), out: null, ow: 0, oh: 0, sw: 0, sh: 0,
+    rot: 0, quad: null, det: false, filt: scDefFilt(), out: null, ow: 0, oh: 0, sw: 0, sh: 0,
     thumb: null, ovs: [], dirty: true, busy: false, err: '',
   };
 }
 const scDefFilt = () => {
   const v = $('scFiltAll') ? $('scFiltAll').value : '';
-  return SC_FILTS[v] ? v : 'auto';
+  return SC_FILTS[v] ? v : SC_FILT_DEF;
 };
 
 /** Cửa DUY NHẤT mọi trang đi qua trước khi vào scn.pages */
@@ -9940,7 +9965,8 @@ function scReprocAll() {
 }
 function scRedetectAll() {
   if (!scn.pages.length) return;
-  scn.pages.forEach(p => { p.quad = null; p.dirty = true; });
+  // Cờ det là đường DUY NHẤT bật việc dò mép giấy — xem scInitQuad()
+  scn.pages.forEach(p => { p.quad = null; p.det = true; p.dirty = true; });
   scn.pdf = null;
   toast('Đang tìm lại mép giấy cho mọi trang…');
   scRunQueue();
@@ -10040,8 +10066,7 @@ async function scCropLoad() {
     const cv = await scSrcCv(p);
     scCrop.cv = cv;
     p.sw = cv.width; p.sh = cv.height;
-    if (!p.quad)
-      p.quad = (p.pdf ? null : scDetectQuad(cv)) || scFullQuad(cv.width, cv.height);
+    if (!p.quad) p.quad = scInitQuad(p, cv);
     scCrop.quad = p.quad.map(q => q.slice());
     scCropFit();
     scCropDraw();
@@ -11105,7 +11130,7 @@ async function scOpenLib() {
           <span>${r.n} trang · ${new Date(r.ts).toLocaleString('vi-VN')}</span></span>
         <span class="lb-a">
           <button class="btn btn-p btn-sm" onclick="scLibOpen('${esc(r.id)}')">Mở</button>
-          <button class="btn btn-n btn-sm" onclick="scLibDel('${esc(r.id)}')">🗑</button>
+          <button class="btn btn-r btn-sm" onclick="scLibDel('${esc(r.id)}')">🗑 Xóa</button>
         </span>
       </div>`).join('');
   } catch (e) {
@@ -11124,7 +11149,7 @@ async function scLibOpen(id) {
     scWarpDrop();
     scn.pages = (r.pages || []).map(p => ({
       id: uid(), name: p.name || 'trang.jpg', src: p.src, pdf: !!p.pdf,
-      rot: p.rot || 0, quad: p.quad || null, filt: SC_FILTS[p.filt] ? p.filt : 'auto',
+      rot: p.rot || 0, quad: p.quad || null, filt: SC_FILTS[p.filt] ? p.filt : SC_FILT_DEF,
       out: p.out || null, ow: p.ow || 0, oh: p.oh || 0, sw: 0, sh: 0,
       thumb: null, ovs: (p.ovs || []), dirty: !p.out, busy: false, err: '',
     }));

@@ -503,6 +503,21 @@ try {
      + ` · chữ nhạt ${pale.toFixed(0)} (bw ép thành ${paleBw.toFixed(0)})`);
 } catch (e) { bad('bộ lọc cbw — xoá watermark, giữ nét nguyên bản', e); }
 
+console.log('\n== Bộ lọc mặc định của trang mới ==');
+try {
+  // Ô "Bộ lọc làm rõ cho tất cả" để ở "— giữ riêng tếng trang —" (giá trị rỗng) thì
+  // trang mới phải lấy SC_FILT_DEF = 'color': bộ lọc này không ép nền ra trắng nên không
+  // bao giờ ăn mất nét chữ nhạt, con dấu đỏ hay mực bút xanh của giấy tờ xe.
+  vals.scFiltAll = '';
+  const def = ev('scDefFilt()');
+  if (def !== 'color') throw new Error('bộ lọc mặc định phải là "color", đang là ' + def);
+  vals.scFiltAll = 'bw';
+  if (ev('scDefFilt()') !== 'bw')
+    throw new Error('chọn bộ lọc cho tất cả thì trang mới phải theo');
+  vals.scFiltAll = '';
+  ok('trang mới dùng bộ lọc giữ màu', ev('SC_FILTS[SC_FILT_DEF]'));
+} catch (e) { bad('scDefFilt', e); }
+
 console.log('\n== Nạp trang & xử lý ==');
 vals.scQual = '1400';
 vals.scFiltAll = 'auto';
@@ -524,8 +539,44 @@ try {
   if (errs) throw new Error('có trang lỗi: ' + errs);
   if (done !== 2) throw new Error('chỉ xử lý xong ' + done + '/2 trang');
   if (!ev('scn.pages.every(p => p.thumb)')) throw new Error('thiếu ảnh nhỏ');
-  ok('2 ảnh → 2 trang đã cắt viền, chỉnh thẳng, làm rõ', dims);
+  // Trang MỚI nạp phải giữ TRỌN ảnh gốc: dò mép giấy tự động hay cắt mất góc giấy,
+  // mà mất chữ thì không lấy lại được. Cắt là việc người dùng tự bấm (✂️ / 🔍).
+  for (let k = 0; k < 2; k++) {
+    globalThis.__q = ev('scn.pages[' + k + '].quad');
+    const sw = ev('scn.pages[' + k + '].sw'), sh = ev('scn.pages[' + k + '].sh');
+    if (!ev('scIsFullQuad(__q, ' + sw + ', ' + sh + ')'))
+      throw new Error('trang ' + (k + 1) + ' bị tự cắt viền: '
+        + JSON.stringify(__q.map(v => v.map(Math.round))) + ' trong khung ' + sw + '×' + sh);
+  }
+  ok('2 ảnh → 2 trang, GIỮ TRỌN ảnh gốc (không tự cắt viền), đã làm rõ', dims);
 } catch (e) { bad('scIntake + scRunQueue', e); }
+
+try {
+  // 🔍 Nhận diện mép giấy lại — đường DUY NHẤT bật việc dò tự động. Hai ảnh thử là
+  // tờ giấy ngà trên mặt bàn tối, mép rõ, nên lần này phải cắt thật.
+  ev('scRedetectAll()');
+  await waitIdle();
+  const got = [];
+  for (let k = 0; k < 2; k++) {
+    globalThis.__q = ev('scn.pages[' + k + '].quad');
+    const sw = ev('scn.pages[' + k + '].sw'), sh = ev('scn.pages[' + k + '].sh');
+    if (ev('scIsFullQuad(__q, ' + sw + ', ' + sh + ')'))
+      throw new Error('bấm nhận diện lại mà trang ' + (k + 1) + ' vẫn là cả ảnh');
+    const xs = __q.map(v => v[0]), ys = __q.map(v => v[1]);
+    got.push(`[${Math.round(Math.min(...xs))},${Math.round(Math.min(...ys))}]–`
+           + `[${Math.round(Math.max(...xs))},${Math.round(Math.max(...ys))}]`);
+    if (ev('scn.pages[' + k + '].det'))
+      throw new Error('cờ det phải tự hạ sau MỘT lượt dò');
+  }
+  // Mép giấy của ảnh 1 nằm ở x≈90..710, y≈70..930 — chấp nhận lệch 40px
+  const q0 = ev('scn.pages[0].quad');
+  const nearly = (a, b) => Math.abs(a - b) <= 40;
+  if (!(nearly(Math.min(...q0.map(v => v[0])), 90) && nearly(Math.max(...q0.map(v => v[0])), 710)))
+    throw new Error('mép giấy tìm được lệch quá xa: ' + got[0]);
+  ok('🔍 Nhận diện mép giấy lại → cắt đúng tờ giấy, cờ det dùng một lượt', got.join(' · '));
+  ev('scFullAll()');                      // trả về trọn ảnh cho các phép thử sau
+  await waitIdle();
+} catch (e) { bad('scRedetectAll', e); }
 
 try {
   // Nạp file PDF: trang PDF vốn đã là một tờ giấy chữ nhật đầy đủ nên KHÔNG được
@@ -778,11 +829,13 @@ try {
   ev('scRot(0)');
   await waitIdle();
   const w1 = ev('scn.pages[0].sw'), h1 = ev('scn.pages[0].sh');
-  if (ev('scn.pages[0].quad') === null) throw new Error('xoay xong mà không tìm lại mép giấy');
+  globalThis.__q = ev('scn.pages[0].quad');
+  if (!ev('scIsFullQuad(__q, ' + ev('scn.pages[0].sw') + ', ' + ev('scn.pages[0].sh') + ')'))
+    throw new Error('xoay xong trang phải trở lại TRỌN ảnh trên khung mới');
   if (ev('scn.pages[0].rot') !== 90) throw new Error('góc xoay không được ghi lại');
   if (w1 !== h0 || h1 !== w0)
     throw new Error('xoay 90° mà khung ảnh không đổi chỗ: ' + w0 + 'x' + h0 + ' -> ' + w1 + 'x' + h1);
-  ok('xoay 90° → khung ảnh đổi chỗ, mép giấy tìm lại trên khung mới',
+  ok('xoay 90° → khung ảnh đổi chỗ, trang trở lại trọn ảnh trên khung mới',
      w0 + '×' + h0 + ' → ' + w1 + '×' + h1);
 } catch (e) { bad('scRot', e); }
 

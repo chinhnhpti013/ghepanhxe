@@ -571,7 +571,7 @@ nên sửa app là test theo ngay.
 | `test.mjs` | hàm tiện ích · đọc ZIP · Word/Excel → PDF (pdf-lib **giả lập**, ghi lại mọi lệnh vẽ) |
 | `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) — 20 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
-| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ — 35 mục |
+| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** — 37 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3 **và 4** có id thật · mọi `onclick=` có hàm thật |
 
@@ -622,7 +622,8 @@ script cuối chưa thực thi (đúng như `tzBarMeta`).
 ```
 ảnh gốc (page.src)
   → xoay theo page.rot            scSrcCv()
-  → tìm 4 góc mép giấy            scDetectQuad()   Sobel + biến đổi Hough
+  → 4 góc của trang              scInitQuad()     MẶC ĐỊNH = TRỌN ẢNH, không tự dò
+       (chỉ dò khi người dùng bấm 🔍)  scDetectQuad()   Sobel + biến đổi Hough
   → chỉnh thẳng phối cảnh         scHomo + scWarp()  nội suy song tuyến tính
   → [nhớ lại ở _scWarpCache]      scWarpKeep()     bản CHƯA qua bộ lọc
   → làm rõ chữ                    scEnhance()      chia cho nền + giãn tương phản
@@ -644,10 +645,28 @@ một trang rồi mới sang trang khác; giữ cả tập là ~22MB mỗi trang
 `scWarpDrop()` phải được gọi ở **`scDel()` · `scClearAll()` · `scLibOpen()`** (mọi chỗ xoá sạch
 trang), kẻo một canvas ~22MB nằm lại vô ích.
 
-#### Nạp file PDF — KHÔNG dò mép giấy
+#### Trang mới nạp GIỮ TRỌN ẢNH GỐC — không tự dò mép giấy
+
+**`scInitQuad(page, cv)` là nơi duy nhất đặt 4 góc cho trang chưa có `quad`**, và nó
+trả **`scFullQuad()`** — cả ảnh. Việc dò mép giấy **chỉ chạy khi người dùng xin**:
+cờ `page.det` được **🔍 Tự tìm mép giấy & cắt viền** (`scRedetectAll()`) bật lên, và
+`scInitQuad()` **hạ cờ ngay** — một lần bấm = một lượt dò. Nút **🔍 Tự nhận diện**
+trong màn hình cắt viền gọi thẳng `scDetectQuad()` nên không cần cờ.
+
+> **Vì sao.** Dò tự động hay cắt **thiếu**: mép giấy nhạt hơn đường kẻ bên trong,
+> giấy sáng màu trên mặt bàn sáng, bóng đổ ở góc, ảnh đã là bản scan phủ kín khung
+> hình… Mất một góc giấy thì **không lấy lại được** (người dùng báo đúng lỗi này),
+> còn giữ cả ảnh thì chỉ thừa một viền — và người dùng **nhìn thấy đủ ảnh gốc**
+> trước khi cắt. Đừng đảo lại thành "tự dò rồi để người dùng sửa" — ai cũng tin
+> vào khung máy vẽ ra, không ai so lại với ảnh gốc.
+
+Xoay trang (`scRot` / `scRotAll` / `scCropRot`) đặt `quad = null` → trang **trở lại trọn ảnh**
+trên khung mới (trước đây là dò lại).
+
+#### Trang đến từ file PDF — không bao giờ dò, kể cả khi xin
 `scPdfPages()` raster hóa mỗi trang PDF thành một File JPEG; `scIntake()` chuyển tiếp cờ
-`pdf: true` vào `scMkPage(file, fromPdf)` → `page.pdf`. `scProcess()` và `scCropLoad()` đều đọc
-cờ này: **trang PDF lấy thẳng `scFullQuad()`**, không gọi `scDetectQuad()`.
+`pdf: true` vào `scMkPage(file, fromPdf)` → `page.pdf`. `scInitQuad()` đọc cờ này:
+**trang PDF lấy thẳng `scFullQuad()`** dù `det` có bật hay không.
 
 > **Vì sao.** Trang PDF vốn đã là một tờ giấy chữ nhật đầy đủ — *không có* mép giấy nào để tìm,
 > nên mọi thứ `scDetectQuad()` bắt được đều là đường kẻ bảng hay khung chữ **bên trong** tài
@@ -678,7 +697,7 @@ trang 2000×2800 đã chiếm ~22MB `ImageData`, chạy song song 5 trang là h�
 `_scRunning` chặn gọi chồng — vì vậy `scIntake()` đã gọi `scRunQueue()` rồi thì gọi lại
 sẽ **trả về ngay**, muốn đợi xong phải xem `scn.busy` (bộ test có `waitIdle()`).
 
-#### Tìm mép giấy (`scDetectQuad`)
+#### Tìm mép giấy (`scDetectQuad`) — chỉ chạy khi người dùng bấm 🔍
 Làm trên ảnh thu nhỏ còn `SC_DET` = 420px cho nhanh rồi quy toạ độ về ảnh gốc:
 Sobel → ngưỡng tự nới dần cho tới khi đủ ~700 điểm mép → **biến đổi Hough**
 (θ 0–179°, ρ bước 1px) → chặn đỉnh lân cận → chia hai nhóm đường **dọc** (θ≈0/180) và
@@ -749,10 +768,10 @@ trên trang, ô đen) có cực đại thấp, không chặn sàn thì nó bị 
 
 | Bộ lọc | Cách làm |
 |---|---|
-| `auto` *(mặc định)* | chia cho nền → giãn tương phản phân vị 4,5%–90% → gamma 0,82 |
+| `auto` | chia cho nền → giãn tương phản phân vị 4,5%–90% → gamma 0,82 |
 | `gray` | như trên, phân vị 1,2%–98,5%, không gamma |
 | `bw` | ngưỡng **theo vùng** (so với mờ hộp bán kính `cạnh/90`, trừ 10) → chỉ 0 hoặc 255 |
-| `color` | chia cho nền **từng kênh R/G/B** — giữ dấu đỏ, mực xanh, ảnh màu |
+| `color` *(**mặc định** của trang mới, hằng `SC_FILT_DEF`)* | chia cho nền **từng kênh R/G/B** — giữ dấu đỏ, mực xanh, ảnh màu |
 | `cbw` | **Màu — nét rõ**: nền trắng tinh, nét sắc như `bw`, nhưng **nét chữ giữ nguyên bản** (đúng độ đậm + đúng màu) và **vệt mờ / watermark bị xoá** |
 | `none` | để nguyên |
 
@@ -795,6 +814,13 @@ Ghép: `tone = 255 − aR·(255 − v)` rồi `out = tone + (ink − tone)·aT` 
 
 > `bw` thì **xoá sạch con dấu đỏ và chữ ký bút xanh** (giữa một mảng màu đều, ngưỡng vùng coi
 > là nền) — phép thử kiểm đúng điều đó để chứng minh `cbw` khác `bw` ở chỗ nào.
+
+**Bộ lọc mặc định là `SC_FILT_DEF = 'color'`** (“Màu — giữ màu, bỏ bóng tối”), dùng bởi
+`scDefFilt()` khi ô *Bộ lọc làm rõ cho tất cả* để ở “giữ riêng từng trang”, và làm
+phương án dự phòng khi đọc hồ sơ cũ có tên bộ lọc lạ. Chọn `color` vì nó **không ép
+nền ra trắng** nên không bao giờ ăn mất nét chữ nhạt, con dấu đỏ hay mực bút xanh —
+thứ mà giấy tờ xe lúc nào cũng có. Đổi hằng này thì phải sửa `huong-dan.html` mục C3
+(đang ghi *mặc định của trang mới*) và dòng `.hint` dưới ô `#scFiltAll`.
 
 **3 droplist bộ lọc dựng từ `SC_FILTS` bằng `scFillFiltSelects()`** (`#scFiltAll` · `#scCropFilt` ·
 `#scPvFilt`, cộng droplist của từng thẻ trang do `scRender()` dựng). Trước đây 2 chỗ viết tay
@@ -898,6 +924,11 @@ Class chính: `.sc-grid` / `.sc-pg` / `.sc-pv` / `.sc-a` (lưới trang) · `.sc
 
 - `.sc-a` là **lưới 3 cột** (`display:grid`), không phải một hàng flex: thẻ trang trên điện
   thoại chỉ rộng ~142px, 6 nút một hàng thì mỗi nút còn 23px — không bấm nổi.
+- **Nút xóa phải ĐỎ + ĐẬM sẵn**, không chỉ khi hover: `.sc-a .x{color:var(--red);font-weight:800}`.
+  Sáu nút cùng một màu xám thì không ai nhận ra đâu là nút phá, và trên cảm ứng thì
+  **không có hover** để mà biết. Hai nút xóa còn lại (*🗑 Xóa hết trang*, *🗑 Xóa* trong
+  🗂 Tài liệu đã lưu) dùng **`btn-r`** — đúng nếp của mọi nút xóa khác trong dự án
+  (`delGdv` · `delRecord` · `deleteSelected`).
 - `.sc-ov` dùng **màu cố định tối** như `.cam` và `.sig-ov` — ảnh giấy tờ phải nằm trên nền tối
   mới nhìn rõ mép giấy; **đổi hệ màu sáng/tối không phải sửa khối này**.
 - `z-index` của `.sc-ov` là **920**: trên `.ov` (900) nhưng **dưới `.sig-ov` (950)**, để bảng ký
