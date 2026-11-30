@@ -243,9 +243,19 @@ td{color:var(--text-2)}
     <a class="lv2" href="#q-ocr">C6. Nhận dạng chữ (OCR)</a>
   </div>
   <div class="nav-g">
-    <a href="#thiet-ke">D · Thông số bản ảnh</a>
-    <a href="#su-co">E · Xử lý sự cố</a>
-    <a href="#faq">F · Câu hỏi thường gặp</a>
+    <a href="#video">D · Xử lý video (màn hình 5)</a>
+    <a class="lv2" href="#v-nap">D1. Nạp video</a>
+    <a class="lv2" href="#v-cat">D2. Cắt video</a>
+    <a class="lv2" href="#v-nen">D3. Nén xuống dưới 10MB</a>
+    <a class="lv2" href="#v-dinhdang">D4. Hình, định dạng &amp; âm thanh</a>
+    <a class="lv2" href="#v-nangcao">D5. Nâng cao &mdash; cắt khung · chữ · logo</a>
+    <a class="lv2" href="#v-xuat">D6. Xuất file</a>
+    <a class="lv2" href="#v-phim">D7. Phím tắt</a>
+  </div>
+  <div class="nav-g">
+    <a href="#thiet-ke">E · Thông số bản ảnh</a>
+    <a href="#su-co">F · Xử lý sự cố</a>
+    <a href="#faq">G · Câu hỏi thường gặp</a>
   </div>
 </nav>
 
@@ -278,6 +288,13 @@ td{color:var(--text-2)}
      <b>ký và đóng dấu</b> lên trang, hoặc <b>nhận dạng chữ</b> thành văn bản sao chép được.
      Trang mới nạp <b>giữ trọn ảnh gốc</b>; cần <b>cắt viền và bẻ thẳng</b> tờ chụp xiên thì
      bấm <b>✂️</b> — xem mục <a href="#quet">C</a>.</p>
+
+  <h3>Và một bộ xử lý video</h3>
+  <p>Mục <b>5 · Xử lý video</b> dùng để <b>cắt, ghép và nén video</b> quay ở hiện trường:
+     bỏ đoạn đầu đoạn cuối, giữ lại đúng chỗ cần, rồi <b>nén xuống dưới 10MB</b> để gửi email
+     hoặc tải lên hệ thống <b>BTXCG</b>. Còn chèn được chữ, ngày, logo, phụ đề và
+     <b>chụp ảnh từ video</b> — xem mục <a href="#video">D</a>.
+     Video cũng <b>không rời khỏi máy bạn</b>.</p>
 
   <div class="note">
     🔒 <b>Toàn bộ ảnh được xử lý ngay trên máy của bạn.</b> Web app không tải ảnh, thông tin
@@ -969,7 +986,7 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
     <tr><td><span class="kbd">Delete</span></td><td>Xóa các ảnh đang chọn</td></tr>
     <tr><td><span class="kbd">Esc</span></td><td>Bỏ chọn ảnh · đóng hộp thoại · đóng xem ảnh lớn</td></tr>
     <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td>
-        <td>Chuyển giữa bước 1 và bước 2 (không nhảy vào mục 3 · 4)</td></tr>
+        <td>Chuyển giữa bước 1 và bước 2 (không nhảy vào mục 3 · 4 · 5)</td></tr>
     <tr><td><span class="kbd">↓</span> <span class="kbd">↑</span> · <span class="kbd">Enter</span></td>
         <td>Trong ô <b>GĐV</b> / <b>Phòng</b>: mở danh sách, chạy giữa các dòng và chọn dòng đang sáng</td></tr>
     <tr><td><span class="kbd">Tab</span> / <span class="kbd">Shift</span>+<span class="kbd">Tab</span></td>
@@ -986,6 +1003,12 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
     <tr><td><span class="kbd">Esc</span></td><td>Đóng màn hình ký (chữ ký chưa lưu sẽ mất)</td></tr>
     <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang cắt viền hoặc ký lên trang quét (mục 4)</b></td></tr>
     <tr><td><span class="kbd">Esc</span></td><td>Đóng, giữ nguyên trang như cũ</td></tr>
+    <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang ở mục 5 · Xử lý video</b></td></tr>
+    <tr><td><span class="kbd">Space</span></td><td>Phát / tạm dừng video</td></tr>
+    <tr><td><span class="kbd">I</span> · <span class="kbd">O</span></td>
+        <td>Đặt mốc <b>A</b> / mốc <b>B</b> tại con trỏ — xem mục <a href="#v-phim">D7</a></td></tr>
+    <tr><td><span class="kbd">,</span> <span class="kbd">.</span></td><td>Lùi / tiến một khung hình</td></tr>
+    <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Lùi / tiến 5 giây</td></tr>
     <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang xem ảnh kích thước lớn</b></td></tr>
     <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Ảnh trước / ảnh sau</td></tr>
     <tr><td><span class="kbd">R</span></td><td>Xoay ảnh 90°</td></tr>
@@ -1377,9 +1400,248 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
   </div>
 </section>
 
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="video">
+  <h2 class="sec">🎬 D · Xử lý video (màn hình 5)</h2>
+
+  <p>Mục <b>5 · Xử lý video</b> dùng để <b>cắt, ghép và nén video</b> quay ở hiện trường:
+     bỏ đoạn đầu lúc còn đang mở camera, giữ lại đúng chỗ cần, rồi <b>nén xuống dưới 10MB</b>
+     để gửi email hoặc tải lên hệ thống <b>BTXCG</b>. Cũng như mục 3 và 4, đây là một tab
+     riêng — <b>vào bất cứ lúc nào</b>, không cần nhập thông tin hồ sơ, không làm mất ảnh
+     đang làm dở ở bước 1.</p>
+
+  <div class="note">
+    🔒 <b>Video không rời khỏi máy bạn.</b> Cắt, ghép, nén, chèn chữ đều chạy ngay trong
+    trình duyệt — không tải lên máy chủ nào, và <b>file gốc không bị sửa</b>. Khác hẳn các
+    trang nén video trực tuyến (chúng tải video của bạn lên máy của họ), nên
+    <b>dùng được cho video có thông tin khách hàng</b>.
+  </div>
+
+  <div class="warn">
+    ⏱ <b>Nén chạy theo thời gian thật.</b> Video 2 phút mất khoảng 2 phút, video 10 phút mất
+    khoảng 10 phút — trình duyệt nén bằng cách phát lại video rồi ghi hình, nên không tua nhanh
+    hơn được khi còn phải lấy tiếng. <b>Không cần tiếng</b> thì chọn <b>Tắt tiếng hoàn toàn</b>
+    rồi bật <b>Chạy nhanh 2–4×</b> ở phần ④ Âm thanh. Trong lúc chạy <b>đừng đóng tab và
+    đừng chuyển sang tab khác</b>, kẻo trình duyệt hãm lại cho tiết kiệm pin.
+  </div>
+
+  <h3 id="v-nap">D1. Nạp video</h3>
+  <ol class="steps">
+    <li>Bấm mục <b>5 · Xử lý video</b> trên thanh bước.</li>
+    <li>Kéo thả video vào khung, hoặc bấm <b>Chọn video</b>. Nạp được <b>nhiều video một lượt</b>
+        (tối đa 12) để ghép lại hoặc xử lý cả loạt.</li>
+    <li>Ứng dụng đọc kích thước, thời lượng, số khung hình/giây và có tiếng hay không, rồi hiện
+        ra ở <b>📼 Video đã nạp</b>. File nào trình duyệt <b>không mở được</b> sẽ hiện viền đỏ
+        kèm lý do — khi đó phải đổi sang <code>.mp4</code> bằng máy tính rồi nạp lại.</li>
+    <li><b>Bấm vào một video</b> để chọn làm <i>video đang sửa</i> (có dấu ✔). Ba thẻ bên dưới —
+        cắt, nén, nâng cao — <b>luôn áp cho video đang chọn</b>, và mỗi video nhớ cài đặt
+        riêng của nó. Nút <b>📋 Dùng cài đặt này cho tất cả</b> sao cài đặt sang mọi video khác
+        (không sao các đoạn đã cắt, vì mốc thời gian mỗi video một khác).</li>
+  </ol>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:30%">Định dạng</th><th>Mở được không</th></tr>
+    <tr><td><code>.mp4</code> · <code>.mov</code> · <code>.m4v</code> · <code>.webm</code></td>
+        <td>✅ Gần như máy nào cũng mở được — đây là thứ điện thoại quay ra.</td></tr>
+    <tr><td><code>.mkv</code> · <code>.ts</code> · <code>.3gp</code></td>
+        <td>🟡 Tùy máy, tùy codec bên trong. Thử nạp vào, mở không được thì ứng dụng báo ngay.</td></tr>
+    <tr><td><code>.avi</code> · <code>.wmv</code> · <code>.flv</code></td>
+        <td>🔴 Thường <b>không</b> mở được — đây là giới hạn của chính trình duyệt, không phải
+            lỗi ứng dụng. Hãy đổi sang <code>.mp4</code> trước.</td></tr>
+  </table>
+  </div>
+
+  <h3 id="v-cat">D2. Cắt video</h3>
+  <p>Cách làm giống mọi phần mềm dựng phim: <b>đặt hai mốc A và B</b>, rồi chọn việc cần làm
+     với đoạn giữa hai mốc đó.</p>
+  <ol class="steps">
+    <li>Tua tới chỗ cần cắt: bấm hoặc kéo trên <b>thanh thời gian</b>, hoặc dùng các nút
+        <b>⏪ 10s</b> · <b>◀|</b> (lùi một khung hình) · <b>|▶</b> · <b>10s ⏩</b>.</li>
+    <li>Bấm <b>⬅ Đặt A tại con trỏ</b> (hoặc phím <span class="kbd">I</span>) và
+        <b>Đặt B tại con trỏ ➡</b> (phím <span class="kbd">O</span>). Cần chính xác tới
+        1/100 giây thì <b>gõ thẳng vào hai ô</b> dạng <code>giờ:phút:giây</code>, ví dụ
+        <code>00:01:20.50</code>. Bấm <b>▶ Xem thử A → B</b> để nghe xem đã đúng chưa.</li>
+    <li>Chọn một trong các nút ở phần <b>② Việc cần làm với đoạn đó</b> (bảng dưới).</li>
+    <li>Xem lại ở phần <b>③ Các đoạn sẽ xuất ra</b>: <b>vùng xanh</b> trên thanh thời gian
+        chính là phần sẽ có trong file mới. Mỗi đoạn có ô thời gian <b>sửa tay được</b>,
+        nút <b>▶</b> để xem thử và <b>🗑</b> để bỏ.</li>
+  </ol>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:27%">Nút</th><th>Làm gì</th></tr>
+    <tr><td><b>✅ Chỉ giữ A → B</b></td>
+        <td>Bỏ hết phần ngoài A→B. Đây là việc hay dùng nhất: giữ đúng đoạn quan trọng.</td></tr>
+    <tr><td><b>✂️ Bỏ đoạn A → B</b></td>
+        <td>Bỏ <b>đoạn giữa</b>, hai phần còn lại <b>nối liền nhau</b> trong file mới.</td></tr>
+    <tr><td><b>⏮ Cắt đầu (bỏ tới A)</b></td>
+        <td>Bỏ đoạn đầu — lúc còn đang giơ máy, chưa vào việc.</td></tr>
+    <tr><td><b>⏭ Cắt cuối (bỏ từ B)</b></td>
+        <td>Bỏ đoạn cuối — lúc đã quay xong mà chưa tắt máy.</td></tr>
+    <tr><td><b>⬍ Chia tại con trỏ</b></td>
+        <td>Tách đoạn đang chứa con trỏ thành <b>hai đoạn</b> và tự chuyển sang
+            <i>mỗi đoạn một file riêng</i> — dùng khi muốn chẻ một video dài thành nhiều phần
+            cho vừa dung lượng gửi đi.</td></tr>
+    <tr><td><b>➕ Giữ thêm A → B</b></td>
+        <td>Giữ <b>nhiều đoạn rời</b> cùng lúc (cắt nhiều đoạn): lặp lại đặt A/B rồi bấm nút này.</td></tr>
+    <tr><td><b>↺ Lấy lại cả video</b></td>
+        <td>Bỏ mọi vết cắt, về nguyên bản. File gốc <b>chưa bao giờ</b> bị sửa nên lúc nào
+            cũng lấy lại được.</td></tr>
+  </table>
+  </div>
+  <p>Nhiều đoạn thì chọn ở ô cuối thẻ: <b>Một file — nối các đoạn lại</b> (các đoạn chạy
+     liên tiếp trong một video) hoặc <b>Mỗi đoạn một file riêng</b>.</p>
+  <p>Muốn <b>ghép nhiều video thành một</b>: nạp đủ các video, xếp thứ tự bằng <b>▲▼</b>, rồi tích
+     <b>🔗 Ghép tất cả thành MỘT file</b> ở thẻ <i>Video đã nạp</i>. Muốn <b>xử lý cả loạt</b>
+     (mỗi video ra một file) thì tích <b>📦 Xử lý cả loạt</b>.</p>
+
+  <h3 id="v-nen">D3. Nén xuống dưới 10MB</h3>
+  <p>Đây là việc chính của màn hình này. Ở thẻ <b>🗜 Nén &amp; định dạng</b>, phần
+     <b>① Dung lượng mong muốn</b> có 5 cách đặt:</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:30%">Cách đặt</th><th>Khi nào dùng</th></tr>
+    <tr><td><b>Nén xuống một dung lượng cụ thể</b> <i>(mặc định, 10MB)</i></td>
+        <td><b>Nên dùng.</b> Nhập số MB, ứng dụng tự tính bitrate cho vừa, rồi <b>kiểm lại
+            file đã ra và nén tiếp</b> (tối đa 3 lượt) cho tới khi đạt. BTXCG và email cơ quan
+            thường chặn ở <b>10MB</b>.</td></tr>
+    <tr><td><b>Mức nén có sẵn</b> (nhẹ · trung bình · mạnh)</td>
+        <td>Khi chỉ cần “nhẹ bớt đi” mà không có mốc dung lượng cụ thể.</td></tr>
+    <tr><td><b>Giảm theo tỷ lệ %</b></td>
+        <td>Giảm 30 / 50 / 70 / 85% so với dung lượng file gốc.</td></tr>
+    <tr><td><b>Tự nhập bitrate</b></td>
+        <td>Khi bạn biết rõ mình cần bao nhiêu kbps. Gợi ý: 1080p cần 2000–8000 kbps,
+            720p cần 1000–4000 kbps.</td></tr>
+    <tr><td><b>Không nén</b></td>
+        <td>Chỉ cắt / xoay / chèn chữ, giữ chất lượng cao nhất. File ra có thể <b>nặng hơn</b>
+            file gốc.</td></tr>
+  </table>
+  </div>
+  <p>Khối <b>dự tính</b> ở cuối thẻ cho biết trước: khổ hình ra, bitrate, dung lượng dự kiến và
+     <b>mất khoảng bao nhiêu phút</b>. Có cảnh báo màu vàng khi:</p>
+  <ul>
+    <li><b>Mục tiêu quá nhỏ cho thời lượng này</b> — bitrate đã chạm sàn 120 kbps. Hãy
+        <b>cắt ngắn bớt</b> (đây là cách hiệu quả nhất) hoặc nâng mục tiêu lên.</li>
+    <li><b>Tự hạ khổ hình</b> — bitrate quá thấp cho khổ hình đã chọn thì ứng dụng tự hạ
+        xuống (ví dụ 1080p → 640×360). <b>Thà 480p nét còn hơn 1080p bết thành mảng màu.</b></li>
+  </ul>
+  <div class="tip">
+    💡 <b>Cách nén 10MB hiệu quả nhất, theo thứ tự:</b> ① <b>cắt bớt</b> cho video ngắn lại —
+    dung lượng tỷ lệ thẳng với thời lượng; ② hạ <b>độ phân giải</b> xuống 720p (video hiện
+    trường xem trên điện thoại thì 720p là đủ); ③ hạ <b>FPS</b> xuống 30; ④ <b>tắt tiếng</b>
+    nếu không cần — vừa nhẹ hơn vừa nén nhanh hơn 2–4×.
+  </div>
+
+  <h3 id="v-dinhdang">D4. Hình, định dạng &amp; âm thanh</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:26%">Ô</th><th>Ý nghĩa</th></tr>
+    <tr><td><b>Độ phân giải</b></td>
+        <td>4K · 2K · 1080p · 720p · 480p · 360p, đo theo <b>cạnh ngắn</b>. Luôn
+            <b>giữ đúng tỷ lệ khung hình gốc</b> và <b>không phóng to</b> quá cỡ thật.</td></tr>
+    <tr><td><b>FPS</b></td>
+        <td>60 · 30 · 25 · 24 · 15 khung hình/giây. <b>Khuyến nghị: giữ nguyên hoặc 30.</b></td></tr>
+    <tr><td><b>Chất lượng</b></td>
+        <td>Cao · trung bình · thấp. Chỉ có tác dụng khi <b>không</b> đặt dung lượng mục tiêu
+            cụ thể.</td></tr>
+    <tr><td><b>Định dạng file</b></td>
+        <td><b>MP4</b> (nên dùng — gửi đâu cũng mở được) · <b>MOV</b> (cùng bộ khung với MP4,
+            chỉ khác đuôi) · <b>WebM</b> · <b>MKV</b>.</td></tr>
+    <tr><td><b>Codec hình</b></td>
+        <td><b>H.264</b> (nên dùng — tương thích rộng nhất) · <b>H.265/HEVC</b> (nhẹ hơn
+            khoảng 1/3 nhưng máy cũ khó mở) · <b>AV1</b> · <b>VP9</b> · <b>VP8</b>.</td></tr>
+    <tr><td><b>Xử lý tiếng</b></td>
+        <td>Giữ nguyên · nén âm thanh (hạ bitrate) · tắt tiếng hoàn toàn. Bitrate tiếng
+            64–192 kbps; <b>96 kbps</b> là đủ cho tiếng nói. Có cả ô <b>âm lượng</b> để
+            tăng/giảm tiếng.</td></tr>
+  </table>
+  </div>
+  <div class="note">
+    📋 <b>Hai ô Định dạng và Codec chỉ hiện thứ trình duyệt này làm được.</b> Khả năng nén
+    video là của chính trình duyệt, mỗi bản mỗi khác: Chrome / Edge bản mới ghi được MP4 +
+    H.264, bản cũ hơn chỉ có WebM. Thà chỉ hiện đúng thứ chạy được, còn hơn để bạn chọn rồi
+    báo lỗi lúc đang xuất file. Danh sách trống nghĩa là trình duyệt này không ghi được video —
+    hãy mở bằng <b>Chrome</b> hoặc <b>Edge</b> bản mới.
+  </div>
+  <div class="tip">
+    💡 File <b>WebM / MKV</b> do trình duyệt ghi ra có thể <b>thiếu thông tin tổng thời lượng</b>,
+    nên vài trình xem không kéo được thanh thời gian. Cần gửi đi thì chọn <b>MP4</b>.
+  </div>
+
+  <h3 id="v-nangcao">D5. Nâng cao — cắt khung · xoay · màu · chữ · logo · phụ đề</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:26%">Việc</th><th>Cách làm</th></tr>
+    <tr><td><b>✂️ Cắt khung (crop)</b></td>
+        <td>Bỏ phần thừa quanh hình: chọn sẵn <b>16:9 · 4:3 · 1:1 · 9:16</b> (cắt giữa), hoặc
+            <b>tự nhập</b> bốn mép theo phần trăm.</td></tr>
+    <tr><td><b>↻ Xoay · ↔ Lật</b></td>
+        <td>Xoay 90 · 180 · 270°, lật ngang, lật dọc — chữa video quay dọc bị nằm ngang.</td></tr>
+    <tr><td><b>Sáng · tương phản · màu</b></td>
+        <td>Ba thanh trượt, dùng khi video quay trong hầm xe hay lúc trời tối.</td></tr>
+    <tr><td><b>Tốc độ</b></td>
+        <td>0,25× đến 4×. Tăng tốc cũng là một cách <b>giảm dung lượng</b>, vì file ra ngắn hơn.
+            Có ô <i>giữ nguyên cao độ giọng nói</i>.</td></tr>
+    <tr><td><b>💧 Chèn chữ</b></td>
+        <td>Gõ chữ cần đóng lên video (biển số, tên ga-ra…), chọn <b>1 trong 7 vị trí</b>,
+            cỡ chữ, độ mờ và màu. Tích thêm để chèn <b>ngày</b> (lấy ngày giám định đang nhập ở
+            màn hình 1, trống thì lấy hôm nay) và <b>mốc thời gian chạy</b> của video.</td></tr>
+    <tr><td><b>🖼 Logo / watermark</b></td>
+        <td>Chọn ảnh bất kỳ, hoặc bấm <b>🏷 Dùng logo PTI SOS</b>. Chọn góc, bề ngang và độ mờ.</td></tr>
+    <tr><td><b>💬 Ghép phụ đề</b></td>
+        <td>Nạp file <code>.srt</code> hoặc <code>.vtt</code>; phụ đề được <b>vẽ thẳng lên
+            hình</b> nên xem ở đâu cũng thấy, nhưng không tắt được như phụ đề rời.</td></tr>
+    <tr><td><b>📸 Chụp ảnh từ video</b></td>
+        <td>Lấy khung hình đang xem thành <b>PNG</b> hoặc <b>JPG</b>, hoặc
+            <b>🖼 Tạo ảnh đại diện</b> (thumbnail). Ảnh chụp theo đúng cài đặt cắt khung, xoay,
+            màu và chữ/logo ở trên.</td></tr>
+  </table>
+  </div>
+  <p>Tích <b>👁 Xem trước có hiệu ứng</b> ở thanh dưới khung video để thấy ngay kết quả của
+     mọi cài đặt trên — đổi một ô là thấy đổi liền, không cần xuất file ra mới biết.</p>
+
+  <h3 id="v-xuat">D6. Xuất file</h3>
+  <ol class="steps">
+    <li>Tên file do ứng dụng <b>tự tạo</b> theo tên gốc · việc đã làm · biển số (nếu màn hình 1
+        đã nhập) · ngày — ví dụ <code>VID_20261130 - nen10MB - 14A-123.45 - 30-11-2026.mp4</code>.
+        Muốn tên khác thì gõ thẳng vào ô (ô <i>tự tạo tên</i> sẽ tự bỏ tích).</li>
+    <li>Muốn file tự lưu vào một thư mục sẵn thì bấm <b>📁 Chọn thư mục lưu</b> (Chrome / Edge
+        trên máy tính). Không chọn thì file tải về thư mục <i>Tải xuống</i> như thường.</li>
+    <li>Bấm <b>⚡ Bắt đầu xử lý</b>. Thanh tiến trình cho biết đang làm file thứ mấy và
+        <b>còn khoảng bao lâu</b>. Muốn dừng giữa đường thì bấm <b>■ Dừng lại</b> — những file
+        đã xong vẫn giữ được.</li>
+    <li>Xong thì mỗi file có một <b>nút tải</b> kèm dung lượng thật, cộng nút
+        <b>📤 Chia sẻ</b> (gửi thẳng qua Zalo · email · Drive · AirDrop, <b>không qua máy chủ
+        nào</b>).</li>
+    <li>Khối <b>So sánh trước / sau</b> cho xem <b>hai video cạnh nhau</b> — bản gốc và bản vừa
+        nén — kèm dung lượng, khổ hình, thời lượng và bitrate, để kiểm xem nén xong còn xem được
+        hay chưa.</li>
+  </ol>
+  <p>Thẻ <b>🕘 Lịch sử xử lý</b> ghi lại các lần đã làm (tên file, dung lượng trước/sau, tỷ lệ
+     giảm, định dạng). Nó <b>chỉ giữ thông tin, không giữ video</b> — video quá nặng để lưu
+     trong trình duyệt. File đã tải về vẫn nằm trong máy.</p>
+
+  <div class="warn">
+    ⚠️ <b>Không có đồng bộ đám mây và không chia sẻ bằng liên kết.</b> Hai việc đó cần máy chủ
+    riêng. Muốn gửi cho người khác thì tải file về rồi gửi, hoặc bấm <b>📤 Chia sẻ</b>.
+  </div>
+
+  <h3 id="v-phim">D7. Phím tắt của màn hình 5</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:26%">Phím</th><th>Làm gì</th></tr>
+    <tr><td><span class="kbd">Space</span></td><td>Phát / tạm dừng</td></tr>
+    <tr><td><span class="kbd">I</span></td><td>Đặt mốc <b>A</b> tại con trỏ</td></tr>
+    <tr><td><span class="kbd">O</span></td><td>Đặt mốc <b>B</b> tại con trỏ</td></tr>
+    <tr><td><span class="kbd">,</span> <span class="kbd">.</span></td><td>Lùi / tiến <b>một khung hình</b></td></tr>
+    <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Lùi / tiến 5 giây</td></tr>
+  </table>
+  </div>
+</section>
+
 <!-- ════════════════════════════════════════════════════ -->
 <section id="thiet-ke">
-  <h2 class="sec">📐 D · Thông số bản ảnh xuất ra</h2>
+  <h2 class="sec">📐 E · Thông số bản ảnh xuất ra</h2>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:30%">Thành phần</th><th>Thông số</th></tr>
@@ -1409,7 +1671,7 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
 
 <!-- ════════════════════════════════════════════════════ -->
 <section id="su-co">
-  <h2 class="sec">🛠️ E · Xử lý sự cố</h2>
+  <h2 class="sec">🛠️ F · Xử lý sự cố</h2>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:38%">Hiện tượng</th><th>Cách xử lý</th></tr>
@@ -1460,13 +1722,41 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
     <tr><td>Mở lại máy thì mất hồ sơ đã lưu</td>
         <td>Hồ sơ lưu trong bộ nhớ trình duyệt của <b>máy đó</b>. Kiểm tra có đang dùng
             chế độ ẩn danh, đổi trình duyệt, hoặc đã xóa dữ liệu trình duyệt không.</td></tr>
+    <tr><td colspan="2" style="background:var(--surface-2)"><b>Mục 5 · Xử lý video</b></td></tr>
+    <tr><td>Nạp video thì hiện viền đỏ "trình duyệt không mở được định dạng này"</td>
+        <td>Trình duyệt chỉ đọc được định dạng mà chính nó hỗ trợ — <code>.avi</code>,
+            <code>.wmv</code>, <code>.flv</code> thường không mở được. Hãy đổi sang
+            <code>.mp4</code> rồi nạp lại. Đây là giới hạn của trình duyệt, không phải lỗi
+            ứng dụng.</td></tr>
+    <tr><td>Hai ô <b>Định dạng</b> và <b>Codec</b> trống, hoặc thiếu MP4 / H.265</td>
+        <td>Khả năng nén video là của chính trình duyệt. Hãy mở bằng <b>Chrome</b> hoặc
+            <b>Edge</b> bản mới nhất; bản cũ chỉ ghi được WebM. Ứng dụng cố ý chỉ hiện thứ
+            chạy được, để bạn không chọn rồi báo lỗi lúc đang xuất file.</td></tr>
+    <tr><td>Nén quá lâu</td>
+        <td>Đúng như thiết kế: trình duyệt nén <b>theo thời gian thật</b>. Muốn nhanh hơn thì
+            <b>cắt ngắn video</b>, hoặc chọn <b>Tắt tiếng hoàn toàn</b> rồi bật
+            <b>Chạy nhanh 2–4×</b>. Trong lúc chạy đừng chuyển sang tab khác — trình duyệt
+            sẽ hãm lại cho tiết kiệm pin.</td></tr>
+    <tr><td>File ra vẫn lớn hơn 10MB</td>
+        <td>Video quá dài cho mục tiêu đó: bitrate đã chạm sàn. Hãy <b>cắt ngắn bớt</b>
+            (hiệu quả nhất, vì dung lượng tỷ lệ thẳng với thời lượng), hạ
+            <b>độ phân giải</b> xuống 720p, hạ <b>FPS</b> xuống 30 và <b>tắt tiếng</b>.</td></tr>
+    <tr><td>Video ra bị giật, mất khung hình</td>
+        <td>Hạ ô <b>Chạy nhanh</b> xuống 2× hoặc 1×, hạ độ phân giải, và đóng các tab khác.
+            Máy yếu không kịp dựng hình khi tua nhanh.</td></tr>
+    <tr><td>File ra không kéo được thanh thời gian</td>
+        <td>File <b>WebM / MKV</b> do trình duyệt ghi ra có thể thiếu thông tin tổng thời lượng.
+            Hãy chọn định dạng <b>MP4</b>.</td></tr>
+    <tr><td>Video ra bị méo hình hoặc có viền đen</td>
+        <td>Ứng dụng luôn <b>giữ đúng tỷ lệ khung hình gốc</b> nên không bao giờ méo; thừa chỗ
+            thì để viền đen. Muốn đầy khung thì dùng <b>cắt khung (crop)</b> ở thẻ Nâng cao.</td></tr>
   </table>
   </div>
 </section>
 
 <!-- ════════════════════════════════════════════════════ -->
 <section id="faq">
-  <h2 class="sec">❓ F · Câu hỏi thường gặp</h2>
+  <h2 class="sec">❓ G · Câu hỏi thường gặp</h2>
 
   <details class="faq">
     <summary>Ảnh của tôi có bị tải lên mạng không?</summary>

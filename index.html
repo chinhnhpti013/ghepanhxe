@@ -1253,11 +1253,12 @@ main > .foot{margin-top:auto}
 .sc-it button{border:none;background:none;color:#FF8A80;cursor:pointer;font-size:.95rem;
   font-weight:800;padding:0 2px}
 
-/* Thanh bước có 4 mục kể từ khi thêm màn hình 4 → nhãn PHỤ bỏ từ ≤760px.
-   Nhưng TÊN MỤC thì KHÔNG BAO GIỜ BỎ: 4 cái tên là bản đồ duy nhất của app, chỉ còn
-   4 vòng tròn số thì không ai đoán được mục 3 và 4 làm gì (trước đây nhãn bị ẩn hẳn
-   từ ≤520px). Màn hình hẹp thì ĐỔI CÁCH XẾP thay vì giấu chữ: chấm số lên trên, tên
-   xuống dưới, mỗi mục một cột bằng nhau — 4 cột × ~80px vẫn vừa máy 320px.
+/* Thanh bước có 5 mục kể từ khi thêm màn hình 5 → nhãn PHỤ bỏ từ ≤760px.
+   Nhưng TÊN MỤC thì KHÔNG BAO GIỜ BỎ: 5 cái tên là bản đồ duy nhất của app, chỉ còn
+   5 vòng tròn số thì không ai đoán được mục 3, 4 và 5 làm gì (trước đây nhãn bị ẩn
+   hẳn từ ≤520px). Màn hình hẹp thì ĐỔI CÁCH XẾP thay vì giấu chữ: chấm số lên trên,
+   tên xuống dưới, mỗi mục một cột bằng nhau — 5 cột × ~57px vẫn vừa máy 320px
+   (khối CSS của màn hình 5 ở cuối <style> rút thêm vách và cỡ chữ một nấc).
    Các rule này đặt ở cuối <style> nên thắng rule khai trước đó — xem bẫy thứ tự CSS
    ở CLAUDE.md. */
 @media(max-width:760px){ .stp-lbl span{display:none} }
@@ -1295,6 +1296,130 @@ main > .foot{margin-top:auto}
 @media(max-width:400px){
   .sc-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
   .sc-pv{height:146px}
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   MÀN HÌNH 5 — XỬ LÝ VIDEO (cắt · ghép · nén · đóng dấu)
+   Khối này đặt SAU phần CSS của màn hình 4, nên media query riêng của nó
+   (ở cuối khối) nằm sau mọi khai báo gốc — xem bẫy thứ tự CSS ở CLAUDE.md.
+   ──────────────────────────────────────────────────────────────────── */
+
+/* ── Khung xem video ──
+   Nền ĐEN CỐ ĐỊNH, không theo token sáng/tối: video có viền đen thật quanh hình
+   (letterbox) nên nền sáng sẽ thành một khung xám quanh khung xám. */
+.vd-stage{position:relative;background:#000;border-radius:var(--r-sm);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;min-height:180px;max-height:52vh}
+.vd-stage video,.vd-stage canvas{display:block;max-width:100%;max-height:52vh;
+  width:auto;height:auto;background:#000}
+/* Canvas xem-trước-có-hiệu-ứng nằm ĐÈ lên video chứ không thay nó: thẻ <video>
+   vẫn phải chạy (nó là nguồn hình), chỉ bị che đi. */
+.vd-stage canvas{position:absolute;inset:0;margin:auto;display:none}
+.vd-stage.fx canvas{display:block}
+.vd-stage.fx video{opacity:0}
+
+.vd-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.vd-ctl .sp{flex:1;min-width:4px}
+.vd-time{font-size:.78rem;font-weight:700;color:var(--text-2);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ── Thanh thời gian ── */
+.vd-tl{position:relative;height:34px;margin-top:12px;border-radius:var(--r-xs);
+  background:var(--border);cursor:pointer;overflow:hidden;touch-action:none;
+  border:1px solid var(--border-s)}
+.vd-keep{position:absolute;inset:0;pointer-events:none}
+.vd-keep i{position:absolute;top:0;bottom:0;background:var(--brand-soft);
+  border-left:2px solid var(--brand);border-right:2px solid var(--brand);display:block}
+.vd-mk{position:absolute;top:0;bottom:0;width:2px;pointer-events:none;background:var(--amber)}
+.vd-mk::after{content:attr(data-l);position:absolute;top:1px;font-size:.6rem;font-weight:800;
+  color:#fff;background:var(--amber);border-radius:3px;padding:0 3px;line-height:1.5}
+.vd-mk.a::after{left:2px}
+.vd-mk.b::after{right:2px}
+.vd-head{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--red);
+  pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.vd-tlnote{font-size:.72rem;color:var(--text-3);margin-top:6px}
+
+/* ── Dải nút việc cắt ── */
+.vd-acts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(176px,1fr))}
+.vd-acts .btn{width:100%}
+
+/* ── Danh sách đoạn sẽ xuất ── */
+.vd-segs{display:flex;flex-direction:column;gap:7px}
+.vd-sg{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface);
+  border:1px solid var(--sky-b);border-radius:var(--r-sm);flex-wrap:wrap}
+.vd-sg .sn{width:22px;height:22px;border-radius:6px;background:var(--brand);color:#fff;
+  font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vd-sg input{width:106px;font-family:ui-monospace,'Cascadia Code',Consolas,monospace;
+  font-size:.78rem;padding:5px 7px;border:1px solid var(--border-s);border-radius:var(--r-xs);
+  background:var(--surface);color:var(--text)}
+.vd-sg input:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)}
+.vd-sg .ar{font-size:.78rem;color:var(--text-3)}
+.vd-sg .dur{font-size:.74rem;font-weight:700;color:var(--text-2);
+  font-variant-numeric:tabular-nums;min-width:62px}
+.vd-sg .sp{flex:1;min-width:4px}
+.vd-sg button{border:1px solid var(--border-s);background:var(--surface);color:var(--text-2);
+  border-radius:var(--r-xs);width:28px;height:28px;cursor:pointer;font-size:.8rem;
+  font-family:inherit;transition:var(--t)}
+.vd-sg button:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.vd-sg button.x{color:var(--red);font-weight:800}
+.vd-sg button.x:hover{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.vd-segs:empty::after{content:'Chưa có đoạn nào — cả video sẽ được xuất ra.';
+  font-size:.76rem;color:var(--text-3)}
+
+/* Khối giới thiệu lúc chưa nạp video — dùng lại .sc-feat của màn hình 4 */
+#vdEmpty{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+/* Ô chọn màu: .fg input cho nó padding như ô chữ nên trông méo, phải nắn lại */
+.fg input[type=color]{padding:3px;height:40px;cursor:pointer}
+.fg input[type=range]{padding:0;border:none;background:none;accent-color:var(--brand);
+  height:26px;cursor:pointer}
+
+/* ── Dự tính dung lượng ── */
+.vd-est{margin-top:4px;padding:12px 14px;border-radius:var(--r-sm);
+  background:var(--sky-2);border:1px solid var(--sky-b);font-size:.79rem;
+  line-height:1.6;color:var(--text-2)}
+.vd-est b{color:var(--text)}
+.vd-est.over{background:var(--sand-2);border-color:var(--sand-b);color:var(--sand-tx)}
+.vd-est.over b{color:var(--sand-tx)}
+.vd-val{font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+
+/* ── Thanh chạy + so sánh trước/sau ── */
+.vd-run{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;
+  padding-top:16px;border-top:1px solid var(--border)}
+.vd-run .sp{flex:1;min-width:6px}
+.vd-run .meta{font-size:.76rem;color:var(--text-3)}
+.vd-cmp{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.vd-cmp > div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.vd-cmp b{font-size:.78rem;font-weight:700;color:var(--text-2)}
+.vd-cmp video{width:100%;max-height:34vh;background:#000;border-radius:var(--r-xs);display:block}
+.vd-cmp span{font-size:.74rem;color:var(--text-3);line-height:1.5}
+
+/* ── Một dòng video trong danh sách đã nạp ──
+   Dùng chung .tz-f của màn hình 3, thêm trạng thái "đang chọn". */
+.tz-f.vd-on{border-color:var(--brand);background:var(--brand-soft);box-shadow:var(--sh-1)}
+.tz-f.vd-f{cursor:pointer}
+.tz-f.vd-bad{border-color:var(--red);background:var(--red-soft)}
+
+/* Thanh bước giờ có 5 mục: ở chế độ cột (≤560px) phải rút vách và cỡ chữ thêm một
+   nấc, kẻo 5 cột không vừa máy 320px. Vẫn KHÔNG bao giờ ẩn tên mục. */
+@media(max-width:560px){
+  .stp-sep{margin:0 2px;height:38px}
+  .stp-lbl b{font-size:.6rem}
+  body.tight .stp-lbl b{font-size:.57rem}
+}
+@media(max-width:360px){
+  .stp-sep{margin:0;width:1px}
+  .stp-lbl b{font-size:.55rem}
+}
+
+@media(max-width:700px){
+  .vd-stage{max-height:40vh}
+  .vd-stage video,.vd-stage canvas{max-height:40vh}
+  .vd-acts{grid-template-columns:1fr}
+  .vd-run .btn{flex:1 1 100%}
+  .vd-run .meta{flex:1 1 100%;text-align:center}
+  .vd-cmp{grid-template-columns:1fr}
+  .vd-sg input{width:94px;font-size:16px}
+  .vd-ctl .btn{flex:1 1 auto}
+  .vd-time{flex:1 1 100%;text-align:center}
 }
 
 @media print{.appbar,.stepper-wrap,.actbar,.toasts,.pv-bar{display:none!important}}
@@ -1365,6 +1490,11 @@ main > .foot{margin-top:auto}
     <button class="stp free" id="stp4" onclick="goStep(4)" title="4 · Quét tài liệu">
       <span class="stp-dot">4</span>
       <span class="stp-lbl"><b>Quét tài liệu</b><span>Cắt viền · OCR · ký</span></span>
+    </button>
+    <span class="stp-sep"></span>
+    <button class="stp free" id="stp5" onclick="goStep(5)" title="5 · Xử lý video">
+      <span class="stp-dot">5</span>
+      <span class="stp-lbl"><b>Xử lý video</b><span>Cắt · nén · ghép</span></span>
     </button>
   </div>
 </div>
@@ -2149,6 +2279,528 @@ main > .foot{margin-top:auto}
 
 </div>
 
+<!-- ════════════════════════════════════════════════════════
+     MÀN HÌNH 5 — XỬ LÝ VIDEO (cắt · ghép · nén · đóng dấu)
+     Vào tự do như mục 3 và 4: không đọc state.groups, không ghi hồ sơ / bản nháp
+     của luồng lập bản ảnh. Toàn bộ mã nằm ở khối script CUỐI file, tiền tố vd/VD.
+     (Đừng viết thẻ script nguyên văn trong chú thích HTML: bộ kiểm thử tách các
+      khối script bằng biểu thức chính quy, gặp thẻ lạc là cắt sai khối.)
+════════════════════════════════════════════════════════ -->
+<div class="panel" id="panel5">
+
+  <!-- ── Nguồn video ── -->
+  <div class="card">
+    <div class="card-hd"><span class="ico">🎬</span>Xử lý video
+      <span class="sp"></span>
+      <span class="tag" id="vdChip">chưa có video nào</span></div>
+    <div class="card-bd">
+      <div class="tipbox" style="margin-bottom:18px">
+        <div class="tz-note">
+          Cắt, ghép rồi <b>nén video xuống dưới 10MB</b> để gửi email hoặc tải lên hệ thống
+          <b>BTXCG</b>. Chạy <b>hoàn toàn trong máy bạn</b> — video không được tải lên internet,
+          file gốc không bị sửa.
+          <br>Việc nén chạy <b>theo thời gian thật</b> (video 2 phút mất khoảng 2 phút): trình
+          duyệt không cho tua nhanh hơn khi còn phải lấy tiếng. Không cần tiếng thì chọn
+          <b>Tắt tiếng</b> rồi bật <b>Chạy nhanh 2–4×</b> ở phần ④ Âm thanh.
+        </div>
+      </div>
+
+      <div class="tz-dz" id="vdDz" onclick="$('vdFile').click()">
+        <span class="dz-ico">🎥</span>
+        <div class="dz-main">
+          <h3>Kéo thả video vào đây</h3>
+          <p>nhận <b>.mp4 · .mov · .m4v · .webm · .mkv · .avi · .3gp · .ts</b> — mở được định dạng nào
+             thì do trình duyệt quyết định, file nào không mở được sẽ báo rõ tên</p>
+        </div>
+        <div class="dz-btns">
+          <button class="btn btn-p btn-sm" id="vdPick" onclick="event.stopPropagation();$('vdFile').click()">
+            Chọn video</button>
+        </div>
+      </div>
+      <input type="file" id="vdFile" accept="video/*" multiple/>
+
+      <div class="alert alert-e" id="vdAlert"></div>
+
+      <!-- Giới thiệu các việc làm được — CHỈ hiện khi chưa nạp video nào.
+           Năm thẻ bên dưới (danh sách · cắt · nén · nâng cao · xuất) phải chờ có video
+           mới hiện ra, nên không có khối này thì màn hình trông như chỉ có ô nạp file
+           và người dùng không biết là còn cắt, chèn chữ, chụp ảnh được. -->
+      <div id="vdEmpty">
+        <div class="sc-feat-h">Nạp video xong thì làm được tiếp những việc này</div>
+        <div class="sc-feat">
+          <div><span class="fi">✂️</span><b>Cắt &amp; chia</b>
+            <span>Cắt đầu, cắt cuối, bỏ đoạn giữa, giữ nhiều đoạn rời, chia thành nhiều file —
+                  nhập đúng giờ:phút:giây hoặc kéo trên thanh thời gian.</span></div>
+          <div><span class="fi">🗜</span><b>Nén &lt; 10MB</b>
+            <span>Nhập dung lượng mục tiêu, ứng dụng tự tính bitrate rồi <b>kiểm lại và nén
+                  tiếp</b> cho tới khi đạt — vừa đủ gửi email hoặc tải lên BTXCG.</span></div>
+          <div><span class="fi">🔗</span><b>Ghép nhiều video</b>
+            <span>Nối các video đã nạp thành một file theo thứ tự bạn xếp, hoặc xử lý cả loạt
+                  cùng một cài đặt.</span></div>
+          <div><span class="fi">🎨</span><b>Cắt khung · xoay · chỉnh màu</b>
+            <span>Bỏ phần thừa quanh hình, xoay 90/180/270°, lật ngang dọc, chỉnh sáng – tương
+                  phản – màu, tăng giảm tốc độ.</span></div>
+          <div><span class="fi">💧</span><b>Chèn chữ · logo · phụ đề</b>
+            <span>Đóng dấu chữ, ngày giờ, logo hoặc watermark vào góc tùy chọn; ghép thêm file
+                  phụ đề .srt / .vtt.</span></div>
+          <div><span class="fi">📸</span><b>Chụp ảnh từ video</b>
+            <span>Lấy khung hình đang xem thành ảnh PNG / JPG, hoặc tạo ảnh đại diện
+                  (thumbnail) cho hồ sơ.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Danh sách video đã nạp ── -->
+  <div class="card" id="vdListCard" style="display:none">
+    <div class="card-hd"><span class="ico">📼</span>Video đã nạp
+      <span class="sp"></span>
+      <span class="tag" id="vdListTag"></span></div>
+    <div class="card-bd">
+      <div class="tz-note" style="margin-bottom:12px">
+        Bấm vào một video để <b>chọn làm video đang sửa</b> — ba thẻ dưới đây (cắt, nén, nâng cao)
+        luôn áp cho video đang chọn. Mỗi video nhớ cài đặt riêng của nó.
+      </div>
+      <div class="tz-files" id="vdList"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px">
+        <button class="btn btn-n btn-sm" onclick="vdApplyAll()"
+                title="Sao cài đặt nén và nâng cao của video đang chọn sang mọi video khác">
+          📋 Dùng cài đặt này cho tất cả</button>
+        <button class="btn btn-n btn-sm" onclick="$('vdFile').click()">➕ Thêm video</button>
+        <button class="btn btn-r btn-sm" onclick="vdClearAll()">🗑 Bỏ hết video</button>
+      </div>
+      <label class="tz-ck" style="margin-top:14px">
+        <input type="checkbox" id="vdMerge" onchange="vdOnOpt()"/>
+        <span>🔗 <b>Ghép tất cả thành MỘT file</b> theo thứ tự ở trên (các đoạn đã cắt của từng
+          video nối tiếp nhau)</span></label>
+      <label class="tz-ck" style="margin-top:9px">
+        <input type="checkbox" id="vdBatch" onchange="vdOnOpt()"/>
+        <span>📦 <b>Xử lý cả loạt</b> — mỗi video ra một file, dùng cài đặt riêng của từng
+          video (bỏ qua khi đang bật Ghép)</span></label>
+    </div>
+  </div>
+
+  <!-- ── Cắt video ── -->
+  <div class="card" id="vdCutCard" style="display:none">
+    <div class="card-hd"><span class="ico">✂️</span>Cắt video
+      <span class="sp"></span>
+      <span class="tag" id="vdCutTag"></span></div>
+    <div class="card-bd">
+
+      <div class="vd-stage" id="vdStage">
+        <video id="vdVideo" playsinline preload="auto"></video>
+        <canvas id="vdPrevCv"></canvas>
+      </div>
+
+      <div class="vd-ctl">
+        <button class="btn btn-p btn-sm" id="vdPlayBtn" onclick="vdTogglePlay()">▶ Phát</button>
+        <button class="btn btn-n btn-sm" onclick="vdSeekRel(-10)" title="Lùi 10 giây">⏪ 10s</button>
+        <button class="btn btn-n btn-sm" onclick="vdStep(-1)" title="Lùi một khung hình (phím ,)">◀|</button>
+        <button class="btn btn-n btn-sm" onclick="vdStep(1)" title="Tiến một khung hình (phím .)">|▶</button>
+        <button class="btn btn-n btn-sm" onclick="vdSeekRel(10)" title="Tiến 10 giây">10s ⏩</button>
+        <span class="vd-time" id="vdTime">00:00.00 / 00:00.00</span>
+        <span class="sp"></span>
+        <label class="tz-ck"><input type="checkbox" id="vdPrevCk" onchange="vdPrevToggle()"/>
+          <span>👁 Xem trước có hiệu ứng</span></label>
+      </div>
+
+      <!-- Thanh thời gian: vùng xanh = đoạn sẽ GIỮ, bấm hoặc kéo để tua -->
+      <div class="vd-tl" id="vdTl">
+        <div class="vd-keep" id="vdTlKeep"></div>
+        <div class="vd-mk a" id="vdTlA"></div>
+        <div class="vd-mk b" id="vdTlB"></div>
+        <div class="vd-head" id="vdTlHead"></div>
+      </div>
+      <div class="vd-tlnote">Vùng xanh là phần sẽ được xuất ra. Bấm hoặc kéo trên thanh để tua.</div>
+
+      <div class="fsec" style="margin-top:16px">
+        <div class="fsec-h"><span class="n">1</span>Chọn đoạn A → B
+          <span class="sp"></span><span class="tag">phím I đặt A · phím O đặt B</span></div>
+        <div class="tz-opt">
+          <div class="fg"><label for="vdA">Điểm A (giờ:phút:giây)</label>
+            <input type="text" id="vdA" value="00:00:00.00" onchange="vdSetABText()" placeholder="00:00:05.50"/></div>
+          <div class="fg"><label for="vdB">Điểm B (giờ:phút:giây)</label>
+            <input type="text" id="vdB" value="00:00:00.00" onchange="vdSetABText()" placeholder="00:01:20.00"/></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-o btn-sm" onclick="vdSetA()">⬅ Đặt A tại con trỏ</button>
+          <button class="btn btn-o btn-sm" onclick="vdSetB()">Đặt B tại con trỏ ➡</button>
+          <button class="btn btn-n btn-sm" onclick="vdPlayAB()">▶ Xem thử A → B</button>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">2</span>Việc cần làm với đoạn đó</div>
+        <div class="vd-acts">
+          <button class="btn btn-p btn-sm" onclick="vdKeepAB()"
+                  title="Bỏ hết phần ngoài A→B">✅ Chỉ giữ A → B</button>
+          <button class="btn btn-o btn-sm" onclick="vdCutAB()"
+                  title="Bỏ đoạn giữa A→B, hai phần còn lại nối liền nhau">✂️ Bỏ đoạn A → B</button>
+          <button class="btn btn-o btn-sm" onclick="vdTrimStart()">⏮ Cắt đầu (bỏ tới A)</button>
+          <button class="btn btn-o btn-sm" onclick="vdTrimEnd()">⏭ Cắt cuối (bỏ từ B)</button>
+          <button class="btn btn-o btn-sm" onclick="vdSplitHere()"
+                  title="Tách đoạn đang chứa con trỏ thành hai đoạn">⬍ Chia tại con trỏ</button>
+          <button class="btn btn-o btn-sm" onclick="vdAddAB()"
+                  title="Giữ thêm đoạn A→B bên cạnh các đoạn đã có">➕ Giữ thêm A → B</button>
+          <button class="btn btn-n btn-sm" onclick="vdResetSegs()">↺ Lấy lại cả video</button>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">3</span>Các đoạn sẽ xuất ra
+          <span class="sp"></span><span class="tag" id="vdSegTag"></span></div>
+        <div class="vd-segs" id="vdSegs"></div>
+        <div class="tz-opt" style="margin-top:12px">
+          <div class="fg span2"><label>Nhiều đoạn thì xuất thành</label>
+            <div class="segm" id="vdSplitSeg">
+              <button id="vdSplit_one"  onclick="vdSetSplit('one')">Một file — nối các đoạn lại</button>
+              <button id="vdSplit_each" onclick="vdSetSplit('each')">Mỗi đoạn một file riêng</button>
+            </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Nén &amp; định dạng ── -->
+  <div class="card" id="vdEncCard" style="display:none">
+    <div class="card-hd"><span class="ico">🗜</span>Nén &amp; định dạng
+      <span class="sp"></span>
+      <span class="tag" id="vdEncTag"></span></div>
+    <div class="card-bd">
+
+      <div class="fsec warm">
+        <div class="fsec-h"><span class="n">1</span>Dung lượng mong muốn
+          <span class="sp"></span><span class="tag">việc chính của màn hình này</span></div>
+        <div class="tz-opt">
+          <div class="fg span2"><label for="vdTgtMode">Cách đặt dung lượng</label>
+            <select id="vdTgtMode" onchange="vdOnOpt()">
+              <option value="size" selected>Nén xuống một dung lượng cụ thể (MB)</option>
+              <option value="lvl">Chọn mức nén có sẵn (nhẹ · trung bình · mạnh)</option>
+              <option value="pct">Giảm theo tỷ lệ % so với file gốc</option>
+              <option value="vbr">Tự nhập bitrate hình (kbps)</option>
+              <option value="none">Không nén — giữ chất lượng cao nhất</option>
+            </select></div>
+          <div class="fg" id="vdRowMB"><label for="vdTgtMB">Dung lượng mục tiêu (MB)</label>
+            <input type="number" id="vdTgtMB" value="10" min="1" max="2000" step="1" oninput="vdOnOpt()"/>
+            <span class="hint">BTXCG và email cơ quan thường chặn ở <b>10MB</b>.</span></div>
+          <div class="fg" id="vdRowLvl"><label>Mức nén</label>
+            <div class="segm" id="vdLvlSeg">
+              <button id="vdLvl_light"  onclick="vdSetLvl('light')">Nhẹ</button>
+              <button id="vdLvl_med"    onclick="vdSetLvl('med')">Trung bình</button>
+              <button id="vdLvl_strong" onclick="vdSetLvl('strong')">Mạnh</button>
+            </div></div>
+          <div class="fg" id="vdRowPct"><label for="vdPct">Giảm bao nhiêu phần trăm</label>
+            <select id="vdPct" onchange="vdOnOpt()">
+              <option value="30">Giảm 30% dung lượng</option>
+              <option value="50" selected>Giảm 50% dung lượng</option>
+              <option value="70">Giảm 70% dung lượng</option>
+              <option value="85">Giảm 85% dung lượng</option>
+            </select></div>
+          <div class="fg" id="vdRowVbr"><label for="vdVbr">Bitrate hình (kbps)</label>
+            <input type="number" id="vdVbr" value="2500" min="100" max="40000" step="100" oninput="vdOnOpt()"/>
+            <span class="hint">1080p: 2000–8000 · 720p: 1000–4000 kbps.</span></div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">2</span>Hình ảnh</div>
+        <div class="tz-opt">
+          <div class="fg"><label for="vdRes">Độ phân giải</label>
+            <select id="vdRes" onchange="vdOnOpt()">
+              <option value="0" selected>Giữ nguyên như video gốc</option>
+              <option value="2160">4K — 2160p</option>
+              <option value="1440">2K — 1440p</option>
+              <option value="1080">Full HD — 1080p</option>
+              <option value="720">HD — 720p</option>
+              <option value="480">480p</option>
+              <option value="360">360p</option>
+            </select>
+            <span class="hint">Luôn <b>giữ đúng tỷ lệ khung hình gốc</b>, không phóng to quá cỡ thật.</span></div>
+          <div class="fg"><label for="vdFps">Số khung hình / giây (FPS)</label>
+            <select id="vdFps" onchange="vdOnOpt()">
+              <option value="0" selected>Giữ nguyên như video gốc</option>
+              <option value="60">60 FPS</option>
+              <option value="30">30 FPS</option>
+              <option value="25">25 FPS</option>
+              <option value="24">24 FPS</option>
+              <option value="15">15 FPS — nhẹ nhất</option>
+            </select></div>
+          <div class="fg"><label for="vdQual">Chất lượng</label>
+            <select id="vdQual" onchange="vdOnOpt()">
+              <option value="hi">Cao — ưu tiên hình rõ nét</option>
+              <option value="med" selected>Trung bình — cân bằng</option>
+              <option value="lo">Thấp — ưu tiên file nhẹ</option>
+            </select>
+            <span class="hint">Chỉ có tác dụng khi <b>không</b> đặt dung lượng mục tiêu cụ thể.</span></div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">3</span>Định dạng &amp; codec
+          <span class="sp"></span><span class="tag">chỉ hiện thứ trình duyệt này làm được</span></div>
+        <div class="tz-opt">
+          <div class="fg"><label for="vdFmt">Định dạng file</label>
+            <select id="vdFmt" onchange="vdFmtChange()"></select></div>
+          <div class="fg"><label for="vdCodec">Codec hình</label>
+            <select id="vdCodec" onchange="vdOnOpt()"></select></div>
+        </div>
+        <span class="hint" id="vdCodecNote" style="display:block;margin-top:10px"></span>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">4</span>Âm thanh</div>
+        <div class="tz-opt">
+          <div class="fg"><label for="vdAud">Xử lý tiếng</label>
+            <select id="vdAud" onchange="vdOnOpt()">
+              <option value="keep" selected>Giữ nguyên chất lượng âm thanh</option>
+              <option value="comp">Nén âm thanh để file nhẹ hơn</option>
+              <option value="mute">Tắt tiếng hoàn toàn</option>
+            </select></div>
+          <div class="fg" id="vdRowAbr"><label for="vdAbr">Bitrate tiếng</label>
+            <select id="vdAbr" onchange="vdOnOpt()">
+              <option value="192">192 kbps — nhạc, rõ nhất</option>
+              <option value="128" selected>128 kbps — chuẩn</option>
+              <option value="96">96 kbps — tiếng nói</option>
+              <option value="64">64 kbps — nhẹ nhất</option>
+            </select></div>
+          <div class="fg" id="vdRowVol"><label for="vdVol">Âm lượng <span class="vd-val" id="vdVolTx">100%</span></label>
+            <input type="range" id="vdVol" min="0" max="300" step="5" value="100" oninput="vdOnOpt()"/></div>
+          <div class="fg" id="vdRowTurbo"><label for="vdTurbo">Chạy nhanh (chỉ khi tắt tiếng)</label>
+            <select id="vdTurbo" onchange="vdOnOpt()">
+              <option value="1" selected>Thời gian thật (1×)</option>
+              <option value="2">Nhanh 2×</option>
+              <option value="3">Nhanh 3×</option>
+              <option value="4">Nhanh 4× — dễ mất khung hình</option>
+            </select>
+            <span class="hint">Tua nhanh hơn thì máy yếu có thể <b>rơi khung hình</b>; thấy video ra
+              giật thì hạ xuống 2× hoặc 1×.</span></div>
+        </div>
+      </div>
+
+      <div class="vd-est" id="vdEst"></div>
+    </div>
+  </div>
+
+  <!-- ── Nâng cao ── -->
+  <div class="card" id="vdAdvCard" style="display:none">
+    <div class="card-hd"><span class="ico">🎨</span>Nâng cao
+      <span class="sp"></span>
+      <span class="tag" id="vdAdvTag">không bắt buộc</span></div>
+    <div class="card-bd">
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">1</span>Cắt khung hình &amp; xoay</div>
+        <div class="tz-opt">
+          <div class="fg"><label for="vdCropPre">Cắt khung (crop)</label>
+            <select id="vdCropPre" onchange="vdCropPreset()">
+              <option value="full" selected>Giữ cả khung hình</option>
+              <option value="16:9">Cắt giữa theo 16:9</option>
+              <option value="4:3">Cắt giữa theo 4:3</option>
+              <option value="1:1">Cắt giữa vuông 1:1</option>
+              <option value="9:16">Cắt giữa dọc 9:16</option>
+              <option value="man">Tự nhập bốn mép bên dưới</option>
+            </select></div>
+          <div class="fg"><label for="vdRot">Xoay hình</label>
+            <select id="vdRot" onchange="vdOnOpt()">
+              <option value="0" selected>Không xoay</option>
+              <option value="90">Xoay 90° theo chiều kim đồng hồ</option>
+              <option value="180">Xoay 180°</option>
+              <option value="270">Xoay 270°</option>
+            </select></div>
+          <div class="fg"><label>Lật hình</label>
+            <label class="tz-ck"><input type="checkbox" id="vdFlipH" onchange="vdOnOpt()"/><span>↔ Lật ngang</span></label>
+            <label class="tz-ck"><input type="checkbox" id="vdFlipV" onchange="vdOnOpt()"/><span>↕ Lật dọc</span></label></div>
+        </div>
+        <div class="tz-opt" id="vdCropRow" style="margin-top:12px">
+          <div class="fg"><label for="vdCropL">Bỏ mép trái (%)</label>
+            <input type="number" id="vdCropL" value="0" min="0" max="45" step="1" oninput="vdCropMan()"/></div>
+          <div class="fg"><label for="vdCropT">Bỏ mép trên (%)</label>
+            <input type="number" id="vdCropT" value="0" min="0" max="45" step="1" oninput="vdCropMan()"/></div>
+          <div class="fg"><label for="vdCropR">Bỏ mép phải (%)</label>
+            <input type="number" id="vdCropR" value="0" min="0" max="45" step="1" oninput="vdCropMan()"/></div>
+          <div class="fg"><label for="vdCropB">Bỏ mép dưới (%)</label>
+            <input type="number" id="vdCropB" value="0" min="0" max="45" step="1" oninput="vdCropMan()"/></div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">2</span>Màu &amp; tốc độ</div>
+        <div class="tz-opt">
+          <div class="fg"><label for="vdBri">Độ sáng <span class="vd-val" id="vdBriTx">100%</span></label>
+            <input type="range" id="vdBri" min="40" max="200" step="5" value="100" oninput="vdOnOpt()"/></div>
+          <div class="fg"><label for="vdCon">Tương phản <span class="vd-val" id="vdConTx">100%</span></label>
+            <input type="range" id="vdCon" min="40" max="200" step="5" value="100" oninput="vdOnOpt()"/></div>
+          <div class="fg"><label for="vdSat">Màu sắc <span class="vd-val" id="vdSatTx">100%</span></label>
+            <input type="range" id="vdSat" min="0" max="220" step="5" value="100" oninput="vdOnOpt()"/></div>
+          <div class="fg"><label for="vdSpeed">Tốc độ phát</label>
+            <select id="vdSpeed" onchange="vdOnOpt()">
+              <option value="0.25">Chậm 0,25×</option>
+              <option value="0.5">Chậm 0,5×</option>
+              <option value="1" selected>Bình thường 1×</option>
+              <option value="1.5">Nhanh 1,5×</option>
+              <option value="2">Nhanh 2×</option>
+              <option value="4">Nhanh 4×</option>
+            </select>
+            <label class="tz-ck" style="margin-top:7px">
+              <input type="checkbox" id="vdPitch" checked onchange="vdOnOpt()"/>
+              <span>Giữ nguyên cao độ giọng nói</span></label></div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">3</span>Chèn chữ, ngày giờ &amp; logo</div>
+        <div class="tz-opt">
+          <div class="fg span2"><label for="vdWmTx">Chữ đóng lên video</label>
+            <input type="text" id="vdWmTx" placeholder="VD: PTI SOS · Giám định xe 14A-123.45" oninput="vdOnOpt()"/></div>
+          <div class="fg"><label for="vdWmPos">Vị trí chữ</label>
+            <select id="vdWmPos" onchange="vdOnOpt()">
+              <option value="tl">Góc trên bên trái</option>
+              <option value="tc">Giữa phía trên</option>
+              <option value="tr">Góc trên bên phải</option>
+              <option value="cc">Giữa khung hình</option>
+              <option value="bl">Góc dưới bên trái</option>
+              <option value="bc">Giữa phía dưới</option>
+              <option value="br" selected>Góc dưới bên phải</option>
+            </select></div>
+          <div class="fg"><label for="vdWmSize">Cỡ chữ <span class="vd-val" id="vdWmSizeTx">4,0% cạnh cao</span></label>
+            <input type="range" id="vdWmSize" min="15" max="120" step="5" value="40" oninput="vdOnOpt()"/></div>
+          <div class="fg"><label for="vdWmOp">Độ mờ chữ <span class="vd-val" id="vdWmOpTx">85%</span></label>
+            <input type="range" id="vdWmOp" min="10" max="100" step="5" value="85" oninput="vdOnOpt()"/></div>
+          <div class="fg"><label for="vdWmCol">Màu chữ</label>
+            <input type="color" id="vdWmCol" value="#FFFFFF" oninput="vdOnOpt()"/></div>
+          <div class="fg span2">
+            <label class="tz-ck"><input type="checkbox" id="vdWmDate" onchange="vdOnOpt()"/>
+              <span>🕒 Chèn thêm <b>ngày</b> (ngày giám định đang nhập ở màn hình 1, hoặc ngày hôm nay)</span></label>
+            <label class="tz-ck" style="margin-top:7px">
+              <input type="checkbox" id="vdWmClock" onchange="vdOnOpt()"/>
+              <span>⏱ Chèn <b>mốc thời gian chạy</b> của video (00:12 / 01:30)</span></label></div>
+        </div>
+        <div class="tz-opt" style="margin-top:12px">
+          <div class="fg"><label>Logo / watermark hình</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-n btn-sm" onclick="$('vdLogoFile').click()">🖼 Chọn ảnh logo</button>
+              <button class="btn btn-n btn-sm" onclick="vdLogoPti()">🏷 Dùng logo PTI SOS</button>
+              <button class="btn btn-n btn-sm" onclick="vdLogoClear()">🗑 Bỏ logo</button>
+            </div>
+            <input type="file" id="vdLogoFile" accept="image/*"/>
+            <span class="hint" id="vdLogoTag">chưa chọn logo</span></div>
+          <div class="fg"><label for="vdLogoPos">Vị trí logo</label>
+            <select id="vdLogoPos" onchange="vdOnOpt()">
+              <option value="tl" selected>Góc trên bên trái</option>
+              <option value="tr">Góc trên bên phải</option>
+              <option value="bl">Góc dưới bên trái</option>
+              <option value="br">Góc dưới bên phải</option>
+              <option value="cc">Giữa khung hình</option>
+            </select></div>
+          <div class="fg"><label for="vdLogoSize">Bề ngang logo <span class="vd-val" id="vdLogoSizeTx">14%</span></label>
+            <input type="range" id="vdLogoSize" min="4" max="60" step="1" value="14" oninput="vdOnOpt()"/></div>
+          <div class="fg"><label for="vdLogoOp">Độ mờ logo <span class="vd-val" id="vdLogoOpTx">80%</span></label>
+            <input type="range" id="vdLogoOp" min="10" max="100" step="5" value="80" oninput="vdOnOpt()"/></div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">4</span>Ghép phụ đề</div>
+        <div class="tz-opt">
+          <div class="fg"><label>File phụ đề</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-n btn-sm" onclick="$('vdSubFile').click()">💬 Chọn file .srt / .vtt</button>
+              <button class="btn btn-n btn-sm" onclick="vdSubClear()">🗑 Bỏ phụ đề</button>
+            </div>
+            <input type="file" id="vdSubFile" accept=".srt,.vtt,.txt"/>
+            <span class="hint" id="vdSubTag">chưa chọn phụ đề</span></div>
+          <div class="fg"><label for="vdSubSize">Cỡ chữ phụ đề <span class="vd-val" id="vdSubSizeTx">5,0% cạnh cao</span></label>
+            <input type="range" id="vdSubSize" min="25" max="110" step="5" value="50" oninput="vdOnOpt()"/></div>
+        </div>
+        <span class="hint" style="display:block;margin-top:10px">
+          Phụ đề được <b>vẽ thẳng lên hình</b> (nung vào video) nên xem ở đâu cũng thấy, nhưng
+          không tắt được như phụ đề rời.</span>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-h"><span class="n">5</span>Chụp ảnh từ video</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-o btn-sm" onclick="vdSnap('png')">📸 Chụp khung đang xem (PNG)</button>
+          <button class="btn btn-o btn-sm" onclick="vdSnap('jpg')">📸 Chụp khung đang xem (JPG)</button>
+          <button class="btn btn-o btn-sm" onclick="vdThumb()">🖼 Tạo ảnh đại diện (thumbnail)</button>
+        </div>
+        <span class="hint" style="display:block;margin-top:10px">
+          Ảnh chụp theo đúng cài đặt cắt khung, xoay, màu và chữ/logo ở trên.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Xuất file ── -->
+  <div class="card act" id="vdExpCard" style="display:none">
+    <div class="card-hd"><span class="ico">⚡</span>Xuất video
+      <span class="sp"></span>
+      <span class="tag" id="vdExpTag"></span></div>
+    <div class="card-bd">
+      <div class="tz-opt">
+        <div class="fg span2"><label for="vdName">Tên file xuất ra</label>
+          <input type="text" id="vdName" placeholder="Tên file (không cần đuôi)" oninput="vdNameEdit()"/>
+          <label class="tz-ck" style="margin-top:7px">
+            <input type="checkbox" id="vdAuto" checked onchange="vdOnOpt()"/>
+            <span>✨ <b>Tự tạo tên file</b> theo tên gốc · việc đã làm · biển số · ngày</span></label></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn btn-n btn-sm" onclick="vdPickDir()"
+                title="Chọn sẵn một thư mục để file xuất ra tự lưu vào đó">📁 Chọn thư mục lưu</button>
+        <span class="hint" id="vdDirTag" style="align-self:center">chưa chọn — file sẽ tải về thư mục Tải xuống</span>
+      </div>
+
+      <div class="vd-run">
+        <button class="btn btn-p btn-lg" id="vdGo" onclick="vdRun()">⚡ Bắt đầu xử lý</button>
+        <button class="btn btn-r" id="vdStop" onclick="vdStopRun()" style="display:none">■ Dừng lại</button>
+        <span class="sp"></span>
+        <span class="meta" id="vdRunMeta"></span>
+      </div>
+
+      <div class="prog" id="vdProgBox" style="display:none">
+        <div class="prog-bg"><div class="prog-fill" id="vdProgFill" style="width:0"></div></div>
+        <div class="prog-tx" id="vdProgTx">Đang xử lý…</div>
+      </div>
+
+      <div class="tz-out" id="vdOut" style="display:none">
+        <h4><span>✅</span><span id="vdOutT">Xong</span></h4>
+        <p id="vdOutP"></p>
+        <div class="btns" id="vdOutBtns"></div>
+      </div>
+
+      <!-- So sánh trước / sau -->
+      <div id="vdCmp" style="display:none">
+        <div class="fsec" style="margin-top:16px">
+          <div class="fsec-h"><span class="n">★</span>So sánh trước / sau</div>
+          <div class="vd-cmp">
+            <div><b>Trước — file gốc</b>
+              <video id="vdCmpA" controls playsinline></video>
+              <span id="vdCmpAI"></span></div>
+            <div><b>Sau — file vừa xuất</b>
+              <video id="vdCmpB" controls playsinline></video>
+              <span id="vdCmpBI"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Lịch sử xử lý ── -->
+  <div class="card" id="vdHistCard" style="display:none">
+    <div class="card-hd"><span class="ico">🕘</span>Lịch sử xử lý
+      <span class="sp"></span>
+      <span class="tag" id="vdHistTag"></span></div>
+    <div class="card-bd">
+      <div class="tz-note" style="margin-bottom:12px">
+        Chỉ ghi lại <b>thông tin</b> của những lần xử lý (tên file, dung lượng trước/sau, cài đặt) để
+        bạn tra lại — <b>không giữ lại video</b>, vì video rất nặng. File đã tải về vẫn nằm trong máy.
+      </div>
+      <div class="sc-lib" id="vdHist"></div>
+      <button class="btn btn-r btn-sm" onclick="vdHistClear()">🗑 Xóa lịch sử</button>
+    </div>
+  </div>
+</div>
+
 <div class="foot">
   Tiện ích ghép ảnh - phát triển bằng AI Claude Code<br>
   Mọi ý kiến đóng góp xin liên hệ Chinh05
@@ -2509,7 +3161,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-11-29c';
+const APP_BUILD   = '2026-11-30a';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -2998,7 +3650,7 @@ window.addEventListener('resize', () => { if (comboCur) placeCombo(comboCur); })
 //  INDEXEDDB — HỒ SƠ LƯU TRÊN MÁY
 // ════════════════════════════════════════════════════════
 const DB_NAME = 'pti_ghepanh', DB_STORE = 'records';
-const DRAFT_META = 'draft_meta', DRAFT_BLOBS = 'draft_blobs', DB_VER = 3;
+const DRAFT_META = 'draft_meta', DRAFT_BLOBS = 'draft_blobs', DB_VER = 4;
 let _db = null;
 
 function openDB() {
@@ -3018,6 +3670,10 @@ function openDB() {
       // chứ không qua hằng SC_STORE: hằng đó khai ở khối <script> CUỐI file,
       // lúc openDB() chạy lần đầu thì khối ấy có thể chưa thực thi.
       if (!db.objectStoreNames.contains('scans')) db.createObjectStore('scans', { keyPath: 'id' });
+      // v4 — lịch sử xử lý video của màn hình 5. Chỉ ghi THÔNG TIN (tên file, dung
+      // lượng trước/sau, cài đặt), không giự video — mỗi video nặng hàng chục MB.
+      // Tên store ghi thẳng ở đây như 'scans': hằng VD_STORE khai ở khối script cuối.
+      if (!db.objectStoreNames.contains('vlogs')) db.createObjectStore('vlogs', { keyPath: 'id' });
     };
     req.onsuccess = () => { _db = req.result; resolve(_db); };
     req.onerror   = () => reject(req.error || new Error('Không mở được IndexedDB'));
@@ -3353,8 +4009,9 @@ async function discardDraft() {
 // ════════════════════════════════════════════════════════
 // Bước 1 gộp cả thông tin lẫn ảnh, nên sang bước 2 phải đạt CẢ HAI điều kiện.
 function goStep(n) {
-  n = Math.max(1, Math.min(4, n));
-  // Mục 3 (công cụ file) và mục 4 (quét tài liệu) vào tự do — không đòi thông tin hồ sơ hay ảnh
+  n = Math.max(1, Math.min(5, n));
+  // Mục 3 (công cụ file), 4 (quét tài liệu) và 5 (xử lý video) vào TỰ DO —
+  // không đòi thông tin hồ sơ hay ảnh
   if (n === 2 && state.step !== 2) {
     if (!validateInfo()) return;
     if (!hasImages()) {
@@ -3366,13 +4023,14 @@ function goStep(n) {
 
   state.step = n;
   document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i + 1 === n));
-  // Ở mục 3 / 4 thì hai bước của luồng bản ảnh về trạng thái thường, không đánh dấu "xong"
+  // Ở mục 3 / 4 / 5 thì hai bước của luồng bản ảnh về trạng thái thường, không đánh dấu "xong"
   const free = (n >= 3);
   [1, 2].forEach(i => {
     $('stp' + i).className = 'stp' + (free ? '' : (i === n ? ' active' : i < n ? ' done' : ''));
   });
   $('stp3').className = 'stp free' + (n === 3 ? ' active' : '');
   $('stp4').className = 'stp free' + (n === 4 ? ' active' : '');
+  $('stp5').className = 'stp free' + (n === 5 ? ' active' : '');
   $('stpLine1').className = 'stp-line' + (n === 2 ? ' done' : '');
 
   if (n === 2) {
@@ -3381,12 +4039,20 @@ function goStep(n) {
   }
   if (n === 3 && typeof renderToolGrid === 'function') renderToolGrid();
   if (n === 4 && typeof scRender === 'function') scRender();
+  if (n === 5 && typeof vdRender === 'function') vdRender();
+  // Rời mục 5 thì tắt vòng vẽ xem trước và dừng video đang phát — để chạy tiếp
+  // thì vừa tốn CPU vừa phát tiếng trong khi người dùng đã sang màn hình khác.
+  if (n !== 5 && typeof vd === 'object' && vd) {
+    try { $('vdVideo').pause(); } catch (e) {}
+    vd.fx = false;
+    if (typeof vdFxLoop === 'function') vdFxLoop();
+  }
   updateSummaries(); updateActionBar();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /** Nút ← của thanh dưới: từ mục 3 và mục 4 phải về thẳng bước 1,
- *  vì goStep(2) sẽ đòi đủ thông tin hồ sơ và ảnh, còn goStep(3) thì nhảy sang
+ *  (mục 5 cũng vậy) vì goStep(2) sẽ đòi đủ thông tin hồ sơ và ảnh, còn goStep(3) nhảy sang
  *  bộ công cụ file chứ không phải "lùi". */
 function abGoBack() { goStep(state.step >= 3 ? 1 : state.step - 1); }
 
@@ -3409,6 +4075,10 @@ function updateActionBar() {
   }
   if (n === 4) {
     $('abMeta').textContent = (typeof scBarMeta === 'function') ? scBarMeta() : '';
+    return;
+  }
+  if (n === 5) {
+    $('abMeta').textContent = (typeof vdBarMeta === 'function') ? vdBarMeta() : '';
     return;
   }
   const t = totalImgs();
@@ -11442,6 +12112,1927 @@ function scCamUndo(id) {
   });
   scFillFiltSelects();      // 3 droplist bộ lọc dựng từ SC_FILTS, trước khi scRender() đọc giá trị
   scRender();
+})();
+</script>
+<script>
+// ════════════════════════════════════════════════════════════════════
+//  MÀN HÌNH 5 — XỬ LÝ VIDEO (cắt · ghép · nén · đóng dấu)
+//
+//  Vào tự do như mục 3 và 4: không đọc state.groups, không ghi hồ sơ / bản nháp
+//  của luồng lập bản ảnh. Mọi việc chạy trong trình duyệt, video không rời khỏi máy.
+//
+//  Đường đi của MỘT lần xuất file:
+//      <video> (file gốc, blob URL)
+//        → tua tới đầu đoạn                 vdSeek()
+//        → vẽ từng khung lên <canvas>       vdPaint()  — cắt khung · xoay · lật ·
+//                                             sáng/tương phản/màu · chữ · logo · phụ đề
+//        → canvas.captureStream(fps)        hình
+//        → AudioContext → MediaStreamDestination   tiếng (âm lượng, tắt tiếng)
+//        → MediaRecorder(mime, bitrate)     nén
+//        → Blob → tải về / lưu vào thư mục đã chọn
+//
+//  KHÔNG dùng thư viện ngoài: toàn bộ việc nén do CHÍNH trình duyệt làm
+//  (MediaRecorder). Hệ quả phải biết và đã nói rõ cho người dùng:
+//   · nén chạy THEO THỜI GIAN THẬT — không tua nhanh hơn được khi còn lấy tiếng,
+//     vì MediaRecorder ghi theo đồng hồ thật. Tắt tiếng thì đẩy playbackRate lên
+//     2–4× được (ô "Chạy nhanh");
+//   · định dạng / codec xuất ra chỉ có những thứ MediaRecorder.isTypeSupported()
+//     trả true — vdDetect() dò lúc khởi tạo rồi chỉ hiện đúng những thứ đó.
+//
+//  Mọi tên hàm/biến của khối này mang tiền tố vd/VD — các <script> cổ điển dùng
+//  chung một phạm vi toàn cục, khai lại tên đã có là lỗi cú pháp.
+// ════════════════════════════════════════════════════════════════════
+
+const VD_EXTS = ['.mp4', '.mov', '.m4v', '.webm', '.mkv', '.avi', '.3gp', '.3gpp',
+                 '.ts', '.ogv', '.ogg', '.mpg', '.mpeg', '.wmv', '.flv'];
+const VD_MAXF  = 12;        // số video tối đa nạp một lượt
+const VD_MAXMB = 4096;      // tổng dung lượng nhắc nhở
+const VD_STORE = 'vlogs';   // store IndexedDB của lịch sử xử lý
+
+/* Quy dung lượng mục tiêu ra bitrate thì phải chừa chỗ: phần khung bao (container),
+   bảng chỉ mục và những đoạn hình động hơn mức trung bình đều phình ra. 0,94 là mức
+   đo thực tế cho vừa, phần còn thiếu đã có vòng nén lại ở vdRun() lo. */
+const VD_SAFE    = .94;
+const VD_TRIES   = 3;       // số lượt nén lại khi file ra vẫn vượt mục tiêu
+const VD_MIN_VBR = 120;     // kbps — thấp hơn nữa thì hình bết thành mảng màu
+const VD_BPP     = .07;     // bit mỗi điểm ảnh mỗi khung, dùng khi không đặt mục tiêu
+const VD_BPP_MIN = .045;    // dưới mức này thì tự hạ độ phân giải thay vì hạ bitrate
+
+/* Hệ số bitrate của mức nén có sẵn, so với bitrate của chính file gốc */
+const VD_LVL = { light: .70, med: .45, strong: .25 };
+/* Hệ số chất lượng khi KHÔNG đặt dung lượng mục tiêu */
+const VD_QF  = { hi: 1.4, med: 1, lo: .68 };
+/* Codec mới nén giỏi hơn H.264 nên cùng một mức hình rõ thì cần ít bitrate hơn */
+const VD_CEF = { h264: 1, h265: .66, av1: .62, vp9: .72, vp8: 1.12 };
+
+const VD_FMTS = [
+  { id:'mp4',  ext:'.mp4',  box:'video/mp4',          key:'mp4',
+    name:'MP4 — phổ biến nhất, gửi đâu cũng mở được' },
+  { id:'mov',  ext:'.mov',  box:'video/mp4',          key:'mp4',
+    name:'MOV — QuickTime (cùng bộ khung với MP4)' },
+  { id:'webm', ext:'.webm', box:'video/webm',         key:'webm',
+    name:'WebM — nhẹ, mở bằng trình duyệt' },
+  { id:'mkv',  ext:'.mkv',  box:'video/x-matroska',   key:'mkv',
+    name:'MKV — Matroska, chứa được mọi codec' },
+];
+/* Tên codec trong chuỗi mime, theo từng bộ khung. null = bộ khung đó không chứa được. */
+const VD_VCODECS = [
+  { id:'h264', name:'H.264 / AVC — tương thích rộng nhất',
+    mp4:'avc1.42E01E', mkv:'avc1', webm:null },
+  { id:'h265', name:'H.265 / HEVC — nhẹ hơn ~1/3, máy cũ khó mở',
+    mp4:'hvc1.1.6.L93.B0', mkv:'hvc1', webm:null },
+  { id:'av1',  name:'AV1 — nhẹ nhất, cần máy mới',
+    mp4:'av01.0.05M.08', mkv:'av01', webm:'av01.0.05M.08' },
+  { id:'vp9',  name:'VP9 — nhẹ, mọi trình duyệt mở được',
+    mp4:null, mkv:'vp9', webm:'vp09.00.10.08' },
+  { id:'vp8',  name:'VP8 — chạy được cả ở máy cũ',
+    mp4:null, mkv:'vp8', webm:'vp8' },
+];
+const VD_ACODEC = { mp4:'mp4a.40.2', webm:'opus', mkv:'opus' };
+
+/* FPS đọc được từ phép đo thường lệch vài phần trăm → nhíp về mốc gần nhất */
+const VD_FPS_SNAP = [12, 15, 24, 25, 30, 48, 50, 60, 90, 120];
+
+const VD_POS_LBL = { tl:'trên-trái', tc:'trên-giữa', tr:'trên-phải', cc:'giữa',
+                     bl:'dưới-trái', bc:'dưới-giữa', br:'dưới-phải' };
+
+const vd = {
+  clips: [],        // [{id, file, el, url, w, h, dur, fps, audio, ok, err, segs[], A, B, o}]
+  curId: null,
+  fx: false,        // đang xem trước có hiệu ứng
+  busy: false,
+  abort: false,
+  logo: null, logoName: '',   // ảnh logo dùng chung cho mọi video
+  subs: null, subName: '',    // phụ đề dùng chung
+  outs: [],         // kết quả lần xuất gần nhất: [{blob, name, url}]
+  dir: null,        // thư mục lưu (File System Access API)
+  _raf: 0,
+  _actx: null,
+};
+
+// ════════════════════════════════════════════════════════
+//  TIỆN ÍCH
+// ════════════════════════════════════════════════════════
+
+const vdCur = () => vd.clips.find(c => c.id === vd.curId) || null;
+const vdOkClips = () => vd.clips.filter(c => c.ok);
+
+/** Giây → HH:MM:SS.cc (dùng cho mọi ô nhập thời gian) */
+function vdFmtT(s) {
+  // Quy ve TONG CENTIGIAY roi moi tach: lam tron tung phan thi 12,999s ra
+  // "00:00:12.00" (mat tron mot giay) vi phan tram tron len thanh 100.
+  const cs0 = Math.round(Math.max(0, Number(s) || 0) * 100);
+  const p2 = n => String(n).padStart(2, '0');
+  return `${p2(Math.floor(cs0 / 360000))}:${p2(Math.floor(cs0 / 6000) % 60)}`
+       + `:${p2(Math.floor(cs0 / 100) % 60)}.${p2(cs0 % 100)}`;
+}
+/** Giây → mm:ss (ngắn, dùng cho nhãn) */
+function vdFmtS(s) {
+  s = Math.max(0, Number(s) || 0);
+  const m = Math.floor(s / 60);
+  return `${String(m).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+}
+/** Nhận "12", "1:05", "00:01:05.5", "1,5" → giây. Sai hẳn thì trả null. */
+function vdParseT(txt) {
+  const s = String(txt == null ? '' : txt).trim().replace(',', '.');
+  if (!s) return null;
+  const parts = s.split(':');
+  if (parts.length > 3) return null;
+  let sec = 0;
+  for (const p of parts) {
+    const n = parseFloat(p);
+    if (!isFinite(n) || n < 0) return null;
+    sec = sec * 60 + n;
+  }
+  return sec;
+}
+const vdClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const vdWait  = ms => new Promise(r => setTimeout(r, ms));
+
+/** Thay ký tự Windows cấm trong tên file — cùng luật với tên PDF của bản ảnh */
+const vdSafeName = s => String(s == null ? '' : s).replace(/[\\/:*?"<>|]+/g, ' ')
+  .replace(/\s+/g, ' ').trim() || 'Video';
+
+function vdErr(msg) {
+  const el = $('vdAlert');
+  if (!el) return;
+  el.textContent = msg || '';
+  // .alert mặc định display:none, hiện bằng class .show — giống #tzAlert / #scAlert
+  el.className = 'alert alert-e' + (msg ? ' show' : '');
+  if (msg) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function vdProg(pct, msg) {
+  $('vdProgBox').style.display = '';
+  $('vdProgFill').style.width = vdClamp(pct, 0, 100) + '%';
+  $('vdProgTx').textContent = msg || '';
+}
+const vdProgHide = () => { $('vdProgBox').style.display = 'none'; };
+
+/** Dòng chữ giữa thanh nút dưới khi đang ở mục 5.
+ *  updateActionBar() (khối script thứ 2) gọi qua `typeof` vì lúc init() chạy thì
+ *  khối script cuối chưa thực thi. */
+function vdBarMeta() {
+  const n = vd.clips.length;
+  if (!n) return '🎬 Xử lý video — chưa nạp video nào';
+  const c = vdCur();
+  const tail = c ? ` · đang sửa: ${c.file.name}` : '';
+  return `🎬 ${n} video${tail}` + (vd.busy ? ' · đang xử lý…' : '');
+}
+
+// ════════════════════════════════════════════════════════
+//  DÒ ĐỊNH DẠNG / CODEC MÀ TRÌNH DUYỆT NÀY LÀM ĐƯỢC
+//
+//  MediaRecorder mỗi trình duyệt làm được một tập khác nhau (Chrome 130+ mới ghi
+//  được MP4/H.264; Firefox chỉ WebM). Thà chỉ hiện đúng thứ chạy được còn hơn để
+//  người dùng chọn rồi báo lỗi lúc đang xuất file.
+// ════════════════════════════════════════════════════════
+
+let VD_OK = {};     // {fmtId: [codecId, …]} — dựng bởi vdDetect()
+
+function vdMime(fmtId, codecId, withAudio) {
+  const f = VD_FMTS.find(x => x.id === fmtId);
+  const c = VD_VCODECS.find(x => x.id === codecId);
+  if (!f || !c) return '';
+  const vc = c[f.key];
+  if (!vc) return '';
+  const ac = withAudio ? VD_ACODEC[f.key] : '';
+  const mime = `${f.box};codecs="${vc}${ac ? ',' + ac : ''}"`;
+  try {
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(mime)) return mime;
+  } catch (_) {}
+  return '';
+}
+
+function vdDetect() {
+  VD_OK = {};
+  if (!window.MediaRecorder) return;
+  VD_FMTS.forEach(f => {
+    const list = VD_VCODECS.filter(c => vdMime(f.id, c.id, true) || vdMime(f.id, c.id, false))
+      .map(c => c.id);
+    if (list.length) VD_OK[f.id] = list;
+  });
+}
+
+/** Chuỗi mime dùng thật khi ghi. Thiếu cặp người dùng chọn thì lùi dần sang cặp
+ *  khác chạy được, và nói rõ ở khối kết quả — tuyệt đối không im lặng đổi. */
+function vdBestMime(o, withAudio) {
+  const order = [[o.fmt, o.codec]];
+  (VD_OK[o.fmt] || []).forEach(c => order.push([o.fmt, c]));
+  Object.keys(VD_OK).forEach(f => (VD_OK[f] || []).forEach(c => order.push([f, c])));
+  for (const [f, c] of order) {
+    const m = vdMime(f, c, withAudio) || (withAudio ? '' : vdMime(f, c, false));
+    if (m) return { mime: m, fmt: f, codec: c, fell: !(f === o.fmt && c === o.codec) };
+  }
+  // Không cặp nào chạy: để MediaRecorder tự chọn (khi ấy đuôi file lấy theo loại blob)
+  return { mime: '', fmt: o.fmt, codec: o.codec, fell: true };
+}
+
+function vdFillFmt() {
+  const fs = $('vdFmt');
+  if (!fs) return;
+  const ids = Object.keys(VD_OK);
+  if (!ids.length) {
+    fs.innerHTML = '<option value="">— trình duyệt này không ghi được video —</option>';
+    $('vdCodec').innerHTML = '<option value="">—</option>';
+    return;
+  }
+  fs.innerHTML = VD_FMTS.filter(f => VD_OK[f.id])
+    .map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('');
+  const c = vdCur();
+  if (c && VD_OK[c.o.fmt]) fs.value = c.o.fmt;
+  vdFillCodec();
+}
+function vdFillCodec() {
+  const cs = $('vdCodec');
+  if (!cs) return;
+  const f = $('vdFmt').value;
+  const list = VD_OK[f] || [];
+  cs.innerHTML = list.map(id => {
+    const c = VD_VCODECS.find(x => x.id === id);
+    return `<option value="${id}">${esc(c ? c.name : id)}</option>`;
+  }).join('') || '<option value="">—</option>';
+  const c = vdCur();
+  if (c && list.indexOf(c.o.codec) >= 0) cs.value = c.o.codec;
+}
+function vdFmtChange() {
+  vdFillCodec();
+  vdOnOpt();
+}
+
+function vdCodecNote() {
+  const el = $('vdCodecNote');
+  if (!el) return;
+  if (!Object.keys(VD_OK).length) {
+    el.innerHTML = '<b>Trình duyệt này không ghi được video.</b> Hãy mở bằng Chrome hoặc '
+                 + 'Edge bản mới (hoặc Safari 16.4+) rồi thử lại.';
+    return;
+  }
+  const bits = [];
+  const fmt = $('vdFmt').value;
+  if (fmt === 'mov')
+    bits.push('<b>MOV</b> dùng đúng bộ khung của MP4, chỉ khác đuôi file — QuickTime và '
+            + 'mọi máy Mac mở được, Windows cũng mở bằng trình xem video thường.');
+  if (fmt === 'webm' || fmt === 'mkv')
+    bits.push('File <b>WebM / MKV</b> do trình duyệt ghi ra <b>có thể thiếu thông tin tổng '
+            + 'thời lượng</b>, nên vài trình xem không kéo được thanh thời gian. Cần gửi đi '
+            + 'thì nên chọn <b>MP4</b>.');
+  const miss = VD_VCODECS.filter(c => !Object.keys(VD_OK).some(f => (VD_OK[f] || []).indexOf(c.id) >= 0));
+  if (miss.length)
+    bits.push('Trình duyệt này <b>không nén được</b>: ' + miss.map(c => c.id.toUpperCase()).join(' · ')
+            + ' — nên các codec đó không có trong danh sách.');
+  el.innerHTML = bits.join('<br>');
+}
+
+// ════════════════════════════════════════════════════════
+//  CÀI ĐẶT CỦA MỘT VIDEO
+// ════════════════════════════════════════════════════════
+
+function vdDefOpts() {
+  const f = Object.keys(VD_OK)[0] || 'mp4';
+  return {
+    mode:'size', mb:10, lvl:'med', pct:50, vbr:2500,
+    res:0, fps:0, qual:'med',
+    fmt:f, codec:(VD_OK[f] || ['h264'])[0],
+    aud:'keep', abr:128, vol:1, turbo:1,
+    cropPre:'full', crop:{ l:0, t:0, r:0, b:0 },
+    rot:0, flipH:false, flipV:false,
+    bri:100, con:100, sat:100, speed:1, pitch:true,
+    wmTx:'', wmPos:'br', wmSize:40, wmOp:85, wmCol:'#FFFFFF', wmDate:false, wmClock:false,
+    logoPos:'tl', logoSize:14, logoOp:80,
+    subSize:50, split:'one',
+  };
+}
+
+/** Đọc toàn bộ ô nhập của mục 5 vào cài đặt của video đang chọn */
+function vdReadOpts(o) {
+  const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) ? v : d; };
+  o.mode = $('vdTgtMode').value;
+  o.mb   = vdClamp(num('vdTgtMB', 10), 1, 2000);
+  o.pct  = num('vdPct', 50);
+  o.vbr  = vdClamp(num('vdVbr', 2500), 100, 40000);
+  o.res  = parseInt($('vdRes').value) || 0;
+  o.fps  = parseInt($('vdFps').value) || 0;
+  o.qual = $('vdQual').value;
+  if ($('vdFmt').value)   o.fmt   = $('vdFmt').value;
+  if ($('vdCodec').value) o.codec = $('vdCodec').value;
+  o.aud   = $('vdAud').value;
+  o.abr   = parseInt($('vdAbr').value) || 128;
+  o.vol   = vdClamp(num('vdVol', 100), 0, 300) / 100;
+  o.turbo = parseInt($('vdTurbo').value) || 1;
+  o.rot   = parseInt($('vdRot').value) || 0;
+  o.flipH = $('vdFlipH').checked;
+  o.flipV = $('vdFlipV').checked;
+  o.bri   = num('vdBri', 100);
+  o.con   = num('vdCon', 100);
+  o.sat   = num('vdSat', 100);
+  o.speed = parseFloat($('vdSpeed').value) || 1;
+  o.pitch = $('vdPitch').checked;
+  o.wmTx    = $('vdWmTx').value;
+  o.wmPos   = $('vdWmPos').value;
+  o.wmSize  = num('vdWmSize', 40);
+  o.wmOp    = num('vdWmOp', 85);
+  o.wmCol   = $('vdWmCol').value || '#FFFFFF';
+  o.wmDate  = $('vdWmDate').checked;
+  o.wmClock = $('vdWmClock').checked;
+  o.logoPos  = $('vdLogoPos').value;
+  o.logoSize = num('vdLogoSize', 14);
+  o.logoOp   = num('vdLogoOp', 80);
+  o.subSize  = num('vdSubSize', 50);
+  o.cropPre  = $('vdCropPre').value;
+  if (o.cropPre === 'man') {
+    o.crop = { l:vdClamp(num('vdCropL', 0), 0, 45) / 100, t:vdClamp(num('vdCropT', 0), 0, 45) / 100,
+               r:vdClamp(num('vdCropR', 0), 0, 45) / 100, b:vdClamp(num('vdCropB', 0), 0, 45) / 100 };
+  }
+  return o;
+}
+
+/** Ghi cài đặt của video đang chọn ra các ô nhập (gọi khi đổi video đang sửa) */
+function vdFillOpts(o) {
+  $('vdTgtMode').value = o.mode;
+  $('vdTgtMB').value   = o.mb;
+  $('vdPct').value     = String(o.pct);
+  $('vdVbr').value     = o.vbr;
+  $('vdRes').value     = String(o.res);
+  $('vdFps').value     = String(o.fps);
+  $('vdQual').value    = o.qual;
+  if (VD_OK[o.fmt]) { $('vdFmt').value = o.fmt; vdFillCodec(); }
+  $('vdAud').value   = o.aud;
+  $('vdAbr').value   = String(o.abr);
+  $('vdVol').value   = Math.round(o.vol * 100);
+  $('vdTurbo').value = String(o.turbo);
+  $('vdRot').value   = String(o.rot);
+  $('vdFlipH').checked = !!o.flipH;
+  $('vdFlipV').checked = !!o.flipV;
+  $('vdBri').value = o.bri; $('vdCon').value = o.con; $('vdSat').value = o.sat;
+  $('vdSpeed').value = String(o.speed);
+  $('vdPitch').checked = !!o.pitch;
+  $('vdWmTx').value = o.wmTx; $('vdWmPos').value = o.wmPos;
+  $('vdWmSize').value = o.wmSize; $('vdWmOp').value = o.wmOp;
+  $('vdWmCol').value = o.wmCol;
+  $('vdWmDate').checked = !!o.wmDate;
+  $('vdWmClock').checked = !!o.wmClock;
+  $('vdLogoPos').value = o.logoPos;
+  $('vdLogoSize').value = o.logoSize; $('vdLogoOp').value = o.logoOp;
+  $('vdSubSize').value = o.subSize;
+  $('vdCropPre').value = o.cropPre;
+  $('vdCropL').value = Math.round(o.crop.l * 100);
+  $('vdCropT').value = Math.round(o.crop.t * 100);
+  $('vdCropR').value = Math.round(o.crop.r * 100);
+  $('vdCropB').value = Math.round(o.crop.b * 100);
+  vdPaintLvl(o.lvl);
+  vdPaintSplit(o.split);
+}
+
+function vdSetLvl(lvl) {
+  const c = vdCur();
+  if (c) c.o.lvl = lvl;
+  vdPaintLvl(lvl);
+  vdOnOpt();
+}
+function vdPaintLvl(lvl) {
+  ['light', 'med', 'strong'].forEach(k => {
+    const b = $('vdLvl_' + k);
+    if (b) b.className = (k === lvl) ? 'on' : '';
+  });
+}
+function vdSetSplit(mode) {
+  const c = vdCur();
+  if (c) c.o.split = mode;
+  vdPaintSplit(mode);
+  vdOnOpt();
+}
+function vdPaintSplit(mode) {
+  ['one', 'each'].forEach(k => {
+    const b = $('vdSplit_' + k);
+    if (b) b.className = (k === mode) ? 'on' : '';
+  });
+}
+
+function vdCropPreset() {
+  const c = vdCur();
+  if (!c) { vdOnOpt(); return; }
+  const pre = $('vdCropPre').value;
+  c.o.cropPre = pre;
+  if (pre === 'full') c.o.crop = { l:0, t:0, r:0, b:0 };
+  else if (pre !== 'man') {
+    const [a, b] = pre.split(':').map(Number);
+    const want = a / b, have = c.w / c.h;
+    let l = 0, t = 0;
+    if (have > want) l = (1 - want / have) / 2;     // rộng quá → cắt hai bên
+    else             t = (1 - have / want) / 2;     // cao quá  → cắt trên dưới
+    c.o.crop = { l, t, r:l, b:t };
+  }
+  $('vdCropL').value = Math.round(c.o.crop.l * 100);
+  $('vdCropT').value = Math.round(c.o.crop.t * 100);
+  $('vdCropR').value = Math.round(c.o.crop.r * 100);
+  $('vdCropB').value = Math.round(c.o.crop.b * 100);
+  vdOnOpt();
+}
+/** Gõ tay vào bốn ô mép → tự chuyển ô chọn sang "tự nhập" */
+function vdCropMan() {
+  if ($('vdCropPre').value !== 'man') $('vdCropPre').value = 'man';
+  const c = vdCur();
+  if (c) c.o.cropPre = 'man';
+  vdOnOpt();
+}
+
+// ════════════════════════════════════════════════════════
+//  NẠP VIDEO
+// ════════════════════════════════════════════════════════
+
+/** Đo FPS thật bằng requestVideoFrameCallback: phát tắt tiếng ~0,6s rồi đếm số
+ *  khung hình trình duyệt thật sự dựng ra. Không có API đó (Firefox) thì trả 0 và
+ *  ô "giữ nguyên FPS" lùi về 30. Nhân đây đo luôn xem file có tiếng không. */
+function vdProbe(el) {
+  return new Promise(resolve => {
+    const fin = fps => {
+      try { el.pause(); } catch (_) {}
+      try { el.currentTime = 0; } catch (_) {}
+      el.muted = false;
+      let audio = true;      // không đo được thì coi là CÓ tiếng — thà nén thừa một
+      const n = el.webkitAudioDecodedByteCount;   // đường tiếng còn hơn mất tiếng
+      if (typeof n === 'number') audio = n > 0;
+      else if (typeof el.mozHasAudio === 'boolean') audio = el.mozHasAudio;
+      else if (el.audioTracks && typeof el.audioTracks.length === 'number')
+        audio = el.audioTracks.length > 0;
+      resolve({ fps, audio });
+    };
+    if (!el.requestVideoFrameCallback) { el.muted = true;
+      el.play().then(() => vdWait(260)).then(() => fin(0)).catch(() => fin(0)); return; }
+    let n = 0, t0 = 0, done = false;
+    const stop = () => {
+      if (done) return;
+      done = true;
+      const el2 = (performance.now() - t0) / 1000;
+      let fps = (n > 2 && t0 && el2 > .15) ? n / el2 : 0;
+      if (fps) {
+        let best = VD_FPS_SNAP[0];
+        VD_FPS_SNAP.forEach(v => { if (Math.abs(v - fps) < Math.abs(best - fps)) best = v; });
+        if (Math.abs(best - fps) / fps < .2) fps = best;
+        else fps = Math.round(fps);
+      }
+      fin(fps);
+    };
+    const cb = () => {
+      if (done) return;
+      if (!t0) { t0 = performance.now(); el.requestVideoFrameCallback(cb); return; }
+      n++;
+      if (performance.now() - t0 > 600) return stop();
+      el.requestVideoFrameCallback(cb);
+    };
+    el.muted = true;
+    el.play().then(() => { el.requestVideoFrameCallback(cb); setTimeout(stop, 1600); })
+             .catch(() => fin(0));
+  });
+}
+
+/** Dựng một thẻ <video> ẩn cho file và đọc kích thước / thời lượng / FPS / tiếng.
+ *  Trình duyệt mở không được (AVI, WMV, FLV… tùy máy) thì trả ok:false kèm lý do. */
+/* Cho cac the <video> an dung luc ghi file. PHAI nam trong cay DOM (chi day ra
+   ngoai man hinh) chu khong duoc de roi hay display:none: nhieu trinh duyet khong
+   dung khung hinh cho media element nhu vay, va canvas chi bat duoc mang den. */
+function vdPool() {
+  let d = document.getElementById('vdPoolBox');
+  if (!d) {
+    d = document.createElement('div');
+    d.id = 'vdPoolBox';
+    d.style.cssText = 'position:absolute;left:-9999px;top:0;width:2px;height:2px;'
+                    + 'overflow:hidden;opacity:0;pointer-events:none';
+    document.body.appendChild(d);
+  }
+  return d;
+}
+
+function vdLoadClip(file) {
+  return new Promise(resolve => {
+    const _URL = window.URL || window.webkitURL;
+    const url = _URL.createObjectURL(file);
+    const el = document.createElement('video');
+    el.preload = 'auto'; el.playsInline = true;
+    el.setAttribute('playsinline', '');
+    el.style.cssText = 'width:2px;height:2px';
+    vdPool().appendChild(el);
+    el.src = url;
+    let settled = false;
+    const bad = why => {
+      if (settled) return;
+      settled = true;
+      resolve({ ok:false, err:why, file, url, el });
+    };
+    el.onerror = () => bad('trình duyệt không mở được định dạng này');
+    el.onloadedmetadata = async () => {
+      if (settled) return;
+      const w = el.videoWidth, h = el.videoHeight, dur = el.duration;
+      if (!w || !h) return bad('file không có hình (chỉ có tiếng?)');
+      if (!isFinite(dur) || dur <= 0) return bad('không đọc được thời lượng');
+      settled = true;
+      let pr = { fps:0, audio:true };
+      try { pr = await vdProbe(el); } catch (_) {}
+      resolve({ ok:true, file, url, el, w, h, dur, fps:pr.fps, audio:pr.audio });
+    };
+    setTimeout(() => bad('mở quá lâu — có thể định dạng này không đọc được'), 20000);
+  });
+}
+
+/** Cửa DUY NHẤT nhận file video — lọc đuôi, giới hạn số lượng, dựng clip. */
+async function vdIntake(list) {
+  if (vd.busy) { toast('Đang xuất file — bấm ■ Dừng lại trước đã', 'w'); return; }
+  const all = Array.from(list || []);
+  if (!all.length) return;
+  const ok = all.filter(f => VD_EXTS.indexOf(extOf(f.name)) >= 0
+                          || /^video\//.test(f.type || ''));
+  if (ok.length < all.length)
+    toast(`${all.length - ok.length} file bị bỏ qua — không phải video`, 'e');
+  if (!ok.length) return;
+
+  let add = ok;
+  const room = VD_MAXF - vd.clips.length;
+  if (add.length > room) {
+    add = add.slice(0, Math.max(0, room));
+    toast(`Chỉ nhận tối đa ${VD_MAXF} video một lượt`, 'e');
+  }
+  if (!add.length) return;
+
+  vdErr('');
+  vd.outs = [];
+  $('vdCmp').style.display = 'none';
+  $('vdOut').style.display = 'none';
+  const bad = [];
+  for (let i = 0; i < add.length; i++) {
+    vdProg((i / add.length) * 100, `Đang đọc video ${i + 1}/${add.length}: ${add[i].name}`);
+    const r = await vdLoadClip(add[i]);
+    if (!r.ok) {
+      bad.push(`${add[i].name} (${r.err})`);
+      try { (window.URL || window.webkitURL).revokeObjectURL(r.url); } catch (_) {}
+      continue;
+    }
+    const c = {
+      id: uid(), file: r.file, el: r.el, url: r.url, w: r.w, h: r.h, dur: r.dur,
+      fps: r.fps, audio: r.audio, ok: true, segs: [], A: 0, B: r.dur, o: vdDefOpts(),
+    };
+    vd.clips.push(c);
+    if (!vd.curId) vd.curId = c.id;
+  }
+  vdProgHide();
+  const mb = vd.clips.reduce((s, c) => s + c.file.size, 0) / 1048576;
+  if (mb > VD_MAXMB) toast(`Tổng ${mb.toFixed(0)}MB — máy có thể hết bộ nhớ`, 'e');
+  if (bad.length)
+    vdErr('Không mở được: ' + bad.join(' · ') + '. Hãy đổi sang .mp4 rồi thử lại '
+        + '(trình duyệt chỉ đọc được định dạng mà chính nó hỗ trợ).');
+  vdSelect(vd.curId, true);
+  vdRender();
+  if (vd.clips.length) toast(`Đã nạp ${vd.clips.length} video`, 'o');
+}
+
+function vdSelect(id, force) {
+  const c = vd.clips.find(x => x.id === id);
+  if (!c) return;
+  if (!force && id === vd.curId) return;
+  vd.curId = id;
+  const v = $('vdVideo');
+  if (v.src !== c.url) { v.src = c.url; v.load(); }
+  v.playbackRate = 1;
+  vdFillOpts(c.o);
+  vdRender();
+}
+function vdPickCur(i) {
+  const c = vd.clips[i];
+  if (c && c.ok) vdSelect(c.id);
+}
+function vdMove(i, d) {
+  const j = i + d;
+  if (j < 0 || j >= vd.clips.length) return;
+  const t = vd.clips[i]; vd.clips[i] = vd.clips[j]; vd.clips[j] = t;
+  vdRender();
+}
+function vdDel(i) {
+  if (vd.busy) { toast('Đang xuất file — bấm ■ Dừng lại trước đã', 'w'); return; }
+  const c = vd.clips[i];
+  if (!c) return;
+  try { c.el.pause(); c.el.removeAttribute('src'); c.el.load(); } catch (_) {}
+  try { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); } catch (_) {}
+  try { (window.URL || window.webkitURL).revokeObjectURL(c.url); } catch (_) {}
+  vd.clips.splice(i, 1);
+  if (vd.curId === c.id) {
+    vd.curId = (vd.clips.find(x => x.ok) || {}).id || null;
+    if (vd.curId) vdSelect(vd.curId, true);
+    else { $('vdVideo').removeAttribute('src'); }
+  }
+  vdRender();
+}
+function vdClearAll() {
+  if (!vd.clips.length) return;
+  if (vd.busy) { toast('Đang xuất file — bấm ■ Dừng lại trước đã', 'w'); return; }
+  if (!confirm('Bỏ hết video đã nạp? Cài đặt cắt / nén của chúng cũng mất.')) return;
+  vdStopRun();
+  while (vd.clips.length) vdDel(0);
+  vdErr('');
+  vdRender();
+}
+/** Sao cài đặt nén + nâng cao của video đang chọn sang mọi video khác (các đoạn
+ *  đã cắt thì KHÔNG sao, vì mốc thời gian của video khác hoàn toàn khác). */
+function vdApplyAll() {
+  const c = vdCur();
+  if (!c) return;
+  vdReadOpts(c.o);
+  let n = 0;
+  vd.clips.forEach(x => {
+    if (x === c || !x.ok) return;
+    const keep = x.o.split;
+    x.o = JSON.parse(JSON.stringify(c.o));
+    x.o.split = keep;
+    n++;
+  });
+  toast(n ? `Đã áp cài đặt cho ${n} video khác` : 'Chỉ có một video', n ? 'o' : 'w');
+  vdRender();
+}
+
+// ════════════════════════════════════════════════════════
+//  CÁC ĐOẠN SẼ XUẤT RA
+//  Mô hình: clip.segs = danh sách đoạn GIỮ LẠI. Rỗng = giữ cả video.
+//  Mọi việc cắt (cắt đầu, cắt cuối, bỏ giữa, chia, nhiều đoạn) đều quy về
+//  thêm/bớt trên danh sách này — một nguồn sự thật duy nhất.
+// ════════════════════════════════════════════════════════
+
+const vdSegsOf = c => (c.segs && c.segs.length) ? c.segs : [{ a:0, b:c.dur }];
+const vdKeptDur = c => vdSegsOf(c).reduce((s, x) => s + Math.max(0, x.b - x.a), 0);
+
+/** Kẹp vào [0,dur], xếp theo thứ tự, gộp đoạn chồng nhau, bỏ đoạn ngắn hơn 0,05s */
+function vdNormSegs(segs, dur) {
+  const out = [];
+  segs.map(s => ({ a: vdClamp(s.a, 0, dur), b: vdClamp(s.b, 0, dur) }))
+      .filter(s => s.b - s.a > .05)
+      .sort((x, y) => x.a - y.a)
+      .forEach(s => {
+        const last = out[out.length - 1];
+        if (last && s.a <= last.b + .01) last.b = Math.max(last.b, s.b);
+        else out.push(s);
+      });
+  return out;
+}
+/** Bỏ khoảng [a,b] khỏi danh sách giữ */
+function vdSubSeg(segs, a, b) {
+  const out = [];
+  segs.forEach(s => {
+    if (b <= s.a || a >= s.b) { out.push(s); return; }
+    if (a > s.a) out.push({ a: s.a, b: a });
+    if (b < s.b) out.push({ a: b, b: s.b });
+  });
+  return out;
+}
+function vdSetSegs(c, segs) {
+  c.segs = vdNormSegs(segs, c.dur);
+  // Giữ cả video thì để rỗng cho gọn — vdSegsOf() tự hiểu
+  if (c.segs.length === 1 && c.segs[0].a < .02 && c.segs[0].b > c.dur - .02) c.segs = [];
+  vdRender();
+}
+
+const vdAB = c => ({ a: Math.min(c.A, c.B), b: Math.max(c.A, c.B) });
+
+function vdSetA() { const c = vdCur(); if (!c) return; c.A = $('vdVideo').currentTime || 0; vdRender(); }
+function vdSetB() { const c = vdCur(); if (!c) return; c.B = $('vdVideo').currentTime || 0; vdRender(); }
+function vdSetABText() {
+  const c = vdCur();
+  if (!c) return;
+  const a = vdParseT($('vdA').value), b = vdParseT($('vdB').value);
+  if (a === null || b === null) { toast('Thời gian phải dạng giờ:phút:giây, VD 00:01:20.5', 'e'); vdRender(); return; }
+  c.A = vdClamp(a, 0, c.dur);
+  c.B = vdClamp(b, 0, c.dur);
+  vdRender();
+}
+function vdPlayAB() {
+  const c = vdCur();
+  if (!c) return;
+  const r = vdAB(c);
+  if (r.b - r.a < .05) { toast('A và B đang trùng nhau — hãy đặt hai mốc khác nhau', 'w'); return; }
+  const v = $('vdVideo');
+  v.currentTime = r.a;
+  vd._abStop = r.b;
+  v.play().catch(() => {});
+}
+function vdKeepAB() {
+  const c = vdCur();
+  if (!c) return;
+  const r = vdAB(c);
+  if (r.b - r.a < .05) { toast('Hãy đặt A và B cách nhau trước đã', 'w'); return; }
+  vdSetSegs(c, [r]);
+  toast(`Chỉ giữ ${vdFmtT(r.a)} → ${vdFmtT(r.b)}`, 'o');
+}
+function vdAddAB() {
+  const c = vdCur();
+  if (!c) return;
+  const r = vdAB(c);
+  if (r.b - r.a < .05) { toast('Hãy đặt A và B cách nhau trước đã', 'w'); return; }
+  vdSetSegs(c, vdSegsOf(c).concat([r]));
+  toast('Đã thêm một đoạn giữ lại', 'o');
+}
+function vdCutAB() {
+  const c = vdCur();
+  if (!c) return;
+  const r = vdAB(c);
+  if (r.b - r.a < .05) { toast('Hãy đặt A và B cách nhau trước đã', 'w'); return; }
+  const next = vdSubSeg(vdSegsOf(c), r.a, r.b);
+  if (!next.length) { toast('Làm vậy thì không còn gì để xuất', 'e'); return; }
+  vdSetSegs(c, next);
+  toast(`Đã bỏ đoạn ${vdFmtT(r.a)} → ${vdFmtT(r.b)}`, 'o');
+}
+function vdTrimStart() {
+  const c = vdCur();
+  if (!c) return;
+  const r = vdAB(c);
+  if (r.a < .02) { toast('Điểm A đang ở đầu video — chưa có gì để cắt', 'w'); return; }
+  const next = vdSubSeg(vdSegsOf(c), 0, r.a);
+  if (!next.length) { toast('Làm vậy thì không còn gì để xuất', 'e'); return; }
+  vdSetSegs(c, next);
+  toast(`Đã cắt bỏ đoạn đầu tới ${vdFmtT(r.a)}`, 'o');
+}
+function vdTrimEnd() {
+  const c = vdCur();
+  if (!c) return;
+  const r = vdAB(c);
+  if (r.b > c.dur - .02) { toast('Điểm B đang ở cuối video — chưa có gì để cắt', 'w'); return; }
+  const next = vdSubSeg(vdSegsOf(c), r.b, c.dur);
+  if (!next.length) { toast('Làm vậy thì không còn gì để xuất', 'e'); return; }
+  vdSetSegs(c, next);
+  toast(`Đã cắt bỏ đoạn cuối từ ${vdFmtT(r.b)}`, 'o');
+}
+function vdSplitHere() {
+  const c = vdCur();
+  if (!c) return;
+  const t = $('vdVideo').currentTime || 0;
+  const segs = vdSegsOf(c).slice();
+  const i = segs.findIndex(s => t > s.a + .05 && t < s.b - .05);
+  if (i < 0) { toast('Con trỏ không nằm trong đoạn nào để chia', 'w'); return; }
+  const s = segs[i];
+  segs.splice(i, 1, { a: s.a, b: t }, { a: t, b: s.b });
+  // Chia là CỐ Ý tách thành hai đoạn, nên không được gộp lại → gán thẳng
+  c.segs = segs;
+  if (c.o.split === 'one') { c.o.split = 'each'; vdPaintSplit('each'); }
+  vdRender();
+  toast(`Đã chia tại ${vdFmtT(t)} — mỗi đoạn sẽ ra một file`, 'o');
+}
+function vdResetSegs() {
+  const c = vdCur();
+  if (!c) return;
+  c.segs = []; c.A = 0; c.B = c.dur;
+  vdRender();
+  toast('Đã lấy lại cả video', 'o');
+}
+function vdSegSet(i, which, val) {
+  const c = vdCur();
+  if (!c) return;
+  const t = vdParseT(val);
+  if (t === null) { toast('Thời gian phải dạng giờ:phút:giây, VD 00:01:20.5', 'e'); vdRender(); return; }
+  const segs = vdSegsOf(c).map(s => ({ a:s.a, b:s.b }));
+  if (!segs[i]) return;
+  segs[i][which] = vdClamp(t, 0, c.dur);
+  if (segs[i].b - segs[i].a < .05) { toast('Đoạn quá ngắn', 'e'); vdRender(); return; }
+  c.segs = segs;      // giữ nguyên số đoạn, không gộp
+  vdRender();
+}
+function vdSegDel(i) {
+  const c = vdCur();
+  if (!c) return;
+  const segs = vdSegsOf(c).slice();
+  if (segs.length <= 1) { vdResetSegs(); return; }
+  segs.splice(i, 1);
+  c.segs = segs;
+  vdRender();
+}
+function vdSegPlay(i) {
+  const c = vdCur();
+  if (!c) return;
+  const s = vdSegsOf(c)[i];
+  if (!s) return;
+  const v = $('vdVideo');
+  v.currentTime = s.a;
+  vd._abStop = s.b;
+  v.play().catch(() => {});
+}
+
+// ════════════════════════════════════════════════════════
+//  TÍNH BITRATE / DUNG LƯỢNG
+// ════════════════════════════════════════════════════════
+
+/** Khổ hình ra: sau cắt khung, sau xoay, hạ theo độ phân giải đã chọn.
+ *  Cạnh luôn CHẴN — mọi codec hình đều đòi cạnh chia hết cho 2. */
+function vdGeom(c, o) {
+  const cr = vdCropRect(c, o);
+  let ow = cr.w, oh = cr.h;
+  if (o.rot === 90 || o.rot === 270) { ow = cr.h; oh = cr.w; }
+  const cap = o.res | 0;
+  // Độ phân giải đo theo CẠNH NGẮN (1080p = cạnh ngắn 1080) và không phóng to quá cỡ thật
+  if (cap && Math.min(ow, oh) > cap) {
+    const k = cap / Math.min(ow, oh);
+    ow *= k; oh *= k;
+  }
+  const even = v => Math.max(2, 2 * Math.round(v / 2));
+  return { w: even(ow), h: even(oh) };
+}
+function vdCropRect(c, o) {
+  const l = c.w * o.crop.l, t = c.h * o.crop.t, r = c.w * o.crop.r, b = c.h * o.crop.b;
+  return { x:l, y:t, w: Math.max(16, c.w - l - r), h: Math.max(16, c.h - t - b) };
+}
+const vdOutFps = (c, o) => o.fps || Math.min(60, Math.round(c.fps) || 30);
+const vdAbrOf  = o => (o.aud === 'mute') ? 0 : (o.aud === 'comp' ? Math.min(o.abr, 96) : o.abr);
+/** Thời lượng file ra = tổng các đoạn giữ, chia cho tốc độ phát */
+const vdOutDur = c => vdKeptDur(c) / Math.max(.1, c.o.speed);
+
+/** Bitrate hình (kbps) theo cách đặt dung lượng người dùng chọn.
+ *  Trả thêm `floor:true` khi phải chặn ở VD_MIN_VBR — lúc đó vdAutoRes() sẽ hạ
+ *  độ phân giải thay vì để hình bết thành mảng màu. */
+function vdPlanVbr(c, o, dur) {
+  const abr = vdAbrOf(o);
+  const geo = vdGeom(c, o);
+  const fps = vdOutFps(c, o);
+  const srcKbps = (c.file.size * 8 / 1024) / Math.max(.5, c.dur);   // kbps của file gốc
+  let v;
+  if (o.mode === 'size')      v = (o.mb * 8192) * VD_SAFE / Math.max(.5, dur) - abr;
+  else if (o.mode === 'pct')  v = srcKbps * (1 - o.pct / 100) - abr;
+  else if (o.mode === 'vbr')  v = o.vbr;
+  else if (o.mode === 'lvl')  v = srcKbps * (VD_LVL[o.lvl] || .45) - abr;
+  else {   // 'none' — theo khổ hình và chất lượng
+    v = geo.w * geo.h * fps * VD_BPP / 1000 * (VD_QF[o.qual] || 1) * (VD_CEF[o.codec] || 1);
+  }
+  const floor = v < VD_MIN_VBR;
+  return { vbr: Math.max(VD_MIN_VBR, Math.round(v)), abr, floor, geo, fps, srcKbps };
+}
+
+/** Bitrate quá thấp cho khổ hình này thì hạ khổ hình: giữ bit mỗi điểm ảnh ≥ VD_BPP_MIN.
+ *  Thà 480p nét còn hơn 1080p bết thành mảng màu. */
+function vdAutoRes(geo, vbr, fps) {
+  const maxPx = (vbr * 1000) / (Math.max(1, fps) * VD_BPP_MIN);
+  const px = geo.w * geo.h;
+  if (px <= maxPx) return geo;
+  const k = Math.sqrt(maxPx / px);
+  const even = v => Math.max(2, 2 * Math.round(v / 2));
+  return { w: even(geo.w * k), h: even(geo.h * k), cut: true };
+}
+
+/** Khối "dự tính" dưới thẻ Nén — cập nhật mỗi lần đổi một ô */
+function vdEstimate() {
+  const box = $('vdEst');
+  const c = vdCur();
+  if (!box) return;
+  if (!c) { box.textContent = ''; box.className = 'vd-est'; return; }
+  const o = c.o;
+  const merge = vd.clips.length > 1 && $('vdMerge').checked;
+  const dur = merge ? vdOkClips().reduce((s, x) => s + vdKeptDur(x), 0) / Math.max(.1, o.speed)
+                    : vdOutDur(c);
+  const p = vdPlanVbr(c, o, dur);
+  let geo = vdGeom(c, o);
+  const auto = vdAutoRes(geo, p.vbr, p.fps);
+  const bytes = (p.vbr + p.abr) * 1000 / 8 * dur;
+  const mins = dur * (o.aud === 'mute' ? 1 / Math.max(1, o.turbo) : 1) / 60;
+  const over = o.mode === 'size' && bytes > o.mb * 1048576 * 1.02;
+  const lines = [];
+  lines.push(`Hình ra <b>${auto.w}×${auto.h}</b> · <b>${p.fps} FPS</b> · bitrate hình `
+           + `<b>${p.vbr.toLocaleString('vi')} kbps</b>`
+           + (p.abr ? ` · tiếng <b>${p.abr} kbps</b>` : ' · <b>không tiếng</b>'));
+  lines.push(`Thời lượng file ra <b>${vdFmtS(dur)}</b> → dự tính nặng khoảng `
+           + `<b>${fmtBytes(bytes)}</b> (file gốc ${fmtBytes(c.file.size)})`);
+  lines.push(`Thời gian xử lý khoảng <b>${mins < 1 ? '< 1' : Math.ceil(mins)} phút</b> — `
+           + `trình duyệt nén theo thời gian thật.`);
+  if (auto.cut)
+    lines.push(`⚠ Bitrate này quá thấp cho khổ hình đã chọn nên ứng dụng <b>tự hạ xuống `
+             + `${auto.w}×${auto.h}</b>; muốn giữ khổ lớn thì nâng dung lượng mục tiêu.`);
+  if (p.floor)
+    lines.push(`⚠ Mục tiêu quá nhỏ cho thời lượng này: bitrate đã chạm sàn `
+             + `<b>${VD_MIN_VBR} kbps</b>. Hãy cắt ngắn bớt hoặc nâng mục tiêu.`);
+  if (over)
+    lines.push(`⚠ Dự tính còn vượt mục tiêu — sau khi xuất, ứng dụng sẽ <b>tự nén lại</b> `
+             + `tối đa ${VD_TRIES} lượt cho đạt.`);
+  box.innerHTML = lines.join('<br>');
+  box.className = 'vd-est' + ((over || p.floor || auto.cut) ? ' over' : '');
+}
+
+// ════════════════════════════════════════════════════════
+//  VẼ MỘT KHUNG HÌNH
+// ════════════════════════════════════════════════════════
+
+const vdFilterOf = o => (o.bri === 100 && o.con === 100 && o.sat === 100)
+  ? 'none' : `brightness(${o.bri}%) contrast(${o.con}%) saturate(${o.sat}%)`;
+
+/** Vẽ khung hình của `c` tại thời điểm hiện tại của thẻ video lên ctx (khổ W×H).
+ *  Giữ ĐÚNG tỷ lệ gốc (contain), phần thừa để đen — không cắt mép, không bóp méo. */
+function vdPaint(ctx, W, H, c, o, src) {
+  const el = src || c.el;
+  ctx.save();
+  ctx.filter = 'none';
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, H);
+  const cr = vdCropRect(c, o);
+  const rot = ((o.rot % 360) + 360) % 360;
+  const swap = (rot === 90 || rot === 270);
+  const ow = swap ? cr.h : cr.w, oh = swap ? cr.w : cr.h;
+  const k = Math.min(W / ow, H / oh);
+  const w2 = cr.w * k, h2 = cr.h * k;    // khổ ảnh trong hệ toạ độ ĐÃ xoay
+  ctx.filter = vdFilterOf(o);
+  ctx.translate(W / 2, H / 2);
+  if (rot) ctx.rotate(rot * Math.PI / 180);
+  if (o.flipH || o.flipV) ctx.scale(o.flipH ? -1 : 1, o.flipV ? -1 : 1);
+  try { ctx.drawImage(el, cr.x, cr.y, cr.w, cr.h, -w2 / 2, -h2 / 2, w2, h2); } catch (_) {}
+  ctx.restore();
+  vdPaintOv(ctx, W, H, c, o, el.currentTime || 0);
+}
+
+/** Chữ · ngày giờ · mốc thời gian · logo · phụ đề.
+ *  Vẽ NGOÀI ctx.filter của phần hình: chỉnh sáng/tương phản không được làm mờ chữ. */
+function vdPaintOv(ctx, W, H, c, o, tCur) {
+  ctx.save();
+  ctx.filter = 'none';
+  const base = Math.min(W, H);
+
+  // ── logo
+  if (vd.logo && vd.logo.naturalWidth) {
+    const lw = W * vdClamp(o.logoSize, 2, 90) / 100;
+    const lh = lw * (vd.logo.naturalHeight / vd.logo.naturalWidth);
+    const pad = base * .03;
+    let x = pad, y = pad;
+    if (o.logoPos === 'tr' || o.logoPos === 'br') x = W - lw - pad;
+    if (o.logoPos === 'bl' || o.logoPos === 'br') y = H - lh - pad;
+    if (o.logoPos === 'cc') { x = (W - lw) / 2; y = (H - lh) / 2; }
+    ctx.globalAlpha = vdClamp(o.logoOp, 5, 100) / 100;
+    try { ctx.drawImage(vd.logo, x, y, lw, lh); } catch (_) {}
+    ctx.globalAlpha = 1;
+  }
+
+  // ── chữ đóng dấu (chữ người dùng gõ + ngày + mốc thời gian chạy)
+  const lines = [];
+  if (o.wmTx && o.wmTx.trim()) lines.push(o.wmTx.trim());
+  if (o.wmDate) lines.push(vdDateText());
+  if (o.wmClock) lines.push(`${vdFmtS(tCur)} / ${vdFmtS(c.dur)}`);
+  if (lines.length) {
+    const fs = Math.max(9, H * vdClamp(o.wmSize, 10, 150) / 1000);
+    ctx.font = `700 ${fs}px ui-sans-serif, "Segoe UI", system-ui, sans-serif`;
+    ctx.textBaseline = 'top';
+    const pad = base * .025, lh = fs * 1.26;
+    const blockH = lines.length * lh;
+    const wmax = lines.reduce((m, t) => Math.max(m, ctx.measureText(t).width), 0);
+    const p = o.wmPos;
+    let x = pad, y = pad;
+    if (p === 'tc' || p === 'bc' || p === 'cc') x = (W - wmax) / 2;
+    if (p === 'tr' || p === 'br') x = W - wmax - pad;
+    if (p === 'bl' || p === 'bc' || p === 'br') y = H - blockH - pad;
+    if (p === 'cc') y = (H - blockH) / 2;
+    ctx.globalAlpha = vdClamp(o.wmOp, 5, 100) / 100;
+    // Viền tối quanh nét chữ: chữ trắng trên hình sáng thì mất hẳn nếu không có
+    ctx.lineWidth = Math.max(1.5, fs * .14);
+    ctx.strokeStyle = 'rgba(0,0,0,.72)';
+    ctx.fillStyle = o.wmCol || '#FFFFFF';
+    ctx.textAlign = 'left';
+    lines.forEach((t, i) => {
+      let tx = x;
+      const tw = ctx.measureText(t).width;
+      if (p === 'tc' || p === 'bc' || p === 'cc') tx = (W - tw) / 2;
+      if (p === 'tr' || p === 'br') tx = W - tw - pad;
+      ctx.strokeText(t, tx, y + i * lh);
+      ctx.fillText(t, tx, y + i * lh);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  // ── phụ đề: luôn ở giữa phía dưới, nhiều dòng thì xếp lên
+  const cue = vdCueAt(tCur);
+  if (cue) {
+    const fs = Math.max(10, H * vdClamp(o.subSize, 15, 150) / 1000);
+    ctx.font = `700 ${fs}px ui-sans-serif, "Segoe UI", system-ui, sans-serif`;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'center';
+    const rows = vdWrapTx(ctx, cue, W * .9);
+    const lh = fs * 1.3;
+    let y = H - base * .05 - (rows.length - 1) * lh;
+    ctx.lineWidth = Math.max(2, fs * .16);
+    ctx.strokeStyle = 'rgba(0,0,0,.8)';
+    ctx.fillStyle = '#FFFFFF';
+    rows.forEach((t, i) => {
+      ctx.strokeText(t, W / 2, y + i * lh);
+      ctx.fillText(t, W / 2, y + i * lh);
+    });
+  }
+  ctx.restore();
+}
+
+function vdWrapTx(ctx, tx, max) {
+  const out = [];
+  String(tx).split('\n').forEach(para => {
+    const words = para.split(/\s+/).filter(Boolean);
+    let line = '';
+    words.forEach(w => {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > max && line) { out.push(line); line = w; }
+      else line = t;
+    });
+    if (line) out.push(line);
+  });
+  return out.length ? out : [''];
+}
+
+/** Ngày đóng lên video: lấy ngày giám định đang nhập ở màn hình 1 nếu có,
+ *  không thì ngày hôm nay. */
+function vdDateText() {
+  const el = $('fNgay');
+  const v = el ? String(el.value || '').trim() : '';
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(v)) return v;
+  const d = new Date();
+  const p2 = n => String(n).padStart(2, '0');
+  return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()}`;
+}
+
+// ════════════════════════════════════════════════════════
+//  PHỤ ĐỀ (.srt / .vtt)
+// ════════════════════════════════════════════════════════
+
+/** Đọc .srt hoặc .vtt thành [{a,b,tx}]. Hai định dạng chỉ khác dấu phân cách
+ *  phần giây (dấu phẩy ở srt, dấu chấm ở vtt) nên một hàm đọc được cả hai. */
+function vdParseSubs(txt) {
+  const out = [];
+  const body = String(txt).replace(/\r/g, '').replace(/^﻿/, '');
+  const re = /(\d{1,2}:\d{2}:\d{2}[.,]\d{1,3}|\d{1,2}:\d{2}[.,]\d{1,3})\s*-->\s*(\d{1,2}:\d{2}:\d{2}[.,]\d{1,3}|\d{1,2}:\d{2}[.,]\d{1,3})([^\n]*)\n([\s\S]*?)(?=\n\s*\n|$)/g;
+  let m;
+  while ((m = re.exec(body))) {
+    const a = vdParseT(m[1].replace(',', '.'));
+    const b = vdParseT(m[2].replace(',', '.'));
+    const tx = m[4].split('\n').map(s => s.replace(/<[^>]*>/g, '').trim())
+      .filter(Boolean).join('\n');
+    if (a !== null && b !== null && tx) out.push({ a, b, tx });
+  }
+  return out.sort((x, y) => x.a - y.a);
+}
+function vdCueAt(t) {
+  if (!vd.subs || !vd.subs.length) return '';
+  for (const c of vd.subs) { if (t >= c.a && t <= c.b) return c.tx; if (c.a > t) break; }
+  return '';
+}
+async function vdSubLoad(file) {
+  if (!file) return;
+  try {
+    const txt = await file.text();
+    const cues = vdParseSubs(txt);
+    if (!cues.length) { toast('Không đọc được dòng phụ đề nào trong file này', 'e'); return; }
+    vd.subs = cues; vd.subName = file.name;
+    toast(`Đã nạp ${cues.length} dòng phụ đề`, 'o');
+  } catch (e) {
+    toast('Không đọc được file phụ đề', 'e');
+  }
+  vdRender();
+}
+function vdSubClear() { vd.subs = null; vd.subName = ''; vdRender(); }
+
+// ════════════════════════════════════════════════════════
+//  LOGO
+// ════════════════════════════════════════════════════════
+
+function vdLogoSet(url, name) {
+  const img = new Image();
+  img.onload = () => { vd.logo = img; vd.logoName = name; vdRender(); };
+  img.onerror = () => { toast('Không đọc được ảnh logo', 'e'); };
+  img.src = url;
+}
+function vdLogoFile(file) {
+  if (!file) return;
+  vdLogoSet((window.URL || window.webkitURL).createObjectURL(file), file.name);
+}
+/** Dùng luôn huy hiệu PTI SOS của bản ảnh — cùng file với header PDF */
+function vdLogoPti() { vdLogoSet('assets/logo-ptisos.png', 'logo-ptisos.png'); }
+function vdLogoClear() { vd.logo = null; vd.logoName = ''; vdRender(); }
+
+// ════════════════════════════════════════════════════════
+//  PHÁT THỬ + XEM TRƯỚC CÓ HIỆU ỨNG
+// ════════════════════════════════════════════════════════
+
+function vdTogglePlay() {
+  const v = $('vdVideo');
+  if (!v.src) return;
+  if (v.paused) { vd._abStop = 0; v.play().catch(() => {}); }
+  else v.pause();
+}
+function vdSeekRel(d) {
+  const v = $('vdVideo');
+  const c = vdCur();
+  if (!c) return;
+  v.currentTime = vdClamp((v.currentTime || 0) + d, 0, c.dur);
+}
+function vdStep(d) {
+  const c = vdCur();
+  if (!c) return;
+  const v = $('vdVideo');
+  v.pause();
+  v.currentTime = vdClamp((v.currentTime || 0) + d / Math.max(1, vdOutFps(c, c.o)), 0, c.dur);
+}
+function vdPrevToggle() {
+  vd.fx = $('vdPrevCk').checked;
+  $('vdStage').classList.toggle('fx', vd.fx);
+  vdFxLoop();
+}
+/** Vòng vẽ của khung xem trước. Chạy cả khi video đang tạm dừng để đổi một ô
+ *  tùy chọn là thấy ngay kết quả. Tự tắt khi bỏ tích hoặc rời mục 5. */
+function vdFxLoop() {
+  cancelAnimationFrame(vd._raf);
+  if (!vd.fx) return;
+  const step = () => {
+    if (!vd.fx) return;
+    const c = vdCur();
+    if (c) {
+      const cv = $('vdPrevCv');
+      const geo = vdGeom(c, c.o);
+      if (cv.width !== geo.w || cv.height !== geo.h) { cv.width = geo.w; cv.height = geo.h; }
+      const ctx = cv.getContext('2d');
+      // Phai ve tu THE VIDEO DANG PHAT ($('vdVideo')), khong phai c.el: c.el la
+      // the an chi dung luc ghi file, no dang dung o khung hinh dau.
+      if (ctx) vdPaint(ctx, geo.w, geo.h, c, c.o, $('vdVideo'));
+    }
+    vd._raf = requestAnimationFrame(step);
+  };
+  vd._raf = requestAnimationFrame(step);
+}
+
+// ════════════════════════════════════════════════════════
+//  VẼ LẠI TOÀN BỘ MÀN HÌNH 5
+// ════════════════════════════════════════════════════════
+
+function vdRender() {
+  const n = vd.clips.length;
+  const c = vdCur();
+  const has = !!c;
+  $('vdEmpty').style.display    = n ? 'none' : '';
+  $('vdListCard').style.display = n ? '' : 'none';
+  ['vdCutCard', 'vdEncCard', 'vdAdvCard', 'vdExpCard'].forEach(id => {
+    $(id).style.display = has ? '' : 'none';
+  });
+  $('vdChip').textContent = n ? `${n} video đã nạp` : 'chưa có video nào';
+  $('vdListTag').textContent = n ? `${n}/${VD_MAXF} video` : '';
+
+  // ── danh sách video
+  $('vdList').innerHTML = vd.clips.map((x, i) => {
+    const on = x.id === vd.curId;
+    const info = x.ok
+      ? `${fmtBytes(x.file.size)} · ${x.w}×${x.h} · ${vdFmtS(x.dur)}`
+        + (x.fps ? ` · ${Math.round(x.fps)} FPS` : '')
+        + (x.audio ? '' : ' · không tiếng')
+        + (x.segs && x.segs.length ? ` · đã cắt còn ${vdFmtS(vdKeptDur(x))}` : '')
+      : `không mở được — ${esc(x.err || '')}`;
+    return `<div class="tz-f ${x.ok ? 'vd-f' : 'vd-bad'}${on ? ' vd-on' : ''}"
+         ${x.ok ? `onclick="vdPickCur(${i})"` : ''}>
+      <span class="fi-n">${i + 1}</span>
+      <span class="fi-tx"><b>${esc(x.file.name)}${on ? ' ✔' : ''}</b><span>${info}</span></span>
+      <span class="fi-a">
+        <button onclick="event.stopPropagation();vdMove(${i},-1)" ${i === 0 ? 'disabled' : ''} title="Lên trên">▲</button>
+        <button onclick="event.stopPropagation();vdMove(${i},1)" ${i === n - 1 ? 'disabled' : ''} title="Xuống dưới">▼</button>
+        <button class="x" onclick="event.stopPropagation();vdDel(${i})" title="Bỏ video này">🗑</button>
+      </span>
+    </div>`;
+  }).join('');
+
+  if (!has) { $('vdHistTag').textContent = ''; vdRenderHist(); updateActionBar(); return; }
+
+  // ── thẻ cắt
+  const segs = vdSegsOf(c);
+  const kept = vdKeptDur(c);
+  $('vdCutTag').textContent = `${c.w}×${c.h} · gốc ${vdFmtS(c.dur)} · giữ ${vdFmtS(kept)}`;
+  $('vdSegTag').textContent = `${segs.length} đoạn · tổng ${vdFmtS(kept)}`;
+  $('vdA').value = vdFmtT(c.A);
+  $('vdB').value = vdFmtT(c.B);
+  $('vdSegs').innerHTML = (c.segs && c.segs.length) ? segs.map((s, i) => `
+    <div class="vd-sg">
+      <span class="sn">${i + 1}</span>
+      <input type="text" value="${vdFmtT(s.a)}" onchange="vdSegSet(${i},'a',this.value)" title="Bắt đầu"/>
+      <span class="ar">→</span>
+      <input type="text" value="${vdFmtT(s.b)}" onchange="vdSegSet(${i},'b',this.value)" title="Kết thúc"/>
+      <span class="dur">${vdFmtS(s.b - s.a)}</span>
+      <span class="sp"></span>
+      <button onclick="vdSegPlay(${i})" title="Xem thử đoạn này">▶</button>
+      <button class="x" onclick="vdSegDel(${i})" title="Bỏ đoạn này">🗑</button>
+    </div>`).join('') : '';
+  vdRenderTl();
+
+  // ── thẻ nén
+  const o = c.o;
+  const merge = n > 1 && $('vdMerge').checked;
+  $('vdEncTag').textContent = merge ? `ghép ${vdOkClips().length} video` : 'cho video đang chọn';
+  ['vdRowMB', 'vdRowLvl', 'vdRowPct', 'vdRowVbr'].forEach(id => { $(id).style.display = 'none'; });
+  if (o.mode === 'size') $('vdRowMB').style.display = '';
+  if (o.mode === 'lvl')  $('vdRowLvl').style.display = '';
+  if (o.mode === 'pct')  $('vdRowPct').style.display = '';
+  if (o.mode === 'vbr')  $('vdRowVbr').style.display = '';
+  $('vdRowAbr').style.display   = (o.aud === 'mute') ? 'none' : '';
+  $('vdRowVol').style.display   = (o.aud === 'mute') ? 'none' : '';
+  $('vdRowTurbo').style.display = (o.aud === 'mute') ? '' : 'none';
+  $('vdVolTx').textContent      = Math.round(o.vol * 100) + '%';
+  $('vdBriTx').textContent      = o.bri + '%';
+  $('vdConTx').textContent      = o.con + '%';
+  $('vdSatTx').textContent      = o.sat + '%';
+  $('vdWmSizeTx').textContent   = (o.wmSize / 10).toFixed(1).replace('.', ',') + '% cạnh cao';
+  $('vdWmOpTx').textContent     = o.wmOp + '%';
+  $('vdLogoSizeTx').textContent = o.logoSize + '%';
+  $('vdLogoOpTx').textContent   = o.logoOp + '%';
+  $('vdSubSizeTx').textContent  = (o.subSize / 10).toFixed(1).replace('.', ',') + '% cạnh cao';
+  $('vdCropRow').style.display  = (o.cropPre === 'full') ? 'none' : '';
+  $('vdLogoTag').textContent = vd.logo ? `đang dùng: ${vd.logoName}` : 'chưa chọn logo';
+  $('vdSubTag').textContent  = vd.subs ? `${vd.subName} · ${vd.subs.length} dòng` : 'chưa chọn phụ đề';
+  const geo = vdGeom(c, o);
+  $('vdAdvTag').textContent = `hình ra ${geo.w}×${geo.h}`
+    + (o.rot ? ` · xoay ${o.rot}°` : '') + ((o.flipH || o.flipV) ? ' · đã lật' : '');
+  vdCodecNote();
+  vdEstimate();
+
+  // ── thẻ xuất
+  const jobs = vdJobs();
+  $('vdExpTag').textContent = jobs.length ? `${jobs.length} file sẽ ra` : '';
+  if ($('vdAuto').checked) $('vdName').value = jobs.length ? jobs[0].base : '';
+  $('vdRunMeta').textContent = jobs.length
+    ? `${jobs.length} file · tổng ${vdFmtS(jobs.reduce((s, j) => s + j.dur, 0))} hình`
+    : 'chưa có gì để xuất';
+  $('vdDirTag').textContent = vd.dir
+    ? `sẽ lưu thẳng vào thư mục: ${vd.dir.name}`
+    : 'chưa chọn — file sẽ tải về thư mục Tải xuống';
+
+  vdRenderHist();
+  updateActionBar();
+}
+
+/** Thanh thời gian: vùng xanh = các đoạn giữ lại, hai mốc A/B, con trỏ đang phát */
+function vdRenderTl() {
+  const c = vdCur();
+  if (!c) return;
+  const pc = t => vdClamp((t / Math.max(.01, c.dur)) * 100, 0, 100);
+  $('vdTlKeep').innerHTML = vdSegsOf(c)
+    .map(s => `<i style="left:${pc(s.a)}%;width:${Math.max(.4, pc(s.b) - pc(s.a))}%"></i>`).join('');
+  const r = vdAB(c);
+  const ea = $('vdTlA'), eb = $('vdTlB');
+  ea.style.left = pc(c.A) + '%'; ea.setAttribute('data-l', 'A');
+  eb.style.left = pc(c.B) + '%'; eb.setAttribute('data-l', 'B');
+  ea.style.display = eb.style.display = (r.b - r.a < .05 && c.A < .02) ? 'none' : '';
+  $('vdTlHead').style.left = pc($('vdVideo').currentTime || 0) + '%';
+}
+
+function vdRenderTime() {
+  const c = vdCur();
+  if (!c) return;
+  const v = $('vdVideo');
+  $('vdTime').textContent = `${vdFmtT(v.currentTime || 0)} / ${vdFmtT(c.dur)}`;
+  $('vdPlayBtn').innerHTML = v.paused ? '▶ Phát' : '⏸ Tạm dừng';
+  $('vdTlHead').style.left = vdClamp(((v.currentTime || 0) / Math.max(.01, c.dur)) * 100, 0, 100) + '%';
+}
+
+/** Mọi ô tùy chọn đều gọi hàm này: đọc vào cài đặt của video đang chọn rồi vẽ lại */
+function vdOnOpt() {
+  const c = vdCur();
+  if (c) vdReadOpts(c.o);
+  vdRender();
+}
+/** Gõ tay tên file → bỏ tích "tự tạo tên" để lần vẽ lại không ghi đè */
+function vdNameEdit() {
+  if ($('vdAuto').checked) $('vdAuto').checked = false;
+}
+
+// ════════════════════════════════════════════════════════
+//  TÊN FILE XUẤT RA
+// ════════════════════════════════════════════════════════
+
+function vdVerb(c) {
+  const cut = c.segs && c.segs.length;
+  const nen = c.o.mode !== 'none';
+  if (cut && nen) return 'cat-nen';
+  if (cut) return 'cat';
+  if (nen) return 'nen';
+  return 'xuat';
+}
+/** Tên tự tạo: tên gốc · việc đã làm · biển số (nếu màn hình 1 đã nhập) · ngày */
+function vdAutoBase(c, verb) {
+  const bks = (() => { const el = $('fBks'); return el ? String(el.value || '').trim() : ''; })();
+  const tag = verb === 'nen' && c.o.mode === 'size' ? `nen${c.o.mb}MB` : verb;
+  const parts = [baseName(c.file.name), tag];
+  if (bks) parts.push(bks);
+  parts.push(vdDateText().replace(/\//g, '-'));
+  return vdSafeName(parts.join(' - '));
+}
+
+// ════════════════════════════════════════════════════════
+//  DỰNG DANH SÁCH VIỆC CẦN XUẤT
+//
+//  job = {takes:[{src, a, b}], o, base, dur}
+//   · takes nối tiếp nhau trong CÙNG một file ra;
+//   · ghép nhiều video  → một job, takes lấy từ mọi video;
+//   · mỗi đoạn một file → mỗi đoạn một job;
+//   · xử lý cả loạt     → mỗi video một (hoặc nhiều) job.
+// ════════════════════════════════════════════════════════
+
+function vdJobs() {
+  const clips = vdOkClips();
+  const c = vdCur();
+  if (!clips.length || !c) return [];
+  const sum = ts => ts.reduce((s, t) => s + (t.b - t.a), 0);
+
+  if (clips.length > 1 && $('vdMerge').checked) {
+    const takes = [];
+    clips.forEach(x => vdSegsOf(x).forEach(s => takes.push({ src:x, a:s.a, b:s.b })));
+    return [{ takes, o:c.o, base: vdAutoBase(c, 'ghep'),
+              dur: sum(takes) / Math.max(.1, c.o.speed) }];
+  }
+  const list = (clips.length > 1 && $('vdBatch').checked) ? clips : [c];
+  const jobs = [];
+  list.forEach(x => {
+    const segs = vdSegsOf(x);
+    if (x.o.split === 'each' && segs.length > 1) {
+      segs.forEach((s, i) => {
+        const takes = [{ src:x, a:s.a, b:s.b }];
+        jobs.push({ takes, o:x.o, base: vdAutoBase(x, 'doan' + (i + 1)),
+                    dur: sum(takes) / Math.max(.1, x.o.speed) });
+      });
+    } else {
+      const takes = segs.map(s => ({ src:x, a:s.a, b:s.b }));
+      jobs.push({ takes, o:x.o, base: vdAutoBase(x, vdVerb(x)),
+                  dur: sum(takes) / Math.max(.1, x.o.speed) });
+    }
+  });
+  return jobs;
+}
+
+// ════════════════════════════════════════════════════════
+//  GHI FILE — ĐƯỜNG CHÍNH
+// ════════════════════════════════════════════════════════
+
+function vdActx() {
+  if (!vd._actx) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    vd._actx = new C();
+  }
+  if (vd._actx.state === 'suspended') vd._actx.resume().catch(() => {});
+  return vd._actx;
+}
+
+/** Nút nối tiếng của MỘT thẻ <video> vào graph. createMediaElementSource chỉ gọi
+ *  được MỘT LẦN cho mỗi thẻ, nên phải nhớ lại ở src._anode.
+ *  Lưu ý: từ lúc có node này, tiếng của thẻ video KHÔNG ra loa nữa trừ khi nối
+ *  tiếp tới actx.destination — vì vậy luôn giữ một đường "nghe thử" (_mon) và chỉ
+ *  hạ nó về 0 trong lúc ghi file. */
+function vdANode(src) {
+  const actx = vdActx();
+  if (!actx) return null;
+  if (src._anode) return src._anode;
+  try {
+    const n = actx.createMediaElementSource(src.el);
+    const mon = actx.createGain();
+    n.connect(mon); mon.connect(actx.destination);
+    src._anode = n; src._mon = mon;
+    return n;
+  } catch (e) {
+    console.warn('[video] không nối được tiếng', e);
+    src._noAudio = true;
+    return null;
+  }
+}
+
+function vdSeek(el, t) {
+  return new Promise(resolve => {
+    const d = el.duration || 0;
+    const to = Math.max(0, d ? Math.min(d - .03, t) : t);
+    if (Math.abs((el.currentTime || 0) - to) < .004) { resolve(); return; }
+    let done = false;
+    const fin = () => {
+      if (done) return;
+      done = true;
+      el.removeEventListener('seeked', fin);
+      resolve();
+    };
+    el.addEventListener('seeked', fin);
+    try { el.currentTime = to; } catch (_) { fin(); }
+    setTimeout(fin, 4000);   // tua hỏng thì vẫn đi tiếp, thà lệch còn hơn treo
+  });
+}
+
+/** Ghi MỘT file ra từ một job. Trả {blob, mime, w, h, fmt, codec, fell, dur}. */
+async function vdRender1(job, vbr, geo, onProg) {
+  const o = job.o;
+  const fps = vdOutFps(job.takes[0].src, o);
+  const cv = document.createElement('canvas');
+  cv.width = geo.w; cv.height = geo.h;
+  const ctx = cv.getContext('2d', { alpha: false });
+  if (!cv.captureStream) throw new Error('Trình duyệt này không hỗ trợ canvas.captureStream()');
+  const stream = cv.captureStream(fps);
+
+  // ── tiếng
+  const abr = vdAbrOf(o);
+  const srcs = [...new Set(job.takes.map(t => t.src))];
+  const wantAudio = abr > 0 && srcs.some(s => s.audio && !s._noAudio);
+  let gain = null, dest = null;
+  if (wantAudio) {
+    const actx = vdActx();
+    if (actx) {
+      gain = actx.createGain();
+      gain.gain.value = vdClamp(o.vol, 0, 3);
+      dest = actx.createMediaStreamDestination();
+      gain.connect(dest);
+      srcs.forEach(s => {
+        const n = vdANode(s);
+        if (n) { try { n.connect(gain); } catch (_) {} if (s._mon) s._mon.gain.value = 0; }
+      });
+      dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+    }
+  }
+  const haveAudio = !!(dest && stream.getAudioTracks().length);
+
+  const pick = vdBestMime(o, haveAudio);
+  const opt = { videoBitsPerSecond: Math.round(vbr * 1000) };
+  if (haveAudio) opt.audioBitsPerSecond = Math.round(abr * 1000);
+  if (pick.mime) opt.mimeType = pick.mime;
+  let rec;
+  try { rec = new MediaRecorder(stream, opt); }
+  catch (e) { rec = new MediaRecorder(stream); }
+
+  const chunks = [];
+  let recErr = null;
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  // onerror cũng phải mở chốt: recorder hỏng giữa đường thì onstop không bao giờ nổ,
+  // và hàng đợi sẽ treo vĩnh viễn ở `await stopped`.
+  const stopped = new Promise(res => {
+    rec.onstop  = res;
+    rec.onerror = e => { recErr = (e && e.error) || new Error('MediaRecorder lỗi'); res(); };
+  });
+  rec.start(1000);
+  try { rec.pause(); } catch (_) {}      // treo đồng hồ trong lúc tua tới đoạn đầu
+
+  const total = job.takes.reduce((s, t) => s + (t.b - t.a), 0);
+  let past = 0;
+  const rate = vdClamp(o.speed * (haveAudio ? 1 : Math.max(1, o.turbo)), .0625, 16);
+
+  try {
+    for (const t of job.takes) {
+      if (vd.abort) break;
+      const el = t.src.el;
+      try { rec.pause(); } catch (_) {}
+      el.pause();
+      el.playbackRate = 1;
+      el.muted = !haveAudio;
+      await vdSeek(el, t.a);
+      // Vẽ ngay khung đầu để lúc resume() không ghi phải khung cũ của đoạn trước
+      vdPaint(ctx, geo.w, geo.h, t.src, o, el);
+      el.playbackRate = rate;
+      try { el.preservesPitch = !!o.pitch; } catch (_) {}
+      try { el.mozPreservesPitch = !!o.pitch; } catch (_) {}
+      try { rec.resume(); } catch (_) {}
+      try { await el.play(); } catch (e) {
+        throw new Error('Trình duyệt chặn phát video — hãy bấm vào trang rồi thử lại');
+      }
+      await new Promise(res => {
+        const tick = () => {
+          const cur = el.currentTime || 0;
+          if (vd.abort || el.ended || cur >= t.b - .004) { el.pause(); res(); return; }
+          vdPaint(ctx, geo.w, geo.h, t.src, o, el);
+          onProg(past + (cur - t.a), total);
+          vd._raf2 = requestAnimationFrame(tick);
+        };
+        tick();
+      });
+      cancelAnimationFrame(vd._raf2);
+      el.pause();
+      el.playbackRate = 1;
+      past += (t.b - t.a);
+      onProg(past, total);
+    }
+    // Chừa một nhịp cho những khung cuối chảy hết vào recorder
+    await vdWait(260);
+  } finally {
+    cancelAnimationFrame(vd._raf2);
+    try { rec.stop(); } catch (_) {}
+    // Chạy đua với một mốc 10s: stop() ném lỗi vì recorder đã 'inactive' thì onstop
+    // không nổ, chờ mãi là treo cả màn hình chứ không chỉ mất một file.
+    await Promise.race([stopped, vdWait(10000)]);
+    srcs.forEach(s => {
+      if (s._anode && gain) { try { s._anode.disconnect(gain); } catch (_) {} }
+      if (s._mon) s._mon.gain.value = 1;
+      s.el.playbackRate = 1;
+      s.el.muted = false;
+    });
+    if (gain) { try { gain.disconnect(); } catch (_) {} }
+    stream.getTracks().forEach(tr => { try { tr.stop(); } catch (_) {} });
+  }
+
+  if (recErr) throw recErr;
+  if (!chunks.length && !vd.abort)
+    throw new Error('Trình duyệt không ghi được dữ liệu nào — hãy thử định dạng khác '
+                  + '(MP4 hoặc WebM) hoặc hạ độ phân giải');
+  const mime = (chunks[0] && chunks[0].type) || pick.mime || 'video/webm';
+  return {
+    blob: new Blob(chunks, { type: mime }), mime,
+    w: geo.w, h: geo.h, fmt: pick.fmt, codec: pick.codec, fell: pick.fell,
+    audio: haveAudio, vbr, abr: haveAudio ? abr : 0,
+  };
+}
+
+/** Đuôi file theo mime thật của blob — MediaRecorder có thể trả loại khác thứ đã xin */
+function vdExtOf(fmtId, mime) {
+  const m = String(mime || '');
+  if (/matroska/.test(m)) return '.mkv';
+  if (/webm/.test(m))     return '.webm';
+  if (/mp4|quicktime/.test(m)) return fmtId === 'mov' ? '.mov' : '.mp4';
+  const f = VD_FMTS.find(x => x.id === fmtId);
+  return f ? f.ext : '.webm';
+}
+
+// ════════════════════════════════════════════════════════
+//  CHẠY
+// ════════════════════════════════════════════════════════
+
+async function vdRun() {
+  if (vd.busy) return;
+  const jobs = vdJobs();
+  if (!jobs.length) { vdErr('Chưa có video nào để xuất.'); return; }
+  if (!window.MediaRecorder || !document.createElement('canvas').captureStream) {
+    vdErr('Trình duyệt này không ghi được video. Hãy mở bằng Chrome hoặc Edge bản mới.');
+    return;
+  }
+  vd.busy = true; vd.abort = false;
+  vd.outs = [];
+  vdErr('');
+  $('vdOut').style.display = 'none';
+  $('vdCmp').style.display = 'none';
+  $('vdGo').disabled = true;
+  $('vdStop').style.display = '';
+  $('vdVideo').pause();
+  const t0 = Date.now();
+  const notes = [];
+
+  try {
+    for (let ji = 0; ji < jobs.length; ji++) {
+      if (vd.abort) break;
+      const job = jobs[ji];
+      const o = job.o;
+      const c0 = job.takes[0].src;
+      // Toc do tua thuc te: tat tieng thi duoc day playbackRate len (o.turbo)
+      const rate = Math.max(.0625, o.speed * (vdAbrOf(o) ? 1 : Math.max(1, o.turbo)));
+      const plan = vdPlanVbr(c0, o, job.dur);
+      let vbr = plan.vbr;
+      let geo = vdAutoRes(vdGeom(c0, o), vbr, plan.fps);
+      if (geo.cut) notes.push(`${job.base}: tự hạ khổ hình xuống ${geo.w}×${geo.h} cho vừa bitrate.`);
+      const target = (o.mode === 'size') ? o.mb * 1048576 : 0;
+
+      let out = null;
+      for (let tryN = 0; tryN <= (target ? VD_TRIES : 0); tryN++) {
+        if (vd.abort) break;
+        const label = `File ${ji + 1}/${jobs.length}`
+          + (tryN ? ` · nén lại lượt ${tryN}/${VD_TRIES}` : '')
+          + ` · ${geo.w}×${geo.h} · ${Math.round(vbr)} kbps`;
+        out = await vdRender1(job, vbr, geo, (done, tot) => {
+          const inJob = tot ? done / tot : 1;
+          const pct = ((ji + inJob) / jobs.length) * 100;
+          const left = Math.max(0, tot - done) / rate;
+          vdProg(pct, `${label} — còn khoảng ${vdFmtS(left)}`);
+        });
+        if (vd.abort) break;
+        if (!target || out.blob.size <= target * 1.02) break;
+        if (tryN === VD_TRIES) {
+          notes.push(`${job.base}: sau ${VD_TRIES} lượt vẫn còn ${fmtBytes(out.blob.size)} `
+                   + `(mục tiêu ${o.mb}MB) — hãy cắt ngắn bớt hoặc hạ độ phân giải.`);
+          break;
+        }
+        // Nén lại: hạ bitrate theo đúng tỷ lệ vượt, chừa thêm 5%
+        const k = (target / out.blob.size) * .95;
+        vbr = Math.max(VD_MIN_VBR, Math.round(vbr * k));
+        geo = vdAutoRes(geo, vbr, plan.fps);
+      }
+      if (vd.abort || !out) break;
+
+      const ext = vdExtOf(o.fmt, out.mime);
+      let base = job.base;
+      if (!$('vdAuto').checked) {
+        const manual = vdSafeName($('vdName').value) || job.base;
+        base = jobs.length > 1 ? `${manual} (${ji + 1})` : manual;
+      }
+      const name = base + ext;
+      if (out.fell)
+        notes.push(`${name}: trình duyệt không ghi được cặp định dạng/codec bạn chọn nên đã dùng `
+                 + `${out.fmt.toUpperCase()} + ${String(out.codec).toUpperCase()}.`);
+      const url = (window.URL || window.webkitURL).createObjectURL(out.blob);
+      vd.outs.push({ blob: out.blob, name, url, w: out.w, h: out.h, src: c0,
+                     dur: job.dur, vbr: out.vbr, abr: out.abr, audio: out.audio });
+      await vdSaveOut(out.blob, name);
+      await vdHistAdd(c0, name, out, job);
+    }
+  } catch (e) {
+    console.error('[video] xuất file', e);
+    vdProgHide();
+    vdErr('Không xuất được: ' + ((e && e.message) || e));
+  } finally {
+    vd.busy = false;
+    $('vdGo').disabled = false;
+    $('vdStop').style.display = 'none';
+    cancelAnimationFrame(vd._raf2);
+  }
+
+  vdProgHide();
+  if (!vd.outs.length) {
+    if (!vd.abort) vdErr('Không có file nào được tạo ra.');
+    else toast('Đã dừng — chưa có file nào xong', 'w');
+    vdRender();
+    return;
+  }
+  vdShowOut(Math.round((Date.now() - t0) / 1000), notes);
+  vdRender();
+}
+
+function vdStopRun() {
+  if (!vd.busy) return;
+  vd.abort = true;
+  toast('Đang dừng — chờ ghi xong phần đã nén…', 'w');
+}
+
+function vdShowOut(secs, notes) {
+  const tot = vd.outs.reduce((s, x) => s + x.blob.size, 0);
+  const src = vd.outs[0].src;
+  $('vdOutT').textContent = vd.abort
+    ? `Đã dừng — vẫn xuất được ${vd.outs.length} file`
+    : `Xong ${vd.outs.length} file trong ${vdFmtS(secs)}`;
+  const saved = src ? Math.round((1 - tot / Math.max(1, src.file.size)) * 100) : 0;
+  const bits = [`Tổng ${fmtBytes(tot)}`];
+  if (vd.outs.length === 1 && src)
+    bits.push(`file gốc ${fmtBytes(src.file.size)} → ${saved > 0 ? 'nhẹ hơn ' + saved + '%'
+      : 'nặng hơn ' + (-saved) + '%'}`);
+  if (vd.dir) bits.push(`đã lưu vào thư mục ${vd.dir.name}`);
+  if (notes && notes.length) bits.push(notes.join(' '));
+  $('vdOutP').textContent = bits.join(' · ');
+
+  const host = $('vdOutBtns');
+  host.innerHTML = '';
+  vd.outs.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn ' + (i ? 'btn-o' : 'btn-g');
+    b.textContent = `⬇ Tải ${o.name} (${fmtBytes(o.blob.size)})`;
+    b.onclick = () => { saveBlob(o.blob, o.name); toast('Đã tải ' + o.name, 'o'); };
+    host.appendChild(b);
+  });
+  const sh = document.createElement('button');
+  sh.className = 'btn btn-o';
+  sh.textContent = '📤 Chia sẻ';
+  sh.onclick = () => vdShare();
+  host.appendChild(sh);
+  $('vdOut').style.display = '';
+
+  // So sánh trước / sau — chỉ có nghĩa khi ra đúng một file từ đúng một video
+  const one = vd.outs.length === 1 && src;
+  $('vdCmp').style.display = one ? '' : 'none';
+  if (one) {
+    $('vdCmpA').src = src.url;
+    $('vdCmpB').src = vd.outs[0].url;
+    $('vdCmpAI').textContent = `${fmtBytes(src.file.size)} · ${src.w}×${src.h} · `
+      + `${vdFmtS(src.dur)}${src.fps ? ' · ' + Math.round(src.fps) + ' FPS' : ''}`;
+    $('vdCmpBI').textContent = `${fmtBytes(vd.outs[0].blob.size)} · ${vd.outs[0].w}×${vd.outs[0].h} · `
+      + `${vdFmtS(vd.outs[0].dur)} · ${Math.round(vd.outs[0].vbr)} kbps`
+      + (vd.outs[0].audio ? ` + ${vd.outs[0].abr} kbps tiếng` : ' · không tiếng');
+  }
+  $('vdOut').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/** Gửi file qua khung chia sẻ của thiết bị (Zalo · email · Drive · AirDrop).
+ *  Không có khung đó thì tải về — KHÔNG đường nào đi qua máy chủ. */
+async function vdShare() {
+  if (!vd.outs.length) return;
+  const files = [];
+  for (const o of vd.outs) {
+    try { files.push(new File([o.blob], o.name, { type: o.blob.type })); } catch (_) {}
+  }
+  if (files.length && navigator.canShare && navigator.canShare({ files })) {
+    try {
+      await navigator.share({ files, title: files[0].name });
+      toast('Đã mở khung chia sẻ của thiết bị', 'o');
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      console.warn('navigator.share', e);
+    }
+  }
+  vd.outs.forEach(o => saveBlob(o.blob, o.name));
+  toast('Thiết bị không có khung chia sẻ — đã tải file về để bạn tự gửi', 'w');
+}
+
+// ════════════════════════════════════════════════════════
+//  THƯ MỤC LƯU ĐẦU RA
+// ════════════════════════════════════════════════════════
+
+async function vdPickDir() {
+  if (!window.showDirectoryPicker) {
+    toast('Trình duyệt này không cho chọn thư mục — file sẽ tải về như thường', 'w');
+    return;
+  }
+  try {
+    vd.dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+    toast('File xuất ra sẽ tự lưu vào ' + vd.dir.name, 'o');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    toast('Không chọn được thư mục', 'e');
+  }
+  vdRender();
+}
+/** Có thư mục thì ghi thẳng vào đó; không thì để người dùng bấm nút tải. */
+async function vdSaveOut(blob, name) {
+  if (!vd.dir) return false;
+  try {
+    const fh = await vd.dir.getFileHandle(name, { create: true });
+    const w = await fh.createWritable();
+    await w.write(blob);
+    await w.close();
+    return true;
+  } catch (e) {
+    console.warn('[video] ghi vào thư mục', e);
+    toast('Không ghi được vào thư mục đã chọn — hãy bấm nút tải file', 'e');
+    vd.dir = null;
+    return false;
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  CHỤP ẢNH TỪ VIDEO
+// ════════════════════════════════════════════════════════
+
+function vdFrameCv() {
+  const c = vdCur();
+  if (!c) return null;
+  const geo = vdGeom(c, c.o);
+  const cv = document.createElement('canvas');
+  cv.width = geo.w; cv.height = geo.h;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return null;
+  vdPaint(ctx, geo.w, geo.h, c, c.o, $('vdVideo'));
+  return cv;
+}
+function vdSnap(kind) {
+  const c = vdCur();
+  const cv = vdFrameCv();
+  if (!cv || !c) { toast('Chưa có video nào', 'e'); return; }
+  const t = $('vdVideo').currentTime || 0;
+  const name = vdSafeName(`${baseName(c.file.name)} - ${vdFmtS(t).replace(':', 'p')}`)
+             + (kind === 'png' ? '.png' : '.jpg');
+  cv.toBlob(b => {
+    if (!b) { toast('Không chụp được khung hình', 'e'); return; }
+    saveBlob(b, name);
+    toast('Đã chụp ' + name, 'o');
+  }, kind === 'png' ? 'image/png' : 'image/jpeg', .92);
+}
+/** Ảnh đại diện: khung hình ở 1/10 thời lượng (tránh khung đen đầu video), cạnh dài 1280 */
+async function vdThumb() {
+  const c = vdCur();
+  if (!c) { toast('Chưa có video nào', 'e'); return; }
+  const v = $('vdVideo');
+  const keep = v.currentTime || 0;
+  v.pause();
+  const segs = vdSegsOf(c);
+  await vdSeek(v, segs[0].a + Math.min(3, (segs[0].b - segs[0].a) * .1));
+  await vdWait(120);
+  const geo = vdGeom(c, c.o);
+  const k = Math.min(1, 1280 / Math.max(geo.w, geo.h));
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(2, Math.round(geo.w * k));
+  cv.height = Math.max(2, Math.round(geo.h * k));
+  const ctx = cv.getContext('2d');
+  if (ctx) vdPaint(ctx, cv.width, cv.height, c, c.o, v);
+  const name = vdSafeName(baseName(c.file.name) + ' - thumbnail') + '.jpg';
+  cv.toBlob(b => {
+    if (!b) { toast('Không tạo được ảnh đại diện', 'e'); return; }
+    saveBlob(b, name);
+    toast('Đã tạo ' + name, 'o');
+  }, 'image/jpeg', .9);
+  await vdSeek(v, keep);
+}
+
+// ════════════════════════════════════════════════════════
+//  LỊCH SỬ XỬ LÝ (IndexedDB — chỉ thông tin, KHÔNG giữ video)
+// ════════════════════════════════════════════════════════
+
+const vdHistAll = () => dbTx(VD_STORE, 'readonly',  st => st.getAll());
+const vdHistPut = r  => dbTx(VD_STORE, 'readwrite', st => st.put(r));
+
+async function vdHistAdd(c, name, out, job) {
+  try {
+    await vdHistPut({
+      id: uid(), ts: Date.now(), name,
+      inName: c.file.name, inSize: c.file.size, outSize: out.blob.size,
+      inWH: `${c.w}×${c.h}`, outWH: `${out.w}×${out.h}`,
+      dur: job.dur, fmt: out.fmt, codec: out.codec,
+      vbr: Math.round(out.vbr), abr: out.abr, mode: job.o.mode,
+      segs: (c.segs && c.segs.length) || 0,
+    });
+  } catch (e) { console.warn('[video] ghi lịch sử', e); }
+  vdRenderHist();
+}
+async function vdRenderHist() {
+  const host = $('vdHist');
+  if (!host) return;
+  let rows = [];
+  try { rows = (await vdHistAll()) || []; } catch (_) { rows = []; }
+  rows.sort((a, b) => b.ts - a.ts);
+  $('vdHistCard').style.display = rows.length ? '' : 'none';
+  $('vdHistTag').textContent = rows.length ? `${rows.length} lần` : '';
+  host.innerHTML = rows.slice(0, 60).map(r => {
+    const d = new Date(r.ts);
+    const p2 = n => String(n).padStart(2, '0');
+    const when = `${p2(d.getDate())}/${p2(d.getMonth() + 1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+    const pct = r.inSize ? Math.round((1 - r.outSize / r.inSize) * 100) : 0;
+    return `<div class="sc-lb">
+      <span class="lb-tx"><b>${esc(r.name)}</b><span>${when} · ${fmtBytes(r.inSize)} → `
+      + `${fmtBytes(r.outSize)} (${pct > 0 ? '−' + pct : '+' + (-pct)}%) · ${r.outWH} · `
+      + `${String(r.fmt || '').toUpperCase()}/${String(r.codec || '').toUpperCase()} · `
+      + `${vdFmtS(r.dur)}</span></span></div>`;
+  }).join('');
+}
+async function vdHistClear() {
+  if (!confirm('Xóa toàn bộ lịch sử xử lý video?')) return;
+  try { await dbTx(VD_STORE, 'readwrite', st => st.clear()); } catch (_) {}
+  toast('Đã xóa lịch sử', 'o');
+  vdRenderHist();
+}
+
+// ════════════════════════════════════════════════════════
+//  PHÍM TẮT CỦA MỤC 5
+//  Listener riêng, không sửa handler chung: nhánh của mục 5 chỉ chạy khi
+//  state.step === 5, không có lớp phủ nào mở và con trỏ không ở trong ô nhập.
+// ════════════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (state.step !== 5 || !vdCur()) return;
+  if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)) return;
+  if (document.querySelector('.ov:not(.hidden)')) return;
+  if (!$('sigModal').classList.contains('hidden')) return;
+  if (!$('camModal').classList.contains('hidden')) return;
+  if (!$('scCropOv').classList.contains('hidden')) return;
+  if (!$('scPlaceOv').classList.contains('hidden')) return;
+  if (!$('scPvOv').classList.contains('hidden')) return;
+  const k = e.key.toLowerCase();
+  if (e.key === ' ')            { e.preventDefault(); vdTogglePlay(); }
+  else if (k === 'i')           { e.preventDefault(); vdSetA(); }
+  else if (k === 'o')           { e.preventDefault(); vdSetB(); }
+  else if (e.key === ',')       { e.preventDefault(); vdStep(-1); }
+  else if (e.key === '.')       { e.preventDefault(); vdStep(1); }
+  else if (e.key === 'ArrowLeft')  { e.preventDefault(); vdSeekRel(-5); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); vdSeekRel(5); }
+});
+
+// ════════════════════════════════════════════════════════
+//  GẮN SỰ KIỆN
+// ════════════════════════════════════════════════════════
+(function vdBind() {
+  const dz = $('vdDz');
+  if (!dz) return;
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
+    e.preventDefault(); e.stopPropagation(); dz.classList.add('drag');
+  }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+    e.preventDefault(); e.stopPropagation(); dz.classList.remove('drag');
+  }));
+  dz.addEventListener('drop', e => {
+    const fs = e.dataTransfer && e.dataTransfer.files;
+    if (fs && fs.length) vdIntake(fs);
+  });
+  $('vdFile').addEventListener('change', e => {
+    const fs = e.target.files;
+    if (fs && fs.length) vdIntake(fs);
+    e.target.value = '';
+  });
+  $('vdLogoFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    vdLogoFile(f);
+  });
+  $('vdSubFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    vdSubLoad(f);
+  });
+
+  const v = $('vdVideo');
+  v.addEventListener('timeupdate', () => {
+    // Xem thử A→B / xem thử một đoạn: tự dừng ở mốc cuối
+    if (vd._abStop && v.currentTime >= vd._abStop - .02) { v.pause(); vd._abStop = 0; }
+    vdRenderTime();
+  });
+  ['play', 'pause', 'seeked', 'loadedmetadata'].forEach(ev =>
+    v.addEventListener(ev, vdRenderTime));
+
+  // Thanh thời gian: bấm hoặc kéo để tua
+  const tl = $('vdTl');
+  const seekAt = e => {
+    const c = vdCur();
+    if (!c) return;
+    const r = tl.getBoundingClientRect();
+    if (!r.width) return;
+    vd._abStop = 0;
+    $('vdVideo').currentTime = vdClamp((e.clientX - r.left) / r.width, 0, 1) * c.dur;
+    vdRenderTl();
+  };
+  tl.addEventListener('pointerdown', e => {
+    tl.setPointerCapture(e.pointerId);
+    tl._drag = true;
+    seekAt(e);
+  });
+  tl.addEventListener('pointermove', e => { if (tl._drag) seekAt(e); });
+  ['pointerup', 'pointercancel'].forEach(ev =>
+    tl.addEventListener(ev, () => { tl._drag = false; }));
+
+  vdDetect();
+  vdFillFmt();
+  vdPaintLvl('med');
+  vdPaintSplit('one');
+  vdRender();
 })();
 </script>
 

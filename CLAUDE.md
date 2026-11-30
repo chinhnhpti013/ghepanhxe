@@ -34,7 +34,7 @@ anh-giam-dinh-vcx-theo-ten-file/
 ├── dat_ten_file.py               ← Giai đoạn 1 (Python)
 ├── ghep_anh.py                   ← Giai đoạn 2 (Python)
 ├── chay_doc.bat / chay_ngang.bat ← chạy nhanh bằng double-click
-├── tests/                        ← kiểm thử màn hình 3 + 4 bằng Node (xem mục riêng ở cuối)
+├── tests/                        ← kiểm thử màn hình 3 + 4 + 5 bằng Node (xem mục riêng ở cuối)
 └── requirements.txt
 ```
 
@@ -45,10 +45,11 @@ anh-giam-dinh-vcx-theo-ten-file/
 File HTML đơn, không cần build. Phải mở qua **địa chỉ web** (GitHub Pages / Render / `python -m http.server`),
 **không mở trực tiếp bằng `file://`** — vì cần `fetch()` font tiếng Việt và logo.
 
-App có **4 màn hình**: `1 · Lập bản ảnh` → `2 · Xem & Xuất` (một luồng tuần tự), rồi
-`3 · Công cụ file` (bộ công cụ PDF/Office) và `4 · Quét tài liệu` (máy quét giấy tờ:
-cắt viền · chỉnh thẳng · làm rõ · OCR · ký) — hai mục sau **độc lập**, vào tự do,
-mỗi mục có một phần riêng ở cuối tài liệu này.
+App có **5 màn hình**: `1 · Lập bản ảnh` → `2 · Xem & Xuất` (một luồng tuần tự), rồi
+`3 · Công cụ file` (bộ công cụ PDF/Office), `4 · Quét tài liệu` (máy quét giấy tờ:
+cắt viền · chỉnh thẳng · làm rõ · OCR · ký) và `5 · Xử lý video` (cắt · ghép · nén < 10MB ·
+chèn chữ/logo) — **ba mục sau độc lập**, vào tự do, mỗi mục có một phần riêng ở cuối
+tài liệu này.
 
 Thư viện CDN: `pdf-lib` + `@pdf-lib/fontkit` (dựng PDF) nạp sẵn ở `<head>`;
 `pdf.js` (`PDFJS_VER`, cdnjs) **nạp lười** bởi `loadPdfjs()` ở lần đầu người dùng nạp file PDF
@@ -64,8 +65,8 @@ tesseract.js là ngoại lệ có chủ ý, xem *Màn hình 4 → Nhận dạng 
 hộp thoại `#guideModal` qua iframe `huong-dan.html?theme={sáng|tối}`; `openGuide()` chỉ dựng
 iframe một lần và nạp lại khi đổi sáng/tối. Trang này cũng mở trực tiếp được bằng link hoặc
 in ra giấy (có `@media print`). Hướng dẫn **chỉ nói về web app** (A · Các bước sử dụng ·
-**B · Công cụ file (màn hình 3)** · **C · Quét tài liệu (màn hình 4)** · D · Thông số ·
-E · Xử lý sự cố · F · FAQ; mục **9c** là
+**B · Công cụ file (màn hình 3)** · **C · Quét tài liệu (màn hình 4)** ·
+**D · Xử lý video (màn hình 5)** · E · Thông số · F · Xử lý sự cố · G · FAQ; mục **9c** là
 Biên bản giám định & chữ ký tay, mục **7** có dải nút Thay thế/Sửa chữa/Không) — phần luồng
 Python đã bỏ khỏi hướng dẫn, chỉ còn tài liệu ở CLAUDE.md. **Sửa tính năng thì phải sửa `huong-dan.html` kèm theo** —
 bảng tiền tố giấy tờ, bảng lưới ảnh/trang và danh sách phím tắt được nhắc lại ở đó.
@@ -276,8 +277,9 @@ và chỉ vài KB — nhờ vậy gõ chú thích không phải ghi lại toàn 
 tập ảnh thay đổi. Mở lại app mà còn bản nháp thì có thanh mời **Mở bản nháp** / **Xóa nháp**.
 
 ### Lưu hồ sơ trên máy (IndexedDB)
-- DB `pti_ghepanh` (**v3**) với 4 store: `records` (hồ sơ lưu tay) · `draft_meta` + `draft_blobs`
-  (bản nháp tự lưu) · `scans` (tài liệu của màn hình 4 — xem mục riêng)
+- DB `pti_ghepanh` (**v4**) với 5 store: `records` (hồ sơ lưu tay) · `draft_meta` + `draft_blobs`
+  (bản nháp tự lưu) · `scans` (tài liệu của màn hình 4) · `vlogs` (lịch sử xử lý video của
+  màn hình 5 — **chỉ thông tin, không giữ video**) — xem mục riêng của từng màn hình
 - Lưu thông tin + ảnh (Blob) ngay trong trình duyệt, **không tải lên internet**
 - Mở lại / tìm kiếm (theo mã hồ sơ, BKS, ga-ra, GĐV) / xóa qua nút 🗂️
 - Hồ sơ lưu kèm `loaiXe` + `sdtGdv` (hồ sơ cũ thiếu `sdtGdv` thì lấy lại từ `pti_gdv_tel`
@@ -561,8 +563,8 @@ Người dùng được chỉ sang "mở bằng Word rồi Lưu thành PDF" khi 
 #### Kiểm thử ngoài trình duyệt — `tests/`
 
 Bộ test **nằm trong repo**: `cd tests && npm install && npm test` (xem `tests/README.md`).
-Nó **trích hai khối `<script>` cuối của `index.html`** — tìm theo dấu mốc `MÀN HÌNH 3` /
-`MÀN HÌNH 4` trong chú thích, **không** lấy theo thứ tự — rồi chạy bằng
+Nó **trích ba khối `<script>` cuối của `index.html`** — tìm theo dấu mốc `MÀN HÌNH 3` /
+`MÀN HÌNH 4` / `MÀN HÌNH 5` trong chú thích, **không** lấy theo thứ tự — rồi chạy bằng
 **Node + `vm.runInThisContext`** với `$`/`document` giả lập; không có bản sao mã nguồn nào,
 nên sửa app là test theo ngay.
 
@@ -572,8 +574,9 @@ nên sửa app là test theo ngay.
 | `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) — 20 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
 | `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) — 41 mục |
+| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử — 59 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
-| `check_ids.py` | mọi `$('id')` của màn hình 3 **và 4** có id thật · mọi `onclick=` có hàm thật |
+| `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 
 **Năm bẫy đã sửa, đừng lặp lại:**
 1. **Phải dùng `runInThisContext`, không dùng `vm.createContext`** ở `test2`/`test3`/`test4` — pdf-lib kiểm
@@ -590,7 +593,11 @@ nên sửa app là test theo ngay.
 5. **`scIntake()` tự gọi `scRunQueue()`**, nên gọi `scRunQueue()` lần nữa trả về ngay (cờ
    `_scRunning`). Phép thử phải đợi `scn.busy` hạ xuống bằng `waitIdle()` của `test4.mjs`.
 
-`npm run t3` và `npm run t4` cần biên dịch node-canvas; máy không có bộ build C++ thì bỏ chúng
+**Màn hình 5 chỉ kiểm được phần toán và phần luật**: `MediaRecorder`, `canvas.captureStream()`
+và `AudioContext` là của trình duyệt, Node không có — việc nén thật, tiếng và tiến trình
+**phải thử bằng mắt trong Chrome**.
+
+`npm run t3`, `npm run t4` và `npm run t5` cần biên dịch node-canvas; máy không có bộ build C++ thì bỏ chúng
 và kiểm các phần cần canvas bằng mắt trong trình duyệt. `package-lock.json` **được commit** để ghim `pdfjs-dist`
 đúng bản `PDFJS_VER` mà app nạp từ CDN.
 
@@ -936,7 +943,8 @@ Ba đường xuất:
   `tzClean()`, và `drawText` của từng từ bọc `try/catch` — hỏng một từ không được mất cả trang.
 
 #### Lưu trữ & chia sẻ
-- **IndexedDB**: `openDB()` lên **v3**, thêm store `scans` (`{id, name, ts, n, pages[]}`).
+- **IndexedDB**: store `scans` (`{id, name, ts, n, pages[]}`), thêm ở **v3** của `openDB()`
+  (nay DB đã lên v4 vì màn hình 5 thêm store `vlogs`).
   Tên store ghi **thẳng chuỗi `'scans'`** trong `onupgradeneeded` chứ không qua hằng `SC_STORE`:
   hằng đó khai ở khối script cuối, lúc `openDB()` chạy lần đầu thì khối ấy có thể chưa thực thi.
   Lưu **cả ảnh gốc lẫn ảnh trang đã xử lý** — nhờ ảnh gốc mà mở lại vẫn cắt viền / đổi bộ lọc
@@ -985,7 +993,189 @@ Class chính: `.sc-grid` / `.sc-pg` / `.sc-pv` / `.sc-a` (lưới trang) · `.sc
 4. Mọi thay đổi trang đều phải xoá `scn.pdf` (bộ nhớ bản PDF đã dựng), kẻo nút
    *📤 Chia sẻ* gửi đi bản cũ.
 
-### Thanh bước (`.stepper-wrap`) — 4 mục, tên LUÔN hiện
+### Màn hình 5 — Xử lý video (`#panel5`)
+
+Bộ cắt · ghép · nén video, chạy **hoàn toàn trong trình duyệt**. Độc lập với luồng lập bản ảnh:
+không đọc `state.groups`, không ghi hồ sơ / bản nháp, không gọi `scheduleDraftSave()`.
+Toàn bộ mã nằm ở **khối `<script>` cuối cùng** của `index.html` (sau khối màn hình 4), mọi tên
+mang tiền tố **`vd` / `VD`**.
+
+**Mục 5 vào TỰ DO như mục 3 và 4**: `goStep()` kẹp `n` trong `1..5`, `#stp5` mang class
+`.stp.free` và tách khỏi `#stp4` bằng `.stp-sep`; `abGoBack()` từ mục 3, 4 **hoặc 5** về thẳng
+bước 1; phím `←` `→` vẫn chỉ đi lại giữa bước 1 và 2. `updateActionBar()` hỏi
+**`typeof vdBarMeta === 'function'`** chứ không gọi thẳng — lúc `init()` chạy thì khối script
+cuối chưa thực thi (đúng như `tzBarMeta` / `scBarMeta`).
+`goStep(n)` với `n !== 5` còn **dừng video và tắt vòng vẽ xem trước** — để chạy tiếp thì vừa tốn
+CPU vừa phát tiếng trong khi người dùng đã sang màn hình khác.
+
+#### Đường đi của MỘT lần xuất file
+```
+<video> (file gốc, blob URL)
+  → tua tới đầu đoạn                 vdSeek()
+  → vẽ từng khung lên <canvas>       vdPaint()   cắt khung · xoay · lật · sáng/tương phản/màu
+  → chữ · logo · phụ đề              vdPaintOv() vẽ NGOÀI ctx.filter của phần hình
+  → canvas.captureStream(fps)        hình
+  → AudioContext → MediaStreamDestination        tiếng (âm lượng · tắt tiếng)
+  → MediaRecorder(mime, bitrate)     nén
+  → Blob → tải về / ghi vào thư mục đã chọn
+```
+
+**KHÔNG dùng thư viện ngoài** — việc nén do **chính trình duyệt** làm (`MediaRecorder`). Ba hệ quả
+phải biết, đã nói rõ cho người dùng ở thẻ đầu màn hình và ở `huong-dan.html` mục D:
+
+| Hệ quả | Vì sao | Ứng dụng làm gì |
+|---|---|---|
+| Nén chạy **theo thời gian thật** | `MediaRecorder` ghi theo đồng hồ thật, không theo số khung | Ô **Chạy nhanh 2–4×** (`o.turbo`) đẩy `playbackRate` lên — **chỉ khi tắt tiếng**, vì tua nhanh thì tiếng cũng méo theo |
+| Chỉ xuất được định dạng/codec mà trình duyệt ghi được | `MediaRecorder.isTypeSupported()` mỗi bản mỗi khác (Chrome 130+ mới có MP4/H.264) | `vdDetect()` dò lúc khởi tạo rồi **chỉ hiện đúng những thứ đó** trong 2 droplist |
+| File WebM/MKV do trình duyệt ghi có thể **thiếu tổng thời lượng** | bản ghi phát trực tiếp không biết trước độ dài | Nói rõ ở `vdCodecNote()` và khuyên chọn MP4 |
+
+> **MOV dùng chung bộ khung với MP4** (`box: 'video/mp4'`, chỉ khác đuôi `.ext`) — đó là sự thật
+> về ISOBMFF, không phải mẹo. `vdCodecNote()` nói thẳng điều này cho người dùng.
+> **Đừng thêm ffmpeg.wasm** để có thêm định dạng: nó ~25MB và phá vỡ quy tắc "không thư viện".
+
+#### Mô hình dữ liệu
+```js
+vd.clips[] = {id, file, el, url, w, h, dur, fps, audio, ok, err, segs[], A, B, o}
+```
+Sửa trực tiếp như `state.groups` / `scn.pages`, **không dựng lại từ danh sách file**.
+`vd.curId` là **video đang sửa** — ba thẻ cắt / nén / nâng cao luôn áp cho nó, và **mỗi video nhớ
+cài đặt riêng** (`clip.o`). `vdReadOpts(o)` đọc toàn bộ ô nhập vào `o`, `vdFillOpts(o)` ghi ngược
+ra khi đổi video đang sửa. Logo (`vd.logo`) và phụ đề (`vd.subs`) **dùng chung** cho mọi video.
+
+**Thẻ `<video>` ẩn của mỗi clip PHẢI nằm trong cây DOM** (`vdPool()` đẩy nó ra
+`left:-9999px`, **không** `display:none` và không để rời cây): nhiều trình duyệt không dựng khung
+hình cho media element như vậy, và canvas chỉ bắt được một mảng đen.
+Thẻ `#vdVideo` (khung xem) là một element **khác**, dùng chung blob URL — vòng vẽ xem trước
+`vdFxLoop()` phải vẽ từ `$('vdVideo')`, còn `vdRender1()` vẽ từ `t.src.el`.
+
+#### Các đoạn cắt — một nguồn sự thật duy nhất
+`clip.segs` = danh sách đoạn **GIỮ LẠI**; **rỗng = giữ cả video** (`vdSegsOf()` tự trả
+`[{a:0,b:dur}]`). Mọi việc cắt quy về thêm/bớt trên danh sách đó:
+
+| Nút | Hàm | Làm gì với `segs` |
+|---|---|---|
+| ✅ Chỉ giữ A → B | `vdKeepAB` | `= [AB]` |
+| ✂️ Bỏ đoạn A → B | `vdCutAB` | `vdSubSeg(segs, a, b)` |
+| ⏮ Cắt đầu / ⏭ Cắt cuối | `vdTrimStart` / `vdTrimEnd` | `vdSubSeg` với `[0,A]` / `[B,dur]` |
+| ⬍ Chia tại con trỏ | `vdSplitHere` | tách đoạn chứa con trỏ thành hai |
+| ➕ Giữ thêm A → B | `vdAddAB` | `segs.concat([AB])` |
+| ↺ Lấy lại cả video | `vdResetSegs` | `= []` |
+
+`vdNormSegs()` kẹp vào `[0,dur]`, xếp thứ tự, **gộp đoạn chồng nhau** và bỏ đoạn < 0,05s.
+`vdSetSegs()` gọi nó, rồi **rút về `[]`** khi kết quả đúng bằng cả video.
+
+> **`vdSplitHere()` và `vdSegSet()` gán thẳng `c.segs`, KHÔNG qua `vdSetSegs()`** — chia là
+> cố ý tách hai đoạn *liền nhau*, mà `vdNormSegs()` sẽ gộp chúng lại ngay. `tests/test5.mjs`
+> kiểm đúng điều này.
+
+Bỏ hết video thì **bị chặn** (`'Làm vậy thì không còn gì để xuất'`), không để ra file rỗng.
+`vdSplitHere()` còn tự chuyển `o.split` sang `'each'` — chia ra mà vẫn nối lại là vô nghĩa.
+
+#### Quy dung lượng mục tiêu ra bitrate (`vdPlanVbr`)
+| `o.mode` | Công thức |
+|---|---|
+| `size` *(mặc định, 10MB)* | `mb × 8192 × VD_SAFE / dur − abr` (1MB = 8192 kbit) |
+| `pct` | `bitrate file gốc × (1 − pct/100) − abr` |
+| `vbr` | đúng số người dùng nhập |
+| `lvl` | `bitrate file gốc × VD_LVL[lvl]` (.70 / .45 / .25) |
+| `none` | `w × h × fps × VD_BPP × VD_QF[qual] × VD_CEF[codec]` |
+
+`VD_SAFE` = 0,94 chừa chỗ cho khung bao và những đoạn hình động hơn trung bình. Phần còn thiếu
+do **vòng nén lại** trong `vdRun()` lo: file ra vượt mục tiêu > 2% thì hạ `vbr` theo đúng tỷ lệ
+vượt (× 0,95) và ghi lại, tối đa `VD_TRIES` = 3 lượt; hết lượt vẫn vượt thì **nói rõ ở khối kết
+quả** chứ không im lặng.
+
+**Bitrate chạm sàn `VD_MIN_VBR` (120 kbps)** → bật cờ `floor`, khối dự tính báo vàng và mời người
+dùng cắt ngắn bớt. **Bitrate quá thấp cho khổ hình** → `vdAutoRes()` **tự hạ khổ hình** để giữ
+`VD_BPP_MIN` = 0,045 bit/điểm ảnh: *thà 480p nét còn hơn 1080p bết thành mảng màu*. Cả hai đều
+được nêu tên trong `vdEstimate()` và trong `notes` của khối kết quả.
+
+`vdGeom()` suy khổ hình ra: sau cắt khung → sau xoay → hạ theo độ phân giải đo **theo cạnh
+NGẮN** (1080p = cạnh ngắn 1080), **không phóng to quá cỡ thật**, và **cạnh luôn CHẴN** (codec
+hình nào cũng đòi chia hết cho 2).
+
+#### Vẽ một khung hình (`vdPaint`)
+Giữ **đúng tỷ lệ gốc** (contain), phần thừa để đen — **không cắt mép, không bóp méo**, cùng một
+nguyên tắc với ảnh trong bản ảnh PDF. Thứ tự: nền đen → `ctx.filter` (sáng/tương phản/màu) →
+`translate` tâm → `rotate` → `scale` lật → `drawImage` vùng đã cắt.
+Trong hệ toạ độ **đã xoay**, ảnh vẽ ở khổ `cr.w × k` và `cr.h × k` với
+`k = min(W/ow, H/oh)` — xoay 90° rồi thì rect đó phủ đúng `Dw × Dh`.
+
+`vdPaintOv()` vẽ chữ · logo · phụ đề **sau `ctx.restore()`** và đặt lại `ctx.filter = 'none'`:
+chỉnh sáng/tương phản của phần hình **không được làm mờ chữ đóng dấu**. Chữ luôn có
+`strokeText` viền tối trước `fillText` — chữ trắng trên hình sáng thì mất hẳn nếu không có.
+
+Ngày đóng dấu (`vdDateText()`) lấy **ngày giám định đang nhập ở màn hình 1** (`#fNgay`), trống thì
+lấy hôm nay — đây là chỗ **duy nhất** màn hình 5 đọc dữ liệu của luồng bản ảnh (chỉ đọc, và cả
+`#fBks` cho tên file tự tạo).
+
+#### Tiếng (`vdANode`)
+`createMediaElementSource(el)` **chỉ gọi được MỘT LẦN cho mỗi thẻ video**, nên node được nhớ ở
+`src._anode`. Từ lúc có node đó, tiếng của thẻ video **không ra loa nữa** trừ khi nối tới
+`actx.destination` — vì vậy luôn giữ một đường "nghe thử" `src._mon` và chỉ **hạ nó về 0 trong
+lúc ghi file**, rồi trả lại 1 ở `finally`. Node được tạo **lười** (lần ghi đầu tiên), để trước
+đó khung xem vẫn phát tiếng theo đường thường của thẻ `<video>`.
+
+#### Ghi file (`vdRender1`)
+`rec.pause()` / `rec.resume()` quanh mỗi lần tua là **thứ duy nhất** làm nhiều đoạn (và nhiều
+video khi ghép) nối liền nhau: `MediaRecorder` tính theo đồng hồ thật, không treo đồng hồ thì
+thời gian tua thành một quãng đứng hình trong file ra. Trình tự mỗi take:
+`rec.pause()` → `vdSeek()` → **vẽ ngay khung đầu** (kẻo `resume()` ghi phải khung cuối của đoạn
+trước) → đặt `playbackRate` → `rec.resume()` → `el.play()` → vòng `requestAnimationFrame` vẽ tới
+`t.b`. Hết mọi take thì `await vdWait(260)` cho những khung cuối chảy hết vào recorder rồi mới
+`rec.stop()`.
+
+`vdJobs()` dựng danh sách việc: `job = {takes:[{src,a,b}], o, base, dur}` — takes nối tiếp nhau
+trong **cùng một file ra**. Ghép nhiều video → một job lấy take từ mọi video · *mỗi đoạn một
+file* → mỗi đoạn một job · *xử lý cả loạt* → mỗi video một (hoặc nhiều) job.
+
+`vdExtOf()` lấy đuôi file theo **mime THẬT của blob**, không theo thứ đã xin: `MediaRecorder` có
+thể trả loại khác (xin MP4 mà máy chỉ ghi được WebM). `vdBestMime()` lùi dần sang cặp chạy được
+và bật cờ `fell` để `vdRun()` **nói ra** trong `notes`.
+
+#### Những thứ KHÁC đã có
+| Việc | Hàm / nơi |
+|---|---|
+| Chụp ảnh từ video (PNG/JPG) · ảnh đại diện | `vdFrameCv` · `vdSnap` · `vdThumb` — đi qua chính `vdPaint()` nên khớp cài đặt |
+| Ghép phụ đề `.srt` / `.vtt` | `vdParseSubs` (một hàm đọc cả hai, chỉ khác dấu phân cách phần giây) · `vdCueAt` — **nung vào hình** |
+| Logo PTI SOS | `vdLogoPti()` dùng luôn `assets/logo-ptisos.png` của bản ảnh |
+| Thư mục lưu đầu ra | `vdPickDir()` → `showDirectoryPicker()`; `vdSaveOut()` ghi thẳng, hỏng thì lùi về tải file |
+| Chia sẻ | `navigator.share({files})` — **không qua máy chủ nào**, giống `scShare()` |
+| Tên file tự tạo | `vdAutoBase()` = tên gốc · việc (`cat` / `nen10MB` / `ghep` / `doan2`) · biển số · ngày, qua `vdSafeName()` |
+| So sánh trước/sau | hai thẻ `<video>` cạnh nhau (`#vdCmpA` / `#vdCmpB`) + dung lượng, khổ hình, bitrate |
+| Lịch sử xử lý | store `vlogs` — **chỉ thông tin, không giữ video** (mỗi video hàng chục MB) |
+
+**Lúc chưa nạp video** thì bốn thẻ `#vdListCard` · `#vdCutCard` · `#vdEncCard` · `#vdAdvCard` ·
+`#vdExpCard` đều ẩn, và khối **`#vdEmpty`** (6 ô giới thiệu việc làm được) hiện thay vào chỗ đó —
+đúng nếp `#scEmpty` của màn hình 4, và vì cùng một lý do: rỗng không thì màn hình trông như chỉ
+có ô nạp file. `vdRender()` là nơi **duy nhất** bật/tắt chúng.
+
+#### KHÔNG có (đừng coi là thiếu sót)
+- **Cắt không mã hóa lại (lossless trim).** Muốn vậy phải tự viết bộ tách/ghép MP4 — vài nghìn
+  dòng, và vẫn không làm được cho mọi codec. Mọi file ra đều được **mã hóa lại**.
+- **Đồng bộ đám mây / chia sẻ bằng liên kết** — cần máy chủ riêng, đúng như màn hình 4.
+- **Chỉnh sửa theo dòng thời gian nhiều lớp, chuyển cảnh, lọc màu nâng cao** — đây là bộ công cụ
+  nghiệp vụ, không phải phần mềm dựng phim.
+
+#### CSS
+Khối CSS của màn hình 5 nằm **cuối `<style>`, ngay trước `@media print`** — sau phần màn hình 4,
+nên media query riêng của nó (`≤700px`, `≤560px`, `≤360px`) đặt ở cuối khối là đúng thứ tự.
+Class chính: `.vd-stage` (khung xem, **nền đen cố định** vì video có viền đen thật quanh hình) ·
+`.vd-ctl` · `.vd-tl` / `.vd-keep` / `.vd-mk` / `.vd-head` (thanh thời gian) · `.vd-acts` ·
+`.vd-segs` / `.vd-sg` · `.vd-est` · `.vd-run` · `.vd-cmp` · `.tz-f.vd-on` / `.vd-bad`
+(dùng lại `.tz-f` của màn hình 3, thêm trạng thái đang chọn / không mở được).
+
+**Bẫy đã sửa, đừng lặp lại:**
+1. `vdFmtT()` phải quy về **tổng centigiây rồi mới tách**; làm tròn từng phần thì 12,999s in ra
+   `00:00:12.00` — mất tròn một giây, vì phần trăm tròn lên thành 100.
+2. Canvas xem trước nằm **đè** lên `<video>` (`.vd-stage.fx video{opacity:0}`), **không** thay nó:
+   thẻ video vẫn phải chạy vì nó là nguồn hình.
+3. `vdIntake` · `vdDel` · `vdClearAll` đều **chặn khi `vd.busy`** — xóa clip giữa lúc đang ghi
+   thì recorder mất nguồn hình và file ra đứt giữa.
+4. Đừng gọi `scheduleDraftSave()` từ đây: tên nó cũng bắt đầu bằng "sc", nhưng mục 5 cố ý không
+   ghi gì vào bản nháp của bản ảnh.
+
+### Thanh bước (`.stepper-wrap`) — 5 mục, tên LUÔN hiện
 
 - **Dính ngay DƯỚI thanh tiêu đề**: `.stepper-wrap{top:var(--abh)}`. Trước đây cả `.appbar` và
   `.stepper-wrap` cùng `top:0`, appbar `z-index 60 > 50` nên cuộn vài chục px là thanh bước
@@ -996,13 +1186,14 @@ Class chính: `.sc-grid` / `.sc-pg` / `.sc-pv` / `.sc-a` (lưới trang) · `.sc
   ngang màn hình (nhãn xuống 2 dòng ở ≤560px), theo `safe-area-inset-top` của iPhone và theo cỡ
   chữ hệ thống. Hai token này cũng nuôi `.sticky-side{top}` và `scroll-margin-top` của `.card`
   (thiếu cái sau thì `scrollIntoView({block:'start'})` đưa thẻ chui xuống dưới 2 thanh dính).
-- **TÊN 4 MỤC KHÔNG BAO GIỜ BỊ ẨN.** Màn hình hẹp thì **đổi cách xếp**, không giấu chữ:
+- **TÊN 5 MỤC KHÔNG BAO GIỜ BỊ ẨN.** Màn hình hẹp thì **đổi cách xếp**, không giấu chữ:
   **≤760px** bỏ nhãn phụ (`.stp-lbl span`) · **≤560px** `.stp` chuyển `flex-direction:column`
   (chấm số trên, tên dưới, mỗi mục `flex:1 1 0`), `.stp-line` ẩn đi vì nó sẽ cắt ngang giữa hai
-  cột · **≤360px** hạ cỡ chữ thêm một nấc. Bốn cột × ~80px vẫn vừa máy 320px.
-  (Bản cũ ẩn hẳn nhãn từ ≤520px, chỉ còn 4 vòng tròn số — không ai đoán được mục 3 và 4 làm gì.)
-- Dấu "1 và 2 đi liền nhau" ở chế độ cột không còn `.stp-line`, nhưng vẫn đọc được vì **chỉ 2|3
-  và 3|4 mới có vách `.stp-sep`**.
+  cột · **≤360px** hạ cỡ chữ thêm một nấc. Năm cột × ~57px vẫn vừa máy 320px — khối CSS của
+  **màn hình 5** (cuối `<style>`, nên thắng) rút thêm vách `.stp-sep` và cỡ chữ một nấc nữa.
+  (Bản cũ ẩn hẳn nhãn từ ≤520px, chỉ còn vòng tròn số — không ai đoán được mục 3, 4, 5 làm gì.)
+- Dấu "1 và 2 đi liền nhau" ở chế độ cột không còn `.stp-line`, nhưng vẫn đọc được vì **chỉ 2|3,
+  3|4 và 4|5 mới có vách `.stp-sep`**.
 ### Thu gọn CẢ HAI thanh dính khi cuộn (`body.tight`)
 
 `onScrollShrink()` (listener `scroll` `passive`) bật/tắt class **`tight` trên `<body>`** —
@@ -1194,7 +1385,10 @@ section, bảng còn `min-width:430px`).
     `clearTimeout(comboBlurT)` ở đầu `openCombo()`; lần mở đầu tiên không dính lỗi này nên triệu
     chứng là "chỉ chọn được 1 lần"
 - Phím tắt: `Ctrl/Cmd+A` chọn tất cả · `Delete` xóa ảnh đã chọn · `Esc` bỏ chọn · `←` `→` chuyển
-  giữa 2 bước (**không** nhảy vào mục 3 / 4)
+  giữa 2 bước (**không** nhảy vào mục 3 / 4 / 5)
+- Khi đang ở mục 5: `Space` phát/dừng · `I` `O` đặt mốc A/B · `,` `.` lùi/tiến một khung hình ·
+  `←` `→` lùi/tiến 5 giây. Nhánh này là **listener riêng** ở khối script cuối, chỉ chạy khi
+  `state.step === 5` và không có lớp phủ nào mở — xem *Màn hình 5*
 - Khi đang xem ảnh lớn: `←` `→` chuyển ảnh · `R` xoay · `Esc` đóng
 - Khi đang ở màn hình ký tay: `Esc` đóng (nhánh này nằm **trước** nhánh màn hình chụp)
 - Khi đang cắt viền (`#scCropOv`) hoặc đặt chữ ký (`#scPlaceOv`) ở mục 4: `Esc` đóng. Hai nhánh

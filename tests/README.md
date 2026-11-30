@@ -1,10 +1,10 @@
-# Kiểm thử màn hình 3 (Công cụ file) & màn hình 4 (Quét tài liệu)
+# Kiểm thử màn hình 3 (Công cụ file), 4 (Quét tài liệu) & 5 (Xử lý video)
 
-Chạy **11 công cụ file** và **bộ quét tài liệu** của [`index.html`](../index.html) bằng Node,
-không cần mở Chrome.
+Chạy **11 công cụ file**, **bộ quét tài liệu** và **bộ xử lý video** của
+[`index.html`](../index.html) bằng Node, không cần mở Chrome.
 
-Cách làm: trích **hai khối `<script>` cuối** của `index.html` — tìm theo dấu mốc
-`MÀN HÌNH 3` / `MÀN HÌNH 4` trong chú thích, **không** lấy theo thứ tự — rồi chạy chúng
+Cách làm: trích **ba khối `<script>` cuối** của `index.html` — tìm theo dấu mốc
+`MÀN HÌNH 3` / `MÀN HÌNH 4` / `MÀN HÌNH 5` trong chú thích, **không** lấy theo thứ tự — rồi chạy chúng
 với một DOM tối giản (`$()` giả, mỗi `id` là một ô nhập có `value`/`checked`). Nhờ đọc thẳng
 `index.html` nên bộ test **không có bản sao mã nguồn nào** — sửa app là test theo ngay,
 không bao giờ lệch bản.
@@ -17,7 +17,7 @@ không bao giờ lệch bản.
 ```bash
 cd tests
 npm install        # lần đầu
-npm test           # cả 4 bộ
+npm test           # cả 5 bộ
 npm run t2         # chỉ một bộ
 npm run check      # kiểm cú pháp + kiểm id (cần Python)
 ```
@@ -28,10 +28,11 @@ npm run check      # kiểm cú pháp + kiểm id (cần Python)
 | `t2` · `test2.mjs` | nối · tách · sắp xếp trang · đánh số · đóng dấu · Office → PDF · luồng giao diện | pdf-lib **thật** + font thật |
 | `t3` · `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh | pdf-lib + **node-canvas** + **pdfjs-dist 3.11.174** |
 | `t4` · `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy · chỉnh thẳng · 5 bộ lọc làm rõ · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · xoay trang · chạy thử hai lớp phủ | pdf-lib + **node-canvas** + **pdfjs-dist** |
+| `t5` · `test5.mjs` | **màn hình 5**: mốc thời gian · đại số các đoạn cắt · khổ hình ra · quy dung lượng mục tiêu ra bitrate · dò định dạng/codec · đọc .srt/.vtt · tên file tự tạo · vẽ một khung hình (cắt khung · xoay · lật · chữ · phụ đề) · chụp ảnh · lịch sử | **node-canvas** |
 | `check.py` | `node --check` từng khối `<script>`, báo tên khai báo trùng giữa các khối | — |
-| `check_ids.py` | mọi `$('id')` của màn hình 3 **và 4** có id thật; mọi `onclick=` có hàm thật | — |
+| `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật; mọi `onclick=` có hàm thật | — |
 
-## Ba điều phải biết trước khi sửa
+## Mấy điều phải biết trước khi sửa
 
 1. **Phải dùng `vm.runInThisContext`, không dùng `vm.createContext`** ở `test2`/`test3`/`test4`.
    pdf-lib kiểm `instanceof Array`, mà mảng tạo trong realm khác không qua được phép kiểm đó.
@@ -48,9 +49,14 @@ npm run check      # kiểm cú pháp + kiểm id (cần Python)
    (xem đầu `test4.mjs`).
 5. **`scIntake()` tự gọi `scRunQueue()`**, nên gọi `scRunQueue()` lần nữa sẽ trả về ngay
    (có cờ `_scRunning`). Phép thử phải đợi `scn.busy` hạ xuống bằng `waitIdle()`.
+6. **Màn hình 5 chỉ kiểm được phần toán và phần luật.** `MediaRecorder`,
+   `canvas.captureStream()` và `AudioContext` là của trình duyệt, Node không có — nên việc
+   nén thật, tiếng và tiến trình **phải thử bằng mắt trong Chrome**. `test5.mjs` giả lập
+   `MediaRecorder.isTypeSupported` để kiểm phần dò định dạng/codec, và vẽ khung hình bằng
+   node-canvas để kiểm cắt khung · xoay · lật · chữ đóng dấu.
 
-`npm run t3` và `npm run t4` cần biên dịch **node-canvas**; máy không có bộ build C++ thì cài sẽ lỗi.
-Khi đó bỏ `t3`/`t4` và kiểm các phần cần canvas bằng mắt trong trình duyệt.
+`npm run t3`, `npm run t4` và `npm run t5` cần biên dịch **node-canvas**; máy không có bộ build C++ thì cài sẽ lỗi.
+Khi đó bỏ `t3`/`t4`/`t5` và kiểm các phần cần canvas bằng mắt trong trình duyệt.
 
 Xem thêm mục *Màn hình 3 — Công cụ file* → *Kiểm thử ngoài trình duyệt* trong
 [`CLAUDE.md`](../CLAUDE.md).
