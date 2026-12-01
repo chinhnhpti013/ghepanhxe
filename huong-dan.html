@@ -1422,8 +1422,9 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
     ⏱ <b>Nén chạy theo thời gian thật.</b> Video 2 phút mất khoảng 2 phút, video 10 phút mất
     khoảng 10 phút — trình duyệt nén bằng cách phát lại video rồi ghi hình, nên không tua nhanh
     hơn được khi còn phải lấy tiếng. <b>Không cần tiếng</b> thì chọn <b>Tắt tiếng hoàn toàn</b>
-    rồi bật <b>Chạy nhanh 2–4×</b> ở phần ④ Âm thanh. Trong lúc chạy <b>đừng đóng tab và
-    đừng chuyển sang tab khác</b>, kẻo trình duyệt hãm lại cho tiết kiệm pin.
+    rồi bật <b>Chạy nhanh 2–4×</b> ở phần ④ Âm thanh. Trong lúc chạy <b>đừng đóng tab</b>,
+    và <b>đừng chuyển sang tab khác</b> — trình duyệt hãm lại cho tiết kiệm pin, nên ứng dụng
+    sẽ <b>tự tạm dừng</b> chờ bạn quay lại (file ra không hỏng, chỉ lâu hơn).
   </div>
 
   <h3 id="v-nap">D1. Nạp video</h3>
@@ -1522,8 +1523,13 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
   <ul>
     <li><b>Mục tiêu quá nhỏ cho thời lượng này</b> — bitrate đã chạm sàn 120 kbps. Hãy
         <b>cắt ngắn bớt</b> (đây là cách hiệu quả nhất) hoặc nâng mục tiêu lên.</li>
-    <li><b>Tự hạ khổ hình</b> — bitrate quá thấp cho khổ hình đã chọn thì ứng dụng tự hạ
-        xuống (ví dụ 1080p → 640×360). <b>Thà 480p nét còn hơn 1080p bết thành mảng màu.</b></li>
+    <li><b>Tự hạ số khung (FPS)</b> — video điện thoại hay quay 50/60 khung hình/giây.
+        Bitrate không đủ cho ngần ấy khung thì ứng dụng <b>hạ xuống 30 FPS trước</b>, nhờ vậy
+        mỗi khung được <b>gấp đôi số bit</b> mà <b>vẫn giữ nguyên khổ hình</b>. Ảnh giám định
+        xe cần <b>nét</b> hơn là mượt. Không bao giờ hạ xuống dưới 30 FPS.</li>
+    <li><b>Tự hạ khổ hình</b> — hạ FPS rồi mà bitrate vẫn quá thấp cho khổ hình đã chọn thì
+        ứng dụng tự hạ xuống (ví dụ 1080p → 640×360).
+        <b>Thà 480p nét còn hơn 1080p bết thành mảng màu.</b></li>
   </ul>
   <div class="tip">
     💡 <b>Cách nén 10MB hiệu quả nhất, theo thứ tự:</b> ① <b>cắt bớt</b> cho video ngắn lại —
@@ -1569,6 +1575,13 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
   </div>
 
   <h3 id="v-nangcao">D5. Nâng cao — cắt khung · xoay · màu · chữ · logo · phụ đề</h3>
+  <p>Thẻ này có một <b>nút gạt ngay ở đầu thẻ</b> để ẩn/hiện toàn bộ phần Nâng cao.
+     Mặc định là <b>tắt</b> cho màn hình gọn — chỉ cắt và nén thì không cần tậy nào ở đây.
+     Khi tắt thì <b>mọi cài đặt trong thẻ cũng ngừng tác dụng</b>: video ra y như bản gốc,
+     không cắt khung, không xoay, không chữ, không logo, không phụ đề. Cài đặt <b>không bị xóa</b>
+     — bật lại là có ngay, và đầu thẻ ghi rõ <i>“đang tắt · n cài đặt chưa áp dụng”</i> để
+     không ai gõ xong rồi tưởng là ứng dụng bỏ qua. Ứng dụng <b>nhớ trạng thái nút này</b> cho
+     lần sau mở.</p>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:26%">Việc</th><th>Cách làm</th></tr>
@@ -1594,7 +1607,8 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
     <tr><td><b>📸 Chụp ảnh từ video</b></td>
         <td>Lấy khung hình đang xem thành <b>PNG</b> hoặc <b>JPG</b>, hoặc
             <b>🖼 Tạo ảnh đại diện</b> (thumbnail). Ảnh chụp theo đúng cài đặt cắt khung, xoay,
-            màu và chữ/logo ở trên.</td></tr>
+            màu và chữ/logo ở trên. Ba nút này <b>nằm trong thẻ Nâng cao</b> nên phải bật
+            nút gạt ở đầu thẻ mới thấy.</td></tr>
   </table>
   </div>
   <p>Tích <b>👁 Xem trước có hiệu ứng</b> ở thanh dưới khung video để thấy ngay kết quả của
@@ -1605,14 +1619,21 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
     <li>Tên file do ứng dụng <b>tự tạo</b> theo tên gốc · việc đã làm · biển số (nếu màn hình 1
         đã nhập) · ngày — ví dụ <code>VID_20261130 - nen10MB - 14A-123.45 - 30-11-2026.mp4</code>.
         Muốn tên khác thì gõ thẳng vào ô (ô <i>tự tạo tên</i> sẽ tự bỏ tích).</li>
+    <li>Để nguyên ô <b>🗜 Gói thêm một file .zip</b> thì sau khi nén xong ứng dụng
+        <b>đóng luôn video vừa nén vào một file <code>.zip</code></b>. Dùng khi phải
+        <b>đính kèm email</b>, hoặc gửi qua Zalo / Drive mà không muốn bị nén lại lần nữa.
+        File .zip để <b>nguyên xi</b> (kiểu <i>store</i>) — video đã nén rồi, nén lại chỉ tốn
+        thời gian chứ không nhỏ thêm được byte nào.</li>
     <li>Muốn file tự lưu vào một thư mục sẵn thì bấm <b>📁 Chọn thư mục lưu</b> (Chrome / Edge
-        trên máy tính). Không chọn thì file tải về thư mục <i>Tải xuống</i> như thường.</li>
+        trên máy tính). Không chọn thì file tải về thư mục <i>Tải xuống</i> như thường.
+        Có chọn thư mục thì <b>cả file .zip cũng được lưu vào đó</b>.</li>
     <li>Bấm <b>⚡ Bắt đầu xử lý</b>. Thanh tiến trình cho biết đang làm file thứ mấy và
         <b>còn khoảng bao lâu</b>. Muốn dừng giữa đường thì bấm <b>■ Dừng lại</b> — những file
         đã xong vẫn giữ được.</li>
-    <li>Xong thì mỗi file có một <b>nút tải</b> kèm dung lượng thật, cộng nút
-        <b>📤 Chia sẻ</b> (gửi thẳng qua Zalo · email · Drive · AirDrop, <b>không qua máy chủ
-        nào</b>).</li>
+    <li>Xong thì mỗi file có một <b>nút tải</b> kèm dung lượng thật, thêm nút
+        <b>🗜 Tải .zip</b> nếu có, cộng nút <b>📤 Chia sẻ</b> (gửi thẳng qua Zalo · email ·
+        Drive · AirDrop, <b>không qua máy chủ nào</b>). Ra nhiều file mà đã có .zip thì nút
+        Chia sẻ gửi đúng <b>một file .zip</b> cho gọn.</li>
     <li>Khối <b>So sánh trước / sau</b> cho xem <b>hai video cạnh nhau</b> — bản gốc và bản vừa
         nén — kèm dung lượng, khổ hình, thời lượng và bitrate, để kiểm xem nén xong còn xem được
         hay chưa.</li>
@@ -1620,6 +1641,16 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
   <p>Thẻ <b>🕘 Lịch sử xử lý</b> ghi lại các lần đã làm (tên file, dung lượng trước/sau, tỷ lệ
      giảm, định dạng). Nó <b>chỉ giữ thông tin, không giữ video</b> — video quá nặng để lưu
      trong trình duyệt. File đã tải về vẫn nằm trong máy.</p>
+
+  <div class="warn">
+    ⚠️ <b>Trong lúc xử lý hãy để trang này hiện trên màn hình.</b> Việc nén do chính trình
+    duyệt làm và chạy <b>theo thời gian thật</b>: chuyển sang tab khác, thu nhỏ cửa sổ hay tắt
+    màn hình điện thoại thì trình duyệt <b>ngừng vẽ khung hình</b>. Ứng dụng nhận ra điều đó và
+    <b>tự tạm dừng</b> cả video lẫn bộ ghi, nên file ra <b>không bị dừng hình</b> — chỉ là lâu
+    hơn. Mở lại trang là nó chạy tiếp ngay từ đúng chỗ đã dừng, và khối kết quả sẽ nói rõ lần
+    chạy đó có bị tạm dừng hay không. Trên điện thoại, ứng dụng còn <b>xin giữ màn hình sáng</b>
+    trong lúc nén.
+  </div>
 
   <div class="warn">
     ⚠️ <b>Không có đồng bộ đám mây và không chia sẻ bằng liên kết.</b> Hai việc đó cần máy chủ
@@ -1736,11 +1767,18 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
         <td>Đúng như thiết kế: trình duyệt nén <b>theo thời gian thật</b>. Muốn nhanh hơn thì
             <b>cắt ngắn video</b>, hoặc chọn <b>Tắt tiếng hoàn toàn</b> rồi bật
             <b>Chạy nhanh 2–4×</b>. Trong lúc chạy đừng chuyển sang tab khác — trình duyệt
-            sẽ hãm lại cho tiết kiệm pin.</td></tr>
+            sẽ hãm lại cho tiết kiệm pin, và ứng dụng phải tạm dừng chờ bạn quay lại.</td></tr>
     <tr><td>File ra vẫn lớn hơn 10MB</td>
         <td>Video quá dài cho mục tiêu đó: bitrate đã chạm sàn. Hãy <b>cắt ngắn bớt</b>
             (hiệu quả nhất, vì dung lượng tỷ lệ thẳng với thời lượng), hạ
             <b>độ phân giải</b> xuống 720p, hạ <b>FPS</b> xuống 30 và <b>tắt tiếng</b>.</td></tr>
+    <tr><td><b>Video ra có đoạn bị dừng hình</b> (đứng im vài giây rồi chạy tiếp)</td>
+        <td>Hầu hết là do <b>trang bị ẩn trong lúc xử lý</b> — chuyển tab, thu nhỏ cửa sổ,
+            hay màn hình điện thoại tự tắt. Ứng dụng nay <b>tự tạm dừng</b> đúng lúc đó nên
+            lỗi này không còn; khối kết quả cũng nói rõ lần chạy có bị tạm dừng hay không.
+            Hãy để trang hiện trên màn hình suốt lúc nén. Nếu vẫn còn: hạ ô <b>Chạy nhanh</b>
+            xuống 2× hoặc 1×, hạ độ phân giải, và đóng bớt tab khác — máy yếu không kịp dựng
+            hình khi tua nhanh.</td></tr>
     <tr><td>Video ra bị giật, mất khung hình</td>
         <td>Hạ ô <b>Chạy nhanh</b> xuống 2× hoặc 1×, hạ độ phân giải, và đóng các tab khác.
             Máy yếu không kịp dựng hình khi tua nhanh.</td></tr>

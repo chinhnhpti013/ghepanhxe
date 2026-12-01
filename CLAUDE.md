@@ -574,7 +574,7 @@ nên sửa app là test theo ngay.
 | `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) — 20 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
 | `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) — 41 mục |
-| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử — 59 mục |
+| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) — 76 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 
@@ -1133,6 +1133,74 @@ file* → mỗi đoạn một job · *xử lý cả loạt* → mỗi video mộ
 thể trả loại khác (xin MP4 mà máy chỉ ghi được WebM). `vdBestMime()` lùi dần sang cặp chạy được
 và bật cờ `fell` để `vdRun()` **nói ra** trong `notes`.
 
+#### Nhịp khung & chất lượng — vì sao file ra từng bị "dừng hình"
+
+Ba thứ dưới đây đều đã đo và đều có phép thử; **đừng gỡ cái nào.**
+
+**① Trang bị ẩn thì TẠM DỪNG cả video lẫn recorder.** Đây là nguyên nhân chính của
+"nhiều đoạn bị dừng hình" mà người dùng báo. Trang bị ẩn (chuyển tab · thu nhỏ · tắt màn
+hình điện thoại) thì trình duyệt **ngừng chạy vòng vẽ**, nhưng thẻ `<video>` vẫn chạy và
+`MediaRecorder` vẫn ghi — cả quãng đó thành **đúng một khung đứng im** trong file ra, và
+file còn dài thêm bằng đúng thời gian người dùng đi vắng. Vòng vẽ trong `vdRender1()` nay
+đọc `document.hidden` mỗi nhịp: ẩn thì `el.pause()` + `rec.pause()` và chỉ thăm dò lại mỗi
+250ms; hiện lại thì `rec.resume()` + đẩy ngay một khung + `el.play()`.
+
+> Trang ẩn lâu thì Chrome bóp hẹn giờ xuống **1 lần mỗi phút**, nên không chờ nhịp hẹn giờ:
+> có thêm một listener `visibilitychange` (`wake()`) chạy tiếp **ngay** khi trang hiện lại.
+> `stop()` phải gỡ listener đó, kẻo mỗi đoạn để lại một listener.
+
+Kèm theo: `vdWake()` xin **Screen Wake Lock** trong lúc nén (điện thoại không tự tắt màn
+hình), cờ `vd.hidSeen` để khối kết quả nói rõ lần chạy đó có bị tạm dừng hay không, và
+`vdProg(pct < 0)` = *giữ nguyên vạch, chỉ đổi dòng chữ* (kéo vạch về 0 lúc tạm dừng thì
+người dùng tưởng mất hết công đã nén).
+
+**② Tự đẩy từng khung thay cho để trình duyệt tự lấy mẫu.**
+`cv.captureStream(fps)` để trình duyệt tự lấy mẫu canvas: vẽ nhanh hơn `fps` thì nó lấy
+thừa (bitrate chia cho nhiều khung hơn → mỗi khung mờ đi), vẽ chậm hơn thì nó **không lấy
+gì cả** → chỗ đó thành một khung dài hàng giây. Nay dùng
+**`cv.captureStream(0)` + `track.requestFrame()`**:
+
+| Việc | Cách làm |
+|---|---|
+| nhịp đều | vòng vẽ chạy bằng `setTimeout` có **bù trôi** (`nextAt += ival`), không phải `requestAnimationFrame` — rAF theo nhịp màn hình (60/120Hz), không phải nhịp file ra, và **đứng hẳn khi trang bị ẩn** |
+| không đẩy quá tay | `pushPaced()` chỉ đẩy khi đã qua `ival − 1,5ms` |
+| không có lỗ | `guard` (`setInterval`) đẩy **lại khung cũ** khi quá 1,5 nhịp chưa khung nào đi — thà một khung lặp còn hơn một lỗ dài |
+| chỗ nối hai đoạn | `pushNow()` ngay sau `rec.resume()`, kẻo chỗ nối giữ khung cuối của đoạn trước |
+| tụt quá xa | `d < −ival × 3` thì **bỏ nợ** — vẽ dồn một tràng khung cho kịp nhịp chỉ làm máy kẹt thêm |
+
+Trình duyệt không có `requestFrame` (Firefox / Safari cũ) thì tự lùi về `captureStream(fps)`;
+vòng vẽ theo nhịp `setTimeout` vẫn cho nó đúng `fps` lần đổi canvas mỗi giây.
+
+**③ `vdAutoFps()` — hạ số khung TRƯỚC khi hạ khổ hình.** Điện thoại hay quay 50/60 FPS.
+Bitrate không đủ cho ngần ấy khung thì hạ xuống `VD_FPS_FLOOR` = 30: mỗi khung được gấp đôi
+số bit mà **vẫn giữ nguyên khổ hình**. Ảnh giám định xe cần **nét** hơn là mượt. Đo thật ở
+1080p/1150 kbps (mục tiêu 10MB cho 60 giây): **1230×692 thay vì 870×490**.
+`vdRun()` gọi nó trước `vdAutoRes()` rồi gắn `geo.fps` để `vdRender1()` ghi theo số đó;
+`vdEstimate()` gọi đúng thứ tự ấy nên khối dự tính khớp file thật.
+
+Cộng thêm `ctx.imageSmoothingQuality = 'high'` cho canvas ghi hình: hạ 4K xuống 1080p bằng
+`drawImage` mà để lọc mặc định thì mép chữ và biển số bị răng cưa, rồi bộ nén lại phải tốn
+bit để tả chính cái răng cưa đó.
+
+> **`o.turbo` vẫn làm file ra NGẮN lại** (phát 2× rồi ghi theo đồng hồ thật = nội dung nhanh
+> gấp đôi). Đó là bản chất của `MediaRecorder`, không sửa được nếu không bỏ `MediaRecorder`.
+
+#### Gói .zip cho file vừa xuất (`vdMakeZip`)
+
+Ô **`#vdZip`** (mặc định tích) ở thẻ Xuất: nén xong thì đóng luôn mọi file vừa ra vào **một
+file `.zip`**, để đính kèm email hoặc gửi Zalo / Drive mà không bị nén lại lần nữa.
+
+- Dùng thẳng **`zipStore()`** của bản ảnh — kiểu *store*, **không nén lại**: video đã nén rồi,
+  cho qua deflate lần nữa chỉ tốn thời gian chứ không nhỏ đi byte nào.
+- `vdZipName()`: một file → đúng tên video đổi đuôi; nhiều file → `Video da nen - n file -
+  {BKS} - {ngày}.zip` qua `vdSafeName()`.
+- `VD_ZIP_MAX` = 512MB: gói .zip phải dựng **trọn trong RAM** (một bản sao byte của mọi file
+  ra, cộng chính file zip). Vượt mức thì **bỏ qua và nói rõ lý do** ở khối kết quả, chứ không
+  để tab chết vì hết RAM.
+- Có chọn thư mục lưu thì `.zip` cũng được ghi vào đó; `vdShare()` gửi **đúng một file .zip**
+  khi ra nhiều file (khung chia sẻ của nhiều ứng dụng chỉ nhận một tệp).
+- `tests/test5.mjs` gói rồi **đọc lại bằng chính `tzUnzip()`** của màn hình 3 và so **từng byte**.
+
 #### Những thứ KHÁC đã có
 | Việc | Hàm / nơi |
 |---|---|
@@ -1149,6 +1217,45 @@ và bật cờ `fell` để `vdRun()` **nói ra** trong `notes`.
 `#vdExpCard` đều ẩn, và khối **`#vdEmpty`** (6 ô giới thiệu việc làm được) hiện thay vào chỗ đó —
 đúng nếp `#scEmpty` của màn hình 4, và vì cùng một lý do: rỗng không thì màn hình trông như chỉ
 có ô nạp file. `vdRender()` là nơi **duy nhất** bật/tắt chúng.
+
+#### Công tắc ẩn/hiện thẻ Nâng cao (`#vdAdvOn`)
+
+Thẻ 🎨 **Nâng cao** dài gấp mấy lần mọi thẻ khác (5 mục: cắt khung · màu & tốc độ · chữ/logo ·
+phụ đề · chụp ảnh), mà phần lớn hồ sơ chỉ cần **cắt + nén**. Một **nút gạt `.sw` ở ĐẦU thẻ**
+(`#vdAdvOn` → `vdSetAdv()`) ẩn/hiện toàn bộ thân thẻ `#vdAdvBd`; **mặc định TẮT**, nhớ vào
+`localStorage` (`pti_vd_adv`, đọc bằng `vdAdvLoad()` lúc khởi tạo).
+
+**Tắt thì mọi cài đặt trong thẻ cũng NGỪNG tác dụng** — ẩn một chức năng đi mà nó vẫn âm thầm
+cắt khung hay đóng dấu lên video là bẫy: người dùng sẽ không còn chỗ nào để hiểu vì sao hình bị
+cắt. Đúng nếp công tắc `#fBbOn` của Biên bản giám định.
+
+Làm bằng **một hàm duy nhất**, không rải điều kiện khắp nơi:
+
+```js
+vdEffO(o)   // o nguyên bản nếu vd.advOn, ngược lại Object.assign({}, o, VD_ADV_OFF)
+```
+
+`VD_ADV_OFF` là **giá trị trung tính** của mọi tùy chọn thuộc thẻ đó (đúng bản mặc định của
+`vdDefOpts()`), cộng cờ `advOff:true`. **Thêm một ô nhập mới vào thẻ Nâng cao thì phải thêm tên
+vào `VD_ADV_OFF` và vào `vdAdvNum()`.**
+
+Cài đặt vẫn nằm nguyên trong `clip.o` — **tắt công tắc không xóa gì**, bật lại là có ngay.
+
+| Gọi `vdEffO()` ở | Vì sao đủ |
+|---|---|
+| đầu `vdGeom()` và `vdPaint()` | mọi đường vẽ/đo khổ hình (xem trước, chụp ảnh, ghi file) đều đi qua hai hàm này |
+| `vdJobs()` → `job.o` | cả đường ghi file (`vdRun` · `vdRender1` · `vdPlanVbr`) nhận `o` từ job, nên `o.speed` · `o.pitch` · `o.turbo` tự theo |
+| `vdOutDur()` và `vdEstimate()` | thời lượng & khối dự tính phải khớp file sẽ ra |
+
+Logo và phụ đề nằm ở `vd.logo` / `vd.subs` (dùng chung cho mọi video) nên không có trong `o` —
+`vdPaintOv()` đọc **cờ `o.advOff`** để bỏ chúng.
+
+Đầu thẻ **luôn hiện** (chỉ `#vdAdvBd` ẩn) để còn chỗ bật lại, và thẻ chú `#vdAdvTag` ghi
+`đang tắt · n cài đặt chưa áp dụng` (`vdAdvNum()`, đổi màu bằng class `.vd-dim`) — gõ xong cả
+loạt tùy chọn rồi để nó im lặng không áp dụng cũng là một bẫy.
+
+> **Ba nút 📸 chụp ảnh nằm trong thẻ này**, nên chúng cũng ẩn theo. Đã nói rõ ở
+> `huong-dan.html` mục D5.
 
 #### KHÔNG có (đừng coi là thiếu sót)
 - **Cắt không mã hóa lại (lossless trim).** Muốn vậy phải tự viết bộ tách/ghép MP4 — vài nghìn

@@ -131,6 +131,11 @@ vm.runInThisContext(code4, { filename: 'man-hinh-4.js' });
 vm.runInThisContext(code5, { filename: 'man-hinh-5.js' });
 const ev = e => vm.runInThisContext(e);
 
+// Công tắc thẻ "Nâng cao" mặc định TẮT, và tắt thì mọi tùy chọn của thẻ đó
+// ngừng tác dụng (vdEffO). Các mục dưới đây kiểm chính những tùy chọn đó nên
+// phải bật lên; riêng mục 11 kiểm lúc tắt.
+ev('vd').advOn = true;
+
 let fail = 0, pass = 0;
 const ok  = (m, d) => { pass++; console.log('  ✓ ' + m + (d ? '  — ' + d : '')); };
 const bad = (m, e) => { fail++; console.log('  ✗ ' + m + '\n      ' + ((e && e.stack) || e)); };
@@ -657,6 +662,186 @@ try {
     throw new Error('phải ghi tỷ lệ giảm: ' + $('vdHist').innerHTML);
   ok('lịch sử hiện đúng tỷ lệ giảm dung lượng');
 } catch (e) { bad('chụp ảnh & lịch sử', e); }
+
+console.log('\n═══ 11. Công tắc ẩn/hiện thẻ Nâng cao (#vdAdvOn) ═══');
+try {
+  const geom = ev('vdGeom'), paint = ev('vdPaint');
+  const c = useClip(mkClip({ w:200, h:100, dur:10, B:10 }));
+
+  // Đặt sẵn mọi thứ của thẻ Nâng cao
+  const o = c.o;
+  o.cropPre = 'man'; o.crop = { l:.25, t:0, r:.25, b:0 };
+  o.rot = 90; o.flipH = true; o.bri = 150; o.speed = 2; o.pitch = false;
+  o.wmTx = 'PTI SOS'; o.wmPos = 'tl'; o.wmSize = 90; o.wmOp = 100; o.wmCol = '#FFFFFF';
+  ev('vd').subs = [{ a:0, b:10, tx:'có phụ đề' }];
+  ev('vd').advOn = true;
+  if (!eq(geom(c, o), { w:100, h:100 })) throw new Error('bật: ' + JSON.stringify(geom(c, o)));
+
+  // ── TẮT: mọi tùy chọn của thẻ đó phải ngừng tác dụng
+  ev('vdSetAdv(false)');
+  if (!eq(geom(c, o), { w:200, h:100 }))
+    throw new Error('tắt rồi vẫn cắt/xoay: ' + JSON.stringify(geom(c, o)));
+  ok('ẩn thẻ → cắt khung & xoay NGỪNG tác dụng', 'khổ ra về đúng 200×100');
+
+  // Không đóng chữ, không phụ đề: khung hình phải sạch, không điểm nào sáng
+  const srcCv = Canvas.createCanvas(200, 100);
+  srcCv.getContext('2d').fillStyle = '#404040';
+  srcCv.getContext('2d').fillRect(0, 0, 200, 100);
+  const bright = cv => {
+    const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 225 && d[i + 1] > 225) n++;
+    return n;
+  };
+  const draw = () => {
+    const g = geom(c, o);
+    const cv = Canvas.createCanvas(g.w, g.h);
+    paint(cv.getContext('2d'), g.w, g.h, c, o, srcCv);
+    return cv;
+  };
+  if (bright(draw()) !== 0) throw new Error('tắt rồi vẫn đóng chữ / phụ đề lên hình');
+  ok('ẩn thẻ → không đóng chữ, logo, phụ đề nào lên hình');
+
+  ev('vd').advOn = true;
+  if (bright(draw()) === 0) throw new Error('bật lại thì phải thấy chữ');
+  ev('vdSetAdv(false)');
+  ok('bật lại là chữ đóng dấu có ngay', 'cài đặt không bị xóa');
+
+  // Đường ghi file: job phải mang cài đặt HIỆU LỰC (tốc độ phát 1×)
+  c.segs = []; c.o.split = 'one';
+  const jobs = ev('vdJobs()');
+  if (jobs[0].o.speed !== 1 || jobs[0].o.rot !== 0 || jobs[0].o.wmTx !== '')
+    throw new Error('job vẫn mang cài đặt Nâng cao');
+  if (!near(jobs[0].dur, 10, .01)) throw new Error('thời lượng theo tốc độ 1×: ' + jobs[0].dur);
+  if (jobs[0].o.mode !== c.o.mode || jobs[0].o.split !== c.o.split)
+    throw new Error('tùy chọn NGOÀI thẻ Nâng cao phải giữ nguyên');
+  ok('ẩn thẻ → job xuất file cũng bỏ tốc độ/chữ/xoay', 'cài đặt thẻ Nén giữ nguyên');
+
+  // Cài đặt vẫn nằm nguyên trong clip, và đầu thẻ phải đếm đúng
+  if (c.o.rot !== 90 || c.o.speed !== 2 || c.o.wmTx !== 'PTI SOS')
+    throw new Error('tắt công tắc KHÔNG được xóa cài đặt đã gõ');
+  const n = ev('vdAdvNum')(c.o);
+  if (n < 6) throw new Error('đếm cài đặt chưa áp dụng: ' + n);
+  ok('đếm đúng số cài đặt "chưa áp dụng"', n + ' cài đặt');
+
+  // Đầu thẻ luôn hiện để còn chỗ bật lại; chỉ THÂN thẻ ẩn đi
+  ev('vdRender()');
+  if ($('vdAdvCard').style.display === 'none')
+    throw new Error('ẩn luôn đầu thẻ thì không còn chỗ bật lại');
+  if ($('vdAdvBd').style.display !== 'none') throw new Error('thân thẻ phải ẩn');
+  if ($('vdAdvOn').checked) throw new Error('công tắc phải ở trạng thái tắt');
+  if (!/đang tắt/.test($('vdAdvTag').textContent))
+    throw new Error('thẻ chú: ' + $('vdAdvTag').textContent);
+  ev('vdSetAdv(true)');
+  ev('vdRender()');
+  if ($('vdAdvBd').style.display === 'none') throw new Error('bật lại thì thân thẻ phải hiện');
+  if (!$('vdAdvOn').checked) throw new Error('công tắc phải ở trạng thái bật');
+  ok('thân thẻ ẩn/hiện, đầu thẻ ở lại', 'thẻ chú nói rõ "đang tắt"');
+
+  // Nhớ vào localStorage để phiên sau không phải bật lại
+  ev('vdSetAdv(false)');
+  if (localStorage.getItem('pti_vd_adv') !== '0') throw new Error('chưa ghi localStorage');
+  ev('vd').advOn = true;
+  ev('vdAdvLoad()');
+  if (ev('vd').advOn !== false) throw new Error('vdAdvLoad không đọc lại đúng');
+  ev('vdSetAdv(true)');
+  ev('vdAdvLoad()');
+  if (ev('vd').advOn !== true) throw new Error('vdAdvLoad không đọc lại đúng');
+  ev('vd').subs = null;
+  ok('nhớ trạng thái công tắc vào localStorage', 'pti_vd_adv');
+} catch (e) { bad('công tắc Nâng cao', e); }
+
+console.log('\n═══ 12. Chất lượng khung hình: hạ FPS trước khi hạ khổ hình ═══');
+try {
+  const autoFps = ev('vdAutoFps'), autoRes = ev('vdAutoRes');
+  const hd = { w:1920, h:1080 };
+
+  // 30 FPS là SÀN — không bao giờ hạ thêm, kể cả bitrate thảm
+  let r = autoFps(30, 120, hd);
+  if (r.fps !== 30 || r.cut) throw new Error('30 FPS phải giữ nguyên: ' + JSON.stringify(r));
+  r = autoFps(24, 120, hd);
+  if (r.fps !== 24) throw new Error('dưới sàn thì giữ nguyên số của người dùng: ' + r.fps);
+  ok('không bao giờ hạ số khung xuống dưới 30 FPS');
+
+  // 60 FPS + bitrate dư → giữ nguyên
+  r = autoFps(60, 20000, hd);
+  if (r.fps !== 60 || r.cut) throw new Error('bitrate dư phải giữ 60 FPS: ' + JSON.stringify(r));
+  ok('bitrate dư thì giữ nguyên 60 FPS');
+
+  // 60 FPS + mục tiêu 10MB cho 60s 1080p (~1150 kbps) → hạ 30 FPS
+  r = autoFps(60, 1150, hd);
+  if (r.fps !== 30 || !r.cut) throw new Error('phải hạ xuống 30 FPS: ' + JSON.stringify(r));
+  ok('bitrate thiếu → 60 FPS hạ xuống 30 FPS', 'mỗi khung được gấp đôi số bit');
+
+  // Hạ FPS phải GIỮ ĐƯỢC khổ hình mà hạ khổ hình thì không
+  const keepRes = autoRes(hd, 1150, autoFps(60, 1150, hd).fps);
+  const cutRes  = autoRes(hd, 1150, 60);
+  if (!(keepRes.w * keepRes.h > cutRes.w * cutRes.h))
+    throw new Error(`hạ FPS phải giữ khổ lớn hơn: ${keepRes.w}×${keepRes.h} vs ${cutRes.w}×${cutRes.h}`);
+  ok('hạ FPS trước thì khổ hình giữ được lớn hơn',
+     `${keepRes.w}×${keepRes.h} thay vì ${cutRes.w}×${cutRes.h}`);
+
+  // Thanh tiến trình: pct âm = chỉ đổi dòng chữ, GIỮ NGUYÊN vạch
+  ev('vdProg(42, "đang chạy")');
+  const w0 = $('vdProgFill').style.width;
+  ev('vdProg(-1, "tạm dừng vì trang bị ẩn")');
+  if ($('vdProgFill').style.width !== w0)
+    throw new Error('pct âm không được kéo vạch về 0: ' + $('vdProgFill').style.width);
+  if (!/tạm dừng/.test($('vdProgTx').textContent)) throw new Error('chưa đổi dòng chữ');
+  ok('vdProg(pct < 0) giữ nguyên vạch, chỉ đổi dòng chữ', 'vạch vẫn ' + w0);
+} catch (e) { bad('chất lượng khung hình', e); }
+
+console.log('\n═══ 13. Gói .zip cho video vừa xuất ═══');
+try {
+  const c = useClip(mkClip({ w:640, h:480, dur:10, B:10 }));
+  const mkOut = (name, bytes) => ({
+    blob: new Blob([new Uint8Array(bytes)], { type: 'video/mp4' }),
+    name, url: 'blob:x', w:640, h:480, src:c, dur:10, vbr:800, abr:128, audio:true,
+  });
+  const body1 = Array.from({ length: 3000 }, (_, i) => i % 251);
+  const body2 = Array.from({ length: 777 }, (_, i) => (i * 7) % 253);
+
+  // Một file → tên .zip lấy đúng tên video
+  ev('vd').outs = [mkOut('Xe 14A-123.45 - nen10MB.mp4', body1)];
+  if (ev('vdZipName()') !== 'Xe 14A-123.45 - nen10MB.zip')
+    throw new Error('tên zip một file: ' + ev('vdZipName()'));
+  ok('một file → .zip lấy đúng tên video, chỉ đổi đuôi', ev('vdZipName()'));
+
+  let z = await ev('vdMakeZip()');
+  if (!z || !z.blob || z.n !== 1) throw new Error('chưa gói được');
+  // Đọc lại bằng chính tzUnzip() của màn hình 3 → phải khớp TỪNG BYTE
+  const zip = ev('tzUnzip')(new Uint8Array(await z.blob.arrayBuffer()));
+  const e1 = zip.get('Xe 14A-123.45 - nen10MB.mp4');
+  if (!e1) throw new Error('không thấy file trong zip: ' + [...zip.keys()].join(' · '));
+  if (e1.method !== 0) throw new Error('phải là kiểu store (không nén lại): method ' + e1.method);
+  if (e1.raw.length !== body1.length) throw new Error('độ dài lệch: ' + e1.raw.length);
+  if (body1.some((v, i) => e1.raw[i] !== v)) throw new Error('nội dung lệch');
+  ok('🗜 .zip đọc lại được, khớp từng byte, kiểu store', `${body1.length} byte`);
+
+  // Nhiều file → một .zip chứa đủ, tên gộp có số file · biển số · ngày
+  ev('vd').outs = [mkOut('doan1.mp4', body1), mkOut('doan2.mp4', body2)];
+  const nm = ev('vdZipName()');
+  if (!/^Video da nen - 2 file/.test(nm) || !/14A-123\.45/.test(nm) || !/\.zip$/.test(nm))
+    throw new Error('tên zip nhiều file: ' + nm);
+  z = await ev('vdMakeZip()');
+  const zip2 = ev('tzUnzip')(new Uint8Array(await z.blob.arrayBuffer()));
+  if (zip2.size !== 2) throw new Error('phải có 2 mục, có ' + zip2.size);
+  if (zip2.get('doan2.mp4').raw.length !== body2.length) throw new Error('file thứ hai lệch');
+  ok('nhiều file → một .zip chứa đủ, tên gộp có biển số và ngày', nm);
+
+  // Quá lớn thì BỎ QUA và nói rõ, không để tab chết vì hết RAM
+  const big = { blob: { size: ev('VD_ZIP_MAX') + 1 }, name:'to.mp4', src:c };
+  ev('vd').outs = [big];
+  z = await ev('vdMakeZip()');
+  if (z) throw new Error('quá lớn thì không được gói');
+  if (!/quá lớn/.test(ev('vd').zipNote)) throw new Error('phải nói rõ lý do: ' + ev('vd').zipNote);
+  ok('tổng quá VD_ZIP_MAX thì bỏ qua và nói rõ lý do');
+
+  ev('vd').outs = []; ev('vd').zip = null;
+  if (ev('vdZipName()') !== 'Video da nen.zip') throw new Error('chưa có file nào');
+  if (await ev('vdMakeZip()') !== null) throw new Error('không có file thì trả null');
+  ok('chưa có file nào thì không gói, không ném lỗi');
+} catch (e) { bad('gói .zip', e); }
 
 console.log(`\n═══ ${pass} đạt · ${fail} lỗi ═══\n`);
 process.exit(fail ? 1 : 0);

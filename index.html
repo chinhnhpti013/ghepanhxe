@@ -1381,6 +1381,16 @@ main > .foot{margin-top:auto}
 .vd-est.over b{color:var(--sand-tx)}
 .vd-val{font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
 
+/* ── Công tắc ẩn/hiện thẻ Nâng cao ──
+   Đầu thẻ phải cho XUỐNG DÒNG: tên thẻ + công tắc + thẻ chú "đang tắt · n cài đặt
+   chưa áp dụng" không vừa một hàng trên điện thoại, không wrap thì thẻ chú bị bóp mất chữ. */
+.vd-advhd{flex-wrap:wrap;row-gap:7px}
+.vd-advhd .sw{font-size:.76rem;color:var(--brand-d)}
+.vd-advhd .sw-lb{font-weight:700}
+/* Đã tắt mà vẫn còn cài đặt khác mặc định → thẻ chú chuyển vàng-nâu cho đập mắt:
+   người dùng phải biết là những thứ đã gõ đang KHÔNG được áp dụng. */
+.vd-advhd #vdAdvTag.vd-dim{color:var(--amber)}
+
 /* ── Thanh chạy + so sánh trước/sau ── */
 .vd-run{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;
   padding-top:16px;border-top:1px solid var(--border)}
@@ -2581,12 +2591,25 @@ main > .foot{margin-top:auto}
     </div>
   </div>
 
-  <!-- ── Nâng cao ── -->
+  <!-- ── Nâng cao ──
+       Công tắc #vdAdvOn ẩn/hiện TOÀN BỘ thẻ này, và tắt thì mọi cài đặt trong
+       đó cũng NGỪNG tác dụng (vdEffO) — ẩn một chức năng mà nó vẫn sửa video
+       là bẫy. Đầu thẻ luôn hiện để còn chỗ bật lại. -->
   <div class="card" id="vdAdvCard" style="display:none">
-    <div class="card-hd"><span class="ico">🎨</span>Nâng cao
+    <div class="card-hd vd-advhd"><span class="ico">🎨</span>Nâng cao
       <span class="sp"></span>
-      <span class="tag" id="vdAdvTag">không bắt buộc</span></div>
-    <div class="card-bd">
+      <label class="sw"
+             title="Bật/tắt toàn bộ phần Nâng cao. Tắt thì mọi cài đặt ở đây ngừng tác dụng — video ra y như bản gốc.">
+        <input type="checkbox" id="vdAdvOn" onchange="vdSetAdv(this.checked)"/>
+        <span class="sw-t"></span>
+        <span class="sw-lb">Bật</span>
+      </label>
+      <span class="tag" id="vdAdvTag">đang tắt</span></div>
+    <div class="card-bd" id="vdAdvBd" style="display:none">
+
+      <span class="hint" style="display:block;margin-bottom:14px">
+        Tắt công tắc ở đầu thẻ là <b>ẩn hết phần này</b>, và mọi cài đặt trong đây cũng
+        <b>ngừng tác dụng</b> — video ra y như bản gốc. Cài đặt <b>không bị xóa</b>, bật lại là có ngay.</span>
 
       <div class="fsec">
         <div class="fsec-h"><span class="n">1</span>Cắt khung hình &amp; xoay</div>
@@ -2741,7 +2764,11 @@ main > .foot{margin-top:auto}
           <input type="text" id="vdName" placeholder="Tên file (không cần đuôi)" oninput="vdNameEdit()"/>
           <label class="tz-ck" style="margin-top:7px">
             <input type="checkbox" id="vdAuto" checked onchange="vdOnOpt()"/>
-            <span>✨ <b>Tự tạo tên file</b> theo tên gốc · việc đã làm · biển số · ngày</span></label></div>
+            <span>✨ <b>Tự tạo tên file</b> theo tên gốc · việc đã làm · biển số · ngày</span></label>
+          <label class="tz-ck" style="margin-top:7px">
+            <input type="checkbox" id="vdZip" checked/>
+            <span>🗜 <b>Gói thêm một file .zip</b> chứa video vừa nén — dễ đính kèm email,
+              và gửi qua Zalo / Drive thì không bị nén lại lần nữa</span></label></div>
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
@@ -2749,6 +2776,12 @@ main > .foot{margin-top:auto}
                 title="Chọn sẵn một thư mục để file xuất ra tự lưu vào đó">📁 Chọn thư mục lưu</button>
         <span class="hint" id="vdDirTag" style="align-self:center">chưa chọn — file sẽ tải về thư mục Tải xuống</span>
       </div>
+
+      <span class="hint" style="display:block;margin-top:12px">
+        💡 Việc nén do <b>chính trình duyệt</b> làm và chạy <b>theo thời gian thực</b>, nên
+        trong lúc xử lý hãy để <b>trang này hiện trên màn hình</b>. Chuyển sang tab khác,
+        thu nhỏ cửa sổ hay tắt màn hình thì ứng dụng <b>tự tạm dừng</b> để file ra không bị
+        dừng hình — không mất hình, chỉ lâu hơn.</span>
 
       <div class="vd-run">
         <button class="btn btn-p btn-lg" id="vdGo" onclick="vdRun()">⚡ Bắt đầu xử lý</button>
@@ -3161,7 +3194,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-11-30a';
+const APP_BUILD   = '2026-12-01b';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -12154,6 +12187,10 @@ const VD_STORE = 'vlogs';   // store IndexedDB của lịch sử xử lý
    đo thực tế cho vừa, phần còn thiếu đã có vòng nén lại ở vdRun() lo. */
 const VD_SAFE    = .94;
 const VD_TRIES   = 3;       // số lượt nén lại khi file ra vẫn vượt mục tiêu
+// Gói .zip phải dựng trọn trong RAM (một bản sao byte của mọi file ra + chính
+// file zip). Quá mức này thì bỏ qua và nói rõ, chứ không để tab chết vì hết RAM.
+const VD_ZIP_MAX = 512 * 1048576;
+const VD_FPS_FLOOR = 30;    // sàn của vdAutoFps() — không hạ số khung xuống dưới mức này
 const VD_MIN_VBR = 120;     // kbps — thấp hơn nữa thì hình bết thành mảng màu
 const VD_BPP     = .07;     // bit mỗi điểm ảnh mỗi khung, dùng khi không đặt mục tiêu
 const VD_BPP_MIN = .045;    // dưới mức này thì tự hạ độ phân giải thay vì hạ bitrate
@@ -12202,11 +12239,16 @@ const vd = {
   fx: false,        // đang xem trước có hiệu ứng
   busy: false,
   abort: false,
+  advOn: false,     // công tắc thẻ Nâng cao — xem vdEffO(); nhớ ở localStorage
   logo: null, logoName: '',   // ảnh logo dùng chung cho mọi video
   subs: null, subName: '',    // phụ đề dùng chung
   outs: [],         // kết quả lần xuất gần nhất: [{blob, name, url}]
   dir: null,        // thư mục lưu (File System Access API)
+  zip: null,        // file .zip gói các file vừa xuất (xem vdMakeZip)
+  hidSeen: false,   // lần chạy vừa rồi có lúc trang bị ẩn → nói cho người dùng biết
   _raf: 0,
+  _tick: 0,         // vòng vẽ của lần ghi file (setTimeout, xem vdStopTick)
+  _wake: null,      // Screen Wake Lock trong lúc nén
   _actx: null,
 };
 
@@ -12263,10 +12305,31 @@ function vdErr(msg) {
 }
 function vdProg(pct, msg) {
   $('vdProgBox').style.display = '';
-  $('vdProgFill').style.width = vdClamp(pct, 0, 100) + '%';
+  // pct < 0 = "giữ nguyên vạch, chỉ đổi dòng chữ" — dùng lúc tạm dừng vì trang bị
+  // ẩn: kéo vạch về 0 ở đó thì người dùng tưởng công đã nén bị mất hết.
+  if (pct >= 0) $('vdProgFill').style.width = vdClamp(pct, 0, 100) + '%';
   $('vdProgTx').textContent = msg || '';
 }
 const vdProgHide = () => { $('vdProgBox').style.display = 'none'; };
+
+/** Dừng vòng vẽ của lần ghi file. Gọi từ vdRender1 (mỗi đoạn + finally) và vdRun. */
+function vdStopTick() {
+  if (vd._tick) { clearTimeout(vd._tick); vd._tick = 0; }
+  if (vd._raf2) { cancelAnimationFrame(vd._raf2); vd._raf2 = 0; }
+}
+
+/** Giữ máy không tự tắt màn hình trong lúc nén. Màn hình tắt = trang bị ẩn, mà
+ *  trang ẩn thì vòng vẽ phải tạm dừng (xem vdRender1) — nén sẽ đứng chờ mãi.
+ *  Chrome/Edge có API này; máy không có thì bỏ qua, mọi thứ còn lại vẫn chạy. */
+async function vdWake(on) {
+  if (!on) {
+    if (vd._wake) { try { await vd._wake.release(); } catch (_) {} vd._wake = null; }
+    return;
+  }
+  try {
+    if (navigator.wakeLock && !vd._wake) vd._wake = await navigator.wakeLock.request('screen');
+  } catch (_) { vd._wake = null; }
+}
 
 /** Dòng chữ giữa thanh nút dưới khi đang ở mục 5.
  *  updateActionBar() (khối script thứ 2) gọi qua `typeof` vì lúc init() chạy thì
@@ -12402,6 +12465,56 @@ function vdDefOpts() {
     subSize:50, split:'one',
   };
 }
+
+// ══════════════════════════════════════════════════════
+//  CÔNG TẮC THẺ "NÂNG CAO" (#vdAdvOn)
+// ══════════════════════════════════════════════════════
+
+const VD_ADV_KEY = 'pti_vd_adv';
+
+/** Giá trị TRUNG TÍNH của mọi tùy chọn thuộc thẻ Nâng cao — đúng bản mặc định của
+ *  vdDefOpts(). Thêm một ô nhập mới vào thẻ đó thì phải thêm tên vào đây. */
+const VD_ADV_OFF = {
+  cropPre:'full', crop:{ l:0, t:0, r:0, b:0 },
+  rot:0, flipH:false, flipV:false,
+  bri:100, con:100, sat:100, speed:1, pitch:true,
+  wmTx:'', wmDate:false, wmClock:false,
+  advOff:true,       // cờ cho vdPaintOv() bỏ logo + phụ đề (chúng ở vd.logo / vd.subs)
+};
+
+/** CÀI ĐẶT HIỆU LỰC của một video. Công tắc Nâng cao tắt thì mọi tùy chọn của
+ *  thẻ đó NGẮNG tác dụng — ẩn một chức năng đi mà nó vẫn âm thầm cắt khung hay đóng
+ *  dấu lên video là bẫy: người dùng sẽ không còn chỗ nào để hiểu vì sao.
+ *  Cài đặt vẫn nằm nguyên trong `o`, bật lại là có ngay. */
+function vdEffO(o) {
+  if (!o || vd.advOn) return o;
+  return Object.assign({}, o, VD_ADV_OFF);
+}
+
+/** Đếm số tùy chọn Nâng cao khác mặc định — để đầu thẻ nói rõ "đang tắt · n cài
+ *  đặt chưa áp dụng" chứ không để công sức của người dùng mất im lặng. */
+function vdAdvNum(o) {
+  if (!o) return 0;
+  let n = 0;
+  if (o.cropPre !== 'full' || o.crop.l || o.crop.t || o.crop.r || o.crop.b) n++;
+  if (o.rot) n++;
+  if (o.flipH || o.flipV) n++;
+  if (o.bri !== 100 || o.con !== 100 || o.sat !== 100) n++;
+  if (o.speed !== 1) n++;
+  if ((o.wmTx || '').trim() || o.wmDate || o.wmClock) n++;
+  if (vd.logo) n++;
+  if (vd.subs) n++;
+  return n;
+}
+
+/** Bật/tắt thẻ Nâng cao. Nhố vào localStorage để ai luôn dùng thì không phải
+ *  bật lại mỗi phiên, và ai không dùng thì không bị dài màn hình. */
+function vdSetAdv(on) {
+  vd.advOn = !!on;
+  try { localStorage.setItem(VD_ADV_KEY, vd.advOn ? '1' : '0'); } catch (_) {}
+  vdRender();
+}
+const vdAdvLoad = () => { try { vd.advOn = localStorage.getItem(VD_ADV_KEY) === '1'; } catch (_) {} };
 
 /** Đọc toàn bộ ô nhập của mục 5 vào cài đặt của video đang chọn */
 function vdReadOpts(o) {
@@ -12917,6 +13030,7 @@ function vdSegPlay(i) {
 /** Khổ hình ra: sau cắt khung, sau xoay, hạ theo độ phân giải đã chọn.
  *  Cạnh luôn CHẴN — mọi codec hình đều đòi cạnh chia hết cho 2. */
 function vdGeom(c, o) {
+  o = vdEffO(o);
   const cr = vdCropRect(c, o);
   let ow = cr.w, oh = cr.h;
   if (o.rot === 90 || o.rot === 270) { ow = cr.h; oh = cr.w; }
@@ -12936,7 +13050,7 @@ function vdCropRect(c, o) {
 const vdOutFps = (c, o) => o.fps || Math.min(60, Math.round(c.fps) || 30);
 const vdAbrOf  = o => (o.aud === 'mute') ? 0 : (o.aud === 'comp' ? Math.min(o.abr, 96) : o.abr);
 /** Thời lượng file ra = tổng các đoạn giữ, chia cho tốc độ phát */
-const vdOutDur = c => vdKeptDur(c) / Math.max(.1, c.o.speed);
+const vdOutDur = c => vdKeptDur(c) / Math.max(.1, vdEffO(c.o).speed);
 
 /** Bitrate hình (kbps) theo cách đặt dung lượng người dùng chọn.
  *  Trả thêm `floor:true` khi phải chặn ở VD_MIN_VBR — lúc đó vdAutoRes() sẽ hạ
@@ -12958,6 +13072,18 @@ function vdPlanVbr(c, o, dur) {
   return { vbr: Math.max(VD_MIN_VBR, Math.round(v)), abr, floor, geo, fps, srcKbps };
 }
 
+/** Bitrate quá thấp cho SỐ KHUNG đã chọn thì hạ FPS — làm TRƯỚC vdAutoRes().
+ *  Ảnh giám định xe cần NÉT hơn là mượt: điện thoại hay quay 50/60 FPS, bỏ một
+ *  nửa số khung là mỗi khung được gấp đôi số bit mà vẫn giữ nguyên khổ hình.
+ *  Không bao giờ hạ xuống dưới VD_FPS_FLOOR — 30 FPS vẫn mượt với mắt người. */
+function vdAutoFps(fps, vbr, geo) {
+  const f = Math.max(1, Math.round(fps));
+  if (f <= VD_FPS_FLOOR) return { fps: f, cut: false };
+  const need = geo.w * geo.h * f * VD_BPP_MIN / 1000;     // kbps tối thiểu cho f khung
+  if (vbr >= need) return { fps: f, cut: false };
+  return { fps: VD_FPS_FLOOR, cut: true };
+}
+
 /** Bitrate quá thấp cho khổ hình này thì hạ khổ hình: giữ bit mỗi điểm ảnh ≥ VD_BPP_MIN.
  *  Thà 480p nét còn hơn 1080p bết thành mảng màu. */
 function vdAutoRes(geo, vbr, fps) {
@@ -12975,24 +13101,28 @@ function vdEstimate() {
   const c = vdCur();
   if (!box) return;
   if (!c) { box.textContent = ''; box.className = 'vd-est'; return; }
-  const o = c.o;
+  const o = vdEffO(c.o);
   const merge = vd.clips.length > 1 && $('vdMerge').checked;
   const dur = merge ? vdOkClips().reduce((s, x) => s + vdKeptDur(x), 0) / Math.max(.1, o.speed)
                     : vdOutDur(c);
   const p = vdPlanVbr(c, o, dur);
-  let geo = vdGeom(c, o);
-  const auto = vdAutoRes(geo, p.vbr, p.fps);
+  const geo = vdGeom(c, o);
+  const af = vdAutoFps(p.fps, p.vbr, geo);
+  const auto = vdAutoRes(geo, p.vbr, af.fps);
   const bytes = (p.vbr + p.abr) * 1000 / 8 * dur;
   const mins = dur * (o.aud === 'mute' ? 1 / Math.max(1, o.turbo) : 1) / 60;
   const over = o.mode === 'size' && bytes > o.mb * 1048576 * 1.02;
   const lines = [];
-  lines.push(`Hình ra <b>${auto.w}×${auto.h}</b> · <b>${p.fps} FPS</b> · bitrate hình `
+  lines.push(`Hình ra <b>${auto.w}×${auto.h}</b> · <b>${af.fps} FPS</b> · bitrate hình `
            + `<b>${p.vbr.toLocaleString('vi')} kbps</b>`
            + (p.abr ? ` · tiếng <b>${p.abr} kbps</b>` : ' · <b>không tiếng</b>'));
   lines.push(`Thời lượng file ra <b>${vdFmtS(dur)}</b> → dự tính nặng khoảng `
            + `<b>${fmtBytes(bytes)}</b> (file gốc ${fmtBytes(c.file.size)})`);
   lines.push(`Thời gian xử lý khoảng <b>${mins < 1 ? '< 1' : Math.ceil(mins)} phút</b> — `
            + `trình duyệt nén theo thời gian thật.`);
+  if (af.cut)
+    lines.push(`Bitrate không đủ cho ${p.fps} FPS nên ứng dụng <b>hạ xuống ${af.fps} FPS</b> — `
+             + `giữ được khổ hình và nét hơn nhiều so với để nguyên số khung.`);
   if (auto.cut)
     lines.push(`⚠ Bitrate này quá thấp cho khổ hình đã chọn nên ứng dụng <b>tự hạ xuống `
              + `${auto.w}×${auto.h}</b>; muốn giữ khổ lớn thì nâng dung lượng mục tiêu.`);
@@ -13016,6 +13146,7 @@ const vdFilterOf = o => (o.bri === 100 && o.con === 100 && o.sat === 100)
 /** Vẽ khung hình của `c` tại thời điểm hiện tại của thẻ video lên ctx (khổ W×H).
  *  Giữ ĐÚNG tỷ lệ gốc (contain), phần thừa để đen — không cắt mép, không bóp méo. */
 function vdPaint(ctx, W, H, c, o, src) {
+  o = vdEffO(o);
   const el = src || c.el;
   ctx.save();
   ctx.filter = 'none';
@@ -13043,8 +13174,8 @@ function vdPaintOv(ctx, W, H, c, o, tCur) {
   ctx.filter = 'none';
   const base = Math.min(W, H);
 
-  // ── logo
-  if (vd.logo && vd.logo.naturalWidth) {
+  // ── logo (cờ advOff: công tắc Nâng cao đang tắt → không đóng gì lên hình)
+  if (!o.advOff && vd.logo && vd.logo.naturalWidth) {
     const lw = W * vdClamp(o.logoSize, 2, 90) / 100;
     const lh = lw * (vd.logo.naturalHeight / vd.logo.naturalWidth);
     const pad = base * .03;
@@ -13093,7 +13224,7 @@ function vdPaintOv(ctx, W, H, c, o, tCur) {
   }
 
   // ── phụ đề: luôn ở giữa phía dưới, nhiều dòng thì xếp lên
-  const cue = vdCueAt(tCur);
+  const cue = o.advOff ? null : vdCueAt(tCur);
   if (cue) {
     const fs = Math.max(10, H * vdClamp(o.subSize, 15, 150) / 1000);
     ctx.font = `700 ${fs}px ui-sans-serif, "Segoe UI", system-ui, sans-serif`;
@@ -13330,9 +13461,18 @@ function vdRender() {
   $('vdCropRow').style.display  = (o.cropPre === 'full') ? 'none' : '';
   $('vdLogoTag').textContent = vd.logo ? `đang dùng: ${vd.logoName}` : 'chưa chọn logo';
   $('vdSubTag').textContent  = vd.subs ? `${vd.subName} · ${vd.subs.length} dòng` : 'chưa chọn phụ đề';
-  const geo = vdGeom(c, o);
-  $('vdAdvTag').textContent = `hình ra ${geo.w}×${geo.h}`
-    + (o.rot ? ` · xoay ${o.rot}°` : '') + ((o.flipH || o.flipV) ? ' · đã lật' : '');
+
+  // ── công tắc thẻ Nâng cao: đầu thẻ luôn hiện, thân thẻ ẩn/hiện theo nó.
+  //    Tắt mà vẫn còn cài đặt thì nói rõ là chúng đang không được áp dụng.
+  const geo = vdGeom(c, vdEffO(o));
+  const advN = vdAdvNum(o);
+  $('vdAdvOn').checked = vd.advOn;
+  $('vdAdvBd').style.display = vd.advOn ? '' : 'none';
+  $('vdAdvTag').textContent = vd.advOn
+    ? `hình ra ${geo.w}×${geo.h}`
+      + (o.rot ? ` · xoay ${o.rot}°` : '') + ((o.flipH || o.flipV) ? ' · đã lật' : '')
+    : (advN ? `đang tắt · ${advN} cài đặt chưa áp dụng` : 'đang tắt · không bắt buộc');
+  $('vdAdvTag').className = 'tag' + ((!vd.advOn && advN) ? ' vd-dim' : '');
   vdCodecNote();
   vdEstimate();
 
@@ -13424,26 +13564,30 @@ function vdJobs() {
   if (!clips.length || !c) return [];
   const sum = ts => ts.reduce((s, t) => s + (t.b - t.a), 0);
 
+  // Mọi job mang cài đặt HIỆU LỰC (vdEffO): công tắc Nâng cao tắt thì cả đường
+  // ghi file (vdRun · vdRender1 · vdPlanVbr) tự động bỏ qua mọi tùy chọn của thẻ đó.
   if (clips.length > 1 && $('vdMerge').checked) {
     const takes = [];
+    const o = vdEffO(c.o);
     clips.forEach(x => vdSegsOf(x).forEach(s => takes.push({ src:x, a:s.a, b:s.b })));
-    return [{ takes, o:c.o, base: vdAutoBase(c, 'ghep'),
-              dur: sum(takes) / Math.max(.1, c.o.speed) }];
+    return [{ takes, o, base: vdAutoBase(c, 'ghep'),
+              dur: sum(takes) / Math.max(.1, o.speed) }];
   }
   const list = (clips.length > 1 && $('vdBatch').checked) ? clips : [c];
   const jobs = [];
   list.forEach(x => {
     const segs = vdSegsOf(x);
-    if (x.o.split === 'each' && segs.length > 1) {
+    const o = vdEffO(x.o);
+    if (o.split === 'each' && segs.length > 1) {
       segs.forEach((s, i) => {
         const takes = [{ src:x, a:s.a, b:s.b }];
-        jobs.push({ takes, o:x.o, base: vdAutoBase(x, 'doan' + (i + 1)),
-                    dur: sum(takes) / Math.max(.1, x.o.speed) });
+        jobs.push({ takes, o, base: vdAutoBase(x, 'doan' + (i + 1)),
+                    dur: sum(takes) / Math.max(.1, o.speed) });
       });
     } else {
       const takes = segs.map(s => ({ src:x, a:s.a, b:s.b }));
-      jobs.push({ takes, o:x.o, base: vdAutoBase(x, vdVerb(x)),
-                  dur: sum(takes) / Math.max(.1, x.o.speed) });
+      jobs.push({ takes, o, base: vdAutoBase(x, vdVerb(x)),
+                  dur: sum(takes) / Math.max(.1, o.speed) });
     }
   });
   return jobs;
@@ -13506,12 +13650,31 @@ function vdSeek(el, t) {
 /** Ghi MỘT file ra từ một job. Trả {blob, mime, w, h, fmt, codec, fell, dur}. */
 async function vdRender1(job, vbr, geo, onProg) {
   const o = job.o;
-  const fps = vdOutFps(job.takes[0].src, o);
+  // geo.fps: số khung vdRun() đã chốt sau vdAutoFps(); gọi trực tiếp thì tự đo
+  const fps = Math.max(1, Math.round(geo.fps || vdOutFps(job.takes[0].src, o)));
   const cv = document.createElement('canvas');
   cv.width = geo.w; cv.height = geo.h;
   const ctx = cv.getContext('2d', { alpha: false });
+  // Hạ 4K xuống 1080p bằng drawImage: xin phép lọc TỐT NHẤT, nếu không mép chữ
+  // và biển số bị răng cưa rồi bộ nén lại phải tốn bit để tả cái răng cưa đó.
+  if (ctx) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; }
   if (!cv.captureStream) throw new Error('Trình duyệt này không hỗ trợ canvas.captureStream()');
-  const stream = cv.captureStream(fps);
+
+  // ── Luồng hình: TỰ ĐẨY TỪNG KHUNG (`captureStream(0)` + `track.requestFrame()`).
+  //    `captureStream(fps)` để trình duyệt tự lấy mẫu canvas: vẽ nhanh hơn fps thì
+  //    nó lấy thừa, vẽ chậm hơn thì nó KHÔNG lấy gì cả — chỗ đó thành một khung
+  //    dài hàng giây trong file ra, người xem thấy đúng là "dừng hình". Tự đẩy thì
+  //    nhịp khung đều đúng bằng fps, không lỗ, và mỗi khung được chia đủ bit.
+  let stream = null, vtrack = null;
+  try {
+    stream = cv.captureStream(0);
+    vtrack = stream.getVideoTracks()[0] || null;
+  } catch (_) { stream = null; }
+  if (!vtrack || typeof vtrack.requestFrame !== 'function') {
+    if (stream) { try { stream.getTracks().forEach(tr => tr.stop()); } catch (_) {} }
+    stream = cv.captureStream(fps);   // Firefox / Safari cũ: lùi về cách tự lấy mẫu
+    vtrack = null;
+  }
 
   // ── tiếng
   const abr = vdAbrOf(o);
@@ -13554,6 +13717,22 @@ async function vdRender1(job, vbr, geo, onProg) {
   rec.start(1000);
   try { rec.pause(); } catch (_) {}      // treo đồng hồ trong lúc tua tới đoạn đầu
 
+  // ── Nhịp khung: đẩy đúng `fps` khung mỗi giây thật, có bù trôi
+  const ival = 1000 / Math.max(1, fps);
+  const nowMs = () => (window.performance ? performance.now() : Date.now());
+  let lastPush = -1e9;
+  const pushNow = () => {
+    lastPush = nowMs();
+    if (vtrack) { try { vtrack.requestFrame(); } catch (_) {} }
+  };
+  const pushPaced = () => { if (nowMs() - lastPush >= ival - 1.5) pushNow(); };
+  // Canh gác: quá 1,5 nhịp mà chưa khung nào được đẩy (giải mã kẹt, máy yếu, một
+  // khung vẽ quá lâu) thì đẩy LẠI khung cũ. Thà một khung lặp còn hơn một lỗ dài.
+  const guard = vtrack ? setInterval(() => {
+    if (!rec || rec.state !== 'recording') return;
+    if (nowMs() - lastPush > ival * 1.5) pushNow();
+  }, Math.max(10, Math.round(ival))) : 0;
+
   const total = job.takes.reduce((s, t) => s + (t.b - t.a), 0);
   let past = 0;
   const rate = vdClamp(o.speed * (haveAudio ? 1 : Math.max(1, o.turbo)), .0625, 16);
@@ -13573,20 +13752,64 @@ async function vdRender1(job, vbr, geo, onProg) {
       try { el.preservesPitch = !!o.pitch; } catch (_) {}
       try { el.mozPreservesPitch = !!o.pitch; } catch (_) {}
       try { rec.resume(); } catch (_) {}
+      pushNow();        // chốt ngay khung đầu của đoạn, kẻo chỗ nối giữ khung cũ
       try { await el.play(); } catch (e) {
         throw new Error('Trình duyệt chặn phát video — hãy bấm vào trang rồi thử lại');
       }
       await new Promise(res => {
+        let fin = false, hidPause = false, nextAt = nowMs();
+        // Trang ẩn lâu thì Chrome bóp hẹn giờ xuống còn 1 lần/phút, nên không chờ
+        // nhịp hẹn giờ tiếp theo: hiện lại là chạy tiếp ngay.
+        const wake = () => {
+          if (fin || document.hidden) return;
+          if (vd._tick) { clearTimeout(vd._tick); vd._tick = 0; }
+          tick();
+        };
+        document.addEventListener('visibilitychange', wake);
+        const stop = () => {
+          if (fin) return;
+          fin = true;
+          document.removeEventListener('visibilitychange', wake);
+          vdStopTick(); el.pause(); res();
+        };
         const tick = () => {
+          if (fin) return;
+          if (vd.abort) { stop(); return; }
+          // Trang bị ẩn (chuyển tab · thu nhỏ · tắt màn hình) thì trình duyệt ngừng
+          // chạy vòng vẽ, mà thẻ video vẫn chạy và recorder vẫn ghi — cả quãng đó
+          // thành MỘT khung đứng im trong file ra. Vì vậy ẩn đi là tạm dừng cả hai.
+          if (document.hidden) {
+            if (!hidPause) {
+              hidPause = true; vd.hidSeen = true;
+              el.pause();
+              try { rec.pause(); } catch (_) {}
+              vdProg(-1, 'Đã tạm dừng vì trang bị ẩn — mở lại trang này để chạy tiếp');
+            }
+            vd._tick = setTimeout(tick, 250);
+            return;
+          }
+          if (hidPause) {       // vừa hiện lại: chạy tiếp từ đúng chỗ đã dừng
+            hidPause = false;
+            try { if (rec.state === 'paused') rec.resume(); } catch (_) {}
+            pushNow();
+            nextAt = nowMs();
+            el.play().catch(() => {});
+          }
           const cur = el.currentTime || 0;
-          if (vd.abort || el.ended || cur >= t.b - .004) { el.pause(); res(); return; }
+          if (el.ended || cur >= t.b - .004) { stop(); return; }
           vdPaint(ctx, geo.w, geo.h, t.src, o, el);
+          pushPaced();
           onProg(past + (cur - t.a), total);
-          vd._raf2 = requestAnimationFrame(tick);
+          nextAt += ival;
+          let d = nextAt - nowMs();
+          // Tụt quá xa (máy vẽ không kịp) thì BỎ NỢ, đừng vẽ dồn một tràng khung
+          // cho kịp nhịp — vẽ dồn chỉ làm máy càng kẹt thêm.
+          if (d < -ival * 3) { nextAt = nowMs() + ival; d = ival; }
+          vd._tick = setTimeout(tick, Math.max(0, d));
         };
         tick();
       });
-      cancelAnimationFrame(vd._raf2);
+      vdStopTick();
       el.pause();
       el.playbackRate = 1;
       past += (t.b - t.a);
@@ -13595,7 +13818,8 @@ async function vdRender1(job, vbr, geo, onProg) {
     // Chừa một nhịp cho những khung cuối chảy hết vào recorder
     await vdWait(260);
   } finally {
-    cancelAnimationFrame(vd._raf2);
+    vdStopTick();
+    if (guard) clearInterval(guard);
     try { rec.stop(); } catch (_) {}
     // Chạy đua với một mốc 10s: stop() ném lỗi vì recorder đã 'inactive' thì onstop
     // không nổ, chờ mãi là treo cả màn hình chứ không chỉ mất một file.
@@ -13646,6 +13870,8 @@ async function vdRun() {
   }
   vd.busy = true; vd.abort = false;
   vd.outs = [];
+  vd.zip = null; vd.zipNote = ''; vd.hidSeen = false;
+  vdWake(true);
   vdErr('');
   $('vdOut').style.display = 'none';
   $('vdCmp').style.display = 'none';
@@ -13665,7 +13891,12 @@ async function vdRun() {
       const rate = Math.max(.0625, o.speed * (vdAbrOf(o) ? 1 : Math.max(1, o.turbo)));
       const plan = vdPlanVbr(c0, o, job.dur);
       let vbr = plan.vbr;
-      let geo = vdAutoRes(vdGeom(c0, o), vbr, plan.fps);
+      // Hạ số khung TRƯỚC, hạ khổ hình SAU — xem vdAutoFps()
+      const af = vdAutoFps(plan.fps, vbr, vdGeom(c0, o));
+      let geo = vdAutoRes(vdGeom(c0, o), vbr, af.fps);
+      geo.fps = af.fps;      // vdRender1() ghi theo số khung này
+      if (af.cut)
+        notes.push(`${job.base}: hạ xuống ${af.fps} FPS cho vừa bitrate (giữ nét hơn là giữ mượt).`);
       if (geo.cut) notes.push(`${job.base}: tự hạ khổ hình xuống ${geo.w}×${geo.h} cho vừa bitrate.`);
       const target = (o.mode === 'size') ? o.mb * 1048576 : 0;
 
@@ -13691,7 +13922,8 @@ async function vdRun() {
         // Nén lại: hạ bitrate theo đúng tỷ lệ vượt, chừa thêm 5%
         const k = (target / out.blob.size) * .95;
         vbr = Math.max(VD_MIN_VBR, Math.round(vbr * k));
-        geo = vdAutoRes(geo, vbr, plan.fps);
+        geo = vdAutoRes(geo, vbr, af.fps);
+        geo.fps = af.fps;
       }
       if (vd.abort || !out) break;
 
@@ -13719,16 +13951,33 @@ async function vdRun() {
     vd.busy = false;
     $('vdGo').disabled = false;
     $('vdStop').style.display = 'none';
-    cancelAnimationFrame(vd._raf2);
+    vdStopTick();
+    vdWake(false);
   }
 
-  vdProgHide();
   if (!vd.outs.length) {
+    vdProgHide();
     if (!vd.abort) vdErr('Không có file nào được tạo ra.');
     else toast('Đã dừng — chưa có file nào xong', 'w');
     vdRender();
     return;
   }
+
+  // ── Gói thêm một file .zip chứa video vừa nén
+  if ($('vdZip').checked) {
+    vdProg(100, 'Đang gói file .zip…');
+    const z = await vdMakeZip();
+    if (z) {
+      const intoDir = await vdSaveOut(z.blob, z.name);
+      notes.push(`Đã gói ${z.n} file vào ${z.name} (${fmtBytes(z.blob.size)})`
+               + (intoDir ? ` và lưu vào thư mục ${vd.dir.name}.` : '.'));
+    } else if (vd.zipNote) notes.push(vd.zipNote);
+  }
+  if (vd.hidSeen)
+    notes.push('Trong lúc xử lý trang này có lúc bị ẩn (chuyển tab · thu nhỏ · tắt màn hình) '
+             + 'nên ứng dụng đã tạm dừng đúng lúc đó — file ra KHÔNG bị dừng hình, chỉ lâu hơn.');
+
+  vdProgHide();
   vdShowOut(Math.round((Date.now() - t0) / 1000), notes);
   vdRender();
 }
@@ -13763,6 +14012,13 @@ function vdShowOut(secs, notes) {
     b.onclick = () => { saveBlob(o.blob, o.name); toast('Đã tải ' + o.name, 'o'); };
     host.appendChild(b);
   });
+  if (vd.zip) {
+    const z = document.createElement('button');
+    z.className = 'btn btn-o';
+    z.textContent = `🗜 Tải ${vd.zip.name} (${fmtBytes(vd.zip.blob.size)})`;
+    z.onclick = () => { saveBlob(vd.zip.blob, vd.zip.name); toast('Đã tải ' + vd.zip.name, 'o'); };
+    host.appendChild(z);
+  }
   const sh = document.createElement('button');
   sh.className = 'btn btn-o';
   sh.textContent = '📤 Chia sẻ';
@@ -13785,12 +14041,58 @@ function vdShowOut(secs, notes) {
   $('vdOut').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+// ════════════════════════════════════════════════════════
+//  GÓI .ZIP CHO FILE VỪA XUẤT
+// ════════════════════════════════════════════════════════
+
+/** Tên file .zip: một file thì lấy đúng tên video (đổi đuôi), nhiều file thì
+ *  gộp thành một tên chung có biển số và ngày — đúng nếp vdAutoBase(). */
+function vdZipName() {
+  if (!vd.outs.length) return 'Video da nen.zip';
+  if (vd.outs.length === 1) return vd.outs[0].name.replace(/\.[^.\\/]+$/, '') + '.zip';
+  const bks = (($('fBks') && $('fBks').value) || '').trim();
+  const parts = ['Video da nen', vd.outs.length + ' file'];
+  if (bks) parts.push(bks);
+  parts.push(vdDateText().replace(/\//g, '-'));
+  return vdSafeName(parts.join(' - ')) + '.zip';
+}
+
+/** Gói mọi file vừa xuất vào MỘT file .zip.
+ *  Dùng `zipStore()` có sẵn — kiểu *store*, KHÔNG nén lại: video đã nén rồi,
+ *  cho qua deflate lần nữa chỉ tốn thời gian mà không nhỏ đi byte nào. Cái được
+ *  là một file duy nhất để đính kèm email, và Zalo / Drive không nén lại ảnh
+ *  động bên trong. Trả null khi không gói được, kèm lý do ở `vd.zipNote`. */
+async function vdMakeZip() {
+  vd.zip = null; vd.zipNote = '';
+  if (!vd.outs.length) return null;
+  const tot = vd.outs.reduce((n, o) => n + o.blob.size, 0);
+  if (tot > VD_ZIP_MAX) {
+    vd.zipNote = `Không gói .zip vì tổng dung lượng ${fmtBytes(tot)} quá lớn `
+               + `(mức cho phép ${fmtBytes(VD_ZIP_MAX)}) — hãy tải thẳng từng file.`;
+    return null;
+  }
+  try {
+    const files = [];
+    for (const o of vd.outs)
+      files.push({ name: o.name, data: new Uint8Array(await o.blob.arrayBuffer()) });
+    vd.zip = { blob: zipStore(files), name: vdZipName(), n: files.length };
+    return vd.zip;
+  } catch (e) {
+    console.error('[video] gói zip', e);
+    vd.zipNote = 'Không gói được .zip: ' + ((e && e.message) || e) + ' — file video vẫn tải được.';
+    return null;
+  }
+}
+
 /** Gửi file qua khung chia sẻ của thiết bị (Zalo · email · Drive · AirDrop).
  *  Không có khung đó thì tải về — KHÔNG đường nào đi qua máy chủ. */
 async function vdShare() {
   if (!vd.outs.length) return;
+  // Nhiều file mà đã có .zip thì gửi đúng một file .zip — khung chia sẻ của
+  // nhiều ứng dụng chỉ nhận một tệp, và một tệp cũng gọn hơn cho người nhận.
+  const list = (vd.zip && vd.outs.length > 1) ? [vd.zip] : vd.outs;
   const files = [];
-  for (const o of vd.outs) {
+  for (const o of list) {
     try { files.push(new File([o.blob], o.name, { type: o.blob.type })); } catch (_) {}
   }
   if (files.length && navigator.canShare && navigator.canShare({ files })) {
@@ -13803,7 +14105,7 @@ async function vdShare() {
       console.warn('navigator.share', e);
     }
   }
-  vd.outs.forEach(o => saveBlob(o.blob, o.name));
+  list.forEach(o => saveBlob(o.blob, o.name));
   toast('Thiết bị không có khung chia sẻ — đã tải file về để bạn tự gửi', 'w');
 }
 
@@ -14030,6 +14332,7 @@ document.addEventListener('keydown', e => {
 
   vdDetect();
   vdFillFmt();
+  vdAdvLoad();
   vdPaintLvl('med');
   vdPaintSplit('one');
   vdRender();
