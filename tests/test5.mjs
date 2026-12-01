@@ -843,5 +843,57 @@ try {
   ok('chưa có file nào thì không gói, không ném lỗi');
 } catch (e) { bad('gói .zip', e); }
 
+console.log('\n═══ 14. Thời lượng file ra = thời gian ghi thật (đã bỏ ô "Chạy nhanh") ═══');
+try {
+  // MediaRecorder đóng dấu thời gian theo ĐỒNG HỒ THẬT, nên mọi hệ số đẩy
+  // playbackRate lên đều làm file ra ngắn đi đúng ngần ấy lần. Chỉ còn o.speed —
+  // thứ người dùng CỐ Ý muốn tua nhanh và đã được tính vào thời lượng file ra.
+  if ('turbo' in ev('vdDefOpts()'))
+    throw new Error('vdDefOpts vẫn còn khóa turbo — ô "Chạy nhanh" đã bỏ');
+  // $ của bộ thử tự dựng thẻ cho mọi id, nên phải soi thẳng mã nguồn
+  if (/id="vdTurbo"|id="vdRowTurbo"/.test(html)) throw new Error('vẫn còn ô #vdTurbo trong trang');
+  if (/turbo/.test(code5)) throw new Error('khối màn hình 5 vẫn nhắc tới turbo');
+  ok('không còn khóa `turbo`, ô #vdTurbo lẫn mã dùng nó');
+
+  const c = useClip(mkClip({ dur:120, B:120 }));
+  c.segs = []; c.o.split = 'one'; c.o.aud = 'mute'; c.o.speed = 1;
+  ev('vd').advOn = true;
+
+  const outDur = ev('vdOutDur');
+  if (!near(outDur(c), 120, .01)) throw new Error('1×: ' + outDur(c));
+  let jobs = ev('vdJobs()');
+  if (!near(jobs[0].dur, 120, .01)) throw new Error('job 1×: ' + jobs[0].dur);
+  ok('tắt tiếng mà vẫn giữ nguyên 120s — không còn bị rút ngắn', '2 phút vào, 2 phút ra');
+
+  // Tốc độ phát 2× thì file ra ngắn đi một nửa — ĐÚNG, và được khai báo
+  c.o.speed = 2;
+  if (!near(outDur(c), 60, .01)) throw new Error('2×: ' + outDur(c));
+  jobs = ev('vdJobs()');
+  if (!near(jobs[0].dur, 60, .01)) throw new Error('job 2×: ' + jobs[0].dur);
+  ok('chỉ "Tốc độ phát" mới rút ngắn file, và vdOutDur tính đúng', '120s ÷ 2 = 60s');
+
+  // Khối dự tính: thời gian xử lý phải bằng ĐÚNG thời lượng file ra
+  const estMins = () => {
+    ev('vdEstimate()');
+    const m = /Thời gian xử lý khoảng <b>(.+?) phút/.exec($('vdEst').innerHTML);
+    if (!m) throw new Error('không thấy dòng thời gian xử lý: ' + $('vdEst').innerHTML);
+    return m[1];
+  };
+  c.o.speed = 1;
+  if (estMins() !== '2') throw new Error('120s phải mất 2 phút, ra ' + estMins());
+  c.o.speed = 2;
+  if (estMins() !== '1') throw new Error('tua 2× thì 1 phút, ra ' + estMins());
+  ok('dự tính thời gian xử lý = đúng thời lượng file ra', 'không hứa hẹn rút ngắn nữa');
+
+  // Tắt tiếng KHÔNG còn làm đổi thời gian xử lý
+  c.o.speed = 1; c.o.aud = 'mute';
+  const muted = estMins();
+  c.o.aud = 'keep';
+  if (estMins() !== muted) throw new Error('tắt tiếng không được đổi thời gian xử lý');
+  ok('tắt tiếng không còn hứa nén nhanh hơn', muted + ' phút cho cả hai');
+
+  c.o.speed = 1; c.o.aud = 'keep'; ev('vd').advOn = false;
+} catch (e) { bad('thời lượng file ra', e); }
+
 console.log(`\n═══ ${pass} đạt · ${fail} lỗi ═══\n`);
 process.exit(fail ? 1 : 0);

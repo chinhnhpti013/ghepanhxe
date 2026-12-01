@@ -2309,9 +2309,9 @@ main > .foot{margin-top:auto}
           Cắt, ghép rồi <b>nén video xuống dưới 10MB</b> để gửi email hoặc tải lên hệ thống
           <b>BTXCG</b>. Chạy <b>hoàn toàn trong máy bạn</b> — video không được tải lên internet,
           file gốc không bị sửa.
-          <br>Việc nén chạy <b>theo thời gian thật</b> (video 2 phút mất khoảng 2 phút): trình
-          duyệt không cho tua nhanh hơn khi còn phải lấy tiếng. Không cần tiếng thì chọn
-          <b>Tắt tiếng</b> rồi bật <b>Chạy nhanh 2–4×</b> ở phần ④ Âm thanh.
+          <br>Việc nén chạy <b>theo thời gian thật</b> (video 2 phút mất khoảng 2 phút):
+          trình duyệt ghi hình bằng đồng hồ thật nên <b>không rút ngắn được</b>. Muốn xong sớm
+          thì <b>cắt ngắn video</b> hoặc hạ độ phân giải — hai cách đó vừa nhanh vừa nhẹ file.
         </div>
       </div>
 
@@ -2575,16 +2575,13 @@ main > .foot{margin-top:auto}
             </select></div>
           <div class="fg" id="vdRowVol"><label for="vdVol">Âm lượng <span class="vd-val" id="vdVolTx">100%</span></label>
             <input type="range" id="vdVol" min="0" max="300" step="5" value="100" oninput="vdOnOpt()"/></div>
-          <div class="fg" id="vdRowTurbo"><label for="vdTurbo">Chạy nhanh (chỉ khi tắt tiếng)</label>
-            <select id="vdTurbo" onchange="vdOnOpt()">
-              <option value="1" selected>Thời gian thật (1×)</option>
-              <option value="2">Nhanh 2×</option>
-              <option value="3">Nhanh 3×</option>
-              <option value="4">Nhanh 4× — dễ mất khung hình</option>
-            </select>
-            <span class="hint">Tua nhanh hơn thì máy yếu có thể <b>rơi khung hình</b>; thấy video ra
-              giật thì hạ xuống 2× hoặc 1×.</span></div>
         </div>
+        <span class="hint" style="display:block;margin-top:10px">
+          ⏱ Việc nén chạy <b>theo thời gian thật</b> và <b>không rút ngắn được</b>: trình duyệt
+          ghi hình bằng đồng hồ thật, nên muốn nén nhanh gấp đôi thì video ra cũng <b>ngắn đi
+          một nửa</b>. Thật sự muốn một bản <b>tua nhanh</b> thì dùng ô <b>Tốc độ phát</b> ở thẻ
+          <b>🎨 Nâng cao</b> — ô đó nói rõ file ra dài bao nhiêu. Muốn xong sớm thì
+          <b>cắt ngắn bớt</b> hoặc hạ độ phân giải.</span>
       </div>
 
       <div class="vd-est" id="vdEst"></div>
@@ -3194,7 +3191,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-01b';
+const APP_BUILD   = '2026-12-01c';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -12168,7 +12165,7 @@ function scCamUndo(id) {
 //  (MediaRecorder). Hệ quả phải biết và đã nói rõ cho người dùng:
 //   · nén chạy THEO THỜI GIAN THẬT — không tua nhanh hơn được khi còn lấy tiếng,
 //     vì MediaRecorder ghi theo đồng hồ thật. Tắt tiếng thì đẩy playbackRate lên
-//     2–4× được (ô "Chạy nhanh");
+//     nhanh hơn được — xem chú thích của `rate` trong vdRender1();
 //   · định dạng / codec xuất ra chỉ có những thứ MediaRecorder.isTypeSupported()
 //     trả true — vdDetect() dò lúc khởi tạo rồi chỉ hiện đúng những thứ đó.
 //
@@ -12456,7 +12453,7 @@ function vdDefOpts() {
     mode:'size', mb:10, lvl:'med', pct:50, vbr:2500,
     res:0, fps:0, qual:'med',
     fmt:f, codec:(VD_OK[f] || ['h264'])[0],
-    aud:'keep', abr:128, vol:1, turbo:1,
+    aud:'keep', abr:128, vol:1,
     cropPre:'full', crop:{ l:0, t:0, r:0, b:0 },
     rot:0, flipH:false, flipV:false,
     bri:100, con:100, sat:100, speed:1, pitch:true,
@@ -12531,7 +12528,6 @@ function vdReadOpts(o) {
   o.aud   = $('vdAud').value;
   o.abr   = parseInt($('vdAbr').value) || 128;
   o.vol   = vdClamp(num('vdVol', 100), 0, 300) / 100;
-  o.turbo = parseInt($('vdTurbo').value) || 1;
   o.rot   = parseInt($('vdRot').value) || 0;
   o.flipH = $('vdFlipH').checked;
   o.flipV = $('vdFlipV').checked;
@@ -12572,7 +12568,6 @@ function vdFillOpts(o) {
   $('vdAud').value   = o.aud;
   $('vdAbr').value   = String(o.abr);
   $('vdVol').value   = Math.round(o.vol * 100);
-  $('vdTurbo').value = String(o.turbo);
   $('vdRot').value   = String(o.rot);
   $('vdFlipH').checked = !!o.flipH;
   $('vdFlipV').checked = !!o.flipV;
@@ -13110,7 +13105,8 @@ function vdEstimate() {
   const af = vdAutoFps(p.fps, p.vbr, geo);
   const auto = vdAutoRes(geo, p.vbr, af.fps);
   const bytes = (p.vbr + p.abr) * 1000 / 8 * dur;
-  const mins = dur * (o.aud === 'mute' ? 1 / Math.max(1, o.turbo) : 1) / 60;
+  // Thời gian xử lý = ĐÚNG thời lượng file ra: MediaRecorder ghi theo đồng hồ thật
+  const mins = dur / 60;
   const over = o.mode === 'size' && bytes > o.mb * 1048576 * 1.02;
   const lines = [];
   lines.push(`Hình ra <b>${auto.w}×${auto.h}</b> · <b>${af.fps} FPS</b> · bitrate hình `
@@ -13448,7 +13444,6 @@ function vdRender() {
   if (o.mode === 'vbr')  $('vdRowVbr').style.display = '';
   $('vdRowAbr').style.display   = (o.aud === 'mute') ? 'none' : '';
   $('vdRowVol').style.display   = (o.aud === 'mute') ? 'none' : '';
-  $('vdRowTurbo').style.display = (o.aud === 'mute') ? '' : 'none';
   $('vdVolTx').textContent      = Math.round(o.vol * 100) + '%';
   $('vdBriTx').textContent      = o.bri + '%';
   $('vdConTx').textContent      = o.con + '%';
@@ -13735,7 +13730,13 @@ async function vdRender1(job, vbr, geo, onProg) {
 
   const total = job.takes.reduce((s, t) => s + (t.b - t.a), 0);
   let past = 0;
-  const rate = vdClamp(o.speed * (haveAudio ? 1 : Math.max(1, o.turbo)), .0625, 16);
+  // `MediaRecorder` đóng dấu thời gian từng khung theo ĐỒNG HỒ THẬT, nên thời lượng
+  // file ra luôn bằng đúng thời gian ghi. Đẩy playbackRate lên để "nén cho nhanh"
+  // vì vậy KHÔNG rút ngắn được việc nén — nó chỉ làm file ra ngắn đi đúng ngần ấy
+  // lần. Tốc độ phát ở đây vì thế chỉ nhận đúng `o.speed` (ô "Tốc độ phát" của thẻ
+  // Nâng cao), là thứ người dùng CỐ Ý muốn tua nhanh và vdOutDur() đã tính vào
+  // thời lượng file ra. Đừng thêm lại một hệ số "chạy nhanh" nào nữa ở đây.
+  const rate = vdClamp(o.speed, .0625, 16);
 
   try {
     for (const t of job.takes) {
@@ -13887,8 +13888,8 @@ async function vdRun() {
       const job = jobs[ji];
       const o = job.o;
       const c0 = job.takes[0].src;
-      // Toc do tua thuc te: tat tieng thi duoc day playbackRate len (o.turbo)
-      const rate = Math.max(.0625, o.speed * (vdAbrOf(o) ? 1 : Math.max(1, o.turbo)));
+      // Toc do phat that = o.speed (xem chu thich trong vdRender1)
+      const rate = vdClamp(o.speed, .0625, 16);
       const plan = vdPlanVbr(c0, o, job.dur);
       let vbr = plan.vbr;
       // Hạ số khung TRƯỚC, hạ khổ hình SAU — xem vdAutoFps()

@@ -574,7 +574,7 @@ nên sửa app là test theo ngay.
 | `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) — 20 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
 | `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) — 41 mục |
-| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) — 76 mục |
+| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) — 81 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 
@@ -1025,7 +1025,7 @@ phải biết, đã nói rõ cho người dùng ở thẻ đầu màn hình và 
 
 | Hệ quả | Vì sao | Ứng dụng làm gì |
 |---|---|---|
-| Nén chạy **theo thời gian thật** | `MediaRecorder` ghi theo đồng hồ thật, không theo số khung | Ô **Chạy nhanh 2–4×** (`o.turbo`) đẩy `playbackRate` lên — **chỉ khi tắt tiếng**, vì tua nhanh thì tiếng cũng méo theo |
+| Nén chạy **theo thời gian thật**, và **không rút ngắn được** | `MediaRecorder` đóng dấu thời gian từng khung theo đồng hồ thật, nên **thời lượng file ra = thời gian ghi**. Đẩy `playbackRate` lên không làm nén xong sớm hơn, nó chỉ làm file ra ngắn đi đúng ngần ấy lần | Nói thẳng điều đó ở thẻ đầu màn hình, ở phần ④ Âm thanh và ở `huong-dan.html` mục D. Muốn xong sớm thì **cắt ngắn**. Muốn một bản tua nhanh thì dùng ô **Tốc độ phát** (`o.speed`) của thẻ Nâng cao — `vdOutDur()` đã tính nó vào thời lượng file ra |
 | Chỉ xuất được định dạng/codec mà trình duyệt ghi được | `MediaRecorder.isTypeSupported()` mỗi bản mỗi khác (Chrome 130+ mới có MP4/H.264) | `vdDetect()` dò lúc khởi tạo rồi **chỉ hiện đúng những thứ đó** trong 2 droplist |
 | File WebM/MKV do trình duyệt ghi có thể **thiếu tổng thời lượng** | bản ghi phát trực tiếp không biết trước độ dài | Nói rõ ở `vdCodecNote()` và khuyên chọn MP4 |
 
@@ -1182,8 +1182,18 @@ Cộng thêm `ctx.imageSmoothingQuality = 'high'` cho canvas ghi hình: hạ 4K 
 `drawImage` mà để lọc mặc định thì mép chữ và biển số bị răng cưa, rồi bộ nén lại phải tốn
 bit để tả chính cái răng cưa đó.
 
-> **`o.turbo` vẫn làm file ra NGẮN lại** (phát 2× rồi ghi theo đồng hồ thật = nội dung nhanh
-> gấp đôi). Đó là bản chất của `MediaRecorder`, không sửa được nếu không bỏ `MediaRecorder`.
+> **Đã BỎ ô “Chạy nhanh 2–4×” (`o.turbo` · `#vdTurbo` · `#vdRowTurbo`) — đừng dựng lại.**
+> Nó hứa “nén nhanh hơn” nhưng `MediaRecorder` đóng dấu thời gian theo đồng hồ thật, nên thứ
+> duy nhất nó làm được là **rút ngắn chính file ra** đúng 2–4 lần — người dùng báo đúng lỗi
+> này. Không có cách nào vừa nén nhanh hơn vừa giữ nguyên thời lượng nếu còn dùng
+> `MediaRecorder`; muốn vậy phải chuyển sang `VideoEncoder` (WebCodecs) **và tự viết bộ đóng
+> gói MP4/WebM** — vài nghìn dòng, đúng thứ dự án từ chối.
+>
+> Việc “tua nhanh” thật sự đã có ở ô **Tốc độ phát** (`o.speed`, thẻ Nâng cao): nó làm **đúng
+> một việc** như turbo nhưng **khai báo đầy đủ** — `vdOutDur()` = `kept / speed`, khối dự tính
+> in đúng thời lượng và thời gian xử lý, và `#vdPitch` giữ cao độ giọng nói. Vì vậy
+> `vdRender1()` nay lấy `rate = vdClamp(o.speed, …)` **và không nhân thêm hệ số nào**;
+> `vdEstimate()` tính `mins = dur / 60` (thời gian xử lý = đúng thời lượng file ra).
 
 #### Gói .zip cho file vừa xuất (`vdMakeZip`)
 
@@ -1244,7 +1254,7 @@ Cài đặt vẫn nằm nguyên trong `clip.o` — **tắt công tắc không x�
 | Gọi `vdEffO()` ở | Vì sao đủ |
 |---|---|
 | đầu `vdGeom()` và `vdPaint()` | mọi đường vẽ/đo khổ hình (xem trước, chụp ảnh, ghi file) đều đi qua hai hàm này |
-| `vdJobs()` → `job.o` | cả đường ghi file (`vdRun` · `vdRender1` · `vdPlanVbr`) nhận `o` từ job, nên `o.speed` · `o.pitch` · `o.turbo` tự theo |
+| `vdJobs()` → `job.o` | cả đường ghi file (`vdRun` · `vdRender1` · `vdPlanVbr`) nhận `o` từ job, nên `o.speed` và `o.pitch` tự theo |
 | `vdOutDur()` và `vdEstimate()` | thời lượng & khối dự tính phải khớp file sẽ ra |
 
 Logo và phụ đề nằm ở `vd.logo` / `vd.subs` (dùng chung cho mọi video) nên không có trong `o` —
