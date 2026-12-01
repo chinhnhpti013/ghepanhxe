@@ -128,7 +128,14 @@ Nút **Tiếp tục** luôn bấm được; thiếu gì thì báo đúng chỗ �
 
 **Bước 2 — Xem & Xuất**
 - **Preview A4 trực tiếp** (cột trái) đúng tỷ lệ, header, chú thích và cách cắt ảnh như PDF thật
-  (ảnh preview đi qua chính hàm `processImage()` của PDF nên khớp 100%)
+  (ảnh preview đi qua chính hàm `processImage()` của PDF nên khớp 100%).
+  Độ phân giải ảnh preview do **`pvScale()`** quyết định: `(PV_BASE/A4.w) × pvZoom × devicePixelRatio`,
+  kẹp trong `[0.9, 2.6]`. **Phải đong theo cỡ hiển thị thật, đừng hằng số hóa** — ô preview rộng
+  ~0,79 px CSS mỗi point ở zoom 100%, nên màn hình 2× cần 1,58 px/pt mới sắc; hằng `0.55` của bản
+  cũ bị phóng gần 3 lần khi vẽ lên màn, đó chính là lý do người dùng thấy preview mờ.
+  **Mức zoom nằm trong khóa `_pvCache`** (hậu tố `|s{scale}`), nếu không thì zoom to lên vẫn lấy
+  lại bản thưa của mức trước. Cache có hạn `PV_CACHE_MAX` = 220 ảnh (mỗi mức zoom một bản),
+  quá thì bỏ bản cũ nhất
 - Cột phải xếp **theo thứ tự việc cần làm**: `⚡ Xuất PDF` → `📋 Tóm tắt` → `💾 Hồ sơ lưu trên máy`.
   Thẻ Xuất PDF mang class **`.card.act`** (đầu thẻ nền vàng) vì đó là việc chính của màn hình —
   trước đây nó nằm **dưới** Tóm tắt nên nút `Tạo file PDF` bị đẩy khỏi tầm nhìn đầu tiên
@@ -254,15 +261,39 @@ người dùng tự gõ. Python: `letters_only()` / `cap_name()` gọi trong `lo
 
 **Xuất file ở bước 2** — `generatePDF(opts)` nhận `{scale, jpegQ, onProg}` và **trả về bytes**
 (không còn tự gán `state.pdfBytes`):
-- *file gốc*: `scale 2`, ảnh PNG (có alpha) → `embedPng`;
-- *PDF nén*: `downloadSmallPDF()` chạy lại `generatePDF` theo `SMALL_STEPS` (6 mức hạ dần
-  `scale`/`jpegQ`), **dừng ở mức đầu tiên** ≤ `MAX_SMALL` (10MB), cache ở `state.smallBytes`.
-  Ở chế độ `jpegQ`, `processImage()` tô **nền trắng** trước khi vẽ (JPEG không có alpha) và
-  `embedJpg` thay cho `embedPng`;
+- *file gốc*: `scale = PDF_DPI/72` (**300 DPI**, chuẩn in) + `jpegQ = PDF_JPEG_Q` (**0,95**) →
+  `embedJpg`. Nghe ngược mà đúng: PNG của ảnh chụp nặng ~2 byte/điểm ảnh, nên 300 DPI dạng PNG
+  cho file hàng chục MB và dựng rất chậm; JPEG 0,95 ở 300 DPI vừa **nét gấp đôi** bản cũ
+  (`scale 2` = 144 DPI) vừa cho file **gần như cùng dung lượng** (đo trên ảnh như ảnh chụp,
+  một ô 272×190pt: PNG 144 DPI 314KB → JPEG 0,95 300 DPI 399KB, mà số điểm ảnh gấp 4).
+  Nền trong suốt của PNG không mất gì: trang PDF vốn trắng, mà `processImage()` tô trắng đúng
+  màu trang trước khi vẽ. Nhánh PNG (`jpegQ: 0`) **vẫn còn** cho ai cần bản không mất dữ liệu;
+- *PDF nén*: **4 mức người dùng tự chọn** ở droplist `#smallLvl`, nguồn sự thật là hằng
+  `SMALL_LEVELS` (`vua` 180 DPI/0,90 · `tb` 130 DPI/0,82 · `manh` 90 DPI/0,72 · `auto`).
+  `fillSmallLevels()` dựng droplist (gọi ở `init()`), `onSmallLvl()` viết dòng `#smallHint`,
+  `smallLvl()` trả mức đang chọn. Mức `auto` là đường cũ: chạy lại `generatePDF` theo
+  `SMALL_STEPS` (6 mức hạ dần), **dừng ở mức đầu tiên** ≤ `MAX_SMALL` (10MB).
+  3 mức cố định **có thể cho file trên 10MB** — nói rõ ở `#dlNote` chứ **không nén tiếp**,
+  vì người dùng đã tự chọn chất lượng. Mỗi mức cache riêng ở **`state.smallCache[lv]`**
+  (khóa `state.smallBytes` cũ đã bỏ), tên file mang hậu tố `_nen-{sfx}.pdf`;
 - *ảnh JPG*: `downloadJPG()` raster hóa **chính file PDF** bằng pdf.js ở `JPG_DPI` nên khớp 100%
   bản in; 1 trang → tải thẳng `.jpg`, nhiều trang → `zipStore()` (ZIP store, `crc32` tự viết,
   cờ UTF-8 cho tên file tiếng Việt). Luôn `state.pdfBytes.slice()` khi đưa cho pdf.js vì worker
   có thể lấy quyền sở hữu buffer.
+
+**Thu ảnh & làm nét — `processImage()`** (dùng chung cho PDF *và* preview, nên preview luôn
+khớp bản in):
+1. **Không bao giờ phóng to quá ảnh thật** — `SCALE` bị kẹp bởi `max(srcW/targetWpt, srcH/targetHpt)`.
+   Ảnh scan 600px hay ảnh chụp màn hình dựng ở 300 DPI chỉ cho một bản phóng to nhoè và một file
+   nặng gấp mấy lần, không thêm một chi tiết nào. Đo thật: ảnh 300×200 → canvas 300×210 (4KB)
+   thay vì 1133×792 (~50KB).
+2. **`fitCanvas()` hạ dần TỪNG NỬA** rồi mới về khổ cuối. `drawImage` thu một lượt từ 2400px
+   xuống 560px chỉ lấy mẫu thưa → ảnh nhoè và rỗ moiré. Đo trên ảnh kẻ sọc 1px, so với phép
+   trung bình hộp chính xác: **RMS 26,9 → 18,4**.
+3. **`sharpenCanvas(cv, IMG_SHARPEN)`** — unsharp mask bán kính 1px, chạy trên canvas **đục**
+   ngay sau khi thu và **trước** khi cắt bo góc (làm sau thì phép làm mờ kéo nền trong suốt ở 4
+   góc thành vệt sẫm). Chỉ chạy khi ảnh bị thu đáng kể (`k < .92`). Đo: độ lệch chuẩn độ sáng
+   55,6 → 74,3 mà sai số so với trung bình hộp gần như không đổi (18,4 → 18,7).
 
 **AutoCorrect chú thích** (`normalizeCaption`): gộp khoảng trắng thừa, viết hoa chữ đầu và
 chữ đầu sau dấu `. ! ? …`. Chạy khi rời ô nhập và khi áp dụng chú thích gộp.
@@ -779,18 +810,19 @@ trên trang, ô đen) có cực đại thấp, không chặn sàn thì nó bị 
 | `gray` | như trên, phân vị 1,2%–98,5%, không gamma |
 | `bw` | ngưỡng **theo vùng** (so với mờ hộp bán kính `cạnh/90`, trừ 10) → chỉ 0 hoặc 255 |
 | `color` *(**mặc định** của trang mới, hằng `SC_FILT_DEF`)* | chia cho nền **từng kênh R/G/B** — giữ dấu đỏ, mực xanh, ảnh màu |
-| `cbw` | **Màu — nét rõ**: nền trắng tinh, nét sắc như `bw`, nhưng **nét chữ giữ nguyên bản** (đúng độ đậm + đúng màu) và **vệt mờ / watermark bị xoá** |
+| `cbw` | **Màu — nét rõ**: nền trắng tinh, nét sắc hơn `bw`, **chữ đen đậm hơn** và **dấu đỏ / mực xanh rõ màu hơn** nhưng **không ép nét thành đen tuyền**, và **vệt mờ / watermark bị xoá** |
 | `none` | để nguyên |
 
-**`cbw` — cách làm:** ba việc một lượt — ① nền **trắng tinh** · ② nét chữ **giữ nguyên bản**
-(đúng độ đậm, đúng màu của ảnh gốc, chỉ sắc hơn ở mép — **không tô đậm thêm**) · ③ **xoá vệt mờ**
-(watermark, chữ "BẢN SAO" in mờ, nền hoa văn, giấy kẻ ô mờ).
+**`cbw` — cách làm:** ba việc một lượt — ① nền **trắng tinh** · ② nét chữ **đậm và sắc**
+(chữ đen đậm thêm, dấu đỏ / bút xanh rõ màu thêm, mép chữ sắc hơn — nhưng **bề dày nét không đổi**
+và **không ép nét nào thành đen tuyền**) · ③ **xoá vệt mờ** (watermark, chữ "BẢN SAO" in mờ,
+nền hoa văn, giấy kẻ ô mờ).
 
 Vẫn **HAI mặt nạ**, vì nét chữ và mảng màu cần hai cách vẽ khác hẳn:
 
 | Mặt nạ | Bắt gì | Vẽ thế nào |
 |---|---|---|
-| **`aT` — nét chữ** | ngưỡng theo **vùng** y như `bw`, nhưng chuyển tiếp **chỉ ~6 bậc xám** | **sắc độ thật** đã chia nền + giãn levels (20→0 / 235→255) — nguyên bản, không luỹ thừa |
+| **`aT` — nét chữ** | ngưỡng theo **vùng** y như `bw`, chuyển tiếp chỉ **`SC_INK_EDGE` = 4,5 bậc xám** | sắc độ đã chia nền + giãn levels (20→0 / 235→255), rồi **hạ độ sáng theo gamma `SC_INK_G`** và **đậm sắc màu `SC_INK_SAT` lần** |
 | **`aR` / `aRf` — mảng lớn** | vùng tối nguyên khối `(175−L)/70` · vùng có màu `(sat−.26)/.26`; bản `aRf` dùng cho điểm **xa nét thật**, đòi đậm hơn: `(128−L)/56` · `(sat−.42)/.20` | **sắc độ thật**, để ảnh không bệt thành mảng phẳng |
 
 Việc ③ làm bằng phép lọc **"nét thật" kiểu Canny**, nhờ vậy không cần dò watermark theo hình dạng:
@@ -802,19 +834,36 @@ Việc ③ làm bằng phép lọc **"nét thật" kiểu Canny**, nhờ vậy k
 - Điểm **nằm ngoài `strD`** thì `aT = 0` và dùng `aRf` thay cho `aR`. Nét mờ **đứng một mình**
   (watermark, hoa văn) ra trắng; nét mờ **sát nét thật** là mép chữ đã khử răng cưa nên vẫn giữ.
 
-Ghép: `tone = 255 − aR·(255 − v)` rồi `out = tone + (ink − tone)·aT` — chữ luôn thắng.
-`ink` = **đúng sắc độ đã chia nền**, chỉ kéo về **xám thuần** khi nét gần như không màu
-(`cW = (sat−.10)/.12`, trộn với luminance) để bỏ **viền màu giả** do JPEG sinh quanh chữ đen —
-độ sáng không đổi nên chữ **không đậm lên**. `scC8()` kẹp mọi mặt nạ về byte.
+Ghép: `tone = 255 − aR·(255 − (lum + dv·sk))` rồi `out = tone + (ink − tone)·aT` —
+chữ luôn thắng. Với `dv = v − lum` (lệch màu so với độ sáng) và **ba số điều chỉnh nét**:
 
-> **Hai bẫy đã sửa, đừng lặp lại:**
+| Hằng | Giá trị | Làm gì |
+|---|---|---|
+| `SC_INK_G` | `1.40` | gamma hạ **độ sáng của NÉT**: `gl = 255·(lum/255)^G`. Đường cong liên tục nên nét đậm thì đậm thêm nhiều, nét nhạt chỉ đậm thêm ít — mực đen ~60 → ~36, còn `#8C8C8C` (ra 156 sau khi chia nền) → ~131, **vẫn nhìn ra là nhạt**. Chỉ ăn vào phần mặt nạ `aT`; mảng lớn (ảnh dán trên trang) giữ nguyên sắc độ, nếu không ảnh sẽ tối sì |
+| `SC_INK_SAT` | `1.38` | đậm **sắc màu** của nét/mảng có màu thật: `sk = 1 + (SAT−1)·cW`. Con dấu đỏ và bút bi xanh rõ màu hơn; `cW = (sat−.10)/.12` nên chữ đen và nền giấy **không bị nhuộm màu** |
+| `SC_INK_EDGE` | `4.5` | bề rộng dải chuyển tiếp của `aT`, tính bằng bậc xám. Hẹp lại thì **mép chữ sắc hơn mà bề dày nét không đổi** — điểm 50% vẫn ở `dep = 10` |
+
+`ink = gl + dv·cW·sk` — nét gần như không màu (`cW→0`) bị kéo về **xám thuần** để bỏ **viền màu
+giả** do JPEG sinh quanh chữ đen. `tone` dùng `dv·sk` mà **KHÔNG nhân `cW`**: ảnh dán trên trang
+có nhiều vùng gần như không màu, nhân `cW` vào đó là làm ảnh xám đi. `scC8()` kẹp mọi mặt nạ về byte.
+
+Đo trên hai ảnh thử của `tests/test4.mjs` (trước → sau khi có ba hằng trên):
+chữ đen **14 → 4** · con dấu **R255 G43 B43 → R255 G19 B19** · bút xanh **B−R 66 → 81** ·
+chữ mực nhạt **156 → 131** (vẫn trong khoảng 95–200 mà phép thử đòi) · điểm xám nhờ nhờ **0 → 0**.
+
+> **Ba bẫy đã sửa, đừng lặp lại:**
 > 1. Bản đầu dùng **một** mặt nạ mềm dùng chung (chuyển tiếp ~67 bậc) → nét chữ **xám nhờ nhờ**,
 >    người dùng báo "mờ, không nét". **Đừng gộp hai mặt nạ lại.** `tests/test4.mjs` đếm số điểm
 >    xám nhờ nhờ trên vùng chữ đen và bắt `cbw` phải **ngang `bw`** (hiện cả hai đều 0).
 > 2. Bản thứ hai chữa lỗi trên bằng cách **đậm màu nét** (luỹ thừa 1,6 + bảng tra 256 ô, nét
 >    không màu ép **đen tuyền**) → chữ "béo" ra, **chữ mực nhạt và bút chì bị ép thành đen**,
->    người dùng báo "không cần đậm, giữ chữ nguyên bản". Nay nét vẽ bằng sắc độ thật; `test4.mjs`
->    kiểm dòng chữ `#8C8C8C` phải ra **100–200** (hiện 156) trong khi `bw` ép xuống 36.
+>    người dùng báo "không cần đậm, giữ chữ nguyên bản". **Đừng quay lại cách đó.** Bản hiện tại
+>    làm đậm bằng **một gamma liên tục** (`SC_INK_G`) nên không có mốc nào bị ép về đen:
+>    `test4.mjs` kiểm dòng chữ `#8C8C8C` phải ra **100–200** (hiện 131) trong khi `bw` ép xuống 36.
+> 3. Người dùng sau đó xin **"chữ đen hơn, dấu đỏ hơn, nét rõ hơn"** — đó là lý do có
+>    `SC_INK_G` / `SC_INK_SAT` / `SC_INK_EDGE`. Ba số này là **cách duy nhất** được phép làm đậm:
+>    đừng thêm bảng tra, luỹ thừa trên từng kênh, hay giãn nét (dilate) — giãn nét là thứ làm
+>    chữ "béo" ra.
 
 > `aR` **không** đi qua phép lọc nét thật theo cách của `aT` (chỉ đổi sang `aRf`): vùng tối
 > nguyên khối lớn (ảnh dán, ô tô đen) có độ sâu nét ~0 ở giữa, áp `strD` lên nó là **xoá mất ảnh**.
@@ -1638,6 +1687,7 @@ mỗi trang tự mang khổ giấy riêng nên `giayto` trộn được trang ng
 | Header | `20mm`, **dán sát mép trên trang** (không chừa lề) · khoảng trắng header→ảnh `3mm` |
 | Logo PTI SOS | `17mm × 17mm`, góc trái header (vừa trong 20mm) |
 | Ảnh trong ô | **Thu vừa khung (contain), canh giữa, không cắt mép, không tự xoay** |
+| Độ phân giải ảnh (web) | `PDF_DPI` = **300 DPI** · `PDF_JPEG_Q` = **0,95** · thu từng nửa (`fitCanvas`) + unsharp 1px (`IMG_SHARPEN` = 0,42) · **không phóng to quá ảnh thật**. Python vẫn nạp ảnh gốc qua `ImageReader` nên không có tham số tương ứng |
 | Bo góc ảnh | 4% cạnh ngắn của vùng ảnh vẽ ra · khoảng cách ô `2mm` · lề `8mm` |
 | Footer | Tên **Phòng / Khu vực** do người dùng nhập (xám trái) + `{trang}/{tổng trang}` (xanh phải), `C.FOOTER_FS` / `FOOTER_FS` = **13 × 2/3 ≈ 8,7pt** |
 | Caption | 14pt, tự thu nhỏ nếu tràn |
@@ -1686,6 +1736,17 @@ mỗi trang tự mang khổ giấy riêng nên `giayto` trộn được trang ng
 9. **Header dán sát mép trên** nên vùng ảnh chỉ trừ MỘT lề (lề dưới):
    `area_h = page_h - header_h - header_gap - margin - footer_h`. Trừ `2 * margin` như trước
    sẽ để thừa một khoảng trắng 8mm ở đáy trang.
+10. **Độ nét của ảnh không phải việc của `drawImage`.** Thu một lượt từ 2400px xuống 560px cho
+   ảnh nhoè và rỗ moiré (`imageSmoothingQuality:'high'` chỉ đỡ được trên Chrome). Phải hạ dần
+   **từng nửa** (`fitCanvas`) rồi làm nét bằng unsharp 1px (`sharpenCanvas`). Và làm nét **trước**
+   khi cắt bo góc, trên một canvas đục — làm sau thì phép làm mờ hút nền trong suốt ở 4 góc vào
+   và để lại vệt sẫm theo đúng đường cong bo góc.
+11. **Dung lượng PDF không tỷ lệ với độ nét.** Bản cũ dùng PNG 144 DPI vì "PNG không mất dữ liệu",
+   nhưng PNG của ảnh chụp nặng ~2 byte/điểm ảnh: muốn 300 DPI dạng PNG thì file phình gấp 4.
+   JPEG 0,95 ở 300 DPI cho ảnh **gấp 4 số điểm ảnh** mà file chỉ nhích ~27% (315KB → 399KB mỗi ô).
+   Nền trong suốt bỏ được vì trang PDF vốn trắng. Và nó **nhanh hơn**, không chậm hơn: đo một ô
+   272×190pt, **232ms → 162ms** mỗi ảnh — khâu nén PNG của ảnh chụp đắt hơn cả việc dựng ảnh
+   gấp 4 điểm ảnh rồi nén JPEG.
 
 ---
 

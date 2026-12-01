@@ -450,14 +450,17 @@ try {
   const stBw  = meanRGB(b, .64, .83, .86, .90);
   if (!(paper.r > 248 && paper.g > 248 && paper.b > 248))
     throw new Error('nền chưa trắng tinh: ' + JSON.stringify(paper));
-  if (!(ink < 60)) throw new Error('chữ chưa đen hẳn: ' + ink.toFixed(0));
-  if (!(st.r - st.g > 70 && st.r - st.b > 70))
-    throw new Error('con dấu mất màu đỏ: ' + JSON.stringify(st));
+  // Chữ phải ĐEN HẲN (SC_INK_G làm đậm độ sáng nét) và con dấu phải ĐỎ HẲN
+  // (SC_INK_SAT đậm sắc màu của nét/mảng có màu thật). Trước khi có hai số đó:
+  // chữ 14 · dấu R255 G43 B43; nay: chữ 4 · dấu R255 G19 B19.
+  if (!(ink < 25)) throw new Error('chữ chưa đen hẳn: ' + ink.toFixed(0));
+  if (!(st.r - st.g > 120 && st.r - st.b > 120))
+    throw new Error('con dấu chưa đủ đỏ: ' + JSON.stringify(st));
   if (Math.abs(stBw.r - stBw.g) > 2)
     throw new Error('phép so sánh sai — "bw" lẽ ra phải cho ảnh không màu');
   // Chữ ký bút bi xanh phải CÒN MÀU XANH và đủ đậm
   const pen = meanRGB(a, .17, .845, .23, .875);
-  if (!(pen.b - pen.r > 45)) throw new Error('chữ ký bút xanh mất màu: ' + JSON.stringify(pen));
+  if (!(pen.b - pen.r > 60)) throw new Error('chữ ký bút xanh chưa đủ xanh: ' + JSON.stringify(pen));
   // ĐỘ NÉT: đếm điểm xám nhờ nhờ trên dải cắt ngang 9 dòng chữ, so thẳng với bw.
   // Bản đầu dùng một mặt nạ mềm nên chỗ này nhiều gấp nhiều lần bw — đúng cái người dùng
   // thấy là "mờ". Nay chỉ được phép hơn bw một chút (mép chữ có khử răng cưa).
@@ -492,7 +495,9 @@ try {
     throw new Error('watermark màu chưa bị xoá: ' + JSON.stringify(wmC));
   if (!(wmG0 < 245))
     throw new Error('phép so sánh sai — "color" lẽ ra vẫn còn vệt watermark: ' + wmG0.toFixed(0));
-  if (!(dark < 60)) throw new Error('chữ đen bị nhạt đi: ' + dark.toFixed(0));
+  if (!(dark < 20)) throw new Error('chữ đen bị nhạt đi: ' + dark.toFixed(0));
+  // Làm đậm nét KHÔNG được biến mực nhạt thành đen tuyền — gamma là đường cong liên tục
+  // nên #8C8C8C chỉ xuống 156 → 131, vẫn nhìn ra là chữ nhạt (bw ép thẳng xuống 36).
   if (!(pale > 95 && pale < 200))
     throw new Error('chữ mực nhạt không còn nguyên bản (mất hẳn hoặc bị ép đen): ' + pale.toFixed(0));
   if (!(paleBw < 40))

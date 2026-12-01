@@ -800,7 +800,9 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
         <b>Hồ sơ lưu trên máy</b>. Khung <b>Preview bản ảnh</b>
         dựng đúng tỷ lệ A4, đúng tiêu đề, đúng cách cắt ảnh và chú thích <b>y như file PDF</b>.
         Dùng <span class="btn-ex">➖</span> <span class="btn-ex">➕</span> để thu nhỏ / phóng to,
-        <span class="btn-ex">🔄 Dựng lại preview</span> nếu vừa sửa gì ở bước 1.</li>
+        <span class="btn-ex">🔄 Dựng lại preview</span> nếu vừa sửa gì ở bước 1.
+        Ảnh preview được dựng đúng <b>độ phân giải màn hình của máy bạn</b>, và
+        <b>phóng to thì dựng lại nét hơn</b> — nên nhìn preview là biết được ảnh in ra có rõ không.</li>
     <li>Đối chiếu thẻ <b>Tóm tắt</b>: kiểu bản ảnh, BKS, ga-ra, GĐV, phòng, ngày, bố cục,
         số ảnh và số trang. Tóm tắt <b>chỉ in những dòng có dữ liệu</b> — ô nào bỏ trống
         thì không hiện ra, nên nhìn một cái là biết đã nhập những gì.</li>
@@ -828,13 +830,14 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
   <table>
     <tr><th style="width:32%">Nút</th><th>Kết quả</th></tr>
     <tr><td><span class="btn-ex">⬇️ Tải file gốc (PDF)</span></td>
-        <td>Bản <b>nét nhất</b> — ảnh không mất dữ liệu. Dùng để lưu hồ sơ, in ấn.
+        <td>Bản <b>nét nhất</b> — ảnh dựng ở <b>300 DPI</b> (chuẩn in), nén JPEG chất lượng
+            <b>95%</b> nên nhìn bằng mắt là <b>rõ như ảnh gốc</b>, kể cả khi phóng to để đọc
+            biển số hay vết xước. Dùng để lưu hồ sơ, in ấn.
             File tên <code>Anh GD … {BKS}.pdf</code>.</td></tr>
-    <tr><td><span class="btn-ex">🗜️ Tải PDF nén &lt; 10MB</span></td>
-        <td>Ứng dụng <b>tự nén cho tới khi file dưới 10MB</b>: hạ dần độ phân giải ảnh và nén
-            JPEG qua tối đa 6 mức, <b>dừng ngay ở mức đầu tiên</b> đạt dưới 10MB nên chất lượng
-            giữ được cao nhất có thể. Bố cục, chú thích, số thứ tự giữ nguyên.
-            File tên <code>Anh GD … {BKS}_nen.pdf</code>.</td></tr>
+    <tr><td><span class="btn-ex">🗜️ Tải PDF nén</span></td>
+        <td>Nén ảnh trong PDF theo <b>mức bạn chọn</b> ở droplist ngay trên nút
+            (xem bảng dưới). Bố cục, chú thích, số thứ tự giữ nguyên.
+            File tên <code>Anh GD … {BKS}_nen-vua.pdf</code> (tên đuôi theo mức đã chọn).</td></tr>
     <tr><td><span class="btn-ex">🖼️ Tải file ảnh JPG</span></td>
         <td>Mỗi trang bản ảnh thành <b>một file <code>.jpg</code></b> (150 DPI), dựng lại từ
             chính file PDF nên <b>giống hệt bản in</b>. Một trang → tải thẳng
@@ -842,9 +845,27 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
             <code>…_anh_jpg.zip</code>.</td></tr>
   </table>
   </div>
+
+  <p><b>4 mức nén</b> — chọn ở ô <b>Mức nén khi tải PDF nén</b>:</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:30%">Mức</th><th>Ảnh dựng lại ở</th><th>Khi nào dùng</th></tr>
+    <tr><td><b>Vừa — gần như nguyên nét</b> <i>(mặc định)</i></td><td>180 DPI · JPEG 90%</td>
+        <td>Gửi cho đồng nghiệp, lưu trữ nội bộ — mắt thường gần như không thấy khác file gốc.</td></tr>
+    <tr><td><b>Trung bình — nhẹ đi rõ rệt</b></td><td>130 DPI · JPEG 82%</td>
+        <td>Đính kèm email thông thường. Vẫn đọc rõ chú thích và chi tiết hư hỏng.</td></tr>
+    <tr><td><b>Mạnh — file nhỏ nhất</b></td><td>90 DPI · JPEG 72%</td>
+        <td>Đường truyền chậm, hộp thư chật. Ảnh bắt đầu thấy mịn đi khi phóng to.</td></tr>
+    <tr><td><b>Tối đa — không quá 10MB</b></td><td>tự hạ dần, tối đa 6 mức</td>
+        <td>Hệ thống chỉ nhận file dưới <b>10MB</b>. Ứng dụng <b>dừng ngay ở mức đầu tiên</b>
+            đạt dưới 10MB nên chất lượng giữ được cao nhất có thể.</td></tr>
+  </table>
+  </div>
   <div class="note">
-    ℹ️ Dòng chữ nhỏ dưới các nút luôn cho biết <b>dung lượng</b> file vừa tạo. Nếu nén hết 6 mức
-    mà vẫn trên 10MB (hồ sơ rất nhiều ảnh), ứng dụng báo rõ và bạn nên chia thành nhiều bản ảnh.
+    ℹ️ Dòng chữ nhỏ dưới các nút luôn cho biết <b>dung lượng</b> file vừa tạo. Ba mức cố định
+    <b>có thể vẫn trên 10MB</b> với hồ sơ rất nhiều ảnh — ứng dụng nói rõ và mời bạn chọn mức
+    mạnh hơn. Nén mức <b>Tối đa</b> hết 6 lượt mà vẫn trên 10MB thì nên chia thành nhiều bản ảnh.
+    Mỗi mức đã nén một lần được <b>nhớ lại</b>, nên đổi qua đổi lại giữa các mức không phải chờ nén lại.
   </div>
   <div class="warn">
     ⚠️ Xuất ảnh JPG cần <b>có mạng ở lần đầu</b> (tải thư viện đọc PDF). Nén PDF chạy lại toàn bộ
@@ -1261,10 +1282,12 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
             nhạt, con dấu hay mực bút.
             Giữ cả sắc độ mềm, nên nền hơi ngà chứ không trắng tinh.</td></tr>
     <tr><td><b>Màu — nét rõ</b></td>
-        <td><b>Nền ra trắng tinh, nét sắc đúng bằng Đen trắng, còn chữ thì giữ nguyên bản:</b>
-            đúng độ đậm và đúng màu của ảnh gốc — chữ đen vẫn đen, chữ mực nhạt hoặc bút chì
-            <b>vẫn nhạt như vốn có</b> (không bị tô đậm thêm), còn <b>con dấu đỏ, chữ ký và
-            chữ viết tay bằng bút màu</b> thì giữ nguyên màu.
+        <td><b>Nền ra trắng tinh, chữ đen đậm và sắc nét, con dấu đỏ ra đỏ hẳn:</b>
+            chữ in đen được <b>làm đậm thêm</b> và mép chữ được <b>làm sắc</b> cho dễ đọc,
+            <b>con dấu đỏ và chữ ký bút xanh được làm rõ màu hơn</b> — nhưng vẫn
+            <b>không ép mọi nét thành đen tuyền</b>: chữ mực nhạt hay bút chì chỉ đậm lên một
+            chút chứ không biến thành chữ đen, nên vẫn đọc ra được đâu là bản in nhạt.
+            Bề dày nét <b>không đổi</b> — chữ không bị “béo” ra.
             Bộ lọc này còn <b>xoá vệt mờ</b>: watermark, chữ “BẢN SAO” in mờ, nền hoa văn và
             giấy kẻ ô mờ đều ra trắng — nét mờ nào đứng một mình thì được coi là nền giấy.
             Hợp nhất với biên bản, giấy tờ có dấu đỏ cần in ra hoặc gửi đi.
@@ -1694,6 +1717,14 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
             thu nhỏ bằng nhau cho vừa dải tiêu đề. Đoạn Số HSBT chỉ in khi có mã hồ sơ
             (khi đó dòng 2 chỉ còn tên giám định viên).</td></tr>
     <tr><td>Khung ảnh</td><td>Bo góc mềm, khoảng cách giữa các ô 2 mm, lề trang 8 mm</td></tr>
+    <tr><td>Chất lượng ảnh trong PDF</td>
+        <td><b>File gốc: 300 DPI</b> (chuẩn in), nén JPEG chất lượng <b>95%</b>.
+            Ảnh được thu nhỏ <b>theo từng nửa</b> rồi <b>làm nét lại</b>, nên chi tiết nhỏ
+            (chữ trên biển số, vết xước, số khung) không bị nhoè như khi thu một lượt.
+            Ứng dụng <b>không phóng to quá ảnh thật</b>: ảnh gốc nhỏ thì giữ đúng cỡ thật,
+            phóng lên chỉ làm file nặng chứ không nét thêm.
+            Bản nén dùng 180 / 130 / 90 DPI theo mức bạn chọn — xem mục
+            <a href="#xuat-jpg">9b</a>.</td></tr>
     <tr><td>Chú thích</td><td>14pt, chữ trắng trên nền xanh dương nhạt <code>#1976D2</code>
         dưới mỗi ảnh, tự thu nhỏ nếu dài.
         Bắt đầu bằng <b>số thứ tự ảnh</b> chạy liên tục qua các trang</td></tr>

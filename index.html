@@ -1911,9 +1911,17 @@ main > .foot{margin-top:auto}
               <p id="doneMsg"></p>
             </div>
             <button class="btn btn-g btn-lg" style="width:100%" id="btnDownload">⬇️ Tải file gốc (PDF)</button>
+            <!-- Mức nén do NGƯỜI DÙNG chọn: 3 mức cố định + mức "tối đa" tự dò cho tới
+                 khi file dưới 10MB. Droplist dựng bằng fillSmallLevels() từ hằng
+                 SMALL_LEVELS — đừng viết tay <option> ở đây. -->
+            <div class="fg" style="margin-top:11px">
+              <label for="smallLvl">Mức nén khi tải PDF nén</label>
+              <select id="smallLvl" onchange="onSmallLvl()"></select>
+              <p class="hint" id="smallHint"></p>
+            </div>
             <div class="res-btns">
               <button class="btn btn-o btn-sm" id="btnDlSmall" onclick="downloadSmallPDF()"
-                      title="Tự động nén ảnh trong PDF cho tới khi file dưới 10MB, giữ chất lượng tốt nhất có thể">🗜️ Tải PDF nén &lt; 10MB</button>
+                      title="Nén ảnh trong PDF theo mức đã chọn, giữ nguyên bố cục trang">🗜️ Tải PDF nén</button>
               <button class="btn btn-o btn-sm" id="btnDlJpg" onclick="downloadJPG()"
                       title="Xuất mỗi trang bản ảnh thành một file ảnh .jpg (nhiều trang sẽ gói trong 1 file .zip)">🖼️ Tải file ảnh JPG</button>
             </div>
@@ -3191,7 +3199,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-01c';
+const APP_BUILD   = '2026-12-01d';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -3351,7 +3359,7 @@ const state = {
   maHs:'', bks:'', gaRa:'', gdv:'', ngay:'',
   layout:'doc', perPage:6, loai:'chitiet',
   bbOn:false,          // có lập Biên bản giám định không (chỉ kiểu 'chitiet')
-  pdfBytes:null, pdfName:'', smallBytes:null,
+  pdfBytes:null, pdfName:'', smallCache:{},     // bản nén đã dựng, theo từng mức của SMALL_LEVELS
   pvZoom:1, recId:null,
 };
 
@@ -5759,7 +5767,19 @@ $('fLoai').addEventListener('change', () => {
 // ════════════════════════════════════════════════════════
 const PV_BASE = 470;                  // px ứng với chiều rộng A4 dọc (595pt) ở zoom 100%
 let _pvObserver = null;
-const _pvCache = new Map();           // id ảnh + kích thước → objectURL
+const _pvCache = new Map();           // id ảnh + kích thước + độ phân giải → objectURL
+const PV_CACHE_MAX = 220;             // số ảnh preview giữ lại (mỗi mức zoom một bản)
+
+/** Độ phân giải cần dựng cho ảnh preview, tính bằng px ảnh trên mỗi point giấy.
+ *  PHẢI đong theo cỡ hiển thị THẬT (mức zoom × devicePixelRatio), không để một hằng số:
+ *  ô preview rộng ~0,79 px CSS mỗi point ở zoom 100%, nên trên màn hình 2× cần 1,58 px/pt
+ *  mới sắc nét. Hằng 0,55 của bản cũ bị phóng gần 3 lần khi vẽ lên màn → ảnh mờ nhoè.
+ *  Kẹp trên để một trang zoom 200% trên màn 3× không ngốn hết RAM tab. */
+function pvScale() {
+  const css = (PV_BASE / A4.w) * state.pvZoom;          // px CSS trên mỗi point
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  return Math.max(.9, Math.min(2.6, css * dpr));
+}
 
 function zoomPv(dir) {
   const steps = [0.5, 0.7, 0.85, 1, 1.25, 1.5, 2];
@@ -5830,12 +5850,23 @@ function renderPreview() {
       const r = findItem(el.dataset.pv);
       if (!r) continue;
       const w = parseFloat(el.dataset.w), h = parseFloat(el.dataset.h);
-      const key = r.it.id + '|' + Math.round(w) + 'x' + Math.round(h) + '|r' + r.it.rot;
+      const sc  = pvScale();
+      // Mức zoom nằm TRONG khóa cache: zoom to lên phải dựng lại ảnh ở độ phân giải mới,
+      // không được lấy lại bản thưa của mức zoom trước (bản cũ thiếu chỗ này nên zoom 200%
+      // vẫn mờ y như 100%)
+      const key = r.it.id + '|' + Math.round(w) + 'x' + Math.round(h)
+                + '|r' + r.it.rot + '|s' + sc.toFixed(2);
       try {
         let url = _pvCache.get(key);
         if (!url) {
-          const buf = await processImage(r.it.file, w, h, 0.55, r.it.rot);
+          const buf = await processImage(r.it.file, w, h, sc, r.it.rot);
           url = (window.URL || window.webkitURL).createObjectURL(new Blob([buf], { type: 'image/png' }));
+          // Mỗi mức zoom sinh một bản riêng, nên phải có hạn — bỏ bản cũ nhất khi quá đầy
+          if (_pvCache.size >= PV_CACHE_MAX) {
+            const old = _pvCache.keys().next().value;
+            (window.URL || window.webkitURL).revokeObjectURL(_pvCache.get(old));
+            _pvCache.delete(old);
+          }
           _pvCache.set(key, url);
         }
         el.classList.remove('ph');
@@ -5925,7 +5956,7 @@ function resetGenerate() {
   $('stateDone').style.display = 'none';
   $('alertErr3').className = 'alert alert-e';
   $('nextDocRow').classList.remove('ready');   // bản mới thì chưa tải gì
-  state.pdfBytes = null; state.smallBytes = null;
+  state.pdfBytes = null; state.smallCache = {};
 }
 
 async function startGenerate() {
@@ -5936,7 +5967,7 @@ async function startGenerate() {
   $('alertErr3').className = 'alert alert-e';
   try {
     state.pdfBytes  = await generatePDF();
-    state.smallBytes = null;                      // bản nén cũ không còn đúng
+    state.smallCache = {};                        // bản nén cũ không còn đúng
     $('stateProgress').style.display = 'none';
     $('stateDone').style.display = 'block';
     // Giữ nguyên biển số như người dùng gõ, chỉ bỏ ký tự Windows cấm trong tên file
@@ -5947,8 +5978,8 @@ async function startGenerate() {
     $('doneMsg').textContent = `${state.pdfName} · ${fmtBytes(state.pdfBytes.length)}`;
     $('btnDownload').onclick = downloadPDF;
     $('dlNote').textContent = state.pdfBytes.length > MAX_SMALL
-      ? `File gốc ${fmtBytes(state.pdfBytes.length)} — vượt 10MB, dùng nút nén nếu cần gửi qua email.`
-      : 'File gốc là bản nét nhất. Bản nén cho dung lượng nhỏ hơn để gửi email / tải lên hệ thống.';
+      ? `File gốc ${fmtBytes(state.pdfBytes.length)} — ảnh ${PDF_DPI} DPI, vượt 10MB; chọn mức nén bên dưới nếu cần gửi qua email.`
+      : `File gốc là bản nét nhất (ảnh ${PDF_DPI} DPI, chuẩn in). Bản nén cho dung lượng nhỏ hơn để gửi email / tải lên hệ thống.`;
     toast('✅ PDF đã sẵn sàng', 'o');
   } catch (err) {
     $('stateProgress').style.display = 'none';
@@ -5961,18 +5992,29 @@ async function startGenerate() {
   }
 }
 
+// Bản gốc: ảnh trong PDF dựng ở 300 DPI (chuẩn in) thay vì 144 DPI của bản cũ (scale 2),
+// và nén JPEG chất lượng 0,95 thay cho PNG. Nghe ngược mà đúng: PNG của ảnh chụp nặng
+// ~2 byte/điểm ảnh, nên 300 DPI dạng PNG sẽ cho file hàng chục MB và dựng rất chậm;
+// JPEG 0,95 ở 300 DPI cho ảnh GẤP 4 SỐ ĐIỂM ẢNH mà file chỉ nhích ~27% so với bản cũ
+// (đo một ô 272×190pt trên ảnh như ảnh chụp: 315KB → 399KB), và còn dựng NHANH hơn
+// (232ms → 162ms mỗi ảnh) vì khâu nén PNG của ảnh chụp đắt hơn cả việc đó.
+// Nền trong suốt của PNG không mất gì cả: trang PDF vốn trắng, mà processImage() tô
+// trắng đúng màu trang trước khi vẽ.
+const PDF_DPI    = 300;
+const PDF_JPEG_Q = .95;
+
 /**
  * Dựng file PDF.
  * @param opts {scale, jpegQ, onProg}
- *   scale  — độ phân giải ảnh so với point (2 = bản gốc nét nhất)
- *   jpegQ  — 0: ảnh PNG không mất dữ liệu (bản gốc) · 0<q<1: nén JPEG chất lượng q
+ *   scale  — độ phân giải ảnh so với point (PDF_DPI/72 = bản gốc nét nhất)
+ *   jpegQ  — 0: ảnh PNG không mất dữ liệu · 0<q<1: nén JPEG chất lượng q (mặc định PDF_JPEG_Q)
  *   onProg — hàm báo tiến trình, mặc định là thanh tiến trình của bước 2
  * @returns {Promise<Uint8Array>} nội dung file PDF
  */
 async function generatePDF(opts) {
   const O = opts || {};
-  const IMG_SCALE = O.scale || 2;
-  const JPEG_Q    = O.jpegQ || 0;
+  const IMG_SCALE = O.scale || PDF_DPI / 72;
+  const JPEG_Q    = O.jpegQ == null ? PDF_JPEG_Q : O.jpegQ;
   const rep       = O.onProg || setProgress;
   const { PDFDocument } = PDFLib;
   rep(2, 'Đang nạp font và logo…');
@@ -6092,13 +6134,44 @@ async function generatePDF(opts) {
 // ════════════════════════════════════════════════════════
 //  TẢI VỀ: file gốc · file PDF nén < 10MB · file ảnh JPG
 // ════════════════════════════════════════════════════════
-const MAX_SMALL = 10 * 1024 * 1024;        // ngưỡng dung lượng "file nén"
+const MAX_SMALL = 10 * 1024 * 1024;        // ngưỡng dung lượng của mức nén "tối đa"
 const JPG_DPI   = 150;                     // độ phân giải khi xuất ảnh JPG
-// Các bước nén thử dần — dừng ngay ở bước đầu tiên cho file dưới 10MB
+// Các bước nén thử dần của mức "tối đa" — dừng ngay ở bước đầu tiên cho file dưới 10MB
 const SMALL_STEPS = [
   { scale: 1.6, jpegQ: .88 }, { scale: 1.3, jpegQ: .82 }, { scale: 1.1, jpegQ: .74 },
   { scale: .9,  jpegQ: .66 }, { scale: .7,  jpegQ: .58 }, { scale: .55, jpegQ: .5 },
 ];
+
+/** 4 mức nén người dùng chọn được ở bước 2 — NGUỒN SỰ THẬT DUY NHẤT của droplist
+ *  #smallLvl, của tên file và của dòng ghi chú. `scale` đong theo point (scale 2 = 144 DPI);
+ *  mức `auto` không có scale riêng vì nó dò dần theo SMALL_STEPS cho tới khi dưới 10MB.
+ *  3 mức cố định có thể cho file TRÊN 10MB — nói rõ ở #dlNote chứ không nén tiếp,
+ *  vì người dùng đã tự chọn chất lượng. */
+const SMALL_LEVELS = {
+  vua:  { lbl: 'Vừa — gần như nguyên nét',   dpi: 180, scale: 2.5,  jpegQ: .90, sfx: 'vua' },
+  tb:   { lbl: 'Trung bình — nhẹ đi rõ rệt', dpi: 130, scale: 1.8,  jpegQ: .82, sfx: 'trungbinh' },
+  manh: { lbl: 'Mạnh — file nhỏ nhất',       dpi: 90,  scale: 1.25, jpegQ: .72, sfx: 'manh' },
+  auto: { lbl: 'Tối đa — không quá 10MB',    dpi: 0,   scale: 0,    jpegQ: 0,   sfx: '10MB' },
+};
+const SMALL_DEF = 'vua';
+
+/** Dựng droplist mức nén từ SMALL_LEVELS (gọi một lần ở init()). */
+function fillSmallLevels() {
+  const s = $('smallLvl');
+  if (!s) return;
+  s.innerHTML = Object.keys(SMALL_LEVELS)
+    .map(k => `<option value="${k}">${esc(SMALL_LEVELS[k].lbl)}</option>`).join('');
+  s.value = SMALL_DEF;
+  onSmallLvl();
+}
+const smallLvl = () => SMALL_LEVELS[$('smallLvl') && $('smallLvl').value] ? $('smallLvl').value : SMALL_DEF;
+
+function onSmallLvl() {
+  const L = SMALL_LEVELS[smallLvl()];
+  $('smallHint').textContent = L.dpi
+    ? `Ảnh dựng lại ở ${L.dpi} DPI, nén JPEG ${Math.round(L.jpegQ * 100)}% — bố cục trang giữ nguyên.`
+    : 'Hạ dần chất lượng cho tới khi file dưới 10MB (gửi được qua email, nạp được lên hệ thống).';
+}
 
 /** Lưu một Blob xuống máy */
 function saveBlob(blob, name) {
@@ -6133,34 +6206,43 @@ function downloadPDF() {
   markDownloaded();
 }
 
-/** Nén PDF về dưới 10MB: giảm dần độ phân giải ảnh + nén JPEG, giữ nguyên bố cục */
+/** Nén PDF theo mức người dùng chọn ở #smallLvl: dựng lại ảnh ở độ phân giải thấp hơn
+ *  + nén JPEG, giữ nguyên bố cục trang. Mỗi mức được nhớ riêng ở state.smallCache nên
+ *  đổi qua đổi lại giữa các mức không phải nén lại. */
 async function downloadSmallPDF() {
   if (!state.pdfBytes) return;
-  if (state.smallBytes) {                  // đã nén rồi thì tải lại ngay
-    saveBlob(new Blob([state.smallBytes], { type: 'application/pdf' }), pdfBaseName() + '_nen.pdf');
+  const lv = smallLvl(), L = SMALL_LEVELS[lv];
+  const name = `${pdfBaseName()}_nen-${L.sfx}.pdf`;
+  const done = bytes => {
+    saveBlob(new Blob([bytes], { type: 'application/pdf' }), name);
+    const tx = `${name} · ${fmtBytes(bytes.length)} (gốc ${fmtBytes(state.pdfBytes.length)})`;
+    $('dlNote').textContent = bytes.length <= MAX_SMALL
+      ? `✅ Đã nén mức "${L.lbl}": ${tx}`
+      : (lv === 'auto'
+          ? `⚠️ Đã nén hết mức: ${tx} — vẫn trên 10MB, hãy chia bản ảnh thành nhiều file.`
+          : `⚠️ Mức "${L.lbl}" cho ${tx} — vẫn trên 10MB. Chọn mức nén mạnh hơn nếu cần gửi email.`);
     markDownloaded();
-    return;
-  }
+  };
+  if (state.smallCache[lv]) { done(state.smallCache[lv]); return; }   // đã nén rồi thì tải lại ngay
+
   busyBtn('btnDlSmall', '⏳ Đang nén…');
   try {
-    let out = null, used = null;
-    for (let k = 0; k < SMALL_STEPS.length; k++) {
-      const st = SMALL_STEPS[k];
-      const onProg = (pct, msg) =>
-        busyBtn('btnDlSmall', `⏳ Nén mức ${k+1}/${SMALL_STEPS.length} — ${pct}%`);
-      out = await generatePDF({ scale: st.scale, jpegQ: st.jpegQ, onProg });
-      used = st;
-      if (out.length <= MAX_SMALL) break;
+    let out;
+    if (lv === 'auto') {
+      for (let k = 0; k < SMALL_STEPS.length; k++) {
+        const st = SMALL_STEPS[k];
+        const onProg = pct => busyBtn('btnDlSmall', `⏳ Nén mức ${k+1}/${SMALL_STEPS.length} — ${pct}%`);
+        out = await generatePDF({ scale: st.scale, jpegQ: st.jpegQ, onProg });
+        if (out.length <= MAX_SMALL) break;
+      }
+    } else {
+      out = await generatePDF({ scale: L.scale, jpegQ: L.jpegQ,
+        onProg: pct => busyBtn('btnDlSmall', `⏳ Đang nén — ${pct}%`) });
     }
-    state.smallBytes = out;
-    const name = pdfBaseName() + '_nen.pdf';
-    saveBlob(new Blob([out], { type: 'application/pdf' }), name);
-    const tx = `${name} · ${fmtBytes(out.length)} (gốc ${fmtBytes(state.pdfBytes.length)})`;
-    $('dlNote').textContent = out.length <= MAX_SMALL
-      ? `✅ Đã nén: ${tx}`
-      : `⚠️ Đã nén hết mức: ${tx} — vẫn trên 10MB, hãy chia bản ảnh thành nhiều file.`;
-    markDownloaded();
-    toast(out.length <= MAX_SMALL ? 'Đã nén xong — ' + fmtBytes(out.length) : 'Đã nén hết mức', 'o');
+    state.smallCache[lv] = out;
+    done(out);
+    toast(out.length <= MAX_SMALL ? 'Đã nén xong — ' + fmtBytes(out.length)
+                                  : 'Đã nén — ' + fmtBytes(out.length) + ' (trên 10MB)', 'o');
   } catch (err) {
     console.error(err);
     toast('Lỗi khi nén PDF: ' + err.message, 'e');
@@ -6275,7 +6357,7 @@ function resetApp() {
   clearPvCache();
   Object.assign(state, {
     groups: [], capSrc: 'auto', useFileName: false,
-    pdfBytes: null, pdfName: '', smallBytes: null,
+    pdfBytes: null, pdfName: '', smallCache: {},
     maHs:'', bks:'', gaRa:'', gdv:'', ngay:'', recId: null, bbOn: false,
   });
   state.sel.clear(); state.lastSelId = null;
@@ -6313,19 +6395,76 @@ function loadImage(file) {
   });
 }
 
+/** Thu một ảnh về đúng dw × dh bằng cách HẠ DẦN TỪNG NỬA.
+ *  `drawImage` thu một lần từ 4000px xuống 500px chỉ lấy mẫu thưa: ảnh ra nhoè và rỗ
+ *  răng cưa (Safari/Firefox nặng hơn Chrome). Hạ từng nửa thì mỗi lượt là một phép
+ *  trung bình 2×2 đúng nghĩa, nên chi tiết nhỏ (chữ trên biển số, vết xước) còn lại. */
+function fitCanvas(src, sw, sh, dw, dh) {
+  let cur = src, cw = sw, ch = sh;
+  const free = c => { if (c !== src && c.width) { c.width = c.height = 0; } };
+  const step = (nw, nh) => {
+    const c = document.createElement('canvas');
+    c.width = nw; c.height = nh;
+    const x = c.getContext('2d');
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    x.drawImage(cur, 0, 0, cw, ch, 0, 0, nw, nh);
+    free(cur); cur = c; cw = nw; ch = nh;
+  };
+  while (cw >= dw * 2 && ch >= dh * 2 && cw > 2 && ch > 2)
+    step(Math.max(dw, cw >> 1), Math.max(dh, ch >> 1));
+  if (cw !== dw || ch !== dh) step(dw, dh);
+  return cur;
+}
+
+/** Làm nét (unsharp mask bán kính 1px) toàn bộ một canvas đục.
+ *  Ảnh nào thu nhỏ nhiều cũng mất độ nét ở mép — bù lại ngay sau khi thu là chỗ rẻ nhất
+ *  và không sinh viền sáng như khi làm nét ảnh đã phóng to. Bán kính 1px nên không có
+ *  quầng halo, chỉ dựng lại mép chi tiết. */
+function sharpenCanvas(cv, amt) {
+  const w = cv.width, h = cv.height;
+  if (!(amt > 0) || w < 3 || h < 3) return;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const im = ctx.getImageData(0, 0, w, h), d = im.data, n = w * h;
+  const t = new Uint8Array(n * 3), b = new Uint8Array(n * 3);
+  for (let y = 0; y < h; y++) {                       // mờ ngang [1 2 1]/4
+    const ro = y * w;
+    for (let x = 0; x < w; x++) {
+      const i = ro + x, k = i * 3;
+      const l = (x > 0 ? i - 1 : i) * 4, c = i * 4, r = (x < w - 1 ? i + 1 : i) * 4;
+      t[k]     = (d[l]     + 2 * d[c]     + d[r]     + 2) >> 2;
+      t[k + 1] = (d[l + 1] + 2 * d[c + 1] + d[r + 1] + 2) >> 2;
+      t[k + 2] = (d[l + 2] + 2 * d[c + 2] + d[r + 2] + 2) >> 2;
+    }
+  }
+  for (let y = 0; y < h; y++) {                       // mờ dọc [1 2 1]/4
+    const up = (y > 0 ? y - 1 : y) * w, mid = y * w, dn = (y < h - 1 ? y + 1 : y) * w;
+    for (let x = 0; x < w; x++) {
+      const k = (mid + x) * 3, ku = (up + x) * 3, kd = (dn + x) * 3;
+      b[k]     = (t[ku]     + 2 * t[k]     + t[kd]     + 2) >> 2;
+      b[k + 1] = (t[ku + 1] + 2 * t[k + 1] + t[kd + 1] + 2) >> 2;
+      b[k + 2] = (t[ku + 2] + 2 * t[k + 2] + t[kd + 2] + 2) >> 2;
+    }
+  }
+  for (let i = 0; i < n; i++) {                       // gốc + amt × (gốc − mờ)
+    const j = i * 4, k = i * 3;
+    d[j]     = d[j]     + amt * (d[j]     - b[k]);    // Uint8ClampedArray tự kẹp 0..255
+    d[j + 1] = d[j + 1] + amt * (d[j + 1] - b[k + 1]);
+    d[j + 2] = d[j + 2] + amt * (d[j + 2] - b[k + 2]);
+  }
+  ctx.putImageData(im, 0, 0);
+}
+const IMG_SHARPEN = .42;              // lượng làm nét sau khi thu ảnh (0 = tắt)
+
 /**
  * Dựng ảnh cho MỘT ô ảnh: chỉ xoay theo đúng góc người dùng chọn, rồi THU VỪA
  * khung (contain) — giữ nguyên toàn bộ chi tiết, không cắt mép, không tự xoay ngang.
  * Canvas trả về đúng kích thước ô, phần trống để trong suốt nên nền trang (trắng)
  * hiện qua; bo góc 4% vẽ quanh đúng vùng ảnh.
- * @param scale độ phân giải so với point (2 = nét cho PDF, 0.55 = nhanh cho preview)
+ * @param scale độ phân giải so với point (PDF_DPI/72 cho PDF, pvScale() cho preview)
  * @param rot   góc người dùng tự xoay (0/90/180/270) — nguồn duy nhất quyết định chiều ảnh
- * @param jpegQ 0 = PNG nền trong suốt (bản gốc) · 0<q<1 = JPEG chất lượng q, nền trắng
+ * @param jpegQ 0 = PNG nền trong suốt · 0<q<1 = JPEG chất lượng q, nền trắng
  */
 async function processImage(file, targetWpt, targetHpt, scale, rot, jpegQ) {
-  const SCALE = scale || 2;
-  const cW = Math.max(8, Math.round(targetWpt * SCALE));
-  const cH = Math.max(8, Math.round(targetHpt * SCALE));
   const img = await loadImage(file);
 
   // 0) Góc xoay do người dùng chọn trên thẻ ảnh — KHÔNG tự xoay thêm, nhờ vậy
@@ -6347,14 +6486,31 @@ async function processImage(file, targetWpt, targetHpt, scale, rot, jpegQ) {
   }
   if (!srcW || !srcH) throw new Error('Ảnh rỗng: ' + file.name);
 
-  // 1) Thu vừa khung ô ảnh, giữ nguyên tỷ lệ (contain) rồi canh giữa
+  // 1) Độ phân giải canvas: KHÔNG bao giờ phóng ảnh to hơn kích thước thật.
+  //    Ảnh nhỏ (bản scan 600px, ảnh chụp màn hình) mà vẫn dựng canvas 300 DPI thì chỉ
+  //    được một bản phóng to nhoè và một file nặng gấp mấy lần — không thêm một chi tiết nào.
+  const SCALE = Math.max(.5, Math.min(scale || PDF_DPI / 72,
+                                      Math.max(srcW / targetWpt, srcH / targetHpt)));
+  const cW = Math.max(8, Math.round(targetWpt * SCALE));
+  const cH = Math.max(8, Math.round(targetHpt * SCALE));
+
+  // 2) Thu vừa khung ô ảnh, giữ nguyên tỷ lệ (contain) rồi canh giữa
   const k  = Math.min(cW / srcW, cH / srcH);
   const dw = Math.max(1, Math.round(srcW * k));
   const dh = Math.max(1, Math.round(srcH * k));
   const dx = Math.round((cW - dw) / 2);
   const dy = Math.round((cH - dh) / 2);
 
-  // 2) Vẽ ra canvas cỡ ô ảnh (nền trong suốt) + bo góc quanh đúng vùng ảnh
+  // 3) Thu ảnh theo từng nửa rồi làm nét — làm trên canvas ĐỤC riêng, trước khi cắt bo góc,
+  //    để phép làm nét không kéo nền trong suốt ở 4 góc thành vệt sẫm.
+  let fit = src, fitW = srcW, fitH = srcH;
+  if (dw !== srcW || dh !== srcH) {
+    fit = fitCanvas(src, srcW, srcH, dw, dh);
+    fitW = dw; fitH = dh;
+    if (k < .92) sharpenCanvas(fit, IMG_SHARPEN);
+  }
+
+  // 4) Vẽ ra canvas cỡ ô ảnh (nền trong suốt) + bo góc quanh đúng vùng ảnh
   const out = document.createElement('canvas');
   out.width = cW; out.height = cH;
   const ctx = out.getContext('2d');
@@ -6369,7 +6525,9 @@ async function processImage(file, targetWpt, targetHpt, scale, rot, jpegQ) {
   ctx.lineTo(dx + r, dy + dh);        ctx.quadraticCurveTo(dx, dy + dh, dx, dy + dh - r);
   ctx.lineTo(dx, dy + r);             ctx.quadraticCurveTo(dx, dy, dx + r, dy);
   ctx.closePath(); ctx.clip();
-  ctx.drawImage(src, 0, 0, srcW, srcH, dx, dy, dw, dh);
+  ctx.drawImage(fit, 0, 0, fitW, fitH, dx, dy, dw, dh);
+  if (fit !== src) { fit.width = fit.height = 0; }               // nhả canvas trung gian
+  if (src !== img) { src.width = src.height = 0; }               // nhả canvas xoay ảnh
 
   return new Promise((resolve, reject) => out.toBlob(b => {
     if (!b) { reject(new Error('Không tạo được ảnh')); return; }
@@ -6549,6 +6707,7 @@ function watchBarHeights() {
   refreshGdvDatalist();
   refreshPhongDatalist();
   syncCapSrcSwitches();          // tô nút "Tự động" của dải chọn nguồn chú thích
+  fillSmallLevels();             // droplist mức nén PDF, dựng từ SMALL_LEVELS
   if (!$('fPhong').value) $('fPhong').value = getLastPhong();
   state.perPage = PERPAGE_DEFAULT.doc;
   selectLayout('doc', true);
@@ -9536,6 +9695,20 @@ const SC_TESS   = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesserac
    đen ~200 · chữ in nhạt ~90 · watermark "BẢN SAO" mờ ~10–20 · đường kẻ ô mờ ~20. */
 const SC_DEEP   = 26;
 
+/* Ba số điều chỉnh NÉT CHỮ của bộ lọc "Màu — nét rõ". Người dùng xin "chữ đen hơn, dấu đỏ
+   hơn, nét rõ hơn" — nhưng KHÔNG được quay lại bản cũ (luỹ thừa 1,6 + ép nét không màu
+   thành đen tuyền) vì bản đó làm chữ "béo" ra và ép cả mực nhạt / bút chì thành đen:
+     SC_INK_G   — gamma làm đậm ĐỘ SÁNG của nét. Là một đường cong liên tục nên nét đậm
+                  thì đậm thêm nhiều, nét nhạt chỉ đậm thêm ít: mực đen ~60 → ~36, còn
+                  chữ in nhạt #8C8C8C (ra 156 sau khi chia nền) → ~128, vẫn nhìn ra là nhạt.
+     SC_INK_SAT — đậm SẮC MÀU của nét/mảng có màu thật: con dấu đỏ, mực bút xanh. Chỉ ăn
+                  theo mặt nạ cW nên chữ đen và nền giấy không bị nhuộm màu.
+     SC_INK_EDGE— bề rộng dải chuyển tiếp của mặt nạ nét, tính bằng bậc xám. Hẹp lại thì
+                  mép chữ sắc hơn mà BỀ DÀY nét không đổi (điểm 50% vẫn ở dep = 10). */
+const SC_INK_G    = 1.40;
+const SC_INK_SAT  = 1.38;
+const SC_INK_EDGE = 4.5;
+
 /* Phép thử "đây có đúng là MÉP GIẤY không" (xem scDetectQuad). Mép giấy thật thì phía
    TRONG là giấy, phía NGOÀI là mặt bàn — tối hơn hẳn. Đường kẻ bảng, khung chữ hay dòng
    chữ nằm GIỮA tài liệu có giấy trắng cả hai bên nên trượt phép thử này. Thiếu nó thì một
@@ -10177,7 +10350,7 @@ function scEnhance(cv, mode) {
       const mx = R0 > G0 ? (R0 > B0 ? R0 : B0) : (G0 > B0 ? G0 : B0);
       const mn = R0 < G0 ? (R0 < B0 ? R0 : B0) : (G0 < B0 ? G0 : B0);
       const sat = mx > 10 ? (mx - mn) / mx : 0;
-      aT[i]  = scC8((dep - 10) / 6 + .5);                  // dốc đứng → nét sắc như bw
+      aT[i]  = scC8((dep - 10) / SC_INK_EDGE + .5);        // dốc đứng → nét sắc như bw
       str[i] = dep >= SC_DEEP ? 255 : 0;
       // mốc 175: nền ngà vẫn ra trắng · sat .26: ruột con dấu, vệt bút nhớ dòng
       aR[i]  = scC8(Math.max((175 - L) / 70, (sat - .26) / .26));
@@ -10199,19 +10372,27 @@ function scEnhance(cv, mode) {
       }
     }
     // Lượt cuối: trộn nét và mảng lên nền trắng.
-    //   Màu nét = ĐÚNG sắc độ đã chia nền, không luỹ thừa, không đậm thêm — "giữ nguyên bản".
-    //   Chỉ có một việc nhỏ: nét gần như không màu (cw→0) được kéo về XÁM THUẦN, để bỏ viền
-    //   màu giả do JPEG sinh ra quanh chữ đen. Độ sáng không đổi, nên chữ không đậm lên.
+    //   ① Sắc màu: điểm có màu THẬT (cw→1) được đậm màu thêm SC_INK_SAT lần quanh chính
+    //      độ sáng của nó — con dấu đỏ ra đỏ hơn, bút bi xanh ra xanh hơn — còn điểm gần
+    //      như không màu bị kéo về XÁM THUẦN, để bỏ viền màu giả JPEG sinh quanh chữ đen.
+    //      Độ sáng không đổi trong phép này, nên giấy và chữ đen không bị nhuộm màu.
+    //   ② Độ đậm của NÉT: hạ độ sáng theo gamma SC_INK_G. Đây là chỗ duy nhất làm chữ đen
+    //      hơn, và nó chỉ ăn vào phần mặt nạ nét (tA) — mảng lớn (ảnh dán trên trang) giữ
+    //      nguyên sắc độ, nếu không thì ảnh sẽ bị tối sì.
     for (let i = 0, j = 0; i < aT.length; i++, j += 4) {
       const near = strD[i] !== 0;
       const tA = near ? aT[i] / 255 : 0;
       const rA = (near ? aR[i] : aRf[i]) / 255;
+      const sk = 1 + (SC_INK_SAT - 1) * (cW[i] / 255);   // 1 = xám thuần · SC_INK_SAT = màu đậm
       const cw = cW[i] / 255;
       const lum = d[j] * .299 + d[j + 1] * .587 + d[j + 2] * .114;
+      const gl  = tA ? 255 * Math.pow(lum / 255, SC_INK_G) : lum;   // độ sáng nét sau khi làm đậm
       for (let c = 0; c < 3; c++) {
-        const v = d[j + c];
-        const tone = 255 - rA * (255 - v);        // ① mảng lớn: sắc độ thật trên nền trắng
-        const ink  = lum + (v - lum) * cw;        // ② nét: nguyên bản, chỉ khử màu giả
+        const v  = d[j + c], dv = v - lum;
+        // ① mảng lớn: sắc độ THẬT (chỉ đậm màu thêm) trên nền trắng. KHÔNG nhân cw ở đây —
+        //    ảnh dán trên trang có nhiều vùng gần như không màu, nhân cw là làm nó xám đi.
+        const tone = 255 - rA * (255 - (lum + dv * sk));
+        const ink  = gl + dv * cw * sk;               // ② nét: đậm theo gamma, khử màu giả
         d[j + c] = tone + (ink - tone) * tA;
       }
       d[j + 3] = 255;
