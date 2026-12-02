@@ -64,14 +64,34 @@ tesseract.js là ngoại lệ có chủ ý, xem *Màn hình 4 → Nhận dạng 
 `index.html`. Nút `📖 Hướng dẫn sử dụng` (ngoài cùng bên phải thanh tiêu đề, cạnh 🌙) và phím `F1` mở nó trong
 hộp thoại `#guideModal` qua iframe `huong-dan.html?theme={sáng|tối}`; `openGuide()` chỉ dựng
 iframe một lần và nạp lại khi đổi sáng/tối. Trang này cũng mở trực tiếp được bằng link hoặc
-in ra giấy (có `@media print`). Hướng dẫn **chỉ nói về web app** (A · Các bước sử dụng ·
-**B · Công cụ file (màn hình 3)** · **C · Quét tài liệu (màn hình 4)** ·
-**D · Xử lý video (màn hình 5)** · E · Thông số · F · Xử lý sự cố · G · FAQ; mục **9c** là
-Biên bản giám định & chữ ký tay, mục **7** có dải nút Thay thế/Sửa chữa/Không) — phần luồng
+in ra giấy (có `@media print`). Hướng dẫn **chỉ nói về web app**; phần luồng
 Python đã bỏ khỏi hướng dẫn, chỉ còn tài liệu ở CLAUDE.md. **Sửa tính năng thì phải sửa `huong-dan.html` kèm theo** —
 bảng tiền tố giấy tờ, bảng lưới ảnh/trang và danh sách phím tắt được nhắc lại ở đó.
 Chấm cam trên nút Hướng dẫn hiện khi `localStorage.pti_guide_seen !== APP_BUILD`, nên **tăng `APP_BUILD`
 mỗi lần cập nhật hướng dẫn** để người dùng thấy nhắc.
+
+**Bản đồ mục của hướng dẫn** — cần khi trỏ tới một mục, và phải giữ đúng sơ đồ này khi sửa:
+
+| Mục | Nội dung |
+|---|---|
+| *(mở đầu)* | Ứng dụng làm được gì — 4 ô `.mini` cho 4 việc |
+| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu · **A2** 5 khung thông tin + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
+| **B · Công cụ file** | **B1** cách dùng · **B2** bảng 11 công cụ · **B3** lưu ý Word/Excel/nén |
+| **C · Quét tài liệu** | **C1** nạp trang · **C2** cắt viền · **C3** bộ lọc + xem to · **C4** ký & đóng dấu · **C5** xuất · chia sẻ · OCR |
+| **D · Xử lý video** | **D1** nạp · **D2** cắt · **D3** nén 10MB + định dạng & tiếng · **D4** thẻ Nâng cao · **D5** xuất file |
+| **E · F · G** | bản ảnh in ra trông thế nào · xử lý sự cố · câu hỏi thường gặp |
+
+**Văn phong của hướng dẫn — ba luật, giữ đúng khi sửa** (soạn lại 02/12/2026 theo yêu cầu
+"ngắn gọn, bỏ từ kỹ thuật, cho ví dụ"; từ 16.240 còn 9.670 chữ):
+1. **Ngắn và không dùng từ kỹ thuật.** Nói "độ nét chuẩn in" chứ không "300 DPI", "kiểu nén hình"
+   chứ không "codec", "số khung hình mỗi giây" chứ không "FPS"; không nhắc IndexedDB,
+   localStorage, SHA-256, bitrate, unsharp, Hough… Người đọc là giám định viên.
+2. **Chỗ khó hiểu thì cho ví dụ**, trong khối **`.ex`** (nền xanh lá `--green-soft`, tiêu đề
+   `.ex-h`): cây thư mục một hồ sơ · 7 file giấy tờ ra 3 trang · chú thích in ra trông thế nào ·
+   bấm nút phương án nào thì biên bản ra sao · khi nào cần bấm ✂️ · cắt video 3 phút còn 40 giây ·
+   nén video 180MB xuống 10MB. **Thêm tính năng khó hiểu thì thêm một khối `.ex`.**
+3. **Không giải thích vì sao app làm thế** — phần "vì sao" thuộc CLAUDE.md. Hướng dẫn chỉ nói
+   người dùng **phải làm gì** và **sẽ thấy gì**.
 
 > **Web app không có OCR báo giá.** BKS và tên ga-ra nhập tay ở đầu bước 1.
 > Gemini Vision OCR và đọc `Bao_gia.xlsx` **chỉ còn ở luồng Python** (`get_bks_garage()` trong `ghep_anh.py`).
@@ -1314,7 +1334,7 @@ Logo và phụ đề nằm ở `vd.logo` / `vd.subs` (dùng chung cho mọi vide
 loạt tùy chọn rồi để nó im lặng không áp dụng cũng là một bẫy.
 
 > **Ba nút 📸 chụp ảnh nằm trong thẻ này**, nên chúng cũng ẩn theo. Đã nói rõ ở
-> `huong-dan.html` mục D5.
+> `huong-dan.html` mục D4.
 
 #### KHÔNG có (đừng coi là thiếu sót)
 - **Cắt không mã hóa lại (lossless trim).** Muốn vậy phải tự viết bộ tách/ghép MP4 — vài nghìn
@@ -1478,7 +1498,7 @@ Trên ≤700px mỗi nút chiếm trọn một hàng (`flex:1 1 100%` + viền t
 **Thẻ việc chính `.card.act`** — đầu thẻ tô vàng (`--sand-2` → `--sand`) thay cho xanh, dành cho
 thẻ mang hành động chính của màn hình (hiện chỉ `⚡ Xuất PDF` ở bước 2).
 
-**Quy ước đọc màu** (giải thích cho người dùng ở `huong-dan.html` mục 1):
+**Quy ước đọc màu** (giải thích cho người dùng ở `huong-dan.html` mục A1):
 xanh nhạt = khung chứa dữ liệu · ô nhập liệu luôn **nền trắng** trong khung xanh ·
 vàng nhạt = khối cần thao tác hoặc cần để ý · `.grp.is-cover` (hạng mục tiền tố `0.`) nền vàng ·
 xanh dương nhạt `--print` = màu sẽ in ra PDF (khối `#loaiPreview` và preview trang A4).

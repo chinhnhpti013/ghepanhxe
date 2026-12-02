@@ -111,12 +111,19 @@ td{color:var(--text-2)}
 .tbl-wrap{overflow-x:auto;margin-bottom:13px}
 .tbl-wrap table{margin-bottom:0;min-width:520px}
 
-.note,.warn,.tip{border-radius:var(--r-sm);padding:11px 14px;margin:12px 0;font-size:.86rem;
+.note,.warn,.tip,.ex{border-radius:var(--r-sm);padding:11px 14px;margin:12px 0;font-size:.86rem;
   border:1px solid;line-height:1.55}
 .note{background:var(--brand-soft);border-color:var(--brand);color:var(--text)}
 .warn{background:var(--red-soft);border-color:var(--red);color:var(--text)}
 .tip{background:var(--sand-2);border-color:var(--sand-b);color:var(--text)}
-.note b,.warn b,.tip b{color:var(--text)}
+.note b,.warn b,.tip b,.ex b{color:var(--text)}
+
+/* Khối VÍ DỤ — nền xanh lá, để người đọc nhận ra ngay "đây là một trường hợp cụ thể" */
+.ex{background:var(--green-soft);border-color:var(--green);color:var(--text)}
+.ex-h{font-weight:800;color:var(--green);font-size:.78rem;letter-spacing:.5px;
+  text-transform:uppercase;margin-bottom:6px}
+.ex pre{background:var(--surface);margin:8px 0 0}
+.ex ul,.ex ol{color:var(--text)}
 
 .steps{counter-reset:s;list-style:none;margin-left:0}
 .steps>li{counter-increment:s;position:relative;padding-left:35px;margin-bottom:11px}
@@ -167,7 +174,7 @@ td{color:var(--text-2)}
   th,td{padding:6px 7px}
   th{font-size:.76rem}
   pre{padding:10px 11px;font-size:.84rem}
-  .note,.warn,.tip{padding:10px 11px;font-size:.82rem}
+  .note,.warn,.tip,.ex{padding:10px 11px;font-size:.82rem}
   .card-g{grid-template-columns:1fr;gap:9px}
   .steps>li{padding-left:30px}
   .steps>li::before{width:21px;height:21px;font-size:.72rem}
@@ -181,7 +188,7 @@ td{color:var(--text-2)}
   .wrap{display:block;max-width:none;padding:0}
   section{break-inside:avoid;box-shadow:none;border:none;padding:0 0 14px;margin-bottom:14px}
   body{font-size:11pt;background:#fff}
-  .faq{break-inside:avoid}
+  .faq,.ex{break-inside:avoid}
 }
 </style>
 </head>
@@ -205,56 +212,44 @@ td{color:var(--text-2)}
 <!-- ════════ MỤC LỤC ════════ -->
 <nav id="toc">
   <h2>Mục lục</h2>
-  <a href="#gioi-thieu">Giới thiệu</a>
+  <a href="#gioi-thieu">Ứng dụng làm được gì</a>
   <div class="nav-g">
-    <a href="#web">A · Dùng web app</a>
-    <a class="lv2" href="#mo-app">1. Mở ứng dụng</a>
-    <a class="lv2" href="#thong-tin">2. Thông tin giám định</a>
-    <a class="lv2" href="#kieu-ban-anh">3. Kiểu bản ảnh</a>
-    <a class="lv2" href="#bo-cuc">4. Bố cục trang</a>
-    <a class="lv2" href="#tien-to">5. Tiền tố giấy tờ xe</a>
-    <a class="lv2" href="#nap-anh">6. Nạp ảnh</a>
-    <a class="lv2" href="#nap-pdf">6b. Nạp file PDF</a>
-    <a class="lv2" href="#chup-anh">6c. Chụp ảnh bằng camera</a>
-    <a class="lv2" href="#quan-ly-anh">7. Quản lý ảnh</a>
-    <a class="lv2" href="#thuyet-minh">8. Chú thích</a>
-    <a class="lv2" href="#xuat-pdf">9. Xem trước &amp; xuất PDF</a>
-    <a class="lv2" href="#xuat-jpg">9b. Tải PDF nén &amp; ảnh JPG</a>
-    <a class="lv2" href="#bien-ban">9c. Biên bản giám định &amp; chữ ký tay</a>
-    <a class="lv2" href="#ho-so">10. Hồ sơ &amp; bản nháp</a>
-    <a class="lv2" href="#danh-sach">11. Danh sách GĐV / Phòng</a>
-    <a class="lv2" href="#phim-tat">12. Phím tắt</a>
-    <a class="lv2" href="#tao-ban-moi">13. Tạo bản mới &amp; nút Back của trình duyệt</a>
+    <a href="#ban-anh">A · Lập bản ảnh giám định</a>
+    <a class="lv2" href="#mo-app">A1. Mở ứng dụng</a>
+    <a class="lv2" href="#thong-tin">A2. Điền thông tin</a>
+    <a class="lv2" href="#dua-anh">A3. Đưa ảnh vào</a>
+    <a class="lv2" href="#danh-so">A4. Đánh số tên file giấy tờ xe</a>
+    <a class="lv2" href="#sua-anh">A5. Sắp xếp &amp; chú thích ảnh</a>
+    <a class="lv2" href="#xuat">A6. Xem trước &amp; tải file</a>
+    <a class="lv2" href="#bien-ban">A7. Biên bản giám định &amp; ký tay</a>
+    <a class="lv2" href="#luu">A8. Lưu hồ sơ · làm hồ sơ mới</a>
+    <a class="lv2" href="#phim-tat">A9. Phím tắt</a>
   </div>
   <div class="nav-g">
-    <a href="#cong-cu">B · Công cụ file (màn hình 3)</a>
+    <a href="#cong-cu">B · Công cụ file (mục 3)</a>
     <a class="lv2" href="#cc-dung">B1. Cách dùng</a>
-    <a class="lv2" href="#cc-pdf">B2. Nối · tách · sắp xếp · nén · đánh số · đóng dấu</a>
-    <a class="lv2" href="#cc-doi">B3. Chuyển đổi định dạng</a>
+    <a class="lv2" href="#cc-bang">B2. Mười một công cụ</a>
+    <a class="lv2" href="#cc-luuy">B3. Lưu ý về Word · Excel · nén</a>
   </div>
   <div class="nav-g">
-    <a href="#quet">C · Quét tài liệu (màn hình 4)</a>
-    <a class="lv2" href="#q-dung">C1. Nạp trang</a>
-    <a class="lv2" href="#q-cat">C2. Cắt viền &amp; chỉnh thẳng</a>
-    <a class="lv2" href="#q-loc">C3. Làm rõ nội dung</a>
-    <a class="lv2" href="#q-xem">C3b. Xem &amp; phóng to trang</a>
-    <a class="lv2" href="#q-ky">C4. Ký · ghi chú · đóng dấu</a>
-    <a class="lv2" href="#q-xuat">C5. Xuất &amp; chia sẻ</a>
-    <a class="lv2" href="#q-ocr">C6. Nhận dạng chữ (OCR)</a>
+    <a href="#quet">C · Quét tài liệu (mục 4)</a>
+    <a class="lv2" href="#q-nap">C1. Chụp hoặc nạp trang</a>
+    <a class="lv2" href="#q-cat">C2. Cắt viền &amp; bẻ thẳng</a>
+    <a class="lv2" href="#q-loc">C3. Làm rõ chữ</a>
+    <a class="lv2" href="#q-ky">C4. Ký &amp; đóng dấu</a>
+    <a class="lv2" href="#q-xuat">C5. Xuất · chia sẻ · đọc chữ</a>
   </div>
   <div class="nav-g">
-    <a href="#video">D · Xử lý video (màn hình 5)</a>
+    <a href="#video">D · Xử lý video (mục 5)</a>
     <a class="lv2" href="#v-nap">D1. Nạp video</a>
     <a class="lv2" href="#v-cat">D2. Cắt video</a>
     <a class="lv2" href="#v-nen">D3. Nén xuống dưới 10MB</a>
-    <a class="lv2" href="#v-dinhdang">D4. Hình, định dạng &amp; âm thanh</a>
-    <a class="lv2" href="#v-nangcao">D5. Nâng cao &mdash; cắt khung · chữ · logo</a>
-    <a class="lv2" href="#v-xuat">D6. Xuất file</a>
-    <a class="lv2" href="#v-phim">D7. Phím tắt</a>
+    <a class="lv2" href="#v-nangcao">D4. Nâng cao</a>
+    <a class="lv2" href="#v-xuat">D5. Xuất file</a>
   </div>
   <div class="nav-g">
-    <a href="#thiet-ke">E · Thông số bản ảnh</a>
-    <a href="#su-co">F · Xử lý sự cố</a>
+    <a href="#thiet-ke">E · Bản ảnh in ra trông thế nào</a>
+    <a href="#su-co">F · Gặp sự cố</a>
     <a href="#faq">G · Câu hỏi thường gặp</a>
   </div>
 </nav>
@@ -263,1571 +258,1018 @@ td{color:var(--text-2)}
 
 <!-- ════════════════════════════════════════════════════ -->
 <section id="gioi-thieu">
-  <h2 class="sec">🚗 Giới thiệu</h2>
-  <p><b>Tiện ích ghép ảnh giám định</b> dùng để ghép ảnh hiện trường, ảnh chi tiết thiệt hại và
-     ảnh giấy tờ xe ô tô thành <b>file PDF khổ A4</b> chuẩn của Phòng Cứu hộ &amp; Giám định
-     tại khu vực Quảng Ninh: có logo PTI SOS, tiêu đề biển kiểm soát, số HSBT, tên ga-ra,
-     tên giám định viên, chú thích từng ảnh và số trang.</p>
-
-  <h3>Dùng ngay trên trình duyệt</h3>
-  <p>Chỉ cần mở <b>địa chỉ web</b> là dùng được, <b>không phải cài đặt gì</b>. Ứng dụng nhận ảnh
-     JPG / PNG / BMP / WEBP, <b>file PDF</b> (kiểu giấy tờ xe) và <b>ảnh chụp trực tiếp bằng
-     camera</b> điện thoại hay webcam; có xem trước đúng như bản in, sửa chú thích từng ảnh,
-     tự đánh số thứ tự ảnh và lưu hồ sơ lại để mở sau. Dùng được trên máy tính, máy tính bảng
-     và điện thoại.</p>
-
-  <h3>Thêm một bộ công cụ file</h3>
-  <p>Ngoài việc lập bản ảnh, ứng dụng còn có mục <b>3 · Công cụ file</b> để
-     <b>nối, tách, sắp xếp, nén, đánh số trang, đóng dấu PDF</b> và <b>chuyển đổi</b>
-     giữa Word, Excel, JPG, PNG và PDF — xem mục <a href="#cong-cu">B</a>.
-     Tất cả cũng chạy ngay trong máy, không tải file lên internet.</p>
-
-  <h3>Và một máy quét giấy tờ</h3>
-  <p>Mục <b>4 · Quét tài liệu</b> biến điện thoại hoặc webcam thành máy quét: chụp tờ giấy đặt
-     trên bàn, ứng dụng <b>làm rõ chữ</b>, rồi ghép nhiều trang thành một PDF,
-     <b>ký và đóng dấu</b> lên trang, hoặc <b>nhận dạng chữ</b> thành văn bản sao chép được.
-     Trang mới nạp <b>giữ trọn ảnh gốc</b>; cần <b>cắt viền và bẻ thẳng</b> tờ chụp xiên thì
-     bấm <b>✂️</b> — xem mục <a href="#quet">C</a>.</p>
-
-  <h3>Và một bộ xử lý video</h3>
-  <p>Mục <b>5 · Xử lý video</b> dùng để <b>cắt, ghép và nén video</b> quay ở hiện trường:
-     bỏ đoạn đầu đoạn cuối, giữ lại đúng chỗ cần, rồi <b>nén xuống dưới 10MB</b> để gửi email
-     hoặc tải lên hệ thống <b>BTXCG</b>. Còn chèn được chữ, ngày, logo, phụ đề và
-     <b>chụp ảnh từ video</b> — xem mục <a href="#video">D</a>.
-     Video cũng <b>không rời khỏi máy bạn</b>.</p>
-
+  <h2 class="sec">🚗 Ứng dụng làm được gì</h2>
+  <p>Đây là <b>tiện ích ghép ảnh giám định</b> của Phòng Cứu hộ &amp; Giám định tại khu vực
+     Quảng Ninh. Mở bằng trình duyệt là dùng được, <b>không phải cài đặt gì</b>, chạy được cả
+     trên máy tính và điện thoại.</p>
+  <div class="card-g">
+    <div class="mini"><h4>① Lập bản ảnh</h4>
+      <p>Ghép ảnh hiện trường, ảnh thiệt hại, ảnh giấy tờ xe thành <b>file PDF khổ A4</b> có logo,
+         biển số, chú thích và số trang. Kèm cả <b>biên bản giám định</b> ký tay được.</p></div>
+    <div class="mini"><h4>② Công cụ file</h4>
+      <p>Nối · tách · xoá trang · nén · đánh số · đóng dấu <b>file PDF</b>, và đổi qua lại giữa
+         <b>Word · Excel · ảnh · PDF</b>.</p></div>
+    <div class="mini"><h4>③ Quét tài liệu</h4>
+      <p>Dùng điện thoại <b>chụp giấy tờ</b> rồi làm rõ chữ, cắt viền, ký, đóng dấu và
+         <b>đọc chữ trên ảnh</b> thành văn bản.</p></div>
+    <div class="mini"><h4>④ Xử lý video</h4>
+      <p><b>Cắt · ghép · nén video</b> hiện trường xuống dưới 10MB để gửi email hoặc đưa lên
+         hệ thống BTXCG.</p></div>
+  </div>
   <div class="note">
-    🔒 <b>Toàn bộ ảnh được xử lý ngay trên máy của bạn.</b> Web app không tải ảnh, thông tin
-    hồ sơ hay file PDF lên internet. Hồ sơ "lưu trên máy" nằm trong bộ nhớ của chính trình duyệt
-    (IndexedDB) — xóa dữ liệu trình duyệt là mất, nên <b>file PDF quan trọng phải tải xuống và lưu lại</b>.
+    🔒 <b>Mọi thứ chạy ngay trên máy bạn.</b> Ảnh, video, giấy tờ và thông tin hồ sơ
+    <b>không được gửi lên mạng</b>. Vì vậy hồ sơ có thông tin khách hàng vẫn dùng được an tâm.
+  </div>
+  <div class="warn">
+    ⚠️ Đổi lại, phần "lưu trên máy" của ứng dụng nằm trong bộ nhớ của <b>chính trình duyệt
+    máy này</b>. Xoá dữ liệu trình duyệt, đổi máy hoặc đổi trình duyệt là mất. <b>File PDF quan
+    trọng phải tải xuống và lưu theo quy định của phòng.</b>
   </div>
 </section>
 
 <!-- ════════════════════════════════════════════════════ -->
-<section id="web">
-  <h2 class="sec">🌐 A · Các bước sử dụng</h2>
+<section id="ban-anh">
+  <h2 class="sec">🌐 A · Lập bản ảnh giám định</h2>
 
-  <h3 id="mo-app">1. Mở ứng dụng</h3>
-  <p>Mở ứng dụng bằng <b>địa chỉ web</b> (link GitHub Pages / Render mà đơn vị cấp, hoặc
-     <code>http://localhost:8000</code> nếu tự chạy máy chủ nội bộ).</p>
+  <h3 id="mo-app">A1. Mở ứng dụng</h3>
+  <p>Mở bằng <b>địa chỉ web</b> mà đơn vị cấp.</p>
   <div class="warn">
-    ⚠️ <b>Không mở bằng cách nhấp đôi vào file <code>index.html</code></b> (đường dẫn
-    <code>file:///…</code>). Khi đó trình duyệt chặn việc nạp font tiếng Việt và logo, PDF sẽ
-    thiếu dấu hoặc không tạo được. Nếu cần chạy tại máy, mở thư mục dự án rồi gõ:
-    <pre><code>python -m http.server 8000</code></pre>
-    sau đó vào <code>http://localhost:8000</code>.
+    ⚠️ <b>Đừng nhấp đôi vào file <code>index.html</code></b> để mở. Mở kiểu đó thì trình duyệt
+    chặn phông chữ tiếng Việt, file PDF sẽ mất dấu hoặc không tạo được. Dấu hiệu nhận ra: địa chỉ
+    bắt đầu bằng <code>file:///</code> thay vì <code>http</code>.
   </div>
-  <p>Luồng lập bản ảnh có <b>2 bước</b>, chuyển qua lại bằng thanh bước ở trên hoặc nút
-     <span class="btn-ex">Tiếp tục →</span> / <span class="btn-ex">← Quay lại</span> ở cuối màn hình:</p>
+  <p>Thanh trên cùng có <b>5 mục</b>. Hai mục đầu là một việc làm nối tiếp nhau; ba mục sau là
+     ba bộ công cụ riêng, <b>vào lúc nào cũng được</b> và không làm mất việc đang làm dở:</p>
   <ol class="steps">
-    <li><b>Lập bản ảnh</b> — nhập thông tin giám định và nạp, sắp xếp, đặt chú thích cho ảnh.</li>
-    <li><b>Xem &amp; Xuất</b> — xem trước từng trang A4 rồi tạo và tải file PDF.</li>
+    <li><b>Lập bản ảnh</b> — nhập thông tin và đưa ảnh vào.</li>
+    <li><b>Xem &amp; Xuất</b> — xem trước từng trang A4 rồi tải file PDF.</li>
+    <li><b>Công cụ file</b> · <b>4 · Quét tài liệu</b> · <b>5 · Xử lý video</b> — ba bộ công cụ
+        riêng (mục <a href="#cong-cu">B</a>, <a href="#quet">C</a>, <a href="#video">D</a>).</li>
   </ol>
-  <p>Hai mục còn lại trên thanh bước — <b>3 · Công cụ file</b> và <b>4 · Quét tài liệu</b> —
-     là hai bộ công cụ <b>riêng</b>, vào bất cứ lúc nào (viền chấm trên thanh bước là dấu hiệu
-     của chúng). Vào đó rồi quay lại thì <b>ảnh và thông tin đang làm dở vẫn còn nguyên</b>.</p>
-  <p><b>Thanh bước luôn nằm trên màn hình</b>, ngay dưới thanh tiêu đề xanh, dù bạn cuộn tới đâu —
-     và <b>tên của cả 4 mục luôn hiện</b>. Màn hình điện thoại hẹp thì thanh tự xếp lại:
-     số thứ tự nằm trên, tên mục nằm dưới, mỗi mục một cột — chứ không giấu chữ đi.
-     Khi bạn <b>cuộn xuống</b>, <b>cả thanh tiêu đề lẫn thanh bước tự thu gọn lại</b> cho đỡ
-     chiếm chỗ: thanh tiêu đề bỏ dòng khẩu hiệu và thu nhỏ logo, thanh bước bỏ dòng mô tả nhỏ.
-     <b>Tên app, 4 nút và tên 4 mục vẫn còn nguyên</b> — chỉ bớt phần trang trí.
-     Cuộn về đầu trang thì cả hai giãn ra như cũ.</p>
-  <p>Các biểu tượng ở góc <b>trên cùng bên phải</b>:
-     <span class="btn-ex">🔄 Tạo bản mới</span> làm lại từ đầu (mục <a href="#tao-ban-moi">13</a>) ·
-     <span class="btn-ex">🗂️</span> hồ sơ đã lưu ·
-     <span class="btn-ex">🌙</span> chế độ sáng/tối · <span class="btn-ex">📖 Hướng dẫn sử dụng</span> mở lại bản hướng dẫn này.
-     Một <b>vạch dọc mảnh</b> chia 4 nút thành 2 nhóm: bên trái là việc làm với <b>hồ sơ đang làm</b>,
-     bên phải là <b>cài đặt &amp; trợ giúp</b> của app.
-     Thanh tiêu đề <b>luôn nằm trên màn hình</b> dù bạn cuộn tới đâu, nên 4 nút này bấm được bất cứ lúc nào.
-     Màn hình hẹp thì các nút tự thu lại còn biểu tượng — rê chuột (hoặc giữ ngón tay) vào nút sẽ hiện tên đầy đủ.</p>
-
-  <h4>Đọc giao diện theo màu</h4>
-  <p>Giao diện dùng <b>2 màu nền</b> để bạn nhận ra ngay vai trò của từng khối:</p>
+  <p>Bốn nút ở <b>góc trên bên phải</b>, luôn bấm được dù bạn cuộn tới đâu:</p>
+  <ul>
+    <li><span class="btn-ex">🔄 Tạo bản mới</span> — xoá sạch màn hình để làm hồ sơ khác
+        (có hỏi lại một lần).</li>
+    <li><span class="btn-ex">🗂️</span> — hồ sơ đã lưu trong máy.</li>
+    <li><span class="btn-ex">🌙</span> — đổi nền sáng / nền tối.</li>
+    <li><span class="btn-ex">📖 Hướng dẫn sử dụng</span> — mở lại trang này (hoặc phím
+        <span class="kbd">F1</span>).</li>
+  </ul>
+  <h4>Nhìn màu là biết chỗ nào làm gì</h4>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:26%">Màu</th><th>Nghĩa</th></tr>
-    <tr><td><b>Xanh nhạt</b></td>
-        <td>Nền trang, <b>thanh tiêu đề mỗi thẻ</b>, tiêu đề mỗi hạng mục ảnh và
-            <b>khung thông tin có đánh số</b> (❶ ❷ ❸ …) — đây là khung chứa dữ liệu.
-            Ô nhập liệu luôn <b>nền trắng</b> nằm trong khung xanh.</td></tr>
-    <tr><td><b>Vàng nhạt</b></td>
-        <td>Những khối <b>bạn cần để ý hoặc thao tác</b>: khung ❺ <i>Biên bản giám định</i>,
-            vùng kéo thả ảnh, thanh công cụ chọn ảnh, thanh công cụ xem trước, thẻ
-            <i>Xuất PDF</i> và khối tóm tắt ở bước 2, các ghi chú 💡.</td></tr>
-    <tr><td><b>Vàng nhạt ở tiêu đề hạng mục</b></td>
-        <td>Hạng mục <b>ảnh nhận dạng xe</b> (thư mục có tiền tố <code>0.</code>) — nhóm này được
-            in ra <b>trang đầu riêng</b> khi chọn kiểu <i>chi tiết thiệt hại</i>.</td></tr>
-    <tr><td><b>Xanh đậm</b></td>
-        <td>Màu in thật trên file PDF — thấy ở khối <i>Xem trước tiêu đề bản in</i>
-            và trong phần xem trước trang A4.</td></tr>
+    <tr><th style="width:28%">Màu</th><th>Nghĩa</th></tr>
+    <tr><td><b>Xanh nhạt</b></td><td>Khung chứa thông tin. Ô để bạn gõ chữ luôn <b>nền trắng</b>
+        nằm trong khung xanh.</td></tr>
+    <tr><td><b>Vàng nhạt</b></td><td>Chỗ <b>cần để ý hoặc cần bấm</b>: khung Biên bản giám định,
+        vùng kéo thả ảnh, thẻ Xuất PDF, các ghi chú 💡.</td></tr>
+    <tr><td><b>Xanh đậm</b></td><td>Đây là <b>màu sẽ in thật</b> lên file PDF.</td></tr>
+  </table>
+  </div>
+
+  <h3 id="thong-tin">A2. Điền thông tin</h3>
+  <p>Thẻ <b>Thông tin giám định</b> chia làm <b>5 khung có đánh số</b>, điền lần lượt từ trên
+     xuống. Ô có dấu <b style="color:var(--red)">*</b> là bắt buộc.</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:24%">Khung</th><th>Điền gì</th></tr>
+    <tr><td><b>❶ Kiểu bản ảnh *</b></td>
+        <td>Chọn 1 trong 3 kiểu — xem bảng ngay dưới.</td></tr>
+    <tr><td><b>❷ Hồ sơ &amp; xe</b></td>
+        <td><b>Số HSBT</b> (vd. <code>XCG.2026.001234</code> — bỏ trống cũng được) ·
+            <b>Biển kiểm soát *</b> (vd. <code>14C-402.84</code>, dùng để đặt tên file PDF) ·
+            <b>Ngày giám định</b> — <b>ứng dụng tự điền hôm nay</b>, thường không phải sửa.</td></tr>
+    <tr><td><b>❸ Nơi giám định &amp; người thực hiện</b></td>
+        <td><b>Tên ga-ra *</b> · <b>Giám định viên *</b> · <b>Phòng / Khu vực *</b> (in ở chân
+            trang) · <b>Điện thoại GĐV</b> (chỉ in lên biên bản, không in lên bản ảnh).</td></tr>
+    <tr><td><b>❹ Bố cục trang in</b></td>
+        <td>A4 dọc hay ngang, và mỗi trang bao nhiêu ảnh.</td></tr>
+    <tr><td><b>❺ Biên bản giám định</b><br><i>(khung vàng)</i></td>
+        <td>Chỉ hiện ở kiểu <i>chi tiết thiệt hại</i>. Tích vào đây mới có biên bản, và mới hiện
+            thêm ba ô <b>Tên lái/chủ xe · Loại xe · Ngày tổn thất</b> — xem mục
+            <a href="#bien-ban">A7</a>.</td></tr>
   </table>
   </div>
   <div class="tip">
-    💡 Màu nền chỉ là giao diện làm việc, <b>không ảnh hưởng tới file PDF</b>. Bản in luôn giữ
-    header và chú thích màu xanh dương nhạt <code>#1976D2</code> theo mẫu của Phòng.
+    💡 <b>Hai ô tự nhớ cho lần sau.</b> Ô <b>Giám định viên</b> và <b>Phòng / Khu vực</b> vừa gõ
+    tay được, vừa bấm mũi tên <span class="btn-ex">▼</span> để chọn lại tên đã dùng. Gõ tìm
+    <b>không cần dấu</b> — gõ <i>"do quoc"</i> là ra <i>"Đỗ Quốc Việt"</i>. Riêng tên
+    <b>Phòng</b> dùng lần gần nhất sẽ <b>tự điền lại</b> những lần mở app sau, còn
+    <b>số điện thoại</b> được nhớ theo <b>từng tên giám định viên</b>.
   </div>
+  <p>Cuối thẻ có khối <b>Xem trước tiêu đề bản in</b> — đúng những dòng sẽ in lên đầu mỗi trang,
+     hiện ngay theo từng chữ bạn gõ. Còn thiếu ô nào thì bấm
+     <span class="btn-ex">Tiếp tục →</span>, ứng dụng sẽ chỉ đúng ô đó.</p>
 
-  <h3 id="thong-tin">2. Thẻ "Thông tin giám định"</h3>
-  <p>Thẻ này chia thành <b>5 khung có đánh số</b>, mỗi khung một nhóm thông tin — điền lần lượt
-     từ trên xuống là xong:</p>
-  <ol class="steps">
-    <li><b>❶ Kiểu bản ảnh</b> — chọn 1 trong 3 kiểu.</li>
-    <li><b>❷ Hồ sơ &amp; xe</b> — Số HSBT · Biển kiểm soát · Ngày giám định.</li>
-    <li><b>❸ Nơi giám định &amp; người thực hiện</b> — Ga-ra · Giám định viên · Phòng/Khu vực ·
-        Điện thoại GĐV.</li>
-    <li><b>❹ Bố cục trang in</b> — khổ giấy và số ảnh mỗi trang (mục <a href="#bo-cuc">4</a>).</li>
-    <li><b>❺ Biên bản giám định</b> <i>(khung vàng)</i> — chỉ hiện ở kiểu
-        <i>chi tiết thiệt hại</i>; tích vào đây mới có biên bản.</li>
-  </ol>
-  <p>Các ô có dấu <b style="color:var(--red)">*</b> là bắt buộc. Nội dung các ô này được in lên
-     <b>đầu mỗi trang</b> bản ảnh, trừ Phòng/Khu vực được in ở <b>chân trang</b>.
-     Dưới cùng thẻ là khối <b>Xem trước tiêu đề bản in</b> — đúng những dòng sẽ in ra, cập nhật
-     ngay khi bạn gõ.</p>
+  <h4>Ba kiểu bản ảnh</h4>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:27%">Ô nhập</th><th>Ý nghĩa &amp; cách nhập</th></tr>
-    <tr><td><b>Kiểu bản ảnh giám định *</b></td>
-        <td>Chọn 1 trong 3 kiểu — quyết định tiêu đề in ra và cách chia trang. Xem mục
-            <a href="#kieu-ban-anh">Kiểu bản ảnh</a>.</td></tr>
-    <tr><td>Lập Biên bản giám định<br><i>(khung ❺, nền vàng)</i></td>
-        <td><b>Chỉ hiện khi chọn kiểu "Ảnh giám định chi tiết thiệt hại"</b> — ba kiểu còn lại
-            không có biên bản. Tích ô này thì:
-            <br>• bước 2 mới có thẻ <a href="#bien-ban">Biên bản giám định</a>;
-            <br>• mỗi ảnh ở mục <a href="#quan-ly-anh">Chọn và chỉnh từng ảnh</a> mới hiện
-              dải nút <b>Thay thế / Sửa chữa / Không</b>;
-            <br>• ba ô <b>Tên Lái/chủ xe · Loại xe · Ngày tổn thất</b>
-              mới hiện ra ngay trong khung ❺ này.
-            <br>Không tích thì ứng dụng chạy y như cũ, chỉ xuất bản ảnh.</td></tr>
-    <tr><td>Số HSBT / Mã hồ sơ</td>
-        <td>Ví dụ <code>XCG.2026.001234</code>. In ở <b>dòng 2</b> của tiêu đề, trước tên giám định viên.
-            Nếu để trống thì đoạn "Số HSBT" <b>không được in</b>
-            Không ảnh hưởng tên file PDF — tên file luôn lấy theo biển kiểm soát.</td></tr>
-    <tr><td><b>Biển kiểm soát *</b></td>
-        <td>Ví dụ <code>14C-402.84</code>. In ở dòng tiêu đề lớn nhất và <b>dùng để đặt tên file PDF</b>.</td></tr>
-    <tr><td>Ngày giám định</td>
-        <td><b>Ứng dụng tự điền ngày hôm nay</b> nên thường không phải đụng tới. Muốn ngày khác
-            thì bấm vào ô chọn ngày; nút <span class="btn-ex">Hôm nay</span> đưa về hôm nay,
-            nút <span class="btn-ex">✖</span> bỏ trống. In ở <b>cuối dòng tiêu đề thứ nhất</b>,
-            ngay sau biển kiểm soát, dạng <code>- Ngày: DD/MM/YYYY</code>. Để trống thì không in ngày.</td></tr>
-    <tr><td><b>Tên ga-ra / Địa điểm *</b></td>
-        <td>Ví dụ <code>Gara Toyota Quảng Ninh</code>. Với kiểu <i>chi tiết thiệt hại</i>, dòng này
-            in thành <code>Địa điểm tại Gara : …</code>; hai kiểu còn lại in thẳng nội dung bạn nhập.</td></tr>
-    <tr><td><b>Giám định viên *</b></td>
-        <td>Chọn trong danh sách đã lưu hoặc gõ tên mới — tên mới tự được thêm vào danh sách
-            cho lần sau.</td></tr>
-    <tr><td>Điện thoại GĐV</td>
-        <td>Số điện thoại in vào mục <b>I · Thông tin cơ bản</b> của
-            <a href="#bien-ban">Biên bản giám định</a> — <b>không in lên bản ảnh</b>.
-            Ứng dụng <b>nhớ số theo từng tên giám định viên</b>: gõ một lần, những lần sau
-            chọn lại đúng tên đó là số tự điền. Đổi sang GĐV khác thì số cũng đổi theo.</td></tr>
-    <tr><td><b>Phòng / Khu vực giám định *</b></td>
-        <td>In ở <b>chân mỗi trang</b> (góc trái). <b>Lần đầu dùng app ô này để trống</b> —
-            bạn chọn hoặc gõ tên phòng <b>một lần</b>, những lần mở app sau ô tự điền lại
-            đúng tên đó nên không phải nhập lại.</td></tr>
-    <tr><td colspan="2" style="background:var(--surface-2)">
-        <b>Thông tin vụ tổn thất</b> (trong khung ❺) — <b>chỉ hiện khi đã tích
-        <i>Lập Biên bản giám định</i></b>.
-        Không bắt buộc, không in lên bản ảnh; chỉ dùng cho mục <b>I · Thông tin cơ bản</b> của
-        <a href="#bien-ban">Biên bản giám định</a> ở bước 2. Bỏ tích thì bốn ô này tự ẩn đi.
-        <b>Ô nào bỏ trống thì biên bản in dòng chấm</b> để điền tay.</td></tr>
-    <tr><td>Tên Lái/chủ xe</td>
-        <td>Người đại diện chủ xe/lái xe ký vào biên bản. In ở dòng
-            <code>Tên chủ xe/Lái xe: …</code>.</td></tr>
-    <tr><td>Loại xe</td>
-        <td>Hiệu xe và phiên bản, ví dụ <code>FORD/RANGER XLS 2.0L 4X2 AT</code>.
-            In ở dòng <code>Loại xe: …</code>, cạnh biển số.</td></tr>
-    <tr><td>Ngày tổn thất</td>
-        <td>Ô chọn ngày, nút <span class="btn-ex">✖</span> để bỏ trống. In vào dòng
-            <code>Ngày tai nạn: …</code>.</td></tr>
-    <tr><td>Bố cục trang + Số ảnh/trang</td>
-        <td>A4 dọc hay ngang và số ảnh mỗi trang. Xem mục <a href="#bo-cuc">Bố cục trang</a>.</td></tr>
-  </table>
-  </div>
-  <div class="tip">
-    💡 Khối <b>"Tiêu đề in trên đầu mỗi trang bản ảnh"</b> ở cuối thẻ cho xem trước ngay các dòng
-    sẽ được in, cập nhật theo từng chữ bạn gõ. Chỗ còn thiếu hiện mờ dạng <code>{BKS}</code>,
-    <code>{ga-ra}</code>…
-  </div>
-  <p>Nút <span class="btn-ex">Tiếp tục →</span> luôn bấm được: nếu còn thiếu, ứng dụng báo đúng ô
-     đang thiếu và tự cuộn tới ô đó.</p>
-  <p>Ở <b>bước 2</b>, nếu bấm <span class="btn-ex">⚡ Tạo file PDF</span> hoặc
-     <span class="btn-ex">💾 Lưu hồ sơ</span> mà thông tin bắt buộc còn trống, ứng dụng báo lỗi ngay
-     trên thẻ <i>Xuất PDF</i> kèm nút <span class="btn-ex">← Quay lại màn hình 1 để nhập</span> —
-     bấm nút đó sẽ về bước 1 và đặt sẵn con trỏ vào đúng ô còn thiếu.</p>
-
-  <h3 id="kieu-ban-anh">3. Ba kiểu bản ảnh</h3>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:30%">Kiểu</th><th>Tiêu đề in ra</th><th>Cách chia trang</th></tr>
-    <tr>
-      <td><b>Ảnh giám định chi tiết thiệt hại</b></td>
-      <td><i>Giám định chi tiết xe ô tô BKS : {BKS} - Ngày: {ngày}</i></td>
-      <td>Ảnh của hạng mục bắt đầu bằng số <code>0</code> (ảnh nhận dạng xe: số khung, tem đăng kiểm,
-          tổng thể xe) được xếp ra <b>trang đầu riêng</b>; các hạng mục còn lại ghép liên tục.</td>
-    </tr>
-    <tr>
-      <td><b>Ảnh giám định hiện trường / Xác minh hiện trường</b></td>
-      <td><i>Giám định hiện trường xe ô tô BKS : {BKS} - Ngày: {ngày}</i></td>
-      <td>Toàn bộ ảnh ghép liên tục theo thứ tự hạng mục.</td>
-    </tr>
-    <tr>
-      <td><b>Ảnh và file Giấy tờ xe (jpg, pdf…)</b></td>
-      <td><i>Giám định giấy tờ xe ô tô BKS : {BKS} - Ngày: {ngày}</i></td>
-      <td><b>Bố cục tự động theo tiền tố số</b> của tên ảnh — một file PDF có thể trộn cả trang
-          ngang và trang dọc. Xem mục <a href="#tien-to">Tiền tố giấy tờ xe</a>.</td>
-    </tr>
+    <tr><th style="width:27%">Chọn kiểu</th><th style="width:30%">Tiêu đề in ra</th><th>Cách chia trang</th></tr>
+    <tr><td><b>Chi tiết thiệt hại</b></td>
+        <td><i>Giám định chi tiết xe ô tô BKS : …</i></td>
+        <td>Ảnh nhận dạng xe (hạng mục bắt đầu bằng số <code>0</code>: số khung, tem đăng kiểm,
+            tổng thể xe) ra <b>trang đầu riêng</b>, các hạng mục còn lại ghép liên tục.</td></tr>
+    <tr><td><b>Hiện trường / Xác minh hiện trường</b></td>
+        <td><i>Giám định hiện trường xe ô tô BKS : …</i></td>
+        <td>Toàn bộ ảnh ghép liên tục theo thứ tự hạng mục.</td></tr>
+    <tr><td><b>Ảnh và file Giấy tờ xe</b></td>
+        <td><i>Giám định giấy tờ xe ô tô BKS : …</i></td>
+        <td><b>Tự chọn bố cục theo số ở đầu tên file</b> — một file có thể vừa có trang ngang vừa
+            có trang dọc. Xem mục <a href="#danh-so">A4</a>. Kiểu này còn
+            <b>nhận cả file PDF</b>.</td></tr>
   </table>
   </div>
 
-  <h3 id="bo-cuc">4. Bố cục trang và số ảnh mỗi trang</h3>
-  <p>Ở khung <b>❹ Bố cục trang in</b>: chọn <b>A4 Dọc</b> hoặc <b>A4 Ngang</b>, sau đó chọn số ảnh
-     mỗi trang. Lưới tương ứng:</p>
+  <h4>Mỗi trang bao nhiêu ảnh</h4>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:22%">Khổ giấy</th><th>Số ảnh mỗi trang (cột × hàng)</th></tr>
-    <tr><td><b>A4 Dọc</b></td>
-        <td>1 (1×1) · 2 (1×2) · 3 (1×3) · 4 (2×2) · <b>6 (2×3) — mặc định</b> · 8 (2×4) · 9 (3×3) · 12 (3×4)</td></tr>
-    <tr><td><b>A4 Ngang</b></td>
-        <td>1 (1×1) · 2 (2×1) · <b>4 (2×2) — mặc định</b> · 6 (3×2) · 8 (4×2) · 9 (3×3)</td></tr>
+    <tr><th style="width:22%">Khổ giấy</th><th>Số ảnh mỗi trang</th></tr>
+    <tr><td><b>A4 Dọc</b></td><td>1 · 2 · 3 · 4 · <b>6 (mặc định)</b> · 8 · 9 · 12</td></tr>
+    <tr><td><b>A4 Ngang</b></td><td>1 · 2 · <b>4 (mặc định)</b> · 6 · 8 · 9</td></tr>
   </table>
   </div>
   <ul>
-    <li><b>Ảnh luôn được hiện đủ, không bị cắt mép.</b> Ảnh được thu vừa khung ô và canh giữa,
-        giữ nguyên tỷ lệ — nên ảnh dọc trong ô ngang (hoặc ngược lại) sẽ có khoảng trắng hai bên,
-        đó là bình thường. Không có chi tiết nào bị cắt mất.</li>
-    <li><b>Chiều ảnh in ra đúng như bạn thấy trên màn hình.</b> Ứng dụng không tự xoay ảnh;
-        muốn đổi chiều thì bấm nút <span class="btn-ex">↻</span> trên thẻ ảnh (hoặc phím
-        <span class="kbd">R</span> khi xem ảnh lớn) — thẻ ảnh, preview và file PDF luôn cùng một chiều.</li>
-    <li>Muốn ảnh <b>to và kín ô</b> hơn thì giảm số ảnh mỗi trang, hoặc chọn khổ giấy có tỷ lệ ô
-        gần với tỷ lệ ảnh (ảnh ngang → A4 ngang, ảnh dọc → nhiều ảnh/trang A4 dọc).</li>
-    <li>Ảnh ít chi tiết (tổng thể xe, giấy tờ) nên để <b>ít ảnh mỗi trang</b>; ảnh cận cảnh vết
-        xước có thể để 6–9 ảnh/trang.</li>
-    <li>Với kiểu <b>Giấy tờ xe</b>, lựa chọn này chỉ áp dụng cho <b>ảnh không có tiền tố số</b>.</li>
+    <li><b>Ảnh luôn hiện đủ, không bị cắt mép.</b> Ảnh được thu vừa ô rồi canh giữa, nên ảnh dọc
+        nằm trong ô ngang sẽ có khoảng trắng hai bên — đó là bình thường, không mất chi tiết nào.</li>
+    <li>Muốn ảnh <b>to hơn</b> thì giảm số ảnh mỗi trang. Ảnh tổng thể xe và giấy tờ nên để ít
+        ảnh mỗi trang; ảnh cận cảnh vết xước để 6–9 ảnh/trang là đủ xem.</li>
+    <li><b>Chiều ảnh in ra đúng như bạn thấy trên màn hình</b> — ứng dụng không tự xoay ảnh.</li>
+    <li>Với kiểu <i>Giấy tờ xe</i>, hai ô này chỉ áp dụng cho <b>ảnh không có số ở đầu tên</b>.</li>
   </ul>
 
-  <h3 id="tien-to">5. Tiền tố số cho kiểu "Ảnh và file Giấy tờ xe"</h3>
-  <p class="note">Bảng tra cứu rút gọn của mục này <b>có sẵn ngay trong ứng dụng</b>: chọn kiểu
-     <i>Ảnh và file Giấy tờ xe</i> rồi bấm dòng
-     <span class="btn-ex">📑 Bảng tiền tố → bố cục &amp; tên giấy tờ</span> trong khung ❶ để mở ra.</p>
-  <p>Khi chọn kiểu này, ứng dụng <b>tự nhận tiền tố số</b> ở đầu tên ảnh (nếu tên ảnh không có
-     tiền tố thì lấy tiền tố của <b>tên thư mục</b> chứa ảnh) để chọn khổ giấy và số ảnh mỗi trang
-     cho phù hợp với cỡ giấy tờ thật:</p>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:15%">Tiền tố</th><th style="width:45%">Loại giấy tờ</th><th>Bố cục trang</th></tr>
-    <tr><td><code>1.1</code> – <code>1.4</code></td>
-        <td>Đăng ký xe mặt trước / mặt sau · Bằng lái mặt trước / mặt sau</td>
-        <td>4 ảnh/trang <b>A4 ngang</b> (2×2)</td></tr>
-    <tr><td><code>1.5</code> – <code>1.6</code></td>
-        <td>Căn cước công dân lái xe (2 mặt)</td>
-        <td>4 ảnh/trang <b>A4 ngang</b> (2×2)</td></tr>
-    <tr><td><code>2.1</code> – <code>2.4</code></td>
-        <td>Giấy chứng nhận đăng kiểm khổ A5 (2 mặt) · Giấy chứng nhận bảo hiểm khổ A5 (2 mặt)</td>
-        <td>2 ảnh/trang <b>A4 dọc</b> (1×2)</td></tr>
-    <tr><td><code>3.1</code> – <code>3.6</code></td>
-        <td>Ảnh xác minh bằng lái</td>
-        <td>4 ảnh/trang <b>A4 dọc</b> (2×2)</td></tr>
-    <tr><td><code>4</code> trở lên</td>
-        <td>Giấy chứng nhận bảo hiểm A4 (<code>4</code>) · Xác minh thanh toán phí bảo hiểm
-            (<code>5</code>) · Giấy chứng nhận kiểm định XCG A4 (<code>6</code>) ·
-            Biên bản bàn giao xe mới (<code>7</code>) · Giấy xác nhận quyền thụ hưởng Ngân hàng
-            (<code>8</code>)</td>
-        <td>1 ảnh/trang <b>A4 dọc</b></td></tr>
-    <tr><td><i>không có tiền tố</i></td>
-        <td>Giấy tờ khác — chú thích nhập tay</td>
-        <td>Dùng <b>bố cục bạn chọn</b> ở thẻ thông tin</td></tr>
-  </table>
-  </div>
-
-  <h4>Cách đặt tên để ứng dụng nhận đúng</h4>
-  <p>Đặt tiền tố ở <b>đầu tên file</b> hoặc <b>đầu tên thư mục</b>, phần sau viết tự do:</p>
-  <pre><code>1.1 Dang ky xe mat truoc.jpg      → 4 ảnh/trang A4 ngang
-1.5_cccd_mat_truoc.jpg            → 4 ảnh/trang A4 ngang
-2.3 Bao hiem A5 mat truoc.jpg     → 2 ảnh/trang A4 dọc
-3.2 Xac minh bang lai.jpg         → 4 ảnh/trang A4 dọc
-6 Kiem dinh XCG.jpg               → 1 ảnh/trang A4 dọc
-hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
-  <ul>
-    <li><b>Ảnh cùng bố cục được dồn chung trang</b>, kể cả khi ở khác thư mục. Nhờ vậy
-        <code>1.1</code> → <code>1.4</code> mỗi loại một ảnh vẫn nằm gọn trên <b>một</b> trang
-        4 ảnh/trang ngang, <code>1.5</code>/<code>1.6</code> ghép tiếp vào trang sau.</li>
-    <li>Thứ tự trang theo tiền tố nhỏ đến lớn; ảnh <b>không có tiền tố</b> xếp xuống cuối file.</li>
-    <li>Tiền tố chỉ nhận <b>1–2 chữ số</b> — để tên ảnh do máy ảnh/điện thoại tự đặt như
-        <code>20261114_083012.jpg</code> không bị hiểu nhầm là tiền tố.</li>
-    <li><b>Chú thích tự động theo tên giấy tờ ở bảng trên</b> — ảnh có tiền tố
-        <code>1.3</code> được in chú thích <i>"Bằng lái mặt trước"</i> mà không phải gõ gì.
-        Muốn chữ khác thì gõ thẳng vào ô dưới ảnh, hoặc đổi tên hạng mục thành tên
-        <b>không có tiền tố số</b> (lúc đó tên hạng mục được ưu tiên).</li>
-    <li>File <b>PDF</b> cũng nhận tiền tố theo cách này — xem mục
-        <a href="#nap-pdf">Nạp file PDF</a>.</li>
-  </ul>
-  <div class="note">
-    ℹ️ Khi chọn kiểu <b>Giấy tờ xe</b>, bảng tiền tố này cũng hiện ngay trong ứng dụng,
-    ngay dưới phần chọn bố cục.
-  </div>
-
-  <h3 id="nap-anh">6. Nạp ảnh vào bản ảnh</h3>
-  <p>Có 4 cách, dùng được nhiều lần và trộn với nhau:</p>
+  <h3 id="dua-anh">A3. Đưa ảnh vào</h3>
+  <p>Có 4 cách, dùng được nhiều lần và trộn lẫn với nhau:</p>
   <ol class="steps">
-    <li><b>Kéo thả</b> thư mục hoặc ảnh vào khung có nét đứt.</li>
-    <li>Bấm <span class="btn-ex">📂 Chọn thư mục</span> rồi chọn <b>thư mục cha</b> chứa các
-        thư mục con.</li>
-    <li>Bấm <span class="btn-ex">🖼️ Chọn ảnh</span> để chọn từng ảnh lẻ.</li>
-    <li>Bấm <span class="btn-ex">📷 Chụp ảnh</span> để <b>chụp thẳng bằng camera</b> điện thoại
-        hoặc webcam — xem mục <a href="#chup-anh">6c</a>.</li>
+    <li><b>Kéo thả</b> thư mục hoặc ảnh vào khung nét đứt.</li>
+    <li><span class="btn-ex">📂 Chọn thư mục</span> — chọn <b>thư mục cha</b> chứa các thư mục con.</li>
+    <li><span class="btn-ex">🖼️ Chọn ảnh</span> — chọn từng ảnh lẻ (kiểu giấy tờ xe thì chọn được
+        cả <b>file PDF</b>).</li>
+    <li><span class="btn-ex">📷 Chụp ảnh</span> — chụp thẳng bằng camera, ảnh vào luôn bản ảnh.</li>
   </ol>
-  <p><b>Mỗi thư mục con = một hạng mục</b>, tên thư mục được dùng làm chú thích mặc định cho
-     mọi ảnh trong đó. Ảnh lẻ không thuộc thư mục nào vào nhóm <code>Ảnh chưa phân loại</code>.</p>
-  <p>Cấu trúc thư mục nên dùng:</p>
-  <pre><code>Ho so 14C-402.84/
-├── 0. So khung xe/          ← ảnh nhận dạng xe (ra trang đầu riêng)
-├── 1. Cop sau lom bep/      ← hạng mục thiệt hại
+  <p><b>Mỗi thư mục con là một hạng mục</b>, và tên thư mục được dùng làm chú thích cho ảnh bên
+     trong. Ảnh lẻ không thuộc thư mục nào thì vào nhóm <code>Ảnh chưa phân loại</code>.</p>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · cách đặt thư mục cho một hồ sơ</div>
+    <pre><code>Ho so 14C-402.84/
+├── 0. So khung xe/          → in ra trang đầu riêng
+├── 1. Cop sau lom bep/      → hạng mục thiệt hại
 ├── 2. Den pha nut vo/
 └── 3. Tai xe phai lom rach/</code></pre>
-  <ul>
-    <li>Định dạng nhận được: <b>JPG · JPEG · PNG · BMP · WEBP</b>, và thêm <b>PDF</b>
-        khi chọn kiểu <i>Ảnh và file Giấy tờ xe</i>.</li>
-    <li>Các hạng mục tự sắp theo số ở đầu tên thư mục; nhóm <code>Ảnh chưa phân loại</code> xếp cuối.</li>
-    <li>Nút <span class="btn-ex">🗑️ Xóa tất cả</span> xóa sạch ảnh đang nạp để làm lại từ đầu.</li>
-    <li>Bấm vào tiêu đề một hạng mục để mở/đóng; nút <span class="btn-ex">Mở tất cả</span> ở
-        góc thẻ mở hết. Nút <span class="btn-ex">📝</span> đổi tên hạng mục (đổi luôn chú thích
-        mặc định của cả nhóm), <span class="btn-ex">🗑️</span> xóa cả hạng mục,
-        <span class="btn-ex">➕ Thêm ảnh vào nhóm</span> bổ sung ảnh vào cuối nhóm.</li>
-  </ul>
+    Số ở đầu tên thư mục quyết định <b>thứ tự hạng mục</b> trong file PDF.
+  </div>
+  <p>Nhận các loại ảnh <b>JPG · PNG · BMP · WEBP</b>; riêng kiểu <i>Giấy tờ xe</i> nhận thêm
+     <b>PDF</b>. Bấm vào tiêu đề một hạng mục để mở / đóng nhóm đó; nút
+     <span class="btn-ex">📝</span> đổi tên hạng mục; <span class="btn-ex">🗑️ Xóa tất cả</span>
+     xoá sạch ảnh để làm lại.</p>
 
-  <h3 id="nap-pdf">6b. Nạp file PDF (chỉ kiểu "Ảnh và file Giấy tờ xe")</h3>
-  <p>Khi chọn kiểu <b>Ảnh và file Giấy tờ xe (jpg, pdf…)</b>, khung nguồn ảnh tự mở thêm định dạng
-     <b>PDF</b>: nút đổi thành <span class="btn-ex">🖼️ Chọn ảnh / PDF</span> và hộp chọn file cho
-     chọn cả <code>.pdf</code>. Kéo thả file PDF hoặc cả thư mục có PDF cũng được.</p>
-  <ul>
-    <li><b>Mỗi trang PDF được chuyển thành một ảnh</b> ngay khi nạp. Từ đó trở đi trang PDF được
-        đối xử y như ảnh thường: chọn, xoay, thay, chèn, sửa chú thích, xem trước và ghép vào
-        bản ảnh chung — PDF và ảnh JPG/PNG nằm lẫn nhau trong cùng một file kết xuất.</li>
-    <li>Tên ảnh giữ theo tên file PDF kèm số trang, nên <b>tiền tố số vẫn được nhận đúng</b>.</li>
-    <li>PDF <b>nhiều trang</b> mà tên có tiền tố đầy đủ dạng <code>{chính}.{phụ}</code> thì
-        trang sau nhận <b>tiền tố phụ kế tiếp</b> — rất tiện cho giấy tờ 2 mặt:</li>
-  </ul>
-  <pre><code>1.1 Dang ky xe.pdf   (2 trang) → "Đăng ký xe mặt trước"  +  "Đăng ký xe mặt sau"
-2.1 Dang kiem A5.pdf (2 trang) → "…đăng kiểm A5 mặt trước" + "…đăng kiểm A5 mặt sau"
-1.1 Giay to xe.pdf   (6 trang) → 1.1 … 1.6: đăng ký 2 mặt, bằng lái 2 mặt, CCCD 2 mặt
-4 Bao hiem A4.pdf    (3 trang) → cả 3 trang: "Giấy chứng nhận bảo hiểm A4", mỗi trang 1 tờ A4</code></pre>
-  <div class="note">
-    ℹ️ Việc tăng tiền tố phụ <b>chỉ đổi chú thích</b>, không đổi bố cục: mọi tiền tố cùng số
-    đầu (<code>1.x</code>, <code>2.x</code>, <code>3.x</code>) luôn dùng chung một bố cục trang.
-  </div>
-  <div class="warn">
-    ⚠️ Lần đầu nạp PDF cần <b>có mạng</b> để tải thư viện đọc PDF. PDF <b>bị đặt mật khẩu</b>
-    không đọc được — hãy bỏ mật khẩu trước. PDF nhiều trang, nhiều hình nặng thì việc chuyển
-    sang ảnh có thể mất vài giây mỗi file.
-  </div>
-  <div class="tip">
-    💡 Trang PDF sau khi chuyển thành ảnh được lưu kèm hồ sơ / bản nháp, nên lần sau mở lại
-    <b>không cần nạp PDF và không cần mạng</b> nữa.
-  </div>
-
-  <h3 id="chup-anh">6c. Chụp ảnh bằng camera (điện thoại / webcam)</h3>
-  <p>Đang ở hiện trường mà chưa có ảnh trong máy thì bấm <span class="btn-ex">📷 Chụp ảnh</span>
-     ở khung <b>Nguồn ảnh</b> (trên điện thoại nút này nằm đầu hàng). Màn hình chụp mở ra,
-     ảnh chụp <b>vào thẳng bản ảnh</b> — không phải lưu ra thư viện rồi chọn lại.</p>
+  <h4>Chụp ảnh bằng camera</h4>
   <ol class="steps">
-    <li>Chọn <b>hạng mục</b> sẽ nhận ảnh ở ô trên cùng: một hạng mục đã có,
-        <code>Ảnh chưa phân loại</code>, hoặc <b>➕ Hạng mục mới…</b> rồi gõ tên
-        (gõ cả tiền tố số nếu cần, vd. <code>1. Cốp sau lõm bẹp</code> hay
-        <code>1.1 Đăng ký xe</code>).</li>
-    <li>Ngắm và bấm <b>nút tròn trắng</b> (hoặc phím <span class="kbd">Space</span>) để chụp.
-        Chụp bao nhiêu ảnh liên tiếp cũng được, tất cả vào cùng hạng mục đang chọn.</li>
-    <li>Ảnh vừa chụp hiện thành dải nhỏ phía dưới. Chụp lỗi thì bấm dấu <b>✕</b> trên ảnh đó
-        để bỏ ngay.</li>
-    <li>Muốn đổi hạng mục giữa lúc chụp: chọn lại ở ô trên, rồi chụp tiếp.</li>
-    <li>Xong thì bấm <span class="btn-ex">✓ Xong</span> (hoặc <span class="kbd">Esc</span>).</li>
+    <li>Bấm <span class="btn-ex">📷 Chụp ảnh</span>. Chọn <b>hạng mục sẽ nhận ảnh</b> ở ô trên
+        cùng — một hạng mục có sẵn, <code>Ảnh chưa phân loại</code>, hoặc
+        <b>➕ Hạng mục mới…</b> rồi gõ tên.</li>
+    <li>Bấm <b>nút tròn trắng</b> (hoặc phím <span class="kbd">Space</span>) để chụp. Chụp liên
+        tiếp bao nhiêu ảnh cũng được. Chụp lỗi thì bấm dấu <b>✕</b> trên ảnh đó ở dải dưới.</li>
+    <li>Bấm <span class="btn-ex">✓ Xong</span> khi đủ ảnh.</li>
   </ol>
-  <p>Trong màn hình chụp còn có:</p>
   <ul>
-    <li><span class="btn-ex">🔄</span> đổi camera trước / sau (hoặc chuyển giữa các webcam).</li>
-    <li><span class="btn-ex">🔆</span> bật đèn flash — chỉ hiện khi camera cho phép
-        (thường là camera sau của điện thoại Android).</li>
-    <li>Dòng số kiểu <code>4032×3024</code> cạnh tên màn hình là <b>kích thước ảnh sẽ chụp</b>.
-        Nếu nó chuyển vàng và ghi <i>nét thấp</i> thì ảnh có thể bị rỗ khi in A4 — hãy dùng
-        nút <span class="btn-ex">📱 Camera máy</span>.</li>
-    <li><span class="btn-ex">📱 Camera máy</span> mở <b>ứng dụng camera của chính thiết bị</b>:
-        ảnh nét nhất vì dùng đủ cảm biến, có lấy nét và HDR. Chụp xong bấm <i>Dùng ảnh này</i>,
-        ảnh sẽ vào đúng hạng mục đang chọn. Dùng cách này khi cần chụp giấy tờ có chữ nhỏ.</li>
+    <li>Nút <span class="btn-ex">🔄</span> đổi camera trước / sau · <span class="btn-ex">🔆</span>
+        bật đèn (chỉ hiện khi camera cho phép).</li>
+    <li>Dòng số kiểu <code>4032×3024</code> là <b>kích thước ảnh sẽ chụp</b>. Nếu nó chuyển vàng
+        và ghi <i>nét thấp</i> thì in A4 sẽ bị rỗ — hãy dùng nút
+        <span class="btn-ex">📱 Camera máy</span>.</li>
+    <li><span class="btn-ex">📱 Camera máy</span> mở <b>ứng dụng camera của chính điện thoại</b>:
+        ảnh <b>nét nhất</b> vì có lấy nét và HDR. Nên dùng khi chụp giấy tờ chữ nhỏ.</li>
+    <li>Mỗi hạng mục trong danh sách còn có nút <span class="btn-ex">📷 Chụp thêm</span> —
+        mở màn hình chụp với hạng mục đó chọn sẵn.</li>
   </ul>
-  <p>Ảnh chụp được <b>đặt tên theo hạng mục</b> — <code>{tên hạng mục}_{thứ tự}.jpg</code>,
-     vd. <code>1.1 Đăng ký xe_1.jpg</code> — nên <b>tiền tố số vẫn được nhận đúng</b>: bố cục
-     trang và chú thích mặc định chạy y như ảnh chọn từ máy. Ảnh chụp vào
-     <code>Ảnh chưa phân loại</code> có tên <code>Anh chup_1.jpg</code>, <code>Anh chup_2.jpg</code>…</p>
-  <p>Mỗi hạng mục trong danh sách ảnh cũng có nút <span class="btn-ex">📷 Chụp thêm</span> —
-     mở thẳng màn hình chụp với hạng mục đó đã được chọn sẵn, tiện khi xem lại thấy thiếu ảnh.</p>
-  <div class="note">
-    ℹ️ Ảnh chụp được xử lý <b>hoàn toàn trên máy</b> như mọi nguồn ảnh khác: xoay, thay, chèn,
-    sửa chú thích, lưu vào hồ sơ và bản nháp tự lưu. Không có gì gửi lên mạng.
-  </div>
   <div class="warn">
-    ⚠️ Khung ngắm trong app <b>chỉ chạy khi trang mở bằng <code>https://</code> hoặc
-    <code>localhost</code></b> — đây là quy định của trình duyệt. Nếu bạn mở app bằng địa chỉ
-    LAN kiểu <code>http://192.168.1.5:8000</code> thì màn hình chụp sẽ báo điều này; vẫn chụp
-    được bình thường bằng nút <span class="btn-ex">📱 Camera máy</span>.
+    ⚠️ Khung ngắm trong ứng dụng chỉ chạy khi địa chỉ bắt đầu bằng <code>https://</code> — đây là
+    quy định của trình duyệt. Mở bằng địa chỉ mạng nội bộ kiểu
+    <code>http://192.168.1.5:8000</code> thì vẫn chụp bình thường bằng
+    <span class="btn-ex">📱 Camera máy</span>.
   </div>
   <div class="tip">
-    💡 Lần đầu bấm chụp, trình duyệt hỏi quyền dùng camera — chọn <b>Cho phép</b>. Nếu bấm nhầm
-    <i>Chặn</i>, bấm biểu tượng ổ khóa / camera trên thanh địa chỉ để cho phép lại, rồi bấm
-    <b>↻ Thử lại</b> trong màn hình chụp.
+    💡 Lần đầu bấm chụp, trình duyệt hỏi quyền dùng camera — chọn <b>Cho phép</b>. Bấm nhầm
+    <i>Chặn</i> thì bấm biểu tượng ổ khoá trên thanh địa chỉ để cho phép lại, rồi bấm
+    <b>↻ Thử lại</b>.
   </div>
 
-  <h3 id="quan-ly-anh">7. Chọn và chỉnh từng ảnh</h3>
-  <h4>Chọn ảnh</h4>
-  <p>Chọn ảnh là bước chuẩn bị cho <b>2 việc làm hàng loạt</b>:
-     <b>chú thích gộp</b> và <b>xóa nhiều ảnh cùng lúc</b>. Ảnh đang chọn có viền xanh,
-     ô tick sáng màu, và số ảnh đang chọn hiện ở nhãn <i>"… ảnh đã chọn"</i>.
-     Cả ba nút này nằm chung <b>một thanh công cụ màu vàng</b> ngay trên danh sách hạng mục.</p>
+  <h4>Nạp file PDF (chỉ kiểu Giấy tờ xe)</h4>
+  <p><b>Mỗi trang PDF được chuyển thành một ảnh</b> ngay khi nạp. Từ đó nó được đối xử y như ảnh
+     thường: xoay, thay, sửa chú thích, ghép chung một file với ảnh JPG khác.</p>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · PDF giấy tờ 2 mặt</div>
+    File <code>1.1 Dang ky xe.pdf</code> có 2 trang → ứng dụng tự chú thích
+    <b>"Đăng ký xe mặt trước"</b> cho trang 1 và <b>"Đăng ký xe mặt sau"</b> cho trang 2.<br>
+    File <code>1.1 Giay to xe.pdf</code> có 6 trang → đăng ký 2 mặt, bằng lái 2 mặt, CCCD 2 mặt.
+  </div>
+  <div class="warn">
+    ⚠️ Lần đầu nạp PDF cần <b>có mạng</b>. PDF <b>đặt mật khẩu</b> thì không đọc được — bỏ mật
+    khẩu trước. Lần sau mở lại hồ sơ đã lưu thì không cần nạp PDF và không cần mạng nữa.
+  </div>
+
+  <h3 id="danh-so">A4. Đánh số tên file cho kiểu "Giấy tờ xe"</h3>
+  <p>Giấy tờ xe có nhiều cỡ khác nhau: đăng ký xe bé như cái thẻ, đăng kiểm khổ A5, giấy bảo hiểm
+     khổ A4. Nên với kiểu này, ứng dụng <b>tự chọn bố cục trang theo con số ở đầu tên file</b>
+     (tên file không có số thì lấy số ở đầu <b>tên thư mục</b>).</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:15%">Số đầu tên</th><th style="width:43%">Là giấy tờ gì</th><th>Xếp trang ra sao</th></tr>
+    <tr><td><code>1.1</code>–<code>1.4</code></td>
+        <td>Đăng ký xe (2 mặt) · Bằng lái (2 mặt)</td>
+        <td>4 ảnh/trang <b>A4 ngang</b></td></tr>
+    <tr><td><code>1.5</code>–<code>1.6</code></td>
+        <td>Căn cước công dân lái xe (2 mặt)</td>
+        <td>4 ảnh/trang <b>A4 ngang</b></td></tr>
+    <tr><td><code>2.1</code>–<code>2.4</code></td>
+        <td>Đăng kiểm khổ A5 (2 mặt) · Bảo hiểm khổ A5 (2 mặt)</td>
+        <td>2 ảnh/trang <b>A4 dọc</b></td></tr>
+    <tr><td><code>3.1</code>–<code>3.6</code></td>
+        <td>Ảnh xác minh bằng lái</td>
+        <td>4 ảnh/trang <b>A4 dọc</b></td></tr>
+    <tr><td><code>4</code> trở lên</td>
+        <td>Bảo hiểm A4 (<code>4</code>) · Xác minh thanh toán phí (<code>5</code>) ·
+            Kiểm định XCG (<code>6</code>) · Biên bản bàn giao xe mới (<code>7</code>) ·
+            Xác nhận quyền thụ hưởng Ngân hàng (<code>8</code>)</td>
+        <td><b>1 ảnh chiếm cả trang</b> A4 dọc</td></tr>
+    <tr><td><i>không có số</i></td>
+        <td>Giấy tờ khác — chú thích tự gõ</td>
+        <td>Theo bố cục bạn chọn ở khung ❹</td></tr>
+  </table>
+  </div>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · bảy file này cho ra ba trang</div>
+    <pre><code>1.1 Dang ky xe truoc.jpg  ┐
+1.2 Dang ky xe sau.jpg    ├─ trang 1 · A4 ngang · 4 ảnh
+1.3 Bang lai truoc.jpg    │
+1.4 Bang lai sau.jpg      ┘
+1.5 CCCD truoc.jpg        ┐─ trang 2 · A4 ngang · 2 ảnh (2 ô còn trống)
+1.6 CCCD sau.jpg          ┘
+4 Bao hiem A4.jpg         ── trang 3 · A4 dọc · 1 ảnh cả trang</code></pre>
+    <b>Ảnh cùng bố cục được dồn chung trang</b> kể cả khi nằm khác thư mục, nên không bị
+    thừa trang trống.
+  </div>
   <ul>
-    <li>Bấm <b>ô vuông ☐ ở góc trên-phải mỗi ảnh</b> để chọn ảnh đó; bấm lần nữa để bỏ chọn.</li>
-    <li><span class="kbd">Shift</span> + bấm ô vuông — chọn <b>cả dải</b> từ ảnh chọn trước đó
-        tới ảnh vừa bấm (chạy xuyên nhiều hạng mục).</li>
-    <li>Ô vuông cạnh <b>tên hạng mục</b> — chọn / bỏ chọn cả hạng mục. Nó hiện <b>✓</b> khi
-        cả nhóm đang được chọn và <b>–</b> khi chỉ chọn một phần.</li>
-    <li><span class="btn-ex">☑️ Chọn tất cả</span> — chọn toàn bộ ảnh của mọi hạng mục. Khi đã
-        chọn hết, chính nút đó đổi thành <span class="btn-ex">✖️ Bỏ chọn</span>.</li>
-    <li>Nhấp vào <b>vùng ảnh</b> cũng chọn ảnh đó —
-        <span class="kbd">Ctrl</span> (máy Mac: <span class="kbd">Cmd</span>) + nhấp chọn thêm,
-        <span class="kbd">Shift</span> + nhấp chọn cả dải.</li>
+    <li>Thứ tự trang theo số nhỏ đến số lớn; ảnh <b>không có số</b> xếp xuống cuối file.</li>
+    <li>Số chỉ được nhận khi dài <b>1–2 chữ số</b> — để ảnh điện thoại tự đặt tên kiểu
+        <code>20261114_083012.jpg</code> không bị hiểu lầm là số thứ tự giấy tờ.</li>
+    <li><b>Chú thích tự điền theo bảng trên:</b> ảnh tên <code>1.3 …</code> được in chú thích
+        <i>"Bằng lái mặt trước"</i> mà không phải gõ gì.</li>
   </ul>
-  <h4>Năm nút trên mỗi thẻ ảnh</h4>
+  <div class="note">
+    ℹ️ Bảng này cũng có sẵn trong ứng dụng: chọn kiểu <i>Giấy tờ xe</i> rồi bấm dòng
+    <span class="btn-ex">📑 Bảng tiền tố → bố cục &amp; tên giấy tờ</span> ở khung ❶.
+  </div>
+
+  <h3 id="sua-anh">A5. Sắp xếp &amp; chú thích ảnh</h3>
+  <h4>Năm nút dưới mỗi ảnh</h4>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:13%">Nút</th><th>Tác dụng</th></tr>
-    <tr><td><b>🖼️</b></td><td><b>Thay ảnh</b> — chọn file khác thay vào <b>đúng vị trí đó</b>,
-        giữ nguyên chú thích đã nhập. Dùng khi chụp lại ảnh rõ hơn.</td></tr>
-    <tr><td><b>↻</b></td><td><b>Xoay 90°</b> mỗi lần bấm (0° → 90° → 180° → 270°). Góc xoay được
-        áp dụng vào file PDF và được lưu cùng hồ sơ.</td></tr>
-    <tr><td><b>＋</b></td><td><b>Chèn ảnh ngay sau</b> ảnh này — giữ đúng trình tự bạn muốn,
-        không phải nạp lại cả thư mục.</td></tr>
-    <tr><td><b>👁</b></td><td><b>Xem ảnh kích thước lớn</b>. Trong chế độ xem lớn:
-        <span class="kbd">←</span> <span class="kbd">→</span> chuyển ảnh ·
-        <span class="kbd">R</span> xoay · <span class="kbd">Esc</span> đóng.</td></tr>
-    <tr><td><b>🗑</b></td><td><b>Xóa</b> ảnh khỏi bản ảnh (không xóa file gốc trên máy).</td></tr>
-  </table>
-  </div>
-  <p>Xóa nhiều ảnh cùng lúc: chọn các ảnh rồi bấm
-     <span class="btn-ex">🗑️ Xóa ảnh đã chọn</span> hoặc phím <span class="kbd">Delete</span>.</p>
-
-  <h4 id="phuong-an">Dải nút Thay thế / Sửa chữa / Không</h4>
-  <p>Dải ba nút này nằm <b>ngay dưới mỗi ảnh</b> và <b>chỉ hiện khi</b> bạn đã chọn kiểu
-     <i>"Ảnh giám định chi tiết thiệt hại"</i> và tích <b>Lập Biên bản giám định</b> ở
-     <a href="#thong-tin">thẻ Thông tin giám định</a>. Nó quyết định
-     <a href="#bien-ban">bảng hạng mục của Biên bản giám định</a>.</p>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:18%">Nút</th><th>Tác dụng</th></tr>
-    <tr><td><b>Thay thế</b></td>
-        <td>Hạng mục của ảnh này vào biên bản, cột <i>Phương án → Thay thế</i>,
-            và cột <i>Thu hồi</i> tự điền <b>Có</b>.</td></tr>
-    <tr><td><b>Sửa chữa</b></td>
-        <td>Vào biên bản, cột <i>Phương án → Sửa chữa</i>,
-            cột <i>Thu hồi</i> tự điền <b>Không</b>.</td></tr>
-    <tr><td><b>Không</b> <i>(mặc định)</i></td>
-        <td>Ảnh <b>không vào biên bản</b>. Dùng cho ảnh nhận dạng xe, ảnh chụp cận cảnh phụ,
-            ảnh hiện trường… — chúng vẫn nằm trong bản ảnh như thường.</td></tr>
-  </table>
-  </div>
-  <div class="tip">
-    💡 <b>Mỗi hạng mục chỉ cần tích một ảnh.</b> Tên đưa sang biên bản là <b>tên hạng mục</b>
-    (tên thư mục) chứ không phải tên file, nên tích nhiều ảnh trong cùng một hạng mục với cùng
-    phương án cũng chỉ ra <b>một dòng</b>. Thứ tự dòng trong biên bản theo đúng thứ tự ảnh.
-  </div>
-
-  <h3 id="thuyet-minh">8. Chú thích ảnh</h3>
-  <p>Chú thích là dòng chữ trắng trên nền xanh ở dưới mỗi ảnh trong file PDF.
-     Thứ tự ưu tiên khi lấy nội dung:</p>
-  <ol class="steps">
-    <li><b>Chú thích riêng</b> — chữ bạn gõ vào ô ngay dưới ảnh, luôn thắng mọi trường hợp.</li>
-    <li><b>Theo nguồn bạn chọn ở dải nút</b> — tên file ảnh hoặc tên hạng mục (xem bảng ngay dưới).</li>
-    <li><b>Tên giấy tờ theo tiền tố</b> — khi để <i>Tự động</i> và đang dùng kiểu
-        <i>Giấy tờ xe</i>, chú thích lấy theo bảng <a href="#tien-to">Tiền tố giấy tờ xe</a>.
-        Nếu bạn đã đổi tên hạng mục thành tên <b>không còn tiền tố số</b> thì tên hạng mục
-        đó được ưu tiên.</li>
-    <li><b>Tên hạng mục</b> (tên thư mục) — mặc định cho các kiểu bản ảnh còn lại.</li>
-  </ol>
-  <p>Dù lấy từ nguồn nào, chú thích in ra cũng luôn <b>bắt đầu bằng số thứ tự ảnh</b>.</p>
-  <p class="note"><b>Chú thích lấy từ tên thư mục hoặc tên file được làm sạch tự động:</b>
-     mọi <b>chữ số và dấu câu</b> bị bỏ, chỉ giữ lại ký tự chữ — vì số thứ tự đã do ứng dụng
-     tự sinh ở đầu chú thích. Ví dụ thư mục <code>1. Cốp sau lõm bẹp, rách</code> →
-     chú thích <code>5. Cốp sau lõm bẹp rách</code>. Tên <b>toàn số</b> thì giữ nguyên để
-     chú thích không bị trống, và chữ bạn <b>tự gõ</b> vào ô dưới ảnh thì không bị làm sạch.</p>
-  <h4>Dải nút chọn nguồn chú thích</h4>
-  <p>Trong khung <b>✍️ Chú thích mặc định cho mọi ảnh</b> (ngay trên danh sách hạng mục) có
-     <b>một dải 3 nút</b> — bấm một nút là đổi ngay cho toàn bộ ảnh, nút đang dùng được tô xanh:</p>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:30%">Nút</th><th>Chú thích mặc định lấy từ</th></tr>
-    <tr><td><b>Tự động</b> <i>(mặc định)</i></td>
-        <td>Kiểu <b>Giấy tờ xe</b>: tên giấy tờ theo tiền tố số · các kiểu khác: tên hạng mục</td></tr>
-    <tr><td><b>Theo tên file ảnh</b></td>
-        <td>Tên file ảnh (bỏ phần mở rộng, bỏ chữ số và dấu câu)</td></tr>
-    <tr><td><b>Theo tên hạng mục</b></td>
-        <td>Tên thư mục / tên hạng mục (bỏ chữ số và dấu câu) — kể cả với kiểu Giấy tờ xe
-            (bỏ qua bảng tiền tố)</td></tr>
+    <tr><td><b>🖼️</b></td><td><b>Thay ảnh</b> — chọn ảnh khác vào <b>đúng chỗ đó</b>, giữ nguyên
+        chú thích. Dùng khi chụp lại được ảnh rõ hơn.</td></tr>
+    <tr><td><b>↻</b></td><td><b>Xoay</b> 90° mỗi lần bấm.</td></tr>
+    <tr><td><b>＋</b></td><td><b>Chèn một ảnh ngay sau</b> ảnh này — để giữ đúng trình tự mong
+        muốn mà không phải nạp lại cả thư mục.</td></tr>
+    <tr><td><b>👁</b></td><td><b>Xem ảnh lớn</b>. Trong đó: <span class="kbd">←</span>
+        <span class="kbd">→</span> đổi ảnh · <span class="kbd">R</span> xoay ·
+        <span class="kbd">Esc</span> đóng.</td></tr>
+    <tr><td><b>🗑</b></td><td><b>Bỏ ảnh</b> khỏi bản ảnh (không xoá file gốc trong máy).</td></tr>
   </table>
   </div>
 
-  <h4>Số thứ tự ảnh</h4>
-  <p>Mỗi ảnh được <b>đánh số tự động</b> và số này in ở <b>đầu chú thích</b> trên bản ảnh,
-     ví dụ <i>"7. Cản trước phải xước"</i>. Số chạy theo đúng thứ tự đọc —
-     <b>từ trái qua phải, từ trên xuống dưới</b> — và <b>liên tục qua các trang</b>
-     (trang 1 hết số 6 thì trang 2 bắt đầu từ 7), kể cả khi file trộn trang ngang và trang dọc.
-     Số hiện trên góc mỗi thẻ ảnh ở bước 1 <b>chính là số sẽ in ra</b>, nên đối chiếu được ngay.</p>
-
+  <h4>Chọn nhiều ảnh một lúc</h4>
+  <p>Chọn ảnh chỉ để làm <b>2 việc</b>: đặt cùng một chú thích, hoặc xoá nhiều ảnh cùng lúc.
+     Cả hai nút nằm ở <b>thanh công cụ màu vàng</b> trên danh sách hạng mục.</p>
   <ul>
-    <li>Gõ trực tiếp vào ô dưới ảnh; <span class="kbd">Tab</span> /
-        <span class="kbd">Shift</span>+<span class="kbd">Tab</span> nhảy sang ô kế tiếp.
-        <b>Để trống = dùng chú thích mặc định</b> (đang hiện mờ trong ô).</li>
-    <li><span class="btn-ex">✍️ Chú thích gộp</span> — đặt cùng một chú thích cho tất cả ảnh
-        đang chọn, có xem trước trước khi áp dụng.</li>
-    <li><span class="btn-ex">↺ Xóa chú thích riêng</span> trong mỗi hạng mục — trả cả nhóm
-        về chú thích mặc định.</li>
-    <li><b>Tự sửa chính tả (AutoCorrect):</b> khi rời ô nhập, ứng dụng bỏ khoảng trắng thừa và
-        viết hoa chữ đầu câu (sau dấu <code>.</code> <code>!</code> <code>?</code> <code>…</code>).
-        Ví dụ <i>"cản trước  phải xước. nứt nhẹ"</i> → <i>"Cản trước phải xước. Nứt nhẹ"</i>.</li>
-    <li>Chú thích quá dài sẽ <b>tự thu nhỏ cỡ chữ</b> cho vừa ô; nên viết ngắn gọn 1–2 dòng.</li>
+    <li>Bấm <b>ô vuông ☐ ở góc trên-phải mỗi ảnh</b> để chọn / bỏ chọn ảnh đó.</li>
+    <li>Ô vuông cạnh <b>tên hạng mục</b> — chọn cả hạng mục.</li>
+    <li><span class="btn-ex">☑️ Chọn tất cả</span> — chọn hết; bấm lần nữa là
+        <span class="btn-ex">✖️ Bỏ chọn</span>.</li>
+    <li>Giữ <span class="kbd">Shift</span> rồi bấm — chọn <b>cả dải</b> từ ảnh chọn trước tới ảnh
+        vừa bấm.</li>
+    <li>Xoá nhiều ảnh: chọn rồi bấm <span class="btn-ex">🗑️ Xóa ảnh đã chọn</span> hoặc phím
+        <span class="kbd">Delete</span>.</li>
   </ul>
 
-  <h3 id="xuat-pdf">9. Bước 2 — Xem trước và xuất PDF</h3>
+  <h4>Chú thích ảnh</h4>
+  <p>Chú thích là dòng chữ trắng trên nền xanh dưới mỗi ảnh trong file PDF. Nó <b>tự có sẵn</b>,
+     chỉ gõ khi muốn chữ khác:</p>
+  <ul>
+    <li><b>Gõ thẳng vào ô dưới ảnh</b> — chữ bạn gõ luôn thắng. Bấm
+        <span class="kbd">Tab</span> để sang ô kế tiếp. <b>Để trống thì dùng chú thích có sẵn</b>
+        (đang hiện mờ trong ô).</li>
+    <li><span class="btn-ex">✍️ Chú thích gộp</span> — đặt một chú thích cho tất cả ảnh đang chọn.</li>
+    <li>Khung <b>✍️ Chú thích mặc định cho mọi ảnh</b> có <b>dải 3 nút</b> chọn nơi lấy chữ:
+        <b>Tự động</b> (mặc định) · <b>Theo tên file ảnh</b> · <b>Theo tên hạng mục</b>.</li>
+  </ul>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · chú thích in ra trông thế nào</div>
+    Hạng mục tên <code>1. Cốp sau lõm bẹp, rách</code>, ảnh đó là ảnh thứ 5 trong bản ảnh →
+    chú thích in ra: <b>5. Cốp sau lõm bẹp rách</b>
+    <ul style="margin-top:7px;margin-bottom:0">
+      <li><b>Số thứ tự</b> do ứng dụng tự thêm ở đầu, đếm từ trái sang phải, trên xuống dưới và
+          <b>chạy liên tục qua các trang</b> (trang 1 hết số 6 thì trang 2 bắt đầu từ 7). Số hiện
+          ở góc thẻ ảnh <b>đúng là số sẽ in ra</b>.</li>
+      <li><b>Chữ số và dấu câu trong tên thư mục bị bỏ đi</b> (số <code>1.</code> và dấu phẩy ở
+          ví dụ trên) vì số thứ tự đã có sẵn ở đầu. Chữ bạn <b>tự gõ</b> thì giữ nguyên.</li>
+      <li>Ứng dụng <b>tự sửa chính tả nhẹ</b> khi bạn rời ô: bỏ khoảng trắng thừa, viết hoa đầu
+          câu — <i>"cản trước  phải xước. nứt nhẹ"</i> thành
+          <i>"Cản trước phải xước. Nứt nhẹ"</i>.</li>
+    </ul>
+  </div>
+
+  <h4>Dải nút Thay thế / Sửa chữa / Không</h4>
+  <p>Dải ba nút này nằm ngay dưới mỗi ảnh, <b>chỉ hiện khi</b> bạn chọn kiểu
+     <i>chi tiết thiệt hại</i> và đã tích <b>Lập Biên bản giám định</b>. Nó quyết định
+     <b>bảng hạng mục trong biên bản</b> (mục <a href="#bien-ban">A7</a>) — không phải gõ tay
+     bảng đó nữa.</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:20%">Bấm nút</th><th>Kết quả trong biên bản</th></tr>
+    <tr><td><b>Thay thế</b></td><td>Hạng mục vào biên bản, cột <i>Phương án</i> ghi
+        <b>Thay thế</b>, cột <i>Thu hồi</i> tự điền <b>Có</b>.</td></tr>
+    <tr><td><b>Sửa chữa</b></td><td>Vào biên bản, cột <i>Phương án</i> ghi <b>Sửa chữa</b>,
+        cột <i>Thu hồi</i> tự điền <b>Không</b>.</td></tr>
+    <tr><td><b>Không</b> <i>(mặc định)</i></td><td><b>Không vào biên bản.</b> Ảnh vẫn nằm trong
+        bản ảnh như thường — dùng cho ảnh nhận dạng xe, ảnh cận cảnh phụ…</td></tr>
+  </table>
+  </div>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · bấm nút ở ảnh nào thì biên bản ra sao</div>
+    Hồ sơ có 3 hạng mục. Bạn bấm <b>Thay thế</b> ở một ảnh của <i>Cốp sau</i>, bấm
+    <b>Sửa chữa</b> ở một ảnh của <i>Tai xe phải</i>, còn <i>Số khung xe</i> để <b>Không</b>:
+    <pre><code>STT  CHI TIẾT THIỆT HẠI   PHƯƠNG ÁN   THU HỒI
+ 1   Cốp sau lõm bẹp       Thay thế      Có
+ 2   Tai xe phải lõm rách  Sửa chữa    Không</code></pre>
+    <b>Mỗi hạng mục chỉ cần bấm ở một ảnh.</b> Tên đưa sang biên bản là <b>tên hạng mục</b>, nên
+    bấm ở nhiều ảnh cùng hạng mục cũng chỉ ra <b>một dòng</b>.
+  </div>
+
+  <h3 id="xuat">A6. Xem trước &amp; tải file</h3>
   <ol class="steps">
-    <li>Bấm <span class="btn-ex">Tiếp tục →</span> để sang bước 2. Cột bên phải xếp theo thứ tự
-        việc cần làm: <b>Xuất PDF</b> (thẻ vàng, trên cùng) → <b>Tóm tắt</b> →
-        <b>Hồ sơ lưu trên máy</b>. Khung <b>Preview bản ảnh</b>
-        dựng đúng tỷ lệ A4, đúng tiêu đề, đúng cách cắt ảnh và chú thích <b>y như file PDF</b>.
-        Dùng <span class="btn-ex">➖</span> <span class="btn-ex">➕</span> để thu nhỏ / phóng to,
-        <span class="btn-ex">🔄 Dựng lại preview</span> nếu vừa sửa gì ở bước 1.
-        Ảnh preview được dựng đúng <b>độ phân giải màn hình của máy bạn</b>, và
-        <b>phóng to thì dựng lại nét hơn</b> — nên nhìn preview là biết được ảnh in ra có rõ không.</li>
-    <li>Đối chiếu thẻ <b>Tóm tắt</b>: kiểu bản ảnh, BKS, ga-ra, GĐV, phòng, ngày, bố cục,
-        số ảnh và số trang. Tóm tắt <b>chỉ in những dòng có dữ liệu</b> — ô nào bỏ trống
-        thì không hiện ra, nên nhìn một cái là biết đã nhập những gì.</li>
+    <li>Bấm <span class="btn-ex">Tiếp tục →</span> để sang màn hình 2. Khung bên trái là
+        <b>trang A4 xem trước</b> — đúng tiêu đề, đúng chú thích, đúng cách xếp ảnh
+        <b>y như file PDF</b>. Dùng <span class="btn-ex">➖</span> <span class="btn-ex">➕</span>
+        để thu nhỏ / phóng to; phóng to thì ảnh được dựng lại nét hơn, nên <b>nhìn ở đây là
+        biết ảnh in ra có rõ không</b>.</li>
+    <li>Đối chiếu thẻ <b>Tóm tắt</b> ở cột phải: biển số, ga-ra, GĐV, phòng, ngày, số ảnh,
+        số trang. Ô nào bỏ trống thì không hiện dòng đó.</li>
     <li>Bấm <span class="btn-ex">⚡ Tạo file PDF</span> và chờ thanh tiến trình chạy xong.</li>
-    <li>Bấm <span class="btn-ex">⬇️ Tải file gốc (PDF)</span>. Tên file dạng
-        <code>Anh GD chi tiet xe {BKS}.pdf</code> (kiểu hiện trường → <code>Anh GD hien truong xe …</code>,
-        giấy tờ xe → <code>Anh GD giay to xe …</code>). Dung lượng file hiện ngay dưới
-        dòng thông báo. Xem thêm <a href="#xuat-jpg">PDF nén &amp; ảnh JPG</a>.</li>
-    <li>Nếu cần: <span class="btn-ex">💾 Lưu hồ sơ</span> ở thẻ <b>Hồ sơ lưu trên máy</b> ngay bên
-        dưới để mở lại sau.</li>
-    <li>Tải xong thì ngay dưới các nút tải hiện <b>khung vàng</b> với nút
-        <span class="btn-ex">🔄 Làm hồ sơ khác →</span> — bấm để xóa màn hình và bắt đầu hồ sơ
-        tiếp theo (xem mục <a href="#tao-ban-moi">13</a>). Khung chỉ sáng lên
-        <b>sau khi bạn đã tải được ít nhất một file</b>, kèm lời nhắc lưu hồ sơ trước khi xóa.
-        Trước đó nút vẫn bấm được nhưng để màu xám.</li>
+    <li>Bấm một trong <b>3 nút tải</b> ở bảng dưới.</li>
+    <li>Tải xong thì hiện khung vàng với nút <span class="btn-ex">🔄 Làm hồ sơ khác →</span> để
+        bắt đầu hồ sơ tiếp theo.</li>
   </ol>
-  <div class="tip">
-    💡 Sửa gì ở bước 1 (thêm ảnh, đổi chú thích, xoay ảnh) thì <b>tạo lại PDF</b> để file mới
-    có thay đổi đó.
-  </div>
-
-  <h3 id="xuat-jpg">9b. Tải PDF nén &amp; xuất file ảnh JPG</h3>
-  <p>Sau khi tạo PDF xong, thẻ <b>Xuất PDF</b> có 3 lựa chọn tải về:</p>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:32%">Nút</th><th>Kết quả</th></tr>
+    <tr><th style="width:30%">Nút tải</th><th>Dùng khi nào</th></tr>
     <tr><td><span class="btn-ex">⬇️ Tải file gốc (PDF)</span></td>
-        <td>Bản <b>nét nhất</b> — ảnh dựng ở <b>300 DPI</b> (chuẩn in), nén JPEG chất lượng
-            <b>95%</b> nên nhìn bằng mắt là <b>rõ như ảnh gốc</b>, kể cả khi phóng to để đọc
-            biển số hay vết xước. Dùng để lưu hồ sơ, in ấn.
-            File tên <code>Anh GD … {BKS}.pdf</code>.</td></tr>
+        <td><b>Nét nhất, dùng để in và lưu hồ sơ.</b> Phóng to đọc được biển số, số khung, vết
+            xước. Tên file dạng <code>Anh GD chi tiet xe 14C-402.84.pdf</code>.</td></tr>
     <tr><td><span class="btn-ex">🗜️ Tải PDF nén</span></td>
-        <td>Nén ảnh trong PDF theo <b>mức bạn chọn</b> ở droplist ngay trên nút
-            (xem bảng dưới). Bố cục, chú thích, số thứ tự giữ nguyên.
-            File tên <code>Anh GD … {BKS}_nen-vua.pdf</code> (tên đuôi theo mức đã chọn).</td></tr>
+        <td><b>Để gửi email.</b> Ảnh được nén nhẹ đi theo mức bạn chọn ở ô ngay trên nút
+            (bảng dưới). Bố cục, chú thích, số thứ tự giữ nguyên.</td></tr>
     <tr><td><span class="btn-ex">🖼️ Tải file ảnh JPG</span></td>
-        <td>Mỗi trang bản ảnh thành <b>một file <code>.jpg</code></b> (150 DPI), dựng lại từ
-            chính file PDF nên <b>giống hệt bản in</b>. Một trang → tải thẳng
-            <code>…_trang01.jpg</code>; nhiều trang → gói trong một file
-            <code>…_anh_jpg.zip</code>.</td></tr>
+        <td>Khi bên nhận cần <b>ảnh rời</b> chứ không phải PDF. Mỗi trang thành một ảnh
+            <code>.jpg</code>; nhiều trang thì gói trong một file <code>.zip</code>.</td></tr>
   </table>
   </div>
-
-  <p><b>4 mức nén</b> — chọn ở ô <b>Mức nén khi tải PDF nén</b>:</p>
+  <p><b>Bốn mức nén</b> — chọn ở ô <i>Mức nén khi tải PDF nén</i>:</p>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:30%">Mức</th><th>Ảnh dựng lại ở</th><th>Khi nào dùng</th></tr>
-    <tr><td><b>Vừa — gần như nguyên nét</b> <i>(mặc định)</i></td><td>180 DPI · JPEG 90%</td>
-        <td>Gửi cho đồng nghiệp, lưu trữ nội bộ — mắt thường gần như không thấy khác file gốc.</td></tr>
-    <tr><td><b>Trung bình — nhẹ đi rõ rệt</b></td><td>130 DPI · JPEG 82%</td>
+    <tr><th style="width:34%">Mức</th><th>Dùng khi nào</th></tr>
+    <tr><td><b>Vừa — gần như nguyên nét</b> <i>(mặc định)</i></td>
+        <td>Gửi cho đồng nghiệp, lưu nội bộ. Mắt thường gần như không thấy khác file gốc.</td></tr>
+    <tr><td><b>Trung bình — nhẹ đi rõ rệt</b></td>
         <td>Đính kèm email thông thường. Vẫn đọc rõ chú thích và chi tiết hư hỏng.</td></tr>
-    <tr><td><b>Mạnh — file nhỏ nhất</b></td><td>90 DPI · JPEG 72%</td>
-        <td>Đường truyền chậm, hộp thư chật. Ảnh bắt đầu thấy mịn đi khi phóng to.</td></tr>
-    <tr><td><b>Tối đa — không quá 10MB</b></td><td>tự hạ dần, tối đa 6 mức</td>
-        <td>Hệ thống chỉ nhận file dưới <b>10MB</b>. Ứng dụng <b>dừng ngay ở mức đầu tiên</b>
-            đạt dưới 10MB nên chất lượng giữ được cao nhất có thể.</td></tr>
+    <tr><td><b>Mạnh — file nhỏ nhất</b></td>
+        <td>Mạng chậm, hộp thư chật. Phóng to thì ảnh bắt đầu thấy mịn đi.</td></tr>
+    <tr><td><b>Tối đa — không quá 10MB</b></td>
+        <td>Khi hệ thống chỉ nhận file <b>dưới 10MB</b>. Ứng dụng tự hạ dần và <b>dừng ngay</b>
+            khi vừa đạt, nên chất lượng còn cao nhất có thể.</td></tr>
   </table>
   </div>
   <div class="note">
-    ℹ️ Dòng chữ nhỏ dưới các nút luôn cho biết <b>dung lượng</b> file vừa tạo. Ba mức cố định
-    <b>có thể vẫn trên 10MB</b> với hồ sơ rất nhiều ảnh — ứng dụng nói rõ và mời bạn chọn mức
-    mạnh hơn. Nén mức <b>Tối đa</b> hết 6 lượt mà vẫn trên 10MB thì nên chia thành nhiều bản ảnh.
-    Mỗi mức đã nén một lần được <b>nhớ lại</b>, nên đổi qua đổi lại giữa các mức không phải chờ nén lại.
-  </div>
-  <div class="warn">
-    ⚠️ Xuất ảnh JPG cần <b>có mạng ở lần đầu</b> (tải thư viện đọc PDF). Nén PDF chạy lại toàn bộ
-    phần dựng ảnh nên hồ sơ nhiều ảnh có thể mất vài chục giây — thanh chữ trên nút cho biết
-    đang ở mức nén thứ mấy.
-  </div>
-
-  <h3 id="bien-ban">9c. Biên bản giám định &amp; chữ ký tay</h3>
-  <p>Thẻ <b>📄 Biên bản giám định thiệt hại</b> ở <b>bước 2</b> lập biên bản theo mẫu
-     <code>BM.PTI.CG.02.08a</code> từ chính thông tin đã nhập ở bước 1, ký tay ngay trên điện
-     thoại rồi tải về dưới dạng <b>file PDF riêng</b>.</p>
-  <p>Biên bản in ra gọn <b>một trang A4</b>, đúng mẫu giấy đang dùng: logo PTI góc trái,
-     tiêu đề <b>BIÊN BẢN GIÁM ĐỊNH</b>, mục <b>I · Thông tin cơ bản</b> (chủ xe · biển số ·
-     loại xe · ngày tai nạn · ngày giám định · GĐV · điện thoại GĐV), mục
-     <b>II · Thông tin thiệt hại</b> là bảng 4 cột
-     <i>STT · Chi tiết thiệt hại · Phương án · Thu hồi</i>, hai ô ký ở dưới và dải cam chân trang.
-     Chữ in trên biên bản là <b>Times New Roman</b>, đúng cỡ chữ của mẫu giấy — khác với bản ảnh
-     giám định (dùng phông chữ không chân).</p>
-  <div class="warn">
-    ⚠️ Thẻ này <b>chỉ xuất hiện</b> khi ở bước 1 bạn chọn kiểu
-    <i>"Ảnh giám định chi tiết thiệt hại"</i> <b>và</b> tích <b>Lập Biên bản giám định</b>.
-    Hai kiểu còn lại (hiện trường · giấy tờ xe) không có biên bản.
-  </div>
-  <div class="note">
-    ℹ️ Biên bản là <b>file PDF tách rời</b>, không nằm trong bản ảnh giám định. Tên file
-    <code>Bien ban giam dinh xe {BKS}.pdf</code>.
-  </div>
-
-  <h4>Ba mục của thẻ biên bản</h4>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:26%">Mục</th><th>Việc cần làm</th></tr>
-    <tr><td><b>1 · Hạng mục giám định</b></td>
-        <td>Bảng này <b>lấy tự động</b> từ dải nút
-            <a href="#phuong-an">Thay thế / Sửa chữa / Không</a> dưới mỗi ảnh ở bước 1 —
-            không gõ tay. Ảnh tích <b>Không</b> không có trong biên bản.
-            Cột <i>Thu hồi</i> <b>tự điền sẵn</b>: hạng mục <b>Thay thế → Có</b>,
-            hạng mục <b>Sửa chữa → Không</b>; cần khác thì đổi ngay trong bảng.
-            Nút <span class="btn-ex">🔄 Lấy lại từ ảnh</span> dựng lại bảng nếu bạn vừa sửa ảnh —
-            nút này cũng <b>đặt lại cột Thu hồi về mặc định</b>.
-            Bảng in ra <b>đúng số hạng mục bạn đã tích</b>, không thêm dòng thừa.
-            Chưa tích ảnh nào thì biên bản in <b>10 dòng trống</b> để ký giấy rồi ghi tay
-            tại hiện trường.</td></tr>
-    <tr><td><b>2 · Xem trước (PDF)</b></td>
-        <td>Bấm <span class="btn-ex">👁️ Dựng bản xem trước</span> — ứng dụng dựng
-            <b>đúng file PDF sẽ tải về</b> rồi hiển thị lại, nên những gì bạn thấy là bản in thật.
-            Sau lần dựng đầu tiên, mọi thay đổi sẽ <b>tự dựng lại</b> sau khoảng 1 giây.</td></tr>
-    <tr><td><b>3 · Chữ ký</b></td>
-        <td>Hai ô ký riêng — <b>Lái xe/chủ xe</b> và <b>Giám định viên PTI</b>. Mỗi ô có nút
-            <span class="btn-ex">✍️ Ký</span> và <span class="btn-ex">🗑️ Xóa / Ký lại</span>.
-            Cả hai nút <b>luôn bấm được</b> — ký tức là đã đồng ý, không còn ô tích riêng.</td></tr>
-  </table>
+    ℹ️ Dòng chữ nhỏ dưới các nút luôn cho biết <b>file vừa tạo nặng bao nhiêu</b>. Ba mức đầu
+    <b>có thể vẫn trên 10MB</b> nếu hồ sơ rất nhiều ảnh — lúc đó hãy chọn mức mạnh hơn. Đổi qua
+    đổi lại giữa các mức đã nén thì không phải chờ lại.
   </div>
   <div class="tip">
-    💡 <b>Ô nào bỏ trống thì in dòng chấm</b> — nên bạn in biên bản trắng ra giấy rồi điền tay
-    tại hiện trường cũng được. Dưới mỗi ô ký, tên chỉ được in sẵn khi bên đó
-    <b>đã ký điện tử</b>; ký giấy thì người ký tự ghi rõ họ tên như mẫu yêu cầu.
+    💡 Sửa gì ở màn hình 1 (thêm ảnh, đổi chú thích, xoay ảnh) thì phải
+    <b>bấm Tạo file PDF lại</b> để file mới có thay đổi đó.
   </div>
 
-  <h4>Màn hình ký tay</h4>
-  <p>Bấm <span class="btn-ex">✍️ Ký</span> mở <b>màn hình ký toàn màn hình</b> nền tối, khung ký
-     trắng chiếm gần hết màn hình — ký được bằng <b>ngón tay, bút cảm ứng hoặc chuột</b>.</p>
-  <ul>
-    <li>Nút <span class="btn-ex">🗑️ Xóa / Ký lại</span> xóa sạch khung để ký lại.</li>
-    <li>Nút <span class="btn-ex">✓ Xong — lưu chữ ký</span> chỉ bật khi đã có nét ký.</li>
-    <li>Chữ ký của lái/chủ xe <b>chính là sự đồng ý</b> — không phải tích ô nào trước khi ký.</li>
-    <li>Chữ ký được <b>cắt sát nét mực</b> và lưu thành ảnh <b>PNG nền trong suốt</b>, nên
-        đặt lên biên bản không bị khối nền trắng che chữ.</li>
-    <li>Dưới mỗi chữ ký, biên bản in thêm dòng nhỏ <i>"Ký lúc …"</i> theo giờ của máy.</li>
-    <li><span class="kbd">Esc</span> đóng màn hình ký.</li>
-  </ul>
+  <h3 id="bien-ban">A7. Biên bản giám định &amp; ký tay</h3>
+  <p>Thẻ <b>📄 Biên bản giám định thiệt hại</b> ở màn hình 2 lập biên bản theo <b>mẫu giấy đang
+     dùng của PTI</b>, lấy luôn thông tin bạn đã nhập, <b>ký tay ngay trên điện thoại</b> rồi tải
+     về. Biên bản gọn <b>một trang A4</b> và là <b>file PDF riêng</b>, tên
+     <code>Bien ban giam dinh xe 14C-402.84.pdf</code> — không nằm trong bản ảnh.</p>
+  <div class="warn">
+    ⚠️ Thẻ này <b>chỉ hiện</b> khi ở màn hình 1 bạn chọn kiểu <i>chi tiết thiệt hại</i>
+    <b>và</b> tích <b>Lập Biên bản giám định</b> ở khung ❺.
+  </div>
+  <p>Thẻ có 3 phần:</p>
+  <ol class="steps">
+    <li><b>Hạng mục giám định</b> — bảng này <b>tự lấy từ dải nút Thay thế / Sửa chữa / Không</b>
+        dưới mỗi ảnh (xem ví dụ ở mục <a href="#sua-anh">A5</a>), không gõ tay. Cột <i>Thu hồi</i>
+        đã điền sẵn, cần khác thì đổi ngay trong bảng. Nút
+        <span class="btn-ex">🔄 Lấy lại từ ảnh</span> dựng lại bảng nếu bạn vừa sửa ảnh.</li>
+    <li><b>Xem trước</b> — bấm <span class="btn-ex">👁️ Dựng bản xem trước</span>, ứng dụng dựng
+        <b>đúng file sẽ tải về</b> rồi hiện lại. Sau lần đầu, mọi thay đổi tự dựng lại.</li>
+    <li><b>Chữ ký</b> — hai ô riêng cho <b>Lái xe/chủ xe</b> và <b>Giám định viên PTI</b>, mỗi ô
+        có nút <span class="btn-ex">✍️ Ký</span> và <span class="btn-ex">🗑️ Xóa / Ký lại</span>.</li>
+  </ol>
+  <p>Bấm <span class="btn-ex">✍️ Ký</span> mở khung ký gần kín màn hình — ký bằng <b>ngón tay,
+     bút cảm ứng hoặc chuột</b>. Nút <b>✓ Xong</b> chỉ bật khi đã có nét ký. Chữ ký được
+     <b>cắt sát nét mực và bỏ nền</b> nên đặt lên biên bản không che mất chữ.</p>
   <div class="tip">
-    💡 Chỗ đặt chữ ký đã có sẵn trong mẫu biên bản (dòng kẻ dưới chữ
-    <b>LÁI XE/CHỦ XE</b> và <b>GIÁM ĐỊNH VIÊN PTI</b>). Chưa ký thì in chữ mờ
-    <i>(chưa ký)</i> — vẫn in và ký tay trên giấy được như thường.
+    💡 <b>Ô nào bỏ trống thì biên bản in dòng chấm.</b> Nhờ vậy in biên bản trắng ra giấy rồi
+    điền tay tại hiện trường cũng được. Chưa bấm nút phương án ở ảnh nào thì bảng hạng mục in
+    <b>10 dòng trống</b> để ghi tay.
   </div>
-  <div class="note">
-    ℹ️ Chữ ký và toàn bộ dữ liệu biên bản <b>nằm trong máy bạn</b>, được lưu kèm hồ sơ và
-    bản nháp, <b>không tải lên internet</b>. Lần đầu dựng xem trước cần <b>có mạng</b> để tải
-    thư viện đọc PDF.
-  </div>
-  <p>Sau khi bấm <span class="btn-ex">⬇️ Tải biên bản PDF</span>, dòng chữ nhỏ dưới nút hiện
-     <b>mã băm SHA-256</b> của chính file vừa tải — cùng một nội dung luôn cho ra cùng một mã,
-     nên nếu file bị sửa sẽ lộ ngay. Mã này <b>không in lên biên bản</b>; nó chỉ hiện khi trang
-     mở bằng <code>https</code> (hoặc <code>localhost</code>).</p>
 
-  <h3 id="ho-so">10. Hồ sơ lưu trên máy &amp; bản nháp tự lưu</h3>
-  <h4>Bản nháp tự lưu</h4>
-  <p>Mọi thay đổi được <b>tự lưu sau khoảng 1,5 giây</b> vào bộ nhớ trình duyệt. Nếu máy tắt đột
-     ngột hoặc đóng tab, lần mở lại sẽ có thanh mời <span class="btn-ex">↩️ Mở bản nháp</span> /
-     <span class="btn-ex">🗑️ Xóa nháp</span>. Mỗi máy/trình duyệt chỉ giữ <b>một</b> bản nháp —
-     bản nháp mới ghi đè bản cũ.</p>
-  <h4>Hồ sơ lưu tay</h4>
+  <h3 id="luu">A8. Lưu hồ sơ · làm hồ sơ mới</h3>
+  <h4>Ứng dụng tự giữ việc đang làm</h4>
+  <p>Mọi thay đổi được <b>tự lưu sau khoảng 1,5 giây</b>. Máy tắt đột ngột hay đóng tab thì lần
+     mở lại có thanh mời <span class="btn-ex">↩️ Mở bản nháp</span> /
+     <span class="btn-ex">🗑️ Xóa nháp</span>. Mỗi máy chỉ giữ <b>một</b> bản nháp — bản mới ghi
+     đè bản cũ.</p>
+  <h4>Lưu hồ sơ để mở lại sau</h4>
   <ul>
-    <li>Bấm <span class="btn-ex">💾 Lưu hồ sơ</span>, đặt tên dễ nhớ (ví dụ
-        <i>14C-402.84 — Gara Toyota</i>) rồi lưu. Hồ sơ gồm toàn bộ thông tin, ảnh, chú thích
-        riêng và góc xoay.</li>
-    <li>Biểu tượng <span class="btn-ex">🗂️</span> ở góc trên bên phải — danh sách hồ sơ đã lưu,
-        tìm theo <b>mã hồ sơ, BKS, tên ga-ra hoặc tên GĐV</b>, mở lại hoặc xóa.</li>
+    <li>Bấm <span class="btn-ex">💾 Lưu hồ sơ</span>, đặt tên dễ nhớ (vd.
+        <i>14C-402.84 — Gara Toyota</i>). Hồ sơ gồm đủ thông tin, ảnh, chú thích và góc xoay.</li>
+    <li>Nút <span class="btn-ex">🗂️</span> ở góc trên bên phải — mở danh sách hồ sơ đã lưu,
+        tìm theo <b>mã hồ sơ, biển số, ga-ra hoặc tên GĐV</b>.</li>
     <li>Mở lại hồ sơ xong vẫn thêm / bớt / thay ảnh và sửa chú thích bình thường.</li>
   </ul>
-  <div class="warn">
-    ⚠️ Hồ sơ và bản nháp nằm trong bộ nhớ của <b>chính trình duyệt trên máy này</b>. Xóa dữ liệu
-    trình duyệt, dùng chế độ ẩn danh, đổi máy hoặc đổi trình duyệt là <b>không còn</b>. Đây không
-    phải nơi lưu trữ hồ sơ chính thức — file PDF phải tải xuống và lưu theo quy định của phòng.
+  <h4>Làm hồ sơ khác</h4>
+  <p>Bấm <span class="btn-ex">🔄 Tạo bản mới</span> ở thanh trên cùng (hoặc
+     <span class="btn-ex">🔄 Làm hồ sơ khác →</span> sau khi tải file). Ứng dụng hỏi lại một lần
+     rồi xoá sạch màn hình. <b>Hồ sơ đã lưu vẫn còn nguyên</b>, chỉ mất những gì chưa lưu; tên
+     <b>Phòng / Khu vực</b> được giữ lại cho đỡ phải nhập.</p>
+  <div class="note">
+    <b>Nút ◀ của trình duyệt không làm thoát ứng dụng.</b> Bấm ◀ (hay vuốt lùi trên điện thoại)
+    sẽ: đóng hộp thoại đang mở → nếu không có thì về màn hình 1 → nếu đã ở màn hình 1 thì chỉ
+    hiện lời nhắc, <b>không rời trang</b>, nên không mất ảnh đang làm.
   </div>
 
-  <h3 id="danh-sach">11. Danh sách Giám định viên và Phòng / Khu vực</h3>
-  <p>Hai ô <b>Giám định viên / Thụ lý</b> và <b>Phòng / Khu vực giám định</b> là <b>droplist</b>:
-     vừa gõ tay được, vừa chọn lại tên đã dùng trước đó.</p>
-  <ul>
-    <li>Bấm mũi tên <span class="btn-ex">▼</span> trong ô → hiện <b>toàn bộ danh sách đã thêm</b>,
-        kể cả khi trong ô đang có sẵn tên. Tên đang dùng có dấu <b>✓</b> ở đầu dòng.</li>
-    <li>Bấm vào một dòng là điền tên đó vào ô.</li>
-    <li>Đang mở danh sách mà <b>gõ chữ</b> thì danh sách lọc theo chữ vừa gõ,
-        <b>không cần gõ dấu</b> — gõ <i>"hoa"</i> ra <i>"Trần Văn Hòa"</i>,
-        gõ <i>"do quoc"</i> ra <i>"Đỗ Quốc Việt"</i>. Muốn xem lại cả danh sách thì
-        xóa chữ trong ô rồi bấm <span class="btn-ex">▼</span>.</li>
-    <li>Bàn phím: <span class="kbd">↓</span> <span class="kbd">↑</span> chạy giữa các dòng,
-        <span class="kbd">Enter</span> chọn dòng đang sáng, <span class="kbd">Esc</span> đóng danh sách.</li>
-    <li>Gõ tên mới hoàn toàn vào ô thì tên đó <b>tự được thêm vào danh sách</b> khi bạn tạo bản ảnh,
-        nên lần sau chỉ cần chọn lại.</li>
-    <li><b>Riêng ô Phòng / Khu vực được ghi nhớ sẵn:</b> tên bạn dùng lần gần nhất sẽ
-        <b>tự điền lại ở những lần mở app sau</b> (kể cả sau khi bấm
-        <span class="btn-ex">🔄 Tạo bản mới</span>). Muốn đổi thì chọn tên khác —
-        tên mới trở thành tên được nhớ. Nếu <b>xóa</b> tên đó khỏi danh sách thì app cũng
-        thôi ghi nhớ và ô trở lại trống.</li>
-    <li>Nút <span class="btn-ex">⚙️</span> bên cạnh mỗi ô (hoặc dòng cuối trong droplist)
-        để thêm / xóa tên trong danh sách.</li>
-    <li>Danh sách lưu riêng trên từng máy (localStorage của trình duyệt).</li>
-  </ul>
-
-  <h3 id="phim-tat">12. Phím tắt</h3>
+  <h3 id="phim-tat">A9. Phím tắt</h3>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:30%">Phím</th><th>Tác dụng</th></tr>
+    <tr><th style="width:32%">Phím</th><th>Tác dụng</th></tr>
+    <tr><td><span class="kbd">F1</span></td><td>Mở hướng dẫn sử dụng</td></tr>
     <tr><td><span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span> + <span class="kbd">A</span></td>
-        <td>Chọn tất cả ảnh (ở bước 1)</td></tr>
-    <tr><td><span class="kbd">Delete</span></td><td>Xóa các ảnh đang chọn</td></tr>
-    <tr><td><span class="kbd">Esc</span></td><td>Bỏ chọn ảnh · đóng hộp thoại · đóng xem ảnh lớn</td></tr>
+        <td>Chọn tất cả ảnh</td></tr>
+    <tr><td><span class="kbd">Delete</span></td><td>Xoá các ảnh đang chọn</td></tr>
+    <tr><td><span class="kbd">Esc</span></td><td>Bỏ chọn ảnh · đóng hộp thoại đang mở</td></tr>
     <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td>
-        <td>Chuyển giữa bước 1 và bước 2 (không nhảy vào mục 3 · 4 · 5)</td></tr>
-    <tr><td><span class="kbd">↓</span> <span class="kbd">↑</span> · <span class="kbd">Enter</span></td>
-        <td>Trong ô <b>GĐV</b> / <b>Phòng</b>: mở danh sách, chạy giữa các dòng và chọn dòng đang sáng</td></tr>
-    <tr><td><span class="kbd">Tab</span> / <span class="kbd">Shift</span>+<span class="kbd">Tab</span></td>
-        <td>Nhảy sang ô chú thích kế tiếp / trước đó</td></tr>
-    <tr><td><span class="kbd">Backspace</span></td>
-        <td><b>Bị chặn</b> khi con trỏ không ở trong ô nhập — để không vô tình thoát ứng dụng.
-            Trong ô nhập thì vẫn xóa chữ bình thường.</td></tr>
-    <tr><td><span class="kbd">Alt</span>+<span class="kbd">←</span> · nút <b>◀</b> của trình duyệt</td>
-        <td>Không thoát app nữa — xem mục <a href="#tao-ban-moi">13</a></td></tr>
-    <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang ở màn hình chụp ảnh</b></td></tr>
+        <td>Đổi giữa màn hình 1 và 2 (không nhảy vào mục 3 · 4 · 5)</td></tr>
+    <tr><td><span class="kbd">Tab</span></td><td>Sang ô chú thích kế tiếp</td></tr>
+    <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang xem ảnh lớn</b></td></tr>
+    <tr><td><span class="kbd">←</span> <span class="kbd">→</span> · <span class="kbd">R</span></td>
+        <td>Đổi ảnh · xoay ảnh</td></tr>
+    <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang chụp ảnh</b></td></tr>
     <tr><td><span class="kbd">Space</span> · <span class="kbd">Enter</span></td><td>Chụp một ảnh</td></tr>
-    <tr><td><span class="kbd">Esc</span></td><td>Đóng màn hình chụp</td></tr>
-    <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang ở màn hình ký tay</b></td></tr>
-    <tr><td><span class="kbd">Esc</span></td><td>Đóng màn hình ký (chữ ký chưa lưu sẽ mất)</td></tr>
-    <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang cắt viền hoặc ký lên trang quét (mục 4)</b></td></tr>
-    <tr><td><span class="kbd">Esc</span></td><td>Đóng, giữ nguyên trang như cũ</td></tr>
     <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang ở mục 5 · Xử lý video</b></td></tr>
-    <tr><td><span class="kbd">Space</span></td><td>Phát / tạm dừng video</td></tr>
-    <tr><td><span class="kbd">I</span> · <span class="kbd">O</span></td>
-        <td>Đặt mốc <b>A</b> / mốc <b>B</b> tại con trỏ — xem mục <a href="#v-phim">D7</a></td></tr>
+    <tr><td><span class="kbd">Space</span></td><td>Phát / tạm dừng</td></tr>
+    <tr><td><span class="kbd">I</span> · <span class="kbd">O</span></td><td>Đặt mốc <b>A</b> / mốc <b>B</b></td></tr>
     <tr><td><span class="kbd">,</span> <span class="kbd">.</span></td><td>Lùi / tiến một khung hình</td></tr>
     <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Lùi / tiến 5 giây</td></tr>
-    <tr><td colspan="2" style="background:var(--surface-2)"><b>Khi đang xem ảnh kích thước lớn</b></td></tr>
-    <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Ảnh trước / ảnh sau</td></tr>
-    <tr><td><span class="kbd">R</span></td><td>Xoay ảnh 90°</td></tr>
-    <tr><td><span class="kbd">Esc</span></td><td>Đóng</td></tr>
   </table>
   </div>
-  <p>Phím tắt không hoạt động khi con trỏ đang ở trong một ô nhập chữ — bấm
+  <p>Phím tắt không chạy khi con trỏ đang ở trong một ô gõ chữ — bấm
      <span class="kbd">Esc</span> để rời ô trước.</p>
-
-  <h3 id="tao-ban-moi">13. Tạo bản mới &amp; nút Back của trình duyệt</h3>
-  <p>Nút <span class="btn-ex">🔄 Tạo bản mới</span> nằm trên <b>thanh tiêu đề xanh ở trên cùng</b>,
-     ngay bên trái vạch ngăn, cùng nhóm với <span class="btn-ex">🗂️</span>. Thanh tiêu đề không cuộn đi, nên nút này bấm được
-     <b>ở cả màn hình 1 và màn hình 2, ở bất kỳ vị trí cuộn nào</b>.
-     Màn hình hẹp thì nút thu lại còn dấu <span class="btn-ex">🔄</span>.</p>
-  <ul>
-    <li>Bấm nút → app hỏi lại một lần → <b>xóa sạch ảnh và thông tin đang có trên màn hình</b>
-        rồi quay về màn hình 1 để làm hồ sơ khác.</li>
-    <li><b>Hồ sơ đã lưu trong máy vẫn còn nguyên</b> (nút <span class="btn-ex">🗂️</span>),
-        chỉ mất những gì chưa lưu. Muốn giữ lại thì lưu hồ sơ trước khi bấm.</li>
-    <li>Tên <b>Phòng / Khu vực</b> được giữ lại, vì thường làm nhiều hồ sơ cùng một phòng.</li>
-    <li><b>Lối thứ hai:</b> sau khi tải file ở màn hình 2, nút
-        <span class="btn-ex">🔄 Làm hồ sơ khác →</span> hiện trong khung vàng ở đáy thẻ
-        <b>⚡ Xuất PDF</b> — cùng một việc, nhưng nằm đúng chỗ bạn vừa làm xong
-        (xem mục <a href="#xuat-pdf">9</a>).</li>
-  </ul>
-  <div class="note">
-    <b>Nút ◀ của trình duyệt không còn làm thoát app.</b> Trước đây bấm <b>◀</b>,
-    <span class="kbd">Alt</span>+<span class="kbd">←</span>, <span class="kbd">Backspace</span>
-    hay vuốt-lùi trên điện thoại là rời khỏi trang, mất hết ảnh đang làm. Nay các thao tác đó
-    được dùng để <b>lùi trong app</b>:
-    <ol>
-      <li>Đang mở hộp thoại / màn hình chụp / màn hình ký / xem ảnh lớn → <b>đóng cái đó</b>.</li>
-      <li>Đang ở màn hình 2 → <b>về màn hình 1</b>, ảnh và thông tin vẫn còn.</li>
-      <li>Đã ở màn hình 1 → app chỉ hiện dòng nhắc, <b>không rời trang</b>.</li>
-    </ol>
-    Muốn làm hồ sơ khác thì bấm <span class="btn-ex">🔄 Tạo bản mới</span>;
-    muốn đóng hẳn thì đóng thẻ (tab) của trình duyệt.
-  </div>
-  <div class="tip">
-    Ảnh đang làm còn được <b>bản nháp tự lưu</b> đỡ thêm một lớp (mục
-    <a href="#ho-so">10</a>) — nên nếu máy có tắt bất ngờ, mở lại app vẫn có thanh mời
-    <b>Mở bản nháp</b>.
-  </div>
 </section>
 
 <!-- ════════════════════════════════════════════════════ -->
 <section id="cong-cu">
-  <h2 class="sec">🧰 B · Công cụ file (màn hình 3)</h2>
-
-  <p>Mục <b>3 · Công cụ file</b> trên thanh bước là một <b>bộ công cụ riêng</b>, không liên quan gì
-     tới bản ảnh giám định đang làm: vào được bất cứ lúc nào, <b>không cần nhập thông tin hồ sơ
-     cũng không cần chọn ảnh</b>, và cũng không làm mất ảnh đang làm dở ở bước 1.</p>
-
+  <h2 class="sec">🧰 B · Công cụ file (mục 3)</h2>
+  <p>Mục <b>3 · Công cụ file</b> là một bộ công cụ riêng, <b>không liên quan tới bản ảnh đang
+     làm</b>: vào lúc nào cũng được, không cần nhập thông tin hồ sơ, và quay lại thì ảnh đang làm
+     dở vẫn còn nguyên.</p>
   <div class="note">
-    🔒 <b>File không rời khỏi máy bạn.</b> Mọi việc nối, tách, nén, chuyển đổi đều chạy ngay trong
-    trình duyệt — không tải file lên bất kỳ máy chủ nào. Khác hẳn các trang web cùng loại trên mạng,
-    nên <b>dùng được cho hồ sơ có thông tin khách hàng</b>.
+    🔒 <b>File không rời khỏi máy bạn.</b> Khác với các trang web cùng loại trên mạng — chúng tải
+    file của bạn lên máy chủ của họ — nên <b>dùng được cho hồ sơ có thông tin khách hàng</b>.
   </div>
 
   <h3 id="cc-dung">B1. Cách dùng</h3>
   <ol class="steps">
-    <li>Bấm mục <b>3 · Công cụ file</b> trên thanh bước.</li>
-    <li>Chọn một ô công cụ trong lưới.</li>
-    <li><b>Kéo thả</b> file vào khung, hoặc bấm <b>Chọn file</b>. Công cụ nào nhận nhiều file thì
-        sắp lại thứ tự bằng nút <b>▲ ▼</b>, bỏ bớt bằng <b>🗑</b>.</li>
-    <li>Chỉnh các tùy chọn rồi bấm nút <b>chạy</b> màu xanh ở dưới.</li>
+    <li>Bấm mục <b>3 · Công cụ file</b> trên thanh trên cùng.</li>
+    <li>Chọn một ô công cụ.</li>
+    <li><b>Kéo thả</b> file vào khung, hoặc bấm <b>Chọn file</b>. Công cụ nhận nhiều file thì xếp
+        lại thứ tự bằng <b>▲ ▼</b>, bỏ bớt bằng <b>🗑</b>.</li>
+    <li>Chỉnh các tuỳ chọn rồi bấm nút <b>chạy</b> màu xanh ở dưới.</li>
     <li>Bấm nút tải ở khối kết quả. <b>Ra nhiều file thì tải về một file ZIP.</b></li>
   </ol>
-  <p>Bấm <b>← Tất cả công cụ</b> để quay lại lưới, hoặc <b>← Về Lập bản ảnh</b> ở thanh dưới
-     để về bước 1 — ảnh và thông tin đang làm vẫn còn nguyên.</p>
+  <p>Bấm <b>← Tất cả công cụ</b> để về lưới, hoặc <b>← Về Lập bản ảnh</b> để về màn hình 1.</p>
 
-  <h3 id="cc-pdf">B2. Nhóm làm việc với PDF</h3>
+  <h3 id="cc-bang">B2. Mười một công cụ</h3>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:24%">Công cụ</th><th style="width:21%">Nhận</th><th>Làm gì</th></tr>
+    <tr><th style="width:24%">Công cụ</th><th style="width:19%">Nhận file</th><th>Làm gì</th></tr>
     <tr><td>🔗 <b>Nối PDF</b></td><td>PDF · JPG · PNG<br>(từ 2 file)</td>
-        <td>Ghép thành <b>một</b> file PDF theo đúng thứ tự trong danh sách. Ảnh JPG/PNG xen vào
-            cũng được — chọn khổ trang cho ảnh ở phần tùy chọn.</td></tr>
+        <td>Ghép thành <b>một</b> file PDF theo thứ tự trong danh sách. Xen ảnh JPG/PNG vào cũng
+            được.</td></tr>
     <tr><td>✂️ <b>Tách PDF</b></td><td>1 file PDF</td>
-        <td>Ba cách: <b>theo khoảng trang</b> (gõ <code>1-3, 5, 8-10</code> — mỗi khoảng ra một file) ·
-            <b>mỗi N trang một file</b> · <b>mỗi trang một file</b>.</td></tr>
+        <td>Ba cách: theo khoảng trang (gõ <code>1-3, 5, 8-10</code>) · mỗi N trang một file ·
+            mỗi trang một file.</td></tr>
     <tr><td>🗂 <b>Sắp xếp &amp; xoá trang</b></td><td>1 file PDF<br>(tối đa 150 trang)</td>
-        <td>Xem ảnh nhỏ từng trang rồi đổi thứ tự bằng <b>◀ ▶</b>, xoay bằng <b>↻</b>, bỏ trang bằng
-            <b>🗑</b> (bấm lần nữa để lấy lại). Lưu ra PDF mới.</td></tr>
-    <tr><td>🗜 <b>Nén PDF</b></td><td>PDF (nhiều file)</td>
-        <td>Giảm dung lượng để gửi email. Ba mức <b>Nhẹ · Vừa · Mạnh</b>. Kết quả báo rõ
-            dung lượng trước và sau.</td></tr>
-    <tr><td>#️⃣ <b>Đánh số trang</b></td><td>PDF (nhiều file)</td>
+        <td>Xem ảnh nhỏ từng trang rồi đổi thứ tự bằng <b>◀ ▶</b>, xoay bằng <b>↻</b>, bỏ trang
+            bằng <b>🗑</b> (bấm lần nữa để lấy lại).</td></tr>
+    <tr><td>🗜 <b>Nén PDF</b></td><td>PDF</td>
+        <td>Giảm dung lượng để gửi email. Ba mức <b>Nhẹ · Vừa · Mạnh</b>, báo rõ dung lượng
+            trước và sau.</td></tr>
+    <tr><td>#️⃣ <b>Đánh số trang</b></td><td>PDF</td>
         <td>In số trang vào file đã có. Chọn dạng chữ (<code>1</code> · <code>1 / 12</code> ·
-            <code>Trang 1</code>…), vị trí 6 góc, cỡ chữ, màu, số bắt đầu, và tuỳ chọn
-            <b>bỏ qua trang bìa</b>.</td></tr>
-    <tr><td>💧 <b>Đóng dấu chữ</b></td><td>PDF (nhiều file)</td>
-        <td>In chữ mờ lên mọi trang (<i>BẢN SAO</i>, <i>HỒ SƠ GỐC</i>…). Chọn cỡ chữ, độ mờ,
-            góc nghiêng, màu, và một dấu giữa trang hay rải kín 3 × 3.</td></tr>
-  </table>
-  </div>
-
-  <div class="warn">
-    ⚠️ <b>Nén PDF làm mất lớp chữ.</b> Mỗi trang được vẽ lại thành ảnh rồi dựng lại file — đó là
-    cách duy nhất nén được ngay trong trình duyệt. Đổi lại, file sau khi nén <b>không bôi chọn
-    hay tìm kiếm chữ được nữa</b>. File gốc cần giữ chữ thì đừng nén, hoặc giữ lại bản gốc.
-    Nếu file vốn đã nén tốt, kết quả có thể <b>không nhỏ hơn</b> — khối kết quả sẽ nói rõ điều đó
-    để bạn dùng lại file gốc.
-  </div>
-
-  <h3 id="cc-doi">B3. Nhóm chuyển đổi định dạng</h3>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:24%">Công cụ</th><th style="width:21%">Nhận</th><th>Làm gì</th></tr>
-    <tr><td>🖼 <b>PDF → JPG / PNG</b></td><td>PDF (nhiều file)</td>
-        <td>Mỗi trang ra một ảnh. Chọn JPG hay PNG, độ phân giải 96 / 150 / 200 / 300 DPI và
-            chất lượng JPG. Tối đa 300 ảnh một lượt.</td></tr>
+            <code>Trang 1</code>…), vị trí, cỡ chữ, màu, số bắt đầu, có thể bỏ qua trang bìa.</td></tr>
+    <tr><td>💧 <b>Đóng dấu chữ</b></td><td>PDF</td>
+        <td>In chữ mờ lên mọi trang (<i>BẢN SAO</i>, <i>HỒ SƠ GỐC</i>…): chọn cỡ chữ, độ mờ, độ
+            nghiêng, màu, một dấu giữa trang hay rải kín trang.</td></tr>
+    <tr><td>🖼 <b>PDF → JPG / PNG</b></td><td>PDF</td>
+        <td>Mỗi trang ra một ảnh. Chọn JPG hay PNG và độ nét. Tối đa 300 ảnh một lượt.</td></tr>
     <tr><td>📄 <b>JPG / PNG → PDF</b></td><td>JPG · PNG</td>
-        <td>Gộp ảnh thành một PDF, mỗi ảnh một trang. Chọn khổ A4 dọc / ngang / tự theo chiều ảnh /
-            vừa đúng khổ ảnh, và lề trang.</td></tr>
+        <td>Gộp ảnh thành một PDF, mỗi ảnh một trang. Chọn khổ trang và lề.</td></tr>
     <tr><td>🔄 <b>Đổi định dạng / nén ảnh</b></td><td>JPG · PNG</td>
-        <td>Đổi JPG ⇄ PNG, hạ chất lượng cho nhẹ bớt, và thu nhỏ ảnh quá lớn theo
-            <b>cạnh dài tối đa</b>.</td></tr>
-    <tr><td>📝 <b>Word → PDF</b></td><td>.docx (nhiều file)</td>
-        <td>Giữ chữ tiếng Việt, cỡ chữ, in đậm, gạch chân, căn lề, danh sách đánh số,
-            bảng và ảnh nhúng. Khổ giấy lấy theo đúng file Word, hoặc ép về A4.</td></tr>
-    <tr><td>📊 <b>Excel → PDF</b></td><td>.xlsx (nhiều file)</td>
-        <td>In giá trị từng ô thành bảng có kẻ lưới, mỗi sheet bắt đầu một trang mới.
-            Có co bảng cho vừa bề ngang trang và lặp lại hàng tiêu đề ở mỗi trang.</td></tr>
+        <td>Đổi JPG ⇄ PNG, hạ chất lượng cho nhẹ bớt, thu nhỏ ảnh quá lớn.</td></tr>
+    <tr><td>📝 <b>Word → PDF</b></td><td>.docx</td>
+        <td>Giữ chữ tiếng Việt, cỡ chữ, in đậm, gạch chân, căn lề, danh sách đánh số, bảng và
+            ảnh trong file.</td></tr>
+    <tr><td>📊 <b>Excel → PDF</b></td><td>.xlsx</td>
+        <td>In nội dung từng ô thành bảng có kẻ lưới, mỗi sheet sang một trang mới.</td></tr>
   </table>
   </div>
 
+  <h3 id="cc-luuy">B3. Ba điều cần biết trước khi dùng</h3>
   <div class="warn">
-    ⚠️ <b>Word → PDF và Excel → PDF chỉ ra GẦN ĐÚNG bản gốc.</b> Trình duyệt không có Microsoft Word,
-    nên ứng dụng tự đọc nội dung file rồi vẽ lại. Những thứ <b>không</b> được dựng lại:
-    chữ nghiêng (in ra chữ đứng) · đầu trang / chân trang · khung chữ (text box) · nhiều cột ·
-    tab tự đặt · chỗ ngắt trang do Word tự tính · với Excel thì thêm màu nền ô, viền riêng,
-    biểu đồ, ảnh và ô gộp.
+    ⚠️ <b>Nén PDF làm mất lớp chữ.</b> Mỗi trang được vẽ lại thành ảnh, nên file sau khi nén
+    <b>không bôi chọn hay tìm chữ được nữa</b>. Cần giữ chữ thì đừng nén, hoặc giữ lại bản gốc.
+    File vốn đã nhẹ thì nén có thể <b>không nhỏ hơn</b> — khối kết quả sẽ nói rõ để bạn dùng lại
+    file gốc.
+  </div>
+  <div class="warn">
+    ⚠️ <b>Word → PDF và Excel → PDF chỉ ra GẦN ĐÚNG bản gốc.</b> Trình duyệt không có Word, nên
+    ứng dụng tự đọc nội dung rồi vẽ lại. Những thứ <b>không</b> dựng lại được: chữ nghiêng
+    (in ra chữ đứng) · đầu trang / chân trang · khung chữ · nhiều cột · chỗ ngắt trang do Word tự
+    tính; với Excel thì thêm màu nền ô, viền riêng, biểu đồ, ảnh và ô gộp.
     <br><br>
-    👉 Dùng cho việc <b>xem nhanh, gửi tạm, gộp vào hồ sơ</b> thì rất tiện. Còn
-    <b>văn bản phải in đúng từng milimet</b> — công văn gửi ra ngoài, biên bản có đóng dấu —
-    thì vẫn mở bằng Word / Excel rồi chọn <b>Lưu thành PDF</b>.
+    👉 Dùng để <b>xem nhanh, gửi tạm, gộp vào hồ sơ</b> thì rất tiện. Còn văn bản phải
+    <b>in đúng từng milimet</b> — công văn gửi ra ngoài, biên bản đóng dấu — thì vẫn mở bằng
+    Word / Excel rồi chọn <b>Lưu thành PDF</b>.
   </div>
-
-  <div class="tip">
-    💡 <b>Mẹo dùng cùng bản ảnh giám định.</b> Làm xong bản ảnh ở bước 2, tải PDF về,
-    rồi sang màn hình 3 dùng <b>🔗 Nối PDF</b> để ghép bản ảnh + biên bản giám định +
-    giấy tờ xe thành <b>một file duy nhất</b> gửi đi; nếu file nặng quá thì
-    <b>🗜 Nén PDF</b> mức <i>Vừa</i> trước khi gửi email.
-  </div>
-
   <div class="note">
-    Ứng dụng nhận <b>.docx</b> và <b>.xlsx</b> (Word / Excel từ 2007 trở đi). File <b>.doc</b> hay
+    ℹ️ Chỉ nhận <b>.docx</b> và <b>.xlsx</b> (Word / Excel từ 2007 trở đi). File <b>.doc</b> /
     <b>.xls</b> đời cũ thì mở bằng Word / Excel rồi <i>Lưu thành</i> .docx / .xlsx trước.
-    Trình duyệt cũng phải thuộc loại mới — Chrome / Edge 80+, Safari 16.4+, Firefox 113+ —
-    nếu không ứng dụng sẽ báo ngay là chưa đọc được file Office.
+    Trình duyệt cũng phải là bản mới (Chrome / Edge, Safari, Firefox bản những năm gần đây).
+  </div>
+  <div class="tip">
+    💡 <b>Mẹo dùng cùng bản ảnh giám định.</b> Tải bản ảnh và biên bản về, rồi sang mục 3 dùng
+    <b>🔗 Nối PDF</b> ghép bản ảnh + biên bản + giấy tờ xe thành <b>một file duy nhất</b> để gửi
+    đi; nếu nặng quá thì <b>🗜 Nén PDF</b> mức <i>Vừa</i> trước khi gửi email.
   </div>
 </section>
 
 <!-- ════════════════════════════════════════════════════ -->
 <section id="quet">
-  <h2 class="sec">🔍 C · Quét tài liệu (màn hình 4)</h2>
-
-  <p>Mục <b>4 · Quét tài liệu</b> biến điện thoại hoặc webcam thành <b>máy quét giấy tờ</b>:
-     chụp một tờ giấy đặt trên bàn, ứng dụng <b>làm rõ chữ</b> rồi ghép nhiều trang thành một
-     file PDF. Trang mới nạp luôn <b>giữ TRỌN ảnh gốc</b> — bấm <b>✂️</b> khi muốn
-     <b>cắt bỏ phần bàn và bẻ thẳng</b> tờ giấy chụp xiên.
-     Cũng như mục 3, đây là một tab riêng — <b>vào bất cứ lúc nào</b>, không cần nhập thông tin
-     hồ sơ, không làm mất ảnh đang làm dở ở bước 1.</p>
-
+  <h2 class="sec">🔍 C · Quét tài liệu (mục 4)</h2>
+  <p>Mục <b>4 · Quét tài liệu</b> biến điện thoại thành <b>máy quét giấy tờ</b>: chụp tờ giấy đặt
+     trên bàn, ứng dụng <b>làm rõ chữ</b> rồi ghép nhiều trang thành một file PDF. Cũng là một bộ
+     công cụ riêng, vào lúc nào cũng được.</p>
   <div class="note">
-    🔒 <b>Ảnh giấy tờ không rời khỏi máy bạn.</b> Cắt viền, bẻ thẳng, làm rõ, ghép PDF và
-    ký đều chạy ngay trong trình duyệt. Khác hẳn các app quét tài liệu trên điện thoại —
-    chúng tải ảnh lên máy chủ của hãng — nên <b>dùng được cho giấy tờ có thông tin khách hàng</b>.
+    🔒 <b>Ảnh giấy tờ không rời khỏi máy bạn</b> — khác với các app quét tài liệu trên điện thoại,
+    chúng tải ảnh lên máy chủ của hãng. Nên <b>dùng được cho giấy tờ của khách</b>.
   </div>
 
-  <h3 id="q-dung">C1. Nạp trang</h3>
-  <ol class="steps">
-    <li>Bấm mục <b>4 · Quét tài liệu</b> trên thanh bước.</li>
-    <li>Chọn một trong bốn cách đưa giấy tờ vào:
-      <ul>
-        <li><b>📷 Chụp tài liệu</b> — khung ngắm ngay trong ứng dụng, chụp liên tiếp nhiều tờ.
-            Cần trang mở bằng <code>https://</code>.</li>
-        <li><b>📱 Camera máy</b> — gọi ứng dụng camera của điện thoại. <b>Ảnh nét nhất</b>
-            và là cách <b>duy nhất</b> chạy được khi trang mở bằng <code>http://</code> trong mạng nội bộ.</li>
-        <li><b>🖼 Chọn ảnh</b> — ảnh đã chụp sẵn trong máy (<code>.jpg</code> · <code>.png</code>).</li>
-        <li><b>📄 Nạp PDF</b> — mỗi trang PDF thành một trang quét, để làm rõ, ký hay đóng dấu
-            lên một file PDF có sẵn.</li>
-      </ul>
-      Kéo thả file vào khung cũng được.</li>
-    <li><b>Mọi trang mới nạp đều giữ TRỌN ảnh gốc</b> — ứng dụng <b>không tự cắt viền</b>.
-        Dò mép giấy tự động rất hay cắt thiếu (mép giấy nhạt, giấy sáng màu trên mặt bàn sáng,
-        bóng đổ ở góc, ảnh đã là bản scan sẵn…), mà <b>cắt mất một góc giấy thì không lấy lại
-        được</b>, còn để nguyên cả ảnh thì chỉ thừa một viền. Bạn nhìn thấy đủ ảnh gốc trước,
-        rồi mới cắt: bấm <b>✂️</b> ở trang đó (xem <a href="#q-cat">C2</a>).</li>
-    <li>Mỗi trang được xử lý xong sẽ hiện ảnh nhỏ trong lưới, kèm kích thước trang
-        (ví dụ <code>1654×2339</code>). Số đo <b>màu vàng</b> nghĩa là trang hơi nhỏ, in A4 có thể rỗ —
-        nên chụp lại gần hơn hoặc nâng <b>Độ phân giải</b>.</li>
-  </ol>
-  <p>Một tài liệu nhận tối đa <b>60 trang</b>. Các trang được xử lý <b>lần lượt</b>, không song song —
-     mỗi trang chiếm khá nhiều bộ nhớ nên làm cùng lúc dễ treo tab.</p>
+  <h3 id="q-nap">C1. Chụp hoặc nạp trang</h3>
+  <p>Bốn cách đưa giấy tờ vào:</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:26%">Cách</th><th>Khi nào dùng</th></tr>
+    <tr><td><b>📷 Chụp tài liệu</b></td><td>Khung ngắm ngay trong ứng dụng, chụp liên tiếp nhiều
+        tờ. Cần địa chỉ <code>https://</code>.</td></tr>
+    <tr><td><b>📱 Camera máy</b></td><td>Gọi camera của điện thoại — <b>ảnh nét nhất</b>, và là
+        cách duy nhất chạy được khi mở bằng địa chỉ mạng nội bộ.</td></tr>
+    <tr><td><b>🖼 Chọn ảnh</b></td><td>Ảnh đã chụp sẵn trong máy.</td></tr>
+    <tr><td><b>📄 Nạp PDF</b></td><td>Làm rõ, ký hoặc đóng dấu lên một file PDF có sẵn.</td></tr>
+  </table>
+  </div>
+  <p>Một tài liệu nhận tối đa <b>60 trang</b>, xử lý lần lượt từng trang. Mỗi trang xong sẽ hiện
+     ảnh nhỏ kèm kích thước; <b>số đo màu vàng</b> nghĩa là trang hơi nhỏ, in A4 có thể rỗ — nên
+     chụp lại gần hơn hoặc nâng ô <b>Độ phân giải</b>.</p>
+  <div class="note">
+    ℹ️ <b>Trang mới nạp giữ TRỌN tấm ảnh</b> — ứng dụng <b>không tự cắt viền</b>. Vì tự cắt rất
+    hay cắt thiếu (mép giấy nhạt, giấy sáng màu trên bàn sáng, bóng đổ ở góc…), mà
+    <b>cắt mất một góc giấy thì không lấy lại được</b>, còn để nguyên thì chỉ thừa một viền.
+    Muốn cắt thì bấm <b>✂️</b> — xem ngay dưới.
+  </div>
 
-  <h3 id="q-cat">C2. Cắt viền &amp; chỉnh thẳng</h3>
-  <p>Bấm nút <b>✂️</b> dưới trang để mở màn hình cắt viền. (Bấm vào <b>ảnh nhỏ</b> thì mở
-     <a href="#q-xem">khung xem &amp; phóng to</a> — trong đó cũng có nút <b>✂️ Cắt viền</b>.)</p>
+  <h3 id="q-cat">C2. Cắt viền &amp; bẻ thẳng</h3>
+  <p>Bấm nút <b>✂️</b> dưới trang để mở màn hình cắt viền. Phần <b>tối màu</b> là phần sẽ bị bỏ.</p>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:26%">Thao tác</th><th>Làm gì</th></tr>
-    <tr><td>Kéo <b>4 chấm tròn</b></td>
-        <td>Chỉnh từng góc tờ giấy. Đang kéo thì hiện <b>kính lúp</b> phóng to chỗ đang ngắm,
-            vì ngón tay che mất đúng điểm cần nhìn.</td></tr>
-    <tr><td>Kéo <b>4 ô vuông</b> giữa cạnh</td>
-        <td>Dời cả một cạnh một lúc — nhanh hơn kéo hai góc khi tờ giấy chỉ lệch nhẹ.</td></tr>
-    <tr><td><b>🔍 Tự nhận diện</b></td>
-        <td>Nhờ ứng dụng tìm 4 mép giấy. <b>Đây là đường duy nhất</b> bật việc dò tự động cho
-            một trang — nạp trang vào thì ứng dụng không tự dò. Không thấy mép rõ ràng thì nó
-            <b>báo ra và giữ nguyên</b>, chứ không cắt bừa. Dò xong vẫn kéo tay lại được.</td></tr>
-    <tr><td><b>⬛ Cả ảnh</b></td>
-        <td>Bỏ cắt viền, giữ trọn tấm ảnh. Dùng khi tờ giấy chiếm kín khung hình.</td></tr>
-    <tr><td><b>↻ Xoay</b></td>
-        <td>Xoay ảnh 90°. Xoay xong trang trở lại <b>trọn ảnh</b> trên khung mới — kéo lại 4 góc
-            hoặc bấm <b>🔍 Tự nhận diện</b>.</td></tr>
+    <tr><td>Kéo <b>4 chấm tròn</b></td><td>Chỉnh từng góc tờ giấy. Đang kéo thì hiện
+        <b>kính lúp</b> phóng to chỗ đang ngắm, vì ngón tay che mất đúng chỗ cần nhìn.</td></tr>
+    <tr><td>Kéo <b>4 ô vuông</b> giữa cạnh</td><td>Dời cả một cạnh một lúc — nhanh hơn khi tờ giấy
+        chỉ lệch nhẹ.</td></tr>
+    <tr><td><b>🔍 Tự nhận diện</b></td><td>Nhờ ứng dụng tìm 4 mép giấy. Không thấy mép rõ ràng thì
+        nó <b>giữ nguyên</b> chứ không cắt bừa. Dò xong vẫn kéo tay lại được.</td></tr>
+    <tr><td><b>⬛ Cả ảnh</b></td><td>Bỏ cắt viền, giữ trọn tấm ảnh.</td></tr>
+    <tr><td><b>↻ Xoay</b></td><td>Xoay 90°. Xoay xong trang trở lại <b>trọn ảnh</b>, kéo lại 4 góc
+        hoặc bấm <b>🔍 Tự nhận diện</b>.</td></tr>
   </table>
   </div>
-  <p>Vùng <b>tối màu</b> là phần sẽ bị cắt bỏ — nhìn là biết ngay trang in ra gồm những gì.
-     Bấm <b>✓ Xong</b> thì trang được xử lý lại; bấm <b>Hủy</b> hoặc <b>Esc</b> thì giữ nguyên như cũ.</p>
-  <div class="tip">
-    💡 <b>Đổi bộ lọc rất nhanh</b> — ứng dụng nhớ lại bản trang đã bẻ thẳng, nên thử qua
-    các bộ lọc chỉ chạy lại đúng bước làm rõ (nhanh hơn 2–4 lần). Ảnh ra không khác gì
-    so với xử lý lại từ đầu.
-  </div>
-  <div class="tip">
-    💡 <b>Khi bấm 🔍 Tự nhận diện</b>, ứng dụng chỉ nhận một đường là mép giấy khi
-    <b>phía trong sáng như giấy, phía ngoài tối như mặt bàn</b>. Nhờ vậy đường kẻ bảng hay
-    khung chữ nằm giữa trang (giấy trắng cả hai bên) <b>không bị nhầm là mép giấy</b> — phần
-    dưới trang, chỗ có con dấu và chữ ký, không bị cắt mất. Ảnh <b>đã là bản scan</b> (tờ giấy
-    phủ kín khung hình) thì không còn mép nào để tìm, ứng dụng <b>giữ nguyên cả ảnh</b>.
+  <p>Bấm <b>✓ Xong</b> để áp dụng, <b>Hủy</b> hoặc <span class="kbd">Esc</span> để giữ nguyên
+     như cũ. Cắt 4 góc xong, ảnh chụp xiên cũng được <b>bẻ thẳng lại thành tờ giấy vuông vắn</b>.</p>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · khi nào cần bấm ✂️</div>
+    <ul style="margin:0">
+      <li><b>Cần cắt:</b> chụp tờ giấy đặt trên bàn, thấy cả mặt bàn và tay giữ giấy ở hai bên.</li>
+      <li><b>Cần cắt:</b> chụp xiên nên tờ giấy ra hình thang, chữ nghiêng.</li>
+      <li><b>Không cần:</b> trang lấy từ file PDF, hoặc ảnh đã là bản scan sẵn — tờ giấy đã kín
+          khung hình, không còn viền nào để cắt.</li>
+    </ul>
   </div>
 
-  <h3 id="q-loc">C3. Làm rõ nội dung</h3>
-  <p>Chọn ở ô dưới mỗi trang (riêng từng trang) hoặc ở <b>Bộ lọc làm rõ cho tất cả</b>
-     (áp dụng một lượt cho mọi trang).</p>
+  <h3 id="q-loc">C3. Làm rõ chữ</h3>
+  <p>Chọn ở ô dưới mỗi trang (riêng từng trang) hoặc ở ô <b>Bộ lọc làm rõ cho tất cả</b>
+     (một lượt cho mọi trang).</p>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:24%">Bộ lọc</th><th>Hợp với</th></tr>
-    <tr><td><b>Tự động</b></td>
-        <td>Hầu hết giấy tờ: xoá bóng tay và vệt sáng đèn, <b>nền ra trắng, chữ ra đen</b>.</td></tr>
-    <tr><td><b>Xám</b></td><td>Giấy tờ có ảnh hoặc chữ ký bút chì — giữ sắc độ mềm hơn.</td></tr>
-    <tr><td><b>Đen trắng</b></td>
-        <td>Văn bản thuần chữ: nét gọn nhất và <b>file nhẹ nhất</b>. Cũng là lựa chọn
-            dễ đọc nhất cho <b>nhận dạng chữ OCR</b>.</td></tr>
-    <tr><td><b>Màu — giữ màu</b> <i>(mặc định của trang mới)</i></td>
-        <td>Giấy tờ có con dấu đỏ, ảnh màu, chữ ký mực xanh — bỏ bóng mà vẫn giữ màu.
-            Là <b>mặc định</b> vì nó không ép nền ra trắng, nên không bao giờ ăn mất nét chữ
-            nhạt, con dấu hay mực bút.
-            Giữ cả sắc độ mềm, nên nền hơi ngà chứ không trắng tinh.</td></tr>
+    <tr><th style="width:26%">Chọn</th><th>Hợp với</th></tr>
+    <tr><td><b>Màu — giữ màu</b><br><i>(mặc định)</i></td>
+        <td>Giấy tờ có <b>con dấu đỏ, chữ ký mực xanh, ảnh màu</b>: xoá bóng tối mà vẫn giữ màu.
+            Là mặc định vì nó <b>không bao giờ ăn mất</b> nét chữ nhạt hay con dấu. Đổi lại,
+            nền giấy hơi ngà chứ không trắng tinh.</td></tr>
     <tr><td><b>Màu — nét rõ</b></td>
-        <td><b>Nền ra trắng tinh, chữ đen đậm và sắc nét, con dấu đỏ ra đỏ hẳn:</b>
-            chữ in đen được <b>làm đậm thêm</b> và mép chữ được <b>làm sắc</b> cho dễ đọc,
-            <b>con dấu đỏ và chữ ký bút xanh được làm rõ màu hơn</b> — nhưng vẫn
-            <b>không ép mọi nét thành đen tuyền</b>: chữ mực nhạt hay bút chì chỉ đậm lên một
-            chút chứ không biến thành chữ đen, nên vẫn đọc ra được đâu là bản in nhạt.
-            Bề dày nét <b>không đổi</b> — chữ không bị “béo” ra.
-            Bộ lọc này còn <b>xoá vệt mờ</b>: watermark, chữ “BẢN SAO” in mờ, nền hoa văn và
-            giấy kẻ ô mờ đều ra trắng — nét mờ nào đứng một mình thì được coi là nền giấy.
-            Hợp nhất với biên bản, giấy tờ có dấu đỏ cần in ra hoặc gửi đi.
-            Cần giữ nền giấy màu hay hoa văn thì dùng <b>Màu — giữ màu</b>.</td></tr>
-    <tr><td><b>Không xử lý</b></td><td>Giữ nguyên ảnh gốc, chỉ cắt viền và bẻ thẳng.</td></tr>
+        <td><b>Nền trắng tinh, chữ đen đậm và sắc, dấu đỏ ra đỏ hẳn</b>, mà chữ mực nhạt hay bút
+            chì vẫn giữ được vẻ nhạt chứ không bị ép thành đen. Nó còn <b>xoá vệt mờ</b>:
+            chữ "BẢN SAO" in mờ, nền hoa văn, giấy kẻ ô mờ. <b>Hợp nhất để in ra hoặc gửi đi.</b></td></tr>
+    <tr><td><b>Tự động</b></td><td>Giấy tờ thường: xoá bóng tay và vệt sáng đèn, nền ra trắng,
+        chữ ra đen.</td></tr>
+    <tr><td><b>Xám</b></td><td>Giấy tờ có ảnh hoặc chữ ký bút chì — giữ sắc độ mềm hơn.</td></tr>
+    <tr><td><b>Đen trắng</b></td><td>Văn bản thuần chữ: nét gọn nhất, <b>file nhẹ nhất</b>, và
+        dễ đọc nhất cho phần <a href="#q-xuat">đọc chữ</a>.</td></tr>
+    <tr><td><b>Không xử lý</b></td><td>Giữ nguyên ảnh, chỉ cắt viền và bẻ thẳng.</td></tr>
   </table>
   </div>
-  <p><b>Độ phân giải trang quét</b> — <i>Nhẹ</i> 1400px · <i>Chuẩn</i> 2000px <i>(mặc định)</i> ·
-     <i>Nét</i> 2800px tính theo cạnh dài. Càng nét thì xử lý càng lâu và file càng nặng.
-     Ứng dụng <b>không phóng to quá ảnh thật</b>: ảnh gốc nhỏ thì trang quét cũng nhỏ theo,
-     phóng lên chỉ làm file nặng chứ không nét thêm.</p>
-
-  <h3 id="q-xem">C3b. Xem &amp; phóng to trang</h3>
-  <p>Ảnh nhỏ trong lưới chỉ rộng bằng ngón tay — nhìn vậy không thể biết bộ lọc có làm mất
-     nét chữ hay còn để lại vệt bẩn. <b>Bấm vào ảnh nhỏ của trang</b> để mở khung xem lớn.</p>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:26%">Thao tác</th><th>Làm gì</th></tr>
-    <tr><td><b>Làm rõ</b> (ô trên cùng)</td>
-        <td>Đổi bộ lọc <b>ngay tại đây</b> — trang được xử lý lại và hiện ngay bản mới,
-            không phải đóng ra đóng vào để so.</td></tr>
-    <tr><td><b>− / Vừa khung / 1:1 / +</b></td>
-        <td>Mức phóng. <b>1:1</b> là đúng từng điểm ảnh — mức để soi xem chữ có bị rỗ không.
-            Lăn chuột cũng phóng to, và <b>chỗ con trỏ đang chỉ sẽ đứng yên</b>.</td></tr>
-    <tr><td><b>Kéo trong ảnh</b></td><td>Di chuyển khi đang phóng to.</td></tr>
-    <tr><td><b>⇄ Ảnh gốc</b></td>
-        <td>Xem lại <b>tấm ảnh vừa chụp</b> — chưa cắt viền, chưa làm rõ. Bấm qua bấm lại
-            là thấy ngay bộ lọc được gì.</td></tr>
-    <tr><td><b>◀ Trang trước / Trang sau ▶</b></td>
-        <td>Xem lần lượt cả tập mà không phải đóng khung xem.</td></tr>
-    <tr><td><b>✂️ Cắt viền</b> · <b>✍️ Ký · ghi chú</b></td>
-        <td>Sang thẳng hai màn hình kia cho trang đang xem.</td></tr>
-  </table>
-  </div>
-  <p>Dòng chữ dưới cùng cho biết <b>kích thước điểm ảnh và dung lượng</b> của trang —
-     số đó chính là của file sẽ xuất ra, vì khung xem dựng từ đúng ảnh đó (kể cả chữ ký
-     và dấu đã đặt lên).</p>
-  <p>Phím tắt: <span class="kbd">+</span> <span class="kbd">−</span> phóng ·
-     <span class="kbd">0</span> vừa khung · <span class="kbd">1</span> đúng 100% ·
-     <span class="kbd">←</span> <span class="kbd">→</span> đổi trang ·
-     <span class="kbd">Esc</span> đóng.</p>
-
-  <h3 id="q-ky">C4. Ký · ghi chú · đóng dấu</h3>
-  <p>Có <b>hai đường vào</b>, cùng mở một màn hình:</p>
+  <p>Ô <b>Độ phân giải trang quét</b>: <i>Nhẹ</i> · <i>Chuẩn</i> (mặc định) · <i>Nét</i>. Càng nét thì xử lý
+     càng lâu và file càng nặng. Ứng dụng <b>không phóng to quá ảnh thật</b>, vì phóng lên chỉ
+     làm file nặng chứ không nét thêm.</p>
+  <h4>Xem to để kiểm tra</h4>
+  <p>Ảnh nhỏ trong lưới chỉ rộng bằng ngón tay, không đủ để biết bộ lọc có ăn mất nét chữ không.
+     <b>Bấm vào ảnh nhỏ</b> để mở khung xem lớn:</p>
   <ul>
-    <li>Thẻ <b>✍️ Ký · ghi chú · đóng dấu</b> — hiện ngay dưới lưới các trang:
-        chọn trang trong ô <b>Ký vào trang nào</b> rồi bấm
-        <span class="btn-ex">✍️ Mở màn hình ký trang này</span>. Nút <b>🗑 Bỏ hết vật trên
-        trang này</b> xoá sạch chữ ký, ghi chú và dấu đã đặt. Chip bên phải đầu thẻ đếm
-        số vật đã đặt trên cả tài liệu.</li>
-    <li>Hoặc bấm nút <b>✍️</b> (chữ xanh) ngay dưới ảnh nhỏ của trang cần ký — nhanh hơn
-        khi đang nhìn đúng trang đó.</li>
+    <li>Ô <b>Làm rõ</b> ở trên cùng — đổi bộ lọc <b>ngay tại đây</b> rồi xem lại liền.</li>
+    <li><b>⇄ Ảnh gốc</b> — xem lại tấm ảnh vừa chụp, chưa cắt chưa làm rõ. Bấm qua bấm lại là
+        thấy ngay bộ lọc được gì.</li>
+    <li>Mức phóng <b>− / Vừa khung / 1:1 / +</b> — mức <b>1:1</b> là để soi xem chữ có bị rỗ không.
+        Lăn chuột cũng phóng được, kéo trong ảnh để di chuyển.</li>
+    <li>Phím: <span class="kbd">+</span> <span class="kbd">−</span> phóng ·
+        <span class="kbd">0</span> vừa khung · <span class="kbd">1</span> đúng 100% ·
+        <span class="kbd">←</span> <span class="kbd">→</span> đổi trang ·
+        <span class="kbd">Esc</span> đóng.</li>
   </ul>
+
+  <h3 id="q-ky">C4. Ký &amp; đóng dấu</h3>
+  <p>Thẻ <b>✍️ Ký · ghi chú · đóng dấu</b> ngay dưới lưới các trang: chọn trang rồi bấm
+     <span class="btn-ex">✍️ Mở màn hình ký trang này</span>. (Hoặc bấm nút <b>✍️</b> chữ xanh ngay
+     dưới ảnh nhỏ của trang đó.)</p>
   <p>Bốn thứ đặt lên trang được:</p>
   <ul>
-    <li><b>✍️ Chữ ký</b> — có <b>hai cách</b>: <span class="btn-ex">✍️ Vẽ chữ ký mới</span>
-        (vẽ bằng ngón tay, bút cảm ứng hoặc chuột) hoặc
-        <span class="btn-ex">⬆️ Tải ảnh chữ ký</span> — chọn <b>ảnh chữ ký có sẵn</b> trong máy
-        (<code>.png</code> · <code>.jpg</code>). Chữ ký được <b>nhớ lại trong máy</b>
-        (tối đa 6 chữ ký) để lần sau chọn lại chứ không phải làm lại.</li>
+    <li><b>✍️ Chữ ký</b> — <span class="btn-ex">✍️ Vẽ chữ ký mới</span> (vẽ bằng ngón tay, bút
+        hoặc chuột) hoặc <span class="btn-ex">⬆️ Tải ảnh chữ ký</span> (chọn ảnh chữ ký có sẵn
+        trong máy). Ứng dụng <b>nhớ lại tối đa 6 chữ ký</b> để lần sau chọn lại.</li>
     <li><b>🖊 Ghi chú</b> — một dòng chữ.</li>
     <li><b>🔲 Dấu</b> — chữ trong khung, kiểu <i>BẢN SAO</i>, <i>ĐÃ ĐỐI CHIẾU</i>.</li>
     <li><b>📅 Ngày</b> — ngày hôm nay, sửa lại được.</li>
   </ul>
-  <p>Bấm vào một vật rồi <b>kéo để di chuyển</b>; hai thanh trượt đổi <b>cỡ</b> và <b>độ nghiêng</b>;
-     dải chip phía trên để chọn hoặc bỏ từng vật.</p>
+  <p>Bấm vào một vật rồi <b>kéo để di chuyển</b>; hai thanh trượt đổi <b>cỡ</b> và <b>độ nghiêng</b>.
+     Nút <b>🗑 Bỏ hết vật trên trang này</b> xoá sạch.</p>
   <div class="tip">
-    💡 <b>Ảnh chữ ký tải lên được <u>bỏ nền</u> tự động.</b> Chụp hoặc scan chữ ký của
-    bạn trên <b>tờ giấy trắng</b> rồi tải lên: phần giấy được bỏ đi thành trong suốt,
-    chỉ còn nét mực (giữ đúng màu bút), và ảnh được <b>cắt sát nét ký</b> — nên đặt lên
-    trang là không che mất chữ bên dưới. Ảnh PNG vốn đã trong suốt thì giữ nguyên.
-    Chụp càng nét, giấy càng sáng thì nét ra càng gọn.
+    💡 <b>Ảnh chữ ký tải lên được bỏ nền tự động.</b> Chụp hoặc scan chữ ký của bạn trên
+    <b>tờ giấy trắng</b> rồi tải lên: phần giấy (kể cả chỗ bị bóng) được bỏ đi, chỉ còn nét mực
+    giữ đúng màu bút, và ảnh được cắt sát nét ký — nên đặt lên trang không che mất chữ bên dưới.
   </div>
   <div class="tip">
-    💡 <b>Chữ ký không bị nung vào ảnh trang.</b> Nó được giữ riêng và chỉ in lên khi xuất file,
-    nên <b>sửa lại hay bỏ đi lúc nào cũng được</b> — kể cả sau khi đã đổi bộ lọc hay cắt lại viền.
+    💡 <b>Chữ ký và dấu không bị dán cứng vào trang.</b> Chúng được giữ riêng và chỉ in lên khi
+    xuất file, nên <b>sửa lại hay bỏ đi lúc nào cũng được</b> — kể cả sau khi đã đổi bộ lọc hay
+    cắt lại viền.
   </div>
 
-  <h3 id="q-xuat">C5. Xuất &amp; chia sẻ</h3>
+  <h3 id="q-xuat">C5. Xuất · chia sẻ · đọc chữ</h3>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:26%">Nút</th><th>Làm gì</th></tr>
-    <tr><td><b>📄 Xuất file PDF</b></td>
-        <td>Ghép mọi trang thành một PDF. Chọn khổ A4 dọc / ngang / tự theo chiều trang /
-            vừa đúng khổ ảnh, lề trang và chất lượng JPEG.</td></tr>
-    <tr><td><b>🖼 Xuất ảnh JPG</b></td>
-        <td>Mỗi trang một ảnh. Một trang thì tải thẳng <code>.jpg</code>,
-            nhiều trang thì gói thành một <b>ZIP</b>.</td></tr>
-    <tr><td><b>📤 Chia sẻ PDF</b></td>
-        <td>Mở <b>khung chia sẻ của chính thiết bị</b> — gửi thẳng sang Zalo, email, Drive,
-            AirDrop. Máy tính không có khung đó thì nút này tải file về để bạn tự gửi.</td></tr>
-    <tr><td><b>💾 Lưu vào máy</b></td>
-        <td>Giữ cả tài liệu trong trình duyệt máy này. Mở lại ở <b>🗂 Tài liệu đã lưu</b> —
-            vẫn cắt viền, đổi bộ lọc, ký tiếp được vì ảnh gốc cũng được lưu kèm.</td></tr>
+    <tr><th style="width:28%">Nút</th><th>Làm gì</th></tr>
+    <tr><td><b>📄 Xuất file PDF</b></td><td>Ghép mọi trang thành một PDF. Chọn khổ trang, lề và
+        chất lượng.</td></tr>
+    <tr><td><b>🖼 Xuất ảnh JPG</b></td><td>Mỗi trang một ảnh; nhiều trang thì gói thành một
+        <b>ZIP</b>.</td></tr>
+    <tr><td><b>📤 Chia sẻ PDF</b></td><td>Mở khung chia sẻ của chính thiết bị — gửi thẳng sang
+        <b>Zalo, email, Drive, AirDrop</b>. Máy tính không có khung đó thì nút này tải file
+        về.</td></tr>
+    <tr><td><b>💾 Lưu vào máy</b></td><td>Giữ cả tài liệu lại, mở lại ở <b>🗂 Tài liệu đã lưu</b>
+        — vẫn cắt viền, đổi bộ lọc, ký tiếp được.</td></tr>
+    <tr><td><b>🔍 Nhận dạng chữ (OCR)</b></td><td><b>Đọc chữ trên ảnh thành văn bản</b> sao chép
+        và tìm kiếm được — xem ngay dưới.</td></tr>
   </table>
+  </div>
+  <h4>Đọc chữ trên ảnh thành văn bản</h4>
+  <p>Chọn ngôn ngữ (<b>Tiếng Việt</b> / Việt + Anh / Anh) và quét tất cả trang hay chỉ trang đầu.
+     Chữ đọc được hiện trong ô văn bản, kèm bốn cách lấy ra:</p>
+  <ul>
+    <li><b>📋 Sao chép toàn bộ</b> — dán thẳng vào email, Zalo, phần mềm nghiệp vụ.</li>
+    <li><b>⬇ Tải file .txt</b> · <b>📝 Tải file Word</b> — mở ra sửa tiếp.</li>
+    <li><b>📄 PDF tìm kiếm được</b> — nhìn y hệt bản quét, nhưng bôi chọn, sao chép và
+        <span class="kbd">Ctrl</span>+<span class="kbd">F</span> tìm chữ được ngay trong file PDF.</li>
+  </ul>
+  <div class="warn">
+    ⚠️ <b>Lần đầu dùng việc đọc chữ cần có mạng</b> để tải thêm bộ dữ liệu tiếng Việt
+    (vài chục MB). Chỉ tải khi bạn bấm nút, nên ai không dùng thì ứng dụng vẫn nhẹ.
+    <b>Ảnh và chữ vẫn không rời khỏi máy</b> — việc đọc chạy ngay trong trình duyệt.
+  </div>
+  <div class="tip">
+    💡 <b>Đọc không ra chữ?</b> Đổi bộ lọc sang <b>Đen trắng</b> hoặc <b>Màu — nét rõ</b>, nâng
+    <b>Độ phân giải</b> lên <i>Nét</i>, và chụp lại cho thẳng. <b>Chữ viết tay thì gần như không
+    đọc được</b> — việc này hợp với <b>chữ in</b>.
   </div>
   <div class="warn">
     ⚠️ <b>Chưa có đồng bộ đám mây và chia sẻ bằng đường liên kết.</b> Hai việc đó cần một máy chủ
-    riêng, mà ứng dụng này cố ý chạy hoàn toàn trong máy bạn để giấy tờ khách hàng không rời khỏi
-    thiết bị. Muốn đưa lên đám mây thì xuất PDF rồi tự tải lên Drive / OneDrive, hoặc dùng
-    <b>📤 Chia sẻ</b> và chọn ứng dụng đám mây trong khung chia sẻ của máy.
+    riêng, mà ứng dụng cố ý chạy hoàn toàn trong máy bạn. Muốn đưa lên đám mây thì xuất PDF rồi tự
+    tải lên Drive / OneDrive, hoặc bấm <b>📤 Chia sẻ</b> rồi chọn ứng dụng đám mây.
   </div>
   <div class="tip">
-    💡 <b>Sửa file PDF</b> — nối file, tách trang, xóa và đổi thứ tự trang, nén dung lượng,
-    đánh số trang, đóng dấu chữ đều nằm ở <b>mục 3 · Công cụ file</b>. Thẻ
-    <b>🛠 Chỉnh sửa file PDF</b> ở cuối màn hình 4 có nút mở thẳng từng công cụ đó.
-  </div>
-
-  <h3 id="q-ocr">C6. Nhận dạng chữ (OCR)</h3>
-  <p>Bấm <b>🔍 Nhận dạng chữ (OCR)</b> để đọc chữ trên các trang đã quét thành văn bản
-     <b>sao chép và tìm kiếm được</b>. Chọn ngôn ngữ <b>Tiếng Việt</b> / <i>Việt + Anh</i> /
-     <i>Anh</i>, và quét tất cả các trang hay chỉ trang đầu (để thử nhanh).</p>
-  <p>Chữ đọc được hiện trong ô văn bản, kèm bốn nút:</p>
-  <ul>
-    <li><b>📋 Sao chép toàn bộ</b> — dán thẳng vào email, Zalo, phần mềm nghiệp vụ.</li>
-    <li><b>⬇ Tải file .txt</b></li>
-    <li><b>📝 Tải file Word (.docx)</b> — mở bằng Word rồi sửa tiếp.</li>
-    <li><b>📄 PDF tìm kiếm được</b> — nhìn y hệt bản quét, nhưng <b>bôi chọn, sao chép và
-        Ctrl+F tìm chữ</b> ngay trong file PDF được.</li>
-  </ul>
-  <div class="warn">
-    ⚠️ <b>Lần đầu dùng OCR cần có mạng.</b> Đây là việc duy nhất của ứng dụng phải tải thêm một
-    thư viện (và bộ dữ liệu tiếng Việt, vài chục MB) — nhận dạng chữ thì không tự viết lại được.
-    Thư viện chỉ được tải <b>khi bạn bấm nút</b>, nên ai không dùng OCR thì ứng dụng vẫn nhẹ và vẫn
-    chạy ngoại tuyến như trước. <b>Ảnh và chữ vẫn không rời khỏi máy</b>: việc đọc chữ chạy ngay
-    trong trình duyệt, chỉ có mã thư viện là tải về.
-  </div>
-  <div class="tip">
-    💡 <b>Đọc không ra chữ?</b> Đổi bộ lọc trang sang <b>Đen trắng</b>, <b>Màu — nét rõ</b>
-    hoặc <b>Xám</b>, nâng
-    <b>Độ phân giải</b> lên <i>Nét</i>, và chụp lại cho thẳng — ảnh mờ hoặc chụp quá xiên thì
-    máy nào cũng đọc sai. Chữ viết tay thì gần như không đọc được; OCR hợp với <b>chữ in</b>.
+    💡 Cần <b>nối file, tách trang, xoá trang, nén, đánh số, đóng dấu</b> thì dùng
+    <b>mục 3 · Công cụ file</b>. Thẻ <b>🛠 Chỉnh sửa file PDF</b> ở cuối mục 4 có nút mở thẳng
+    từng công cụ đó.
   </div>
 </section>
 
-
 <!-- ════════════════════════════════════════════════════ -->
 <section id="video">
-  <h2 class="sec">🎬 D · Xử lý video (màn hình 5)</h2>
-
-  <p>Mục <b>5 · Xử lý video</b> dùng để <b>cắt, ghép và nén video</b> quay ở hiện trường:
-     bỏ đoạn đầu lúc còn đang mở camera, giữ lại đúng chỗ cần, rồi <b>nén xuống dưới 10MB</b>
-     để gửi email hoặc tải lên hệ thống <b>BTXCG</b>. Cũng như mục 3 và 4, đây là một tab
-     riêng — <b>vào bất cứ lúc nào</b>, không cần nhập thông tin hồ sơ, không làm mất ảnh
-     đang làm dở ở bước 1.</p>
-
+  <h2 class="sec">🎬 D · Xử lý video (mục 5)</h2>
+  <p>Mục <b>5 · Xử lý video</b> dùng để <b>cắt, ghép và nén video</b> quay ở hiện trường: bỏ đoạn
+     đầu lúc còn đang giơ máy, giữ lại đúng chỗ cần, rồi <b>nén xuống dưới 10MB</b> để gửi email
+     hoặc đưa lên hệ thống <b>BTXCG</b>.</p>
   <div class="note">
-    🔒 <b>Video không rời khỏi máy bạn.</b> Cắt, ghép, nén, chèn chữ đều chạy ngay trong
-    trình duyệt — không tải lên máy chủ nào, và <b>file gốc không bị sửa</b>. Khác hẳn các
-    trang nén video trực tuyến (chúng tải video của bạn lên máy của họ), nên
-    <b>dùng được cho video có thông tin khách hàng</b>.
+    🔒 <b>Video không rời khỏi máy bạn</b> và <b>file gốc không bị sửa</b> — khác với các trang nén
+    video trực tuyến, chúng tải video của bạn lên máy của họ.
   </div>
-
   <div class="warn">
-    ⏱ <b>Nén chạy theo thời gian thật và không rút ngắn được.</b> Video 2 phút mất khoảng
-    2 phút, video 10 phút mất khoảng 10 phút. Trình duyệt nén bằng cách phát lại video rồi ghi
-    hình, mà nó <b>đóng dấu thời gian theo đồng hồ thật</b> — nên phát nhanh gấp đôi thì
-    <b>video ra cũng ngắn đi một nửa</b>, không phải nén xong sớm hơn. Muốn xong sớm thì
-    <b>cắt ngắn video</b> (hiệu quả nhất) hoặc hạ độ phân giải. Thật sự muốn một bản
-    <b>tua nhanh</b> thì dùng ô <b>Tốc độ phát</b> ở thẻ <b>🎨 Nâng cao</b> — ô đó nói rõ
-    file ra sẽ dài bao nhiêu. Trong lúc chạy <b>đừng đóng tab</b>, và <b>đừng chuyển sang tab
-    khác</b> — trình duyệt hãm lại cho tiết kiệm pin, nên ứng dụng sẽ <b>tự tạm dừng</b> chờ
-    bạn quay lại (file ra không hỏng, chỉ lâu hơn).
+    ⏱ <b>Nén chạy theo thời gian thật.</b> Video 2 phút mất khoảng 2 phút, video 10 phút mất
+    khoảng 10 phút. Trình duyệt nén bằng cách <b>phát lại video rồi ghi hình</b>, nên không có
+    cách nào rút ngắn việc đó. Muốn xong sớm thì <b>cắt ngắn video</b>.
+    <br><br>
+    Trong lúc chạy, hãy <b>để trang này hiện trên màn hình</b>: chuyển sang tab khác hay tắt màn
+    hình điện thoại thì trình duyệt ngừng vẽ hình. Ứng dụng nhận ra và <b>tự tạm dừng chờ bạn
+    quay lại</b> nên file ra không bị hỏng, chỉ lâu hơn.
   </div>
 
   <h3 id="v-nap">D1. Nạp video</h3>
-  <ol class="steps">
-    <li>Bấm mục <b>5 · Xử lý video</b> trên thanh bước.</li>
-    <li>Kéo thả video vào khung, hoặc bấm <b>Chọn video</b>. Nạp được <b>nhiều video một lượt</b>
-        (tối đa 12) để ghép lại hoặc xử lý cả loạt.</li>
-    <li>Ứng dụng đọc kích thước, thời lượng, số khung hình/giây và có tiếng hay không, rồi hiện
-        ra ở <b>📼 Video đã nạp</b>. File nào trình duyệt <b>không mở được</b> sẽ hiện viền đỏ
-        kèm lý do — khi đó phải đổi sang <code>.mp4</code> bằng máy tính rồi nạp lại.</li>
-    <li><b>Bấm vào một video</b> để chọn làm <i>video đang sửa</i> (có dấu ✔). Ba thẻ bên dưới —
-        cắt, nén, nâng cao — <b>luôn áp cho video đang chọn</b>, và mỗi video nhớ cài đặt
-        riêng của nó. Nút <b>📋 Dùng cài đặt này cho tất cả</b> sao cài đặt sang mọi video khác
-        (không sao các đoạn đã cắt, vì mốc thời gian mỗi video một khác).</li>
-  </ol>
+  <p>Kéo thả video vào khung, hoặc bấm <b>Chọn video</b>. Nạp được <b>nhiều video một lượt</b>
+     (tối đa 12) để ghép lại hoặc xử lý cả loạt.</p>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:30%">Định dạng</th><th>Mở được không</th></tr>
+    <tr><th style="width:34%">Loại file</th><th>Mở được không</th></tr>
     <tr><td><code>.mp4</code> · <code>.mov</code> · <code>.m4v</code> · <code>.webm</code></td>
         <td>✅ Gần như máy nào cũng mở được — đây là thứ điện thoại quay ra.</td></tr>
     <tr><td><code>.mkv</code> · <code>.ts</code> · <code>.3gp</code></td>
-        <td>🟡 Tùy máy, tùy codec bên trong. Thử nạp vào, mở không được thì ứng dụng báo ngay.</td></tr>
+        <td>🟡 Tuỳ máy. Thử nạp vào, không mở được thì ứng dụng báo ngay.</td></tr>
     <tr><td><code>.avi</code> · <code>.wmv</code> · <code>.flv</code></td>
-        <td>🔴 Thường <b>không</b> mở được — đây là giới hạn của chính trình duyệt, không phải
-            lỗi ứng dụng. Hãy đổi sang <code>.mp4</code> trước.</td></tr>
+        <td>🔴 Thường <b>không</b> mở được — giới hạn của chính trình duyệt. Hãy đổi sang
+            <code>.mp4</code> trước.</td></tr>
   </table>
   </div>
 
   <h3 id="v-cat">D2. Cắt video</h3>
-  <p>Cách làm giống mọi phần mềm dựng phim: <b>đặt hai mốc A và B</b>, rồi chọn việc cần làm
-     với đoạn giữa hai mốc đó.</p>
+  <p>Cách làm: <b>đặt hai mốc A và B</b>, rồi chọn việc cần làm với đoạn giữa hai mốc đó.</p>
   <ol class="steps">
     <li>Tua tới chỗ cần cắt: bấm hoặc kéo trên <b>thanh thời gian</b>, hoặc dùng các nút
         <b>⏪ 10s</b> · <b>◀|</b> (lùi một khung hình) · <b>|▶</b> · <b>10s ⏩</b>.</li>
-    <li>Bấm <b>⬅ Đặt A tại con trỏ</b> (hoặc phím <span class="kbd">I</span>) và
-        <b>Đặt B tại con trỏ ➡</b> (phím <span class="kbd">O</span>). Cần chính xác tới
-        1/100 giây thì <b>gõ thẳng vào hai ô</b> dạng <code>giờ:phút:giây</code>, ví dụ
-        <code>00:01:20.50</code>. Bấm <b>▶ Xem thử A → B</b> để nghe xem đã đúng chưa.</li>
-    <li>Chọn một trong các nút ở phần <b>② Việc cần làm với đoạn đó</b> (bảng dưới).</li>
-    <li>Xem lại ở phần <b>③ Các đoạn sẽ xuất ra</b>: <b>vùng xanh</b> trên thanh thời gian
-        chính là phần sẽ có trong file mới. Mỗi đoạn có ô thời gian <b>sửa tay được</b>,
-        nút <b>▶</b> để xem thử và <b>🗑</b> để bỏ.</li>
+    <li>Bấm <b>⬅ Đặt A tại con trỏ</b> (phím <span class="kbd">I</span>) và
+        <b>Đặt B tại con trỏ ➡</b> (phím <span class="kbd">O</span>). Cần chính xác thì
+        <b>gõ thẳng vào hai ô</b>, vd. <code>00:01:20.50</code>. Bấm <b>▶ Xem thử A → B</b> để
+        kiểm tra.</li>
+    <li>Bấm một nút ở phần <b>② Việc cần làm với đoạn đó</b>.</li>
+    <li>Xem lại ở phần <b>③ Các đoạn sẽ xuất ra</b>: <b>vùng xanh</b> trên thanh thời gian chính
+        là phần sẽ có trong file mới.</li>
   </ol>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:27%">Nút</th><th>Làm gì</th></tr>
-    <tr><td><b>✅ Chỉ giữ A → B</b></td>
-        <td>Bỏ hết phần ngoài A→B. Đây là việc hay dùng nhất: giữ đúng đoạn quan trọng.</td></tr>
-    <tr><td><b>✂️ Bỏ đoạn A → B</b></td>
-        <td>Bỏ <b>đoạn giữa</b>, hai phần còn lại <b>nối liền nhau</b> trong file mới.</td></tr>
-    <tr><td><b>⏮ Cắt đầu (bỏ tới A)</b></td>
-        <td>Bỏ đoạn đầu — lúc còn đang giơ máy, chưa vào việc.</td></tr>
-    <tr><td><b>⏭ Cắt cuối (bỏ từ B)</b></td>
-        <td>Bỏ đoạn cuối — lúc đã quay xong mà chưa tắt máy.</td></tr>
-    <tr><td><b>⬍ Chia tại con trỏ</b></td>
-        <td>Tách đoạn đang chứa con trỏ thành <b>hai đoạn</b> và tự chuyển sang
-            <i>mỗi đoạn một file riêng</i> — dùng khi muốn chẻ một video dài thành nhiều phần
-            cho vừa dung lượng gửi đi.</td></tr>
-    <tr><td><b>➕ Giữ thêm A → B</b></td>
-        <td>Giữ <b>nhiều đoạn rời</b> cùng lúc (cắt nhiều đoạn): lặp lại đặt A/B rồi bấm nút này.</td></tr>
-    <tr><td><b>↺ Lấy lại cả video</b></td>
-        <td>Bỏ mọi vết cắt, về nguyên bản. File gốc <b>chưa bao giờ</b> bị sửa nên lúc nào
-            cũng lấy lại được.</td></tr>
+    <tr><th style="width:28%">Nút</th><th>Làm gì</th></tr>
+    <tr><td><b>✅ Chỉ giữ A → B</b></td><td>Bỏ hết phần ngoài A→B. <b>Hay dùng nhất.</b></td></tr>
+    <tr><td><b>✂️ Bỏ đoạn A → B</b></td><td>Bỏ đoạn giữa, hai phần còn lại <b>nối liền nhau</b>.</td></tr>
+    <tr><td><b>⏮ Cắt đầu</b> · <b>⏭ Cắt cuối</b></td><td>Bỏ đoạn đầu (lúc chưa vào việc) hoặc
+        đoạn cuối (lúc quay xong mà chưa tắt máy).</td></tr>
+    <tr><td><b>⬍ Chia tại con trỏ</b></td><td>Tách thành <b>hai đoạn</b> và tự chuyển sang
+        <i>mỗi đoạn một file</i> — để chẻ một video dài thành nhiều phần nhẹ hơn.</td></tr>
+    <tr><td><b>➕ Giữ thêm A → B</b></td><td>Giữ <b>nhiều đoạn rời</b>: lặp lại đặt A/B rồi bấm
+        nút này.</td></tr>
+    <tr><td><b>↺ Lấy lại cả video</b></td><td>Bỏ mọi vết cắt. File gốc <b>chưa bao giờ</b> bị sửa
+        nên lúc nào cũng lấy lại được.</td></tr>
   </table>
   </div>
-  <p>Nhiều đoạn thì chọn ở ô cuối thẻ: <b>Một file — nối các đoạn lại</b> (các đoạn chạy
-     liên tiếp trong một video) hoặc <b>Mỗi đoạn một file riêng</b>.</p>
-  <p>Muốn <b>ghép nhiều video thành một</b>: nạp đủ các video, xếp thứ tự bằng <b>▲▼</b>, rồi tích
-     <b>🔗 Ghép tất cả thành MỘT file</b> ở thẻ <i>Video đã nạp</i>. Muốn <b>xử lý cả loạt</b>
-     (mỗi video ra một file) thì tích <b>📦 Xử lý cả loạt</b>.</p>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · video 3 phút, chỉ cần 40 giây ở giữa</div>
+    Tua tới <code>00:01:10</code> bấm <span class="kbd">I</span> · tua tới <code>00:01:50</code>
+    bấm <span class="kbd">O</span> · bấm <b>✅ Chỉ giữ A → B</b>.<br>
+    Kết quả: file ra dài 40 giây, và vì chỉ còn 1/4 thời lượng nên <b>nén cũng xong nhanh gấp 4
+    lần</b> và nhẹ hơn hẳn.
+  </div>
+  <p>Có nhiều đoạn thì chọn ở ô cuối thẻ: <b>Một file — nối các đoạn lại</b> hoặc
+     <b>Mỗi đoạn một file riêng</b>. Muốn <b>ghép nhiều video thành một</b>: nạp đủ các video, xếp
+     thứ tự bằng <b>▲▼</b>, rồi tích <b>🔗 Ghép tất cả thành MỘT file</b>.</p>
 
   <h3 id="v-nen">D3. Nén xuống dưới 10MB</h3>
-  <p>Đây là việc chính của màn hình này. Ở thẻ <b>🗜 Nén &amp; định dạng</b>, phần
-     <b>① Dung lượng mong muốn</b> có 5 cách đặt:</p>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:30%">Cách đặt</th><th>Khi nào dùng</th></tr>
-    <tr><td><b>Nén xuống một dung lượng cụ thể</b> <i>(mặc định, 10MB)</i></td>
-        <td><b>Nên dùng.</b> Nhập số MB, ứng dụng tự tính bitrate cho vừa, rồi <b>kiểm lại
-            file đã ra và nén tiếp</b> (tối đa 3 lượt) cho tới khi đạt. BTXCG và email cơ quan
-            thường chặn ở <b>10MB</b>.</td></tr>
-    <tr><td><b>Mức nén có sẵn</b> (nhẹ · trung bình · mạnh)</td>
-        <td>Khi chỉ cần “nhẹ bớt đi” mà không có mốc dung lượng cụ thể.</td></tr>
-    <tr><td><b>Giảm theo tỷ lệ %</b></td>
-        <td>Giảm 30 / 50 / 70 / 85% so với dung lượng file gốc.</td></tr>
-    <tr><td><b>Tự nhập bitrate</b></td>
-        <td>Khi bạn biết rõ mình cần bao nhiêu kbps. Gợi ý: 1080p cần 2000–8000 kbps,
-            720p cần 1000–4000 kbps.</td></tr>
-    <tr><td><b>Không nén</b></td>
-        <td>Chỉ cắt / xoay / chèn chữ, giữ chất lượng cao nhất. File ra có thể <b>nặng hơn</b>
-            file gốc.</td></tr>
-  </table>
+  <p>Đây là việc chính của mục này. Ở thẻ <b>🗜 Nén &amp; định dạng</b>, cách dễ nhất là để nguyên
+     lựa chọn mặc định: <b>nén xuống một dung lượng cụ thể — 10MB</b>. Ứng dụng tự tính, rồi
+     <b>kiểm lại file đã ra và nén tiếp</b> cho tới khi đạt.</p>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · video 1 phút 30 nặng 180MB, cần gửi email</div>
+    Để nguyên <b>10MB</b> rồi bấm <b>⚡ Bắt đầu xử lý</b>. Khối <b>dự tính</b> cho biết trước file
+    ra sẽ thế nào, và thường sẽ hiện thêm hai dòng vàng:
+    <ul style="margin:7px 0 0">
+      <li><b>Tự hạ số khung hình</b> — điện thoại hay quay 60 hình/giây; ứng dụng hạ về 30 để
+          <b>mỗi hình được gấp đôi phần dữ liệu mà hình vẫn to như cũ</b>. Ảnh giám định cần
+          <b>nét</b> hơn là mượt.</li>
+      <li><b>Tự hạ khổ hình</b> — nếu hạ số khung rồi vẫn chưa đủ, ứng dụng hạ khổ hình xuống
+          (vd. 1080p → 720p). <b>Thà hình nhỏ mà nét, hơn là hình to mà bết thành mảng màu.</b></li>
+    </ul>
   </div>
-  <p>Khối <b>dự tính</b> ở cuối thẻ cho biết trước: khổ hình ra, bitrate, dung lượng dự kiến và
-     <b>mất khoảng bao nhiêu phút</b>. Có cảnh báo màu vàng khi:</p>
-  <ul>
-    <li><b>Mục tiêu quá nhỏ cho thời lượng này</b> — bitrate đã chạm sàn 120 kbps. Hãy
-        <b>cắt ngắn bớt</b> (đây là cách hiệu quả nhất) hoặc nâng mục tiêu lên.</li>
-    <li><b>Tự hạ số khung (FPS)</b> — video điện thoại hay quay 50/60 khung hình/giây.
-        Bitrate không đủ cho ngần ấy khung thì ứng dụng <b>hạ xuống 30 FPS trước</b>, nhờ vậy
-        mỗi khung được <b>gấp đôi số bit</b> mà <b>vẫn giữ nguyên khổ hình</b>. Ảnh giám định
-        xe cần <b>nét</b> hơn là mượt. Không bao giờ hạ xuống dưới 30 FPS.</li>
-    <li><b>Tự hạ khổ hình</b> — hạ FPS rồi mà bitrate vẫn quá thấp cho khổ hình đã chọn thì
-        ứng dụng tự hạ xuống (ví dụ 1080p → 640×360).
-        <b>Thà 480p nét còn hơn 1080p bết thành mảng màu.</b></li>
-  </ul>
   <div class="tip">
-    💡 <b>Cách nén 10MB hiệu quả nhất, theo thứ tự:</b> ① <b>cắt bớt</b> cho video ngắn lại —
-    dung lượng tỷ lệ thẳng với thời lượng, và đây cũng là cách duy nhất <b>nén xong sớm hơn</b>;
-    ② hạ <b>độ phân giải</b> xuống 720p (video hiện trường xem trên điện thoại thì 720p là đủ);
-    ③ hạ <b>FPS</b> xuống 30; ④ <b>tắt tiếng</b> nếu không cần.
+    💡 <b>Muốn nhẹ hơn nữa, làm theo thứ tự này:</b> ① <b>cắt bớt</b> cho video ngắn lại — hiệu
+    quả nhất, và là cách duy nhất để <b>nén xong sớm hơn</b>; ② hạ <b>Độ phân giải</b> xuống 720p
+    (xem trên điện thoại thì 720p là đủ); ③ <b>tắt tiếng</b> nếu không cần.
   </div>
-
-  <h3 id="v-dinhdang">D4. Hình, định dạng &amp; âm thanh</h3>
+  <p>Các cách đặt dung lượng khác, khi cần: <b>mức nén có sẵn</b> (nhẹ · trung bình · mạnh) ·
+     <b>giảm theo tỷ lệ %</b> so với file gốc · <b>tự nhập thông số</b> (cho người đã quen) ·
+     <b>không nén</b> (chỉ cắt / xoay / chèn chữ, file ra có thể nặng hơn bản gốc).</p>
+  <h4>Hình, định dạng và tiếng</h4>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:26%">Ô</th><th>Ý nghĩa</th></tr>
-    <tr><td><b>Độ phân giải</b></td>
-        <td>4K · 2K · 1080p · 720p · 480p · 360p, đo theo <b>cạnh ngắn</b>. Luôn
-            <b>giữ đúng tỷ lệ khung hình gốc</b> và <b>không phóng to</b> quá cỡ thật.</td></tr>
-    <tr><td><b>FPS</b></td>
-        <td>60 · 30 · 25 · 24 · 15 khung hình/giây. <b>Khuyến nghị: giữ nguyên hoặc 30.</b></td></tr>
-    <tr><td><b>Chất lượng</b></td>
-        <td>Cao · trung bình · thấp. Chỉ có tác dụng khi <b>không</b> đặt dung lượng mục tiêu
-            cụ thể.</td></tr>
-    <tr><td><b>Định dạng file</b></td>
-        <td><b>MP4</b> (nên dùng — gửi đâu cũng mở được) · <b>MOV</b> (cùng bộ khung với MP4,
-            chỉ khác đuôi) · <b>WebM</b> · <b>MKV</b>.</td></tr>
-    <tr><td><b>Codec hình</b></td>
-        <td><b>H.264</b> (nên dùng — tương thích rộng nhất) · <b>H.265/HEVC</b> (nhẹ hơn
-            khoảng 1/3 nhưng máy cũ khó mở) · <b>AV1</b> · <b>VP9</b> · <b>VP8</b>.</td></tr>
-    <tr><td><b>Xử lý tiếng</b></td>
-        <td>Giữ nguyên · nén âm thanh (hạ bitrate) · tắt tiếng hoàn toàn. Bitrate tiếng
-            64–192 kbps; <b>96 kbps</b> là đủ cho tiếng nói. Có cả ô <b>âm lượng</b> để
-            tăng/giảm tiếng.</td></tr>
+    <tr><th style="width:26%">Ô</th><th>Nên chọn gì</th></tr>
+    <tr><td><b>Độ phân giải</b></td><td>Khổ hình ra. <b>720p là đủ</b> cho video hiện trường xem
+        trên điện thoại. Luôn giữ đúng tỷ lệ hình gốc và <b>không phóng to</b> quá cỡ thật.</td></tr>
+    <tr><td><b>Số khung hình / giây</b></td><td><b>Giữ nguyên hoặc 30</b>.</td></tr>
+    <tr><td><b>Định dạng file</b></td><td><b>MP4</b> — gửi đâu cũng mở được. (MOV cùng một thứ,
+        chỉ khác đuôi file.)</td></tr>
+    <tr><td><b>Codec hình</b><br><i>(kiểu nén hình)</i></td>
+        <td><b>H.264</b> — mở được trên nhiều máy nhất. H.265 nhẹ
+        hơn khoảng một phần ba nhưng máy cũ khó mở.</td></tr>
+    <tr><td><b>Xử lý tiếng</b></td><td>Giữ nguyên · nén tiếng · <b>tắt tiếng hoàn toàn</b> (giúp
+        nhẹ thêm). Có cả ô tăng / giảm âm lượng.</td></tr>
   </table>
   </div>
   <div class="note">
-    📋 <b>Hai ô Định dạng và Codec chỉ hiện thứ trình duyệt này làm được.</b> Khả năng nén
-    video là của chính trình duyệt, mỗi bản mỗi khác: Chrome / Edge bản mới ghi được MP4 +
-    H.264, bản cũ hơn chỉ có WebM. Thà chỉ hiện đúng thứ chạy được, còn hơn để bạn chọn rồi
-    báo lỗi lúc đang xuất file. Danh sách trống nghĩa là trình duyệt này không ghi được video —
-    hãy mở bằng <b>Chrome</b> hoặc <b>Edge</b> bản mới.
+    📋 <b>Hai ô Định dạng file và Codec hình chỉ hiện thứ trình duyệt này làm được</b>, vì việc nén là
+    của chính trình duyệt. Thà chỉ hiện đúng thứ chạy được, còn hơn để bạn chọn rồi báo lỗi lúc
+    đang xuất file. Danh sách trống nghĩa là trình duyệt này không nén được video — hãy mở bằng
+    <b>Chrome</b> hoặc <b>Edge</b> bản mới.
   </div>
   <div class="tip">
     💡 File <b>WebM / MKV</b> do trình duyệt ghi ra có thể <b>thiếu thông tin tổng thời lượng</b>,
     nên vài trình xem không kéo được thanh thời gian. Cần gửi đi thì chọn <b>MP4</b>.
   </div>
 
-  <h3 id="v-nangcao">D5. Nâng cao — cắt khung · xoay · màu · chữ · logo · phụ đề</h3>
-  <p>Thẻ này có một <b>nút gạt ngay ở đầu thẻ</b> để ẩn/hiện toàn bộ phần Nâng cao.
-     Mặc định là <b>tắt</b> cho màn hình gọn — chỉ cắt và nén thì không cần tậy nào ở đây.
-     Khi tắt thì <b>mọi cài đặt trong thẻ cũng ngừng tác dụng</b>: video ra y như bản gốc,
-     không cắt khung, không xoay, không chữ, không logo, không phụ đề. Cài đặt <b>không bị xóa</b>
-     — bật lại là có ngay, và đầu thẻ ghi rõ <i>“đang tắt · n cài đặt chưa áp dụng”</i> để
-     không ai gõ xong rồi tưởng là ứng dụng bỏ qua. Ứng dụng <b>nhớ trạng thái nút này</b> cho
-     lần sau mở.</p>
+  <h3 id="v-nangcao">D4. Nâng cao — cắt khung · chữ · logo · phụ đề</h3>
+  <p>Thẻ <b>🎨 Nâng cao</b> có <b>nút gạt ngay ở đầu thẻ</b>, <b>mặc định tắt</b> cho màn hình gọn
+     — chỉ cắt và nén thì không cần gì ở đây. Khi tắt thì mọi cài đặt trong thẻ cũng
+     <b>ngừng tác dụng</b> (nhưng <b>không bị xoá</b> — bật lại là có ngay).</p>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:26%">Việc</th><th>Cách làm</th></tr>
-    <tr><td><b>✂️ Cắt khung (crop)</b></td>
-        <td>Bỏ phần thừa quanh hình: chọn sẵn <b>16:9 · 4:3 · 1:1 · 9:16</b> (cắt giữa), hoặc
-            <b>tự nhập</b> bốn mép theo phần trăm.</td></tr>
-    <tr><td><b>↻ Xoay · ↔ Lật</b></td>
-        <td>Xoay 90 · 180 · 270°, lật ngang, lật dọc — chữa video quay dọc bị nằm ngang.</td></tr>
-    <tr><td><b>Sáng · tương phản · màu</b></td>
-        <td>Ba thanh trượt, dùng khi video quay trong hầm xe hay lúc trời tối.</td></tr>
-    <tr><td><b>Tốc độ</b></td>
-        <td>0,25× đến 4×. Tăng tốc cũng là một cách <b>giảm dung lượng</b>, vì file ra ngắn hơn.
-            Có ô <i>giữ nguyên cao độ giọng nói</i>.</td></tr>
-    <tr><td><b>💧 Chèn chữ</b></td>
-        <td>Gõ chữ cần đóng lên video (biển số, tên ga-ra…), chọn <b>1 trong 7 vị trí</b>,
-            cỡ chữ, độ mờ và màu. Tích thêm để chèn <b>ngày</b> (lấy ngày giám định đang nhập ở
-            màn hình 1, trống thì lấy hôm nay) và <b>mốc thời gian chạy</b> của video.</td></tr>
-    <tr><td><b>🖼 Logo / watermark</b></td>
-        <td>Chọn ảnh bất kỳ, hoặc bấm <b>🏷 Dùng logo PTI SOS</b>. Chọn góc, bề ngang và độ mờ.</td></tr>
-    <tr><td><b>💬 Ghép phụ đề</b></td>
-        <td>Nạp file <code>.srt</code> hoặc <code>.vtt</code>; phụ đề được <b>vẽ thẳng lên
-            hình</b> nên xem ở đâu cũng thấy, nhưng không tắt được như phụ đề rời.</td></tr>
-    <tr><td><b>📸 Chụp ảnh từ video</b></td>
-        <td>Lấy khung hình đang xem thành <b>PNG</b> hoặc <b>JPG</b>, hoặc
-            <b>🖼 Tạo ảnh đại diện</b> (thumbnail). Ảnh chụp theo đúng cài đặt cắt khung, xoay,
-            màu và chữ/logo ở trên. Ba nút này <b>nằm trong thẻ Nâng cao</b> nên phải bật
-            nút gạt ở đầu thẻ mới thấy.</td></tr>
+    <tr><td><b>✂️ Cắt khung</b></td><td>Bỏ phần thừa quanh hình: chọn sẵn <b>16:9 · 4:3 · 1:1 ·
+        9:16</b>, hoặc tự nhập bốn mép.</td></tr>
+    <tr><td><b>↻ Xoay · ↔ Lật</b></td><td>Chữa video quay dọc bị nằm ngang.</td></tr>
+    <tr><td><b>Sáng · tương phản · màu</b></td><td>Ba thanh trượt — dùng khi quay trong hầm xe hay
+        lúc trời tối.</td></tr>
+    <tr><td><b>Tốc độ phát</b></td><td>0,25× đến 4×. <b>Làm file ra ngắn lại đúng ngần ấy lần</b>
+        (2× thì file còn một nửa), nên cũng là một cách giảm dung lượng. Có ô giữ nguyên cao độ
+        giọng nói.</td></tr>
+    <tr><td><b>💧 Chèn chữ</b></td><td>Gõ chữ đóng lên video (biển số, tên ga-ra…), chọn vị trí,
+        cỡ chữ, độ mờ, màu. Tích thêm để chèn <b>ngày</b> (lấy ngày giám định ở màn hình 1) và
+        <b>mốc thời gian chạy</b>.</td></tr>
+    <tr><td><b>🖼 Logo</b></td><td>Chọn ảnh bất kỳ, hoặc bấm <b>🏷 Dùng logo PTI SOS</b>.</td></tr>
+    <tr><td><b>💬 Ghép phụ đề</b></td><td>Nạp file <code>.srt</code> / <code>.vtt</code>; phụ đề
+        được <b>vẽ thẳng lên hình</b> nên xem ở đâu cũng thấy, nhưng không tắt được.</td></tr>
+    <tr><td><b>📸 Chụp ảnh từ video</b></td><td>Lấy khung hình đang xem thành ảnh PNG / JPG.
+        <b>Ba nút này nằm trong thẻ Nâng cao</b> nên phải bật nút gạt mới thấy.</td></tr>
   </table>
   </div>
-  <p>Tích <b>👁 Xem trước có hiệu ứng</b> ở thanh dưới khung video để thấy ngay kết quả của
-     mọi cài đặt trên — đổi một ô là thấy đổi liền, không cần xuất file ra mới biết.</p>
+  <p>Tích <b>👁 Xem trước có hiệu ứng</b> dưới khung video để thấy ngay kết quả của mọi cài đặt
+     trên — đổi một ô là thấy đổi liền, không phải xuất file ra mới biết.</p>
 
-  <h3 id="v-xuat">D6. Xuất file</h3>
+  <h3 id="v-xuat">D5. Xuất file</h3>
   <ol class="steps">
-    <li>Tên file do ứng dụng <b>tự tạo</b> theo tên gốc · việc đã làm · biển số (nếu màn hình 1
-        đã nhập) · ngày — ví dụ <code>VID_20261130 - nen10MB - 14A-123.45 - 30-11-2026.mp4</code>.
-        Muốn tên khác thì gõ thẳng vào ô (ô <i>tự tạo tên</i> sẽ tự bỏ tích).</li>
-    <li>Để nguyên ô <b>🗜 Gói thêm một file .zip</b> thì sau khi nén xong ứng dụng
-        <b>đóng luôn video vừa nén vào một file <code>.zip</code></b>. Dùng khi phải
-        <b>đính kèm email</b>, hoặc gửi qua Zalo / Drive mà không muốn bị nén lại lần nữa.
-        File .zip để <b>nguyên xi</b> (kiểu <i>store</i>) — video đã nén rồi, nén lại chỉ tốn
-        thời gian chứ không nhỏ thêm được byte nào.</li>
-    <li>Muốn file tự lưu vào một thư mục sẵn thì bấm <b>📁 Chọn thư mục lưu</b> (Chrome / Edge
-        trên máy tính). Không chọn thì file tải về thư mục <i>Tải xuống</i> như thường.
-        Có chọn thư mục thì <b>cả file .zip cũng được lưu vào đó</b>.</li>
-    <li>Bấm <b>⚡ Bắt đầu xử lý</b>. Thanh tiến trình cho biết đang làm file thứ mấy và
-        <b>còn khoảng bao lâu</b>. Muốn dừng giữa đường thì bấm <b>■ Dừng lại</b> — những file
-        đã xong vẫn giữ được.</li>
-    <li>Xong thì mỗi file có một <b>nút tải</b> kèm dung lượng thật, thêm nút
-        <b>🗜 Tải .zip</b> nếu có, cộng nút <b>📤 Chia sẻ</b> (gửi thẳng qua Zalo · email ·
-        Drive · AirDrop, <b>không qua máy chủ nào</b>). Ra nhiều file mà đã có .zip thì nút
-        Chia sẻ gửi đúng <b>một file .zip</b> cho gọn.</li>
+    <li>Tên file do ứng dụng <b>tự đặt</b> theo tên gốc · việc đã làm · biển số · ngày, vd.
+        <code>VID_20261130 - nen10MB - 14A-123.45 - 30-11-2026.mp4</code>. Muốn tên khác thì gõ
+        thẳng vào ô.</li>
+    <li>Để nguyên ô <b>🗜 Gói thêm một file .zip</b> thì xong việc ứng dụng đóng luôn video vào
+        một file <code>.zip</code> — tiện khi <b>đính kèm email</b> hoặc gửi Zalo / Drive.</li>
+    <li>Muốn file tự lưu vào một thư mục sẵn thì bấm <b>📁 Chọn thư mục lưu</b>. Không chọn thì
+        file về thư mục <i>Tải xuống</i> như thường.</li>
+    <li>Bấm <b>⚡ Bắt đầu xử lý</b>. Thanh tiến trình cho biết đang làm file thứ mấy và còn khoảng
+        bao lâu. Muốn dừng giữa đường thì bấm <b>■ Dừng lại</b> — file đã xong vẫn giữ được.</li>
+    <li>Xong thì mỗi file có một <b>nút tải</b> kèm dung lượng thật, thêm nút <b>📤 Chia sẻ</b>
+        (gửi thẳng qua Zalo · email · Drive · AirDrop).</li>
     <li>Khối <b>So sánh trước / sau</b> cho xem <b>hai video cạnh nhau</b> — bản gốc và bản vừa
-        nén — kèm dung lượng, khổ hình, thời lượng và bitrate, để kiểm xem nén xong còn xem được
-        hay chưa.</li>
+        nén — để kiểm xem nén xong còn xem được hay chưa.</li>
   </ol>
   <p>Thẻ <b>🕘 Lịch sử xử lý</b> ghi lại các lần đã làm (tên file, dung lượng trước/sau, tỷ lệ
-     giảm, định dạng). Nó <b>chỉ giữ thông tin, không giữ video</b> — video quá nặng để lưu
-     trong trình duyệt. File đã tải về vẫn nằm trong máy.</p>
-
-  <div class="warn">
-    ⚠️ <b>Trong lúc xử lý hãy để trang này hiện trên màn hình.</b> Việc nén do chính trình
-    duyệt làm và chạy <b>theo thời gian thật</b>: chuyển sang tab khác, thu nhỏ cửa sổ hay tắt
-    màn hình điện thoại thì trình duyệt <b>ngừng vẽ khung hình</b>. Ứng dụng nhận ra điều đó và
-    <b>tự tạm dừng</b> cả video lẫn bộ ghi, nên file ra <b>không bị dừng hình</b> — chỉ là lâu
-    hơn. Mở lại trang là nó chạy tiếp ngay từ đúng chỗ đã dừng, và khối kết quả sẽ nói rõ lần
-    chạy đó có bị tạm dừng hay không. Trên điện thoại, ứng dụng còn <b>xin giữ màn hình sáng</b>
-    trong lúc nén.
-  </div>
-
-  <div class="warn">
-    ⚠️ <b>Không có đồng bộ đám mây và không chia sẻ bằng liên kết.</b> Hai việc đó cần máy chủ
-    riêng. Muốn gửi cho người khác thì tải file về rồi gửi, hoặc bấm <b>📤 Chia sẻ</b>.
-  </div>
-
-  <h3 id="v-phim">D7. Phím tắt của màn hình 5</h3>
-  <div class="tbl-wrap">
-  <table>
-    <tr><th style="width:26%">Phím</th><th>Làm gì</th></tr>
-    <tr><td><span class="kbd">Space</span></td><td>Phát / tạm dừng</td></tr>
-    <tr><td><span class="kbd">I</span></td><td>Đặt mốc <b>A</b> tại con trỏ</td></tr>
-    <tr><td><span class="kbd">O</span></td><td>Đặt mốc <b>B</b> tại con trỏ</td></tr>
-    <tr><td><span class="kbd">,</span> <span class="kbd">.</span></td><td>Lùi / tiến <b>một khung hình</b></td></tr>
-    <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Lùi / tiến 5 giây</td></tr>
-  </table>
-  </div>
+     giảm). Nó <b>chỉ giữ thông tin, không giữ video</b> — file đã tải về vẫn nằm trong máy.</p>
 </section>
 
 <!-- ════════════════════════════════════════════════════ -->
 <section id="thiet-ke">
-  <h2 class="sec">📐 E · Thông số bản ảnh xuất ra</h2>
+  <h2 class="sec">📐 E · Bản ảnh in ra trông thế nào</h2>
   <div class="tbl-wrap">
   <table>
-    <tr><th style="width:30%">Thành phần</th><th>Thông số</th></tr>
-    <tr><td>Khổ giấy</td><td>A4 dọc hoặc A4 ngang (kiểu <i>Giấy tờ xe</i> trộn được cả hai trong một file)</td></tr>
-    <tr><td>Phông chữ</td><td>Be Vietnam Pro (Regular + Bold) — hỗ trợ đầy đủ dấu tiếng Việt</td></tr>
-    <tr><td>Dải tiêu đề</td><td>Cao 20 mm, nền xanh dương nhạt <code>#1976D2</code>, chữ trắng,
-        dán sát mép trên trang</td></tr>
-    <tr><td>Logo PTI SOS</td><td>17 × 17 mm, góc trái dải tiêu đề</td></tr>
-    <tr><td>Dòng tiêu đề</td>
-        <td>Căn trái, cách logo <b>12 mm</b>, gồm <b>3 dòng</b>:<br>
-            1 · <b>{kiểu giám định} : {BKS} - Ngày: {ngày}</b> 15pt đậm<br>
-            2 · <i>Số HSBT: {mã hồ sơ}</i> &nbsp;—&nbsp; cách <b>10 mm</b> &nbsp;—&nbsp;
-            <i>{GĐV}</i> (cùng một dòng, 14pt)<br>
-            3 · <i>{ga-ra}</i> 14pt.<br>
-            Dòng 2 và dòng 3 <b>luôn cùng một cỡ chữ</b>: nội dung dài thì cả hai cùng
-            thu nhỏ bằng nhau cho vừa dải tiêu đề. Đoạn Số HSBT chỉ in khi có mã hồ sơ
-            (khi đó dòng 2 chỉ còn tên giám định viên).</td></tr>
-    <tr><td>Khung ảnh</td><td>Bo góc mềm, khoảng cách giữa các ô 2 mm, lề trang 8 mm</td></tr>
-    <tr><td>Chất lượng ảnh trong PDF</td>
-        <td><b>File gốc: 300 DPI</b> (chuẩn in), nén JPEG chất lượng <b>95%</b>.
-            Ảnh được thu nhỏ <b>theo từng nửa</b> rồi <b>làm nét lại</b>, nên chi tiết nhỏ
-            (chữ trên biển số, vết xước, số khung) không bị nhoè như khi thu một lượt.
-            Ứng dụng <b>không phóng to quá ảnh thật</b>: ảnh gốc nhỏ thì giữ đúng cỡ thật,
-            phóng lên chỉ làm file nặng chứ không nét thêm.
-            Bản nén dùng 180 / 130 / 90 DPI theo mức bạn chọn — xem mục
-            <a href="#xuat-jpg">9b</a>.</td></tr>
-    <tr><td>Chú thích</td><td>14pt, chữ trắng trên nền xanh dương nhạt <code>#1976D2</code>
-        dưới mỗi ảnh, tự thu nhỏ nếu dài.
-        Bắt đầu bằng <b>số thứ tự ảnh</b> chạy liên tục qua các trang</td></tr>
-    <tr><td>Chân trang</td><td>Tên Phòng / Khu vực (xám, bên trái) + <b>số trang / tổng số trang</b>
-        (xanh, bên phải), cỡ chữ <b>8,7pt</b> (2/3 cỡ cũ)</td></tr>
+    <tr><th style="width:30%">Thành phần</th><th>Chi tiết</th></tr>
+    <tr><td>Khổ giấy</td><td>A4 dọc hoặc A4 ngang (kiểu <i>Giấy tờ xe</i> trộn được cả hai trong
+        một file)</td></tr>
+    <tr><td>Dải tiêu đề</td><td>Nền <b>xanh dương nhạt</b>, chữ trắng, dán sát mép trên trang,
+        kèm <b>logo PTI SOS</b> ở góc trái</td></tr>
+    <tr><td>Ba dòng tiêu đề</td>
+        <td>1 · <b>{kiểu giám định} : {biển số} - Ngày: {ngày}</b><br>
+            2 · <i>Số HSBT: {mã hồ sơ}</i> &nbsp;—&nbsp; <i>{tên giám định viên}</i><br>
+            3 · <i>{tên ga-ra}</i><br>
+            Nội dung dài thì chữ tự thu nhỏ cho vừa dải tiêu đề. Dòng Số HSBT chỉ in khi có
+            mã hồ sơ.</td></tr>
+    <tr><td>Khung ảnh</td><td>Bo góc mềm, ảnh <b>hiện đủ không cắt mép</b>, canh giữa ô</td></tr>
+    <tr><td>Chú thích</td><td>Chữ trắng trên nền xanh dương nhạt dưới mỗi ảnh, bắt đầu bằng
+        <b>số thứ tự ảnh</b> chạy liên tục qua các trang, chữ dài thì tự thu nhỏ</td></tr>
+    <tr><td>Chân trang</td><td>Tên <b>Phòng / Khu vực</b> bên trái, <b>số trang / tổng trang</b>
+        bên phải</td></tr>
+    <tr><td>Độ nét ảnh</td><td><b>Bản gốc nét chuẩn in</b>: phóng to vẫn đọc được biển số, số khung,
+        vết xước. Ứng dụng không phóng to quá ảnh thật — ảnh gốc nhỏ thì giữ đúng cỡ thật.
+        Bản nén nhẹ hơn theo mức bạn chọn (mục <a href="#xuat">A6</a>).</td></tr>
   </table>
   </div>
 </section>
 
 <!-- ════════════════════════════════════════════════════ -->
 <section id="su-co">
-  <h2 class="sec">🛠️ F · Xử lý sự cố</h2>
+  <h2 class="sec">🛠️ F · Gặp sự cố</h2>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:38%">Hiện tượng</th><th>Cách xử lý</th></tr>
-    <tr><td>Chữ tiếng Việt trong PDF bị mất dấu, hoặc bấm tạo PDF thì báo lỗi</td>
-        <td>Gần như chắc chắn do mở ứng dụng bằng <code>file:///…</code>. Hãy mở qua địa chỉ web
-            (<code>http://…</code>) — xem mục <a href="#mo-app">Mở ứng dụng</a>.</td></tr>
+    <tr><td>Chữ tiếng Việt trong PDF mất dấu, hoặc bấm tạo PDF thì báo lỗi</td>
+        <td>Gần như chắc chắn do mở ứng dụng bằng <code>file:///…</code>. Hãy mở bằng
+            <b>địa chỉ web</b> — xem mục <a href="#mo-app">A1</a>.</td></tr>
     <tr><td>Logo PTI SOS không hiện</td>
-        <td>Thiếu file <code>assets/logo-ptisos.png</code>, hoặc lại đang mở bằng
-            <code>file:///…</code>.</td></tr>
+        <td>Cũng thường do mở bằng <code>file:///…</code>.</td></tr>
     <tr><td>Chọn thư mục mà không thấy ảnh nào</td>
-        <td>Chọn <b>thư mục cha</b> chứa các thư mục con, không chọn từng thư mục con. Kiểm tra
-            định dạng ảnh có nằm trong JPG/JPEG/PNG/BMP/WEBP.</td></tr>
+        <td>Phải chọn <b>thư mục cha</b> chứa các thư mục con, đừng chọn từng thư mục con.</td></tr>
     <tr><td>Ảnh đại diện hạng mục bị trắng</td>
-        <td>Mở hạng mục đó ra (bấm vào tiêu đề nhóm) hoặc bấm
-            <span class="btn-ex">Mở tất cả</span>, ảnh sẽ hiện.</td></tr>
+        <td>Bấm vào tiêu đề hạng mục đó để mở nhóm ra, ảnh sẽ hiện.</td></tr>
     <tr><td>Ảnh có khoảng trắng hai bên trong ô</td>
-        <td>Đúng như thiết kế: ảnh được hiện <b>đủ, không cắt</b> nên tỷ lệ ảnh khác tỷ lệ ô thì
-            còn chỗ trắng. Muốn ảnh kín hơn: giảm số ảnh mỗi trang, đổi khổ giấy cho gần tỷ lệ ảnh,
-            hoặc cắt sẵn ảnh rồi thay vào bằng nút <span class="btn-ex">🖼️</span>.</td></tr>
-    <tr><td>Ảnh in ra khác chiều so với trên màn hình</td>
-        <td>Không còn xảy ra từ bản 14/11/2026 — ứng dụng chỉ dùng góc xoay bạn chọn bằng nút
-            <span class="btn-ex">↻</span>. Nếu hồ sơ cũ bị lệch, mở lại hồ sơ, xoay cho đúng rồi
-            tạo PDF lại.</td></tr>
+        <td>Đúng như thiết kế — ảnh hiện <b>đủ, không cắt</b>. Muốn kín hơn thì giảm số ảnh mỗi
+            trang hoặc đổi khổ giấy.</td></tr>
     <tr><td>Giấy tờ xe xếp sai bố cục trang</td>
-        <td>Kiểm tra tiền tố ở đầu tên file / tên thư mục đúng theo bảng
-            <a href="#tien-to">Tiền tố giấy tờ xe</a>, và tiền tố chỉ có 1–2 chữ số.</td></tr>
-    <tr><td>Chọn file mà không thấy file PDF trong hộp chọn</td>
-        <td>Phải chọn kiểu bản ảnh <b>Ảnh và file Giấy tờ xe (jpg, pdf…)</b> trước; các kiểu
-            khác chỉ nhận ảnh.</td></tr>
-    <tr><td>Nạp PDF báo "Không đọc được file PDF"</td>
-        <td>Kiểm tra mạng (lần đầu cần tải thư viện đọc PDF), và PDF có bị đặt mật khẩu hay
-            không. PDF chỉ chứa ảnh scan vẫn đọc được bình thường.</td></tr>
-    <tr><td>Bấm <span class="btn-ex">📷 Chụp ảnh</span> mà không thấy khung ngắm</td>
-        <td>Đọc dòng chữ hiện trên màn hình chụp. Thường là: chưa cho phép quyền camera
-            (cho phép lại ở biểu tượng ổ khóa trên thanh địa chỉ rồi bấm <b>↻ Thử lại</b>),
-            trang không mở bằng <code>https://</code>, hoặc camera đang bị ứng dụng khác dùng.
-            Trong mọi trường hợp vẫn chụp được bằng <span class="btn-ex">📱 Camera máy</span>.</td></tr>
-    <tr><td>Ảnh chụp trong app bị mờ / rỗ khi in</td>
-        <td>Xem dòng kích thước ở góc trên màn hình chụp. Webcam máy tính thường chỉ cho
-            640×480 — quá thấp để in A4. Hãy chụp bằng <span class="btn-ex">📱 Camera máy</span>
-            trên điện thoại, hoặc giảm số ảnh mỗi trang.</td></tr>
+        <td>Kiểm tra lại số ở đầu tên file / tên thư mục theo bảng mục
+            <a href="#danh-so">A4</a>; số chỉ được dài 1–2 chữ số.</td></tr>
+    <tr><td>Chọn file mà không thấy file PDF</td>
+        <td>Phải chọn kiểu <b>Ảnh và file Giấy tờ xe</b> trước; các kiểu khác chỉ nhận ảnh.</td></tr>
+    <tr><td>Nạp PDF báo "không đọc được"</td>
+        <td>Kiểm tra mạng (lần đầu cần mạng) và xem PDF có bị đặt mật khẩu không.</td></tr>
+    <tr><td>Bấm 📷 Chụp ảnh mà không thấy khung ngắm</td>
+        <td>Đọc dòng chữ hiện trên màn hình chụp. Thường là chưa cho phép quyền camera (bấm ổ khoá
+            trên thanh địa chỉ để cho phép lại), hoặc địa chỉ không phải <code>https://</code>.
+            Trong mọi trường hợp vẫn chụp được bằng <b>📱 Camera máy</b>.</td></tr>
+    <tr><td>Ảnh chụp trong ứng dụng bị mờ / rỗ khi in</td>
+        <td>Webcam máy tính thường chỉ cho ảnh rất nhỏ, không đủ để in A4. Hãy chụp bằng
+            <b>📱 Camera máy</b> trên điện thoại, hoặc giảm số ảnh mỗi trang.</td></tr>
     <tr><td>Chụp xong không thấy ảnh đâu</td>
-        <td>Ảnh vào hạng mục ghi ở ô <b>Ảnh chụp vào hạng mục</b> của màn hình chụp — mặc định là
-            <code>Ảnh chưa phân loại</code>, nằm ở cuối danh sách hạng mục.</td></tr>
+        <td>Ảnh vào hạng mục ghi ở ô <b>Ảnh chụp vào hạng mục</b> — mặc định là
+            <code>Ảnh chưa phân loại</code>, nằm ở cuối danh sách.</td></tr>
     <tr><td>Tạo PDF rất chậm hoặc trình duyệt treo</td>
-        <td>Hồ sơ quá nhiều ảnh dung lượng lớn. Hãy chia thành nhiều bản ảnh, đóng các tab khác,
-            và dùng máy tính thay vì điện thoại khi hồ sơ trên ~80 ảnh.</td></tr>
+        <td>Hồ sơ quá nhiều ảnh lớn. Hãy chia thành nhiều bản ảnh, đóng các tab khác, và dùng máy
+            tính thay vì điện thoại khi hồ sơ trên khoảng 80 ảnh.</td></tr>
     <tr><td>Mở lại máy thì mất hồ sơ đã lưu</td>
-        <td>Hồ sơ lưu trong bộ nhớ trình duyệt của <b>máy đó</b>. Kiểm tra có đang dùng
-            chế độ ẩn danh, đổi trình duyệt, hoặc đã xóa dữ liệu trình duyệt không.</td></tr>
+        <td>Hồ sơ nằm trong bộ nhớ trình duyệt của <b>máy đó</b>. Kiểm tra xem có đang dùng chế độ
+            ẩn danh, đổi trình duyệt, hay đã xoá dữ liệu trình duyệt không.</td></tr>
     <tr><td colspan="2" style="background:var(--surface-2)"><b>Mục 5 · Xử lý video</b></td></tr>
-    <tr><td>Nạp video thì hiện viền đỏ "trình duyệt không mở được định dạng này"</td>
-        <td>Trình duyệt chỉ đọc được định dạng mà chính nó hỗ trợ — <code>.avi</code>,
-            <code>.wmv</code>, <code>.flv</code> thường không mở được. Hãy đổi sang
-            <code>.mp4</code> rồi nạp lại. Đây là giới hạn của trình duyệt, không phải lỗi
-            ứng dụng.</td></tr>
-    <tr><td>Hai ô <b>Định dạng</b> và <b>Codec</b> trống, hoặc thiếu MP4 / H.265</td>
-        <td>Khả năng nén video là của chính trình duyệt. Hãy mở bằng <b>Chrome</b> hoặc
-            <b>Edge</b> bản mới nhất; bản cũ chỉ ghi được WebM. Ứng dụng cố ý chỉ hiện thứ
-            chạy được, để bạn không chọn rồi báo lỗi lúc đang xuất file.</td></tr>
+    <tr><td>Nạp video thì hiện viền đỏ "không mở được định dạng này"</td>
+        <td>Giới hạn của trình duyệt — <code>.avi</code>, <code>.wmv</code>, <code>.flv</code>
+            thường không mở được. Hãy đổi sang <code>.mp4</code>.</td></tr>
+    <tr><td>Hai ô <b>Định dạng file</b> và <b>Codec hình</b> trống, hoặc thiếu MP4</td>
+        <td>Hãy mở bằng <b>Chrome</b> hoặc <b>Edge</b> bản mới nhất.</td></tr>
     <tr><td>Nén quá lâu</td>
-        <td>Đúng như thiết kế: trình duyệt nén <b>theo thời gian thật</b> và không rút ngắn
-            được — nó ghi hình theo đồng hồ thật, nên phát nhanh gấp đôi chỉ làm <b>file ra
-            ngắn đi một nửa</b> chứ không nén xong sớm hơn. Cách duy nhất để xong sớm là
-            <b>cắt ngắn video</b>. Trong lúc chạy đừng chuyển sang tab khác — trình duyệt
-            sẽ hãm lại cho tiết kiệm pin, và ứng dụng phải tạm dừng chờ bạn quay lại.</td></tr>
+        <td>Đúng như thiết kế: nén chạy <b>theo thời gian thật</b>. Cách duy nhất để xong sớm là
+            <b>cắt ngắn video</b>. Trong lúc chạy đừng chuyển sang tab khác.</td></tr>
     <tr><td>File ra vẫn lớn hơn 10MB</td>
-        <td>Video quá dài cho mục tiêu đó: bitrate đã chạm sàn. Hãy <b>cắt ngắn bớt</b>
-            (hiệu quả nhất, vì dung lượng tỷ lệ thẳng với thời lượng), hạ
-            <b>độ phân giải</b> xuống 720p, hạ <b>FPS</b> xuống 30 và <b>tắt tiếng</b>.</td></tr>
-    <tr><td><b>Video ra có đoạn bị dừng hình</b> (đứng im vài giây rồi chạy tiếp)</td>
-        <td>Hầu hết là do <b>trang bị ẩn trong lúc xử lý</b> — chuyển tab, thu nhỏ cửa sổ,
-            hay màn hình điện thoại tự tắt. Ứng dụng nay <b>tự tạm dừng</b> đúng lúc đó nên
-            lỗi này không còn; khối kết quả cũng nói rõ lần chạy có bị tạm dừng hay không.
-            Hãy để trang hiện trên màn hình suốt lúc nén. Nếu vẫn còn: hạ <b>độ phân giải</b>,
-            đưa <b>Tốc độ phát</b> (thẻ Nâng cao) về 1× và đóng bớt tab khác — máy yếu không
-            kịp dựng hình khi tua nhanh.</td></tr>
-    <tr><td>Video ra bị giật, mất khung hình</td>
-        <td>Đưa <b>Tốc độ phát</b> (thẻ Nâng cao) về 1×, hạ độ phân giải, và đóng các tab khác.
-            Máy yếu không kịp dựng hình khi tua nhanh.</td></tr>
+        <td>Video quá dài cho mục tiêu đó. Hãy <b>cắt ngắn bớt</b>, hạ <b>Độ phân giải</b> xuống
+            720p và <b>tắt tiếng</b>.</td></tr>
+    <tr><td>Video ra có đoạn bị dừng hình</td>
+        <td>Thường do trang bị ẩn trong lúc xử lý — chuyển tab, thu nhỏ cửa sổ, màn hình điện thoại
+            tự tắt. Hãy để trang hiện trên màn hình suốt lúc nén.</td></tr>
     <tr><td><b>File ra ngắn hơn bản gốc</b> dù không cắt gì</td>
-        <td>Xem ô <b>Tốc độ phát</b> ở thẻ <b>🎨 Nâng cao</b> — để 2× thì file ra đúng bằng
-            một nửa. Đưa về <b>Bình thường 1×</b>, hoặc tắt hẳn nút gạt của thẻ Nâng cao.
-            Ô <i>Chạy nhanh</i> cũ ở phần Âm thanh <b>đã bỏ</b> vì nó âm thầm làm đúng việc
-            này mà không nói ra.</td></tr>
+        <td>Xem ô <b>Tốc độ phát</b> ở thẻ <b>🎨 Nâng cao</b> — để 2× thì file ra đúng một nửa.
+            Đưa về <b>1×</b>, hoặc tắt nút gạt của thẻ Nâng cao.</td></tr>
     <tr><td>File ra không kéo được thanh thời gian</td>
-        <td>File <b>WebM / MKV</b> do trình duyệt ghi ra có thể thiếu thông tin tổng thời lượng.
-            Hãy chọn định dạng <b>MP4</b>.</td></tr>
-    <tr><td>Video ra bị méo hình hoặc có viền đen</td>
-        <td>Ứng dụng luôn <b>giữ đúng tỷ lệ khung hình gốc</b> nên không bao giờ méo; thừa chỗ
-            thì để viền đen. Muốn đầy khung thì dùng <b>cắt khung (crop)</b> ở thẻ Nâng cao.</td></tr>
+        <td>Chọn định dạng <b>MP4</b> thay cho WebM / MKV.</td></tr>
+    <tr><td>Video ra có viền đen hai bên</td>
+        <td>Ứng dụng luôn giữ đúng tỷ lệ hình gốc nên không bao giờ méo; thừa chỗ thì để viền đen.
+            Muốn đầy khung thì dùng <b>cắt khung</b> ở thẻ Nâng cao.</td></tr>
   </table>
   </div>
 </section>
@@ -1838,68 +1280,59 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
 
   <details class="faq">
     <summary>Ảnh của tôi có bị tải lên mạng không?</summary>
-    <div class="faq-b"><p>Không. Web app đọc ảnh và dựng PDF ngay trong trình duyệt trên máy bạn.
+    <div class="faq-b"><p>Không. Ứng dụng đọc ảnh và dựng PDF ngay trong trình duyệt trên máy bạn.
       Hồ sơ "lưu trên máy" cũng nằm trong bộ nhớ trình duyệt, không gửi đi đâu.</p></div>
   </details>
 
   <details class="faq">
-    <summary>Dùng được trên điện thoại / máy tính bảng không?</summary>
-    <div class="faq-b"><p>Được — mở cùng địa chỉ web rồi bấm <b>📷 Chụp ảnh</b> để chụp tại
-      hiện trường, hoặc <b>🖼️ Chọn ảnh</b> để lấy ảnh có sẵn trong thư viện. Chọn cả thư mục thì
-      nên làm trên máy tính. Hồ sơ nhiều ảnh nên làm trên máy tính cho nhanh.</p></div>
-  </details>
-
-  <details class="faq">
-    <summary>Chụp ảnh bằng điện thoại rồi ghép luôn được không?</summary>
-    <div class="faq-b"><p>Được. Bấm <b>📷 Chụp ảnh</b> ở khung Nguồn ảnh, chọn hạng mục rồi chụp
-      liên tiếp — ảnh vào thẳng bản ảnh, không cần lưu ra thư viện rồi chọn lại. Cần ảnh nét
-      nhất (giấy tờ chữ nhỏ) thì bấm <b>📱 Camera máy</b> để chụp bằng ứng dụng camera của máy.
-      Xem mục <a href="#chup-anh">6c</a>.</p></div>
-  </details>
-
-  <details class="faq">
     <summary>Có cần mạng internet không?</summary>
-    <div class="faq-b"><p>Cần mạng ở lần mở trang để tải thư viện dựng PDF. Sau khi trang đã mở xong,
-      việc ghép ảnh và tạo PDF không dùng mạng — trừ lần đầu bấm
-      <b>🖼️ Tải file ảnh JPG</b> (cần tải thêm thư viện đọc PDF).</p></div>
+    <div class="faq-b"><p>Cần mạng lúc mở trang. Sau đó việc ghép ảnh và tạo PDF không dùng mạng —
+      trừ ba việc cần tải thêm ở lần đầu: nạp file PDF, tải file ảnh JPG, và đọc chữ trên ảnh
+      (OCR).</p></div>
   </details>
 
   <details class="faq">
-    <summary>Hai người khác nhau mở cùng một link có thấy hồ sơ của nhau không?</summary>
-    <div class="faq-b"><p>Không. Hồ sơ, bản nháp, danh sách GĐV và Phòng đều lưu riêng trên
-      từng máy / từng trình duyệt.</p></div>
+    <summary>Dùng được trên điện thoại không?</summary>
+    <div class="faq-b"><p>Được — mở cùng địa chỉ web, bấm <b>📷 Chụp ảnh</b> để chụp tại hiện
+      trường hoặc <b>🖼️ Chọn ảnh</b> để lấy ảnh có sẵn. Chọn cả thư mục và hồ sơ nhiều ảnh thì
+      nên làm trên máy tính cho nhanh.</p></div>
   </details>
 
   <details class="faq">
-    <summary>Gửi bản ảnh qua email mà file PDF quá nặng thì làm sao?</summary>
-    <div class="faq-b"><p>Bấm <b>🗜️ Tải PDF nén &lt; 10MB</b> — ứng dụng tự nén về dưới 10MB mà vẫn
-      giữ chất lượng cao nhất có thể. Nếu bên nhận cần ảnh rời, dùng <b>🖼️ Tải file ảnh JPG</b>.</p></div>
+    <summary>Hai người mở cùng một link có thấy hồ sơ của nhau không?</summary>
+    <div class="faq-b"><p>Không. Hồ sơ, bản nháp, danh sách giám định viên và phòng đều lưu riêng
+      trên từng máy.</p></div>
+  </details>
+
+  <details class="faq">
+    <summary>File PDF quá nặng để gửi email thì làm sao?</summary>
+    <div class="faq-b"><p>Chọn mức <b>Tối đa — không quá 10MB</b> rồi bấm
+      <b>🗜️ Tải PDF nén</b>. Bên nhận cần ảnh rời thì dùng <b>🖼️ Tải file ảnh JPG</b>.</p></div>
   </details>
 
   <details class="faq">
     <summary>Muốn một ảnh chiếm cả trang thì làm sao?</summary>
-    <div class="faq-b"><p>Chọn số ảnh mỗi trang là <b>1</b>. Riêng kiểu <i>Giấy tờ xe</i>, mọi ảnh có
-      tiền tố từ <code>4</code> trở lên đã tự chiếm cả trang A4 dọc.</p></div>
+    <div class="faq-b"><p>Chọn số ảnh mỗi trang là <b>1</b>. Riêng kiểu <i>Giấy tờ xe</i>, ảnh có
+      số đầu tên từ <code>4</code> trở lên đã tự chiếm cả trang A4 dọc.</p></div>
   </details>
 
   <details class="faq">
-    <summary>Bản ảnh in ra cần kẹp theo thứ tự khác thì sửa thế nào?</summary>
-    <div class="faq-b"><p>Đổi số ở đầu tên thư mục hạng mục (thứ tự hạng mục theo số này), hoặc dùng
-      nút <b>＋</b> để chèn ảnh vào đúng vị trí mong muốn trong nhóm.</p></div>
+    <summary>Cần kẹp bản ảnh theo thứ tự khác thì sửa thế nào?</summary>
+    <div class="faq-b"><p>Đổi số ở đầu tên thư mục hạng mục (thứ tự hạng mục chạy theo số này),
+      hoặc dùng nút <b>＋</b> dưới một ảnh để chèn ảnh vào đúng chỗ muốn.</p></div>
   </details>
 
   <details class="faq">
     <summary>Ảnh giấy tờ đang là file PDF thì nạp được không?</summary>
-    <div class="faq-b"><p>Được, với kiểu <b>Ảnh và file Giấy tờ xe (jpg, pdf…)</b>. Mỗi trang PDF
-      tự chuyển thành một ảnh và ghép chung bản ảnh với các ảnh JPG/PNG khác — xem mục
-      <a href="#nap-pdf">Nạp file PDF</a>. Đặt tên file PDF theo tiền tố ở bảng
-      <a href="#tien-to">Tiền tố giấy tờ xe</a> để có chú thích và bố cục đúng.</p></div>
+    <div class="faq-b"><p>Được, với kiểu <b>Ảnh và file Giấy tờ xe</b>. Mỗi trang PDF tự thành một
+      ảnh và ghép chung bản ảnh với các ảnh khác. Đặt tên file theo bảng ở mục
+      <a href="#danh-so">A4</a> để có chú thích và bố cục đúng.</p></div>
   </details>
 
   <details class="faq">
     <summary>Kiểu "Ảnh xác minh hiện trường" cũ biến đâu rồi?</summary>
     <div class="faq-b"><p>Đã gộp vào <b>Ảnh giám định hiện trường / Xác minh hiện trường</b> vì cách
-      chia trang giống nhau. Hồ sơ cũ lưu theo kiểu xác minh khi mở lại sẽ tự chuyển sang kiểu gộp này.</p></div>
+      chia trang giống nhau. Hồ sơ cũ mở lại sẽ tự chuyển sang kiểu gộp này.</p></div>
   </details>
 </section>
 
@@ -1909,7 +1342,6 @@ hop_dong_sua_chua.jpg             → theo bố cục bạn chọn</code></pre>
 
 </main>
 </div>
-
 <script>
 // Đồng bộ sáng/tối với ứng dụng: huong-dan.html?theme=dark|light
 (function initTheme() {
