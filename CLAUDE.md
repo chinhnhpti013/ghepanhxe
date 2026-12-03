@@ -34,7 +34,8 @@ anh-giam-dinh-vcx-theo-ten-file/
 ├── dat_ten_file.py               ← Giai đoạn 1 (Python)
 ├── ghep_anh.py                   ← Giai đoạn 2 (Python)
 ├── chay_doc.bat / chay_ngang.bat ← chạy nhanh bằng double-click
-├── tests/                        ← kiểm thử màn hình 3 + 4 + 5 bằng Node (xem mục riêng ở cuối)
+├── tests/                        ← kiểm thử màn hình 3 + 4 + 5 và bộ tách thông tin dán
+│                                   của màn hình 1, bằng Node (xem mục riêng ở cuối)
 └── requirements.txt
 ```
 
@@ -56,9 +57,10 @@ Thư viện CDN: `pdf-lib` + `@pdf-lib/fontkit` (dựng PDF) nạp sẵn ở `<h
 (và bởi các công cụ của màn hình 3);
 `firebase-app` + `firebase-database` (ESM, gstatic) **nạp lười** cho bộ đếm lượt truy cập, và
 **chỉ khi `FB_CFG` đã được điền** — xem *Bộ đếm lượt truy cập*;
-`tesseract.js` (`SC_TESS`, jsDelivr) **nạp lười** cho nhận dạng chữ của màn hình 4, chỉ khi
-người dùng bấm nút OCR. **Ngoài 5 thư viện đó thì không dùng thư viện nào khác** —
-tesseract.js là ngoại lệ có chủ ý, xem *Màn hình 4 → Nhận dạng chữ*.
+`tesseract.js` (`SC_TESS`, jsDelivr) **nạp lười** cho nhận dạng chữ của màn hình 4 **và** cho
+việc đọc ảnh chụp màn hình hồ sơ ở màn hình 1, chỉ khi người dùng bấm nút / dán ảnh.
+**Ngoài 5 thư viện đó thì không dùng thư viện nào khác** — tesseract.js là ngoại lệ có chủ ý,
+xem *Màn hình 4 → Nhận dạng chữ* và *Dán ẢNH CHỤP MÀN HÌNH hồ sơ*.
 
 **Hướng dẫn sử dụng** nằm ở `huong-dan.html` — trang HTML độc lập, tự chứa CSS, không phụ thuộc
 `index.html`. Nút `📖 Hướng dẫn sử dụng` (ngoài cùng bên phải thanh tiêu đề, cạnh 🌙) và phím `F1` mở nó trong
@@ -75,7 +77,7 @@ mỗi lần cập nhật hướng dẫn** để người dùng thấy nhắc.
 | Mục | Nội dung |
 |---|---|
 | *(mở đầu)* | Ứng dụng làm được gì — 4 ô `.mini` cho 4 việc |
-| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu · **A2** 5 khung thông tin + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
+| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu · **A2** 5 khung thông tin + dán thông tin từ hồ sơ (chữ hoặc ảnh chụp màn hình) + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
 | **B · Công cụ file** | **B1** cách dùng · **B2** bảng 11 công cụ · **B3** lưu ý Word/Excel/nén |
 | **C · Quét tài liệu** | **C1** nạp trang · **C2** cắt viền · **C3** bộ lọc + xem to · **C4** ký & đóng dấu · **C5** xuất · chia sẻ · OCR |
 | **D · Xử lý video** | **D1** nạp · **D2** cắt · **D3** nén 10MB + định dạng & tiếng · **D4** thẻ Nâng cao · **D5** xuất file |
@@ -88,6 +90,7 @@ mỗi lần cập nhật hướng dẫn** để người dùng thấy nhắc.
    localStorage, SHA-256, bitrate, unsharp, Hough… Người đọc là giám định viên.
 2. **Chỗ khó hiểu thì cho ví dụ**, trong khối **`.ex`** (nền xanh lá `--green-soft`, tiêu đề
    `.ex-h`): cây thư mục một hồ sơ · 7 file giấy tờ ra 3 trang · chú thích in ra trông thế nào ·
+   dán thông tin từ hồ sơ · chụp màn hình hồ sơ rồi dán cả ảnh ·
    bấm nút phương án nào thì biên bản ra sao · khi nào cần bấm ✂️ · cắt video 3 phút còn 40 giây ·
    nén video 180MB xuống 10MB. **Thêm tính năng khó hiểu thì thêm một khối `.ex`.**
 3. **Không giải thích vì sao app làm thế** — phần "vì sao" thuộc CLAUDE.md. Hướng dẫn chỉ nói
@@ -134,6 +137,114 @@ hai ô luôn đồng bộ qua `onDatePick()` và `syncNgayPicker()`.
 "không còn ảnh → xóa nháp" và **xóa đúng bản nháp `checkDraft()` vừa mời mở**.
 **Ngày tổn thất** dùng đúng nếp đó: `#fNgayTtPick` + `#fNgayTt` (ẩn) + `onDateTtPick()` /
 `clearDateTt()` / `syncNgayTtPicker()`.
+
+#### Dán thông tin từ màn hình hồ sơ bồi thường (`#pasteModal`, tiền tố `pst`)
+
+Đầu khung ② có dải `.pst-row` + nút **📋 Dán thông tin từ hồ sơ** (`openPaste()`): người dùng
+copy cả khối thông tin trên màn hình hồ sơ bồi thường, dán vào `#pasteSrc`, app tách ra và điền
+cho **khung ② + ③** (và 3 ô của khung ⑤ nếu khối dán có). Toàn bộ mã nằm trong khối `<script>`
+của màn hình 1–2, **ngay sau `syncNgayTtPicker()`**.
+
+**Luôn đi qua bảng soát lại, KHÔNG điền thẳng vào biểu mẫu.** Nhãn trên mỗi màn hình mỗi khác;
+đoán sai mà điền thẳng thì người dùng không biết ô nào vừa bị thay. `pasteScan()` dựng mỗi ô
+nhận được thành một dòng `.pst-r` = ô tích + nhãn (kèm `⚠️ đang có "…" — sẽ bị thay` nếu ô đó
+đang có chữ) + ô nhập **sửa được giá trị**; `pasteApply()` chỉ điền những dòng còn tích.
+Ô vừa bị đổi **nháy xanh** 1,8s (class `.pst-hit`) — không nháy thì không ai thấy app vừa làm gì.
+
+| Hàm | Việc |
+|---|---|
+| `PST_FIELDS` | **nguồn sự thật duy nhất**: 10 ô (`{k, id, sec, lbl, note, cl, al, no}`). `al` = nhãn nhận ra (đã bỏ dấu), `no` = nhãn chứa chữ này thì bỏ qua. **Thứ tự mảng = thứ tự dò nhãn**, nên ô có nhãn chung chung (ga-ra) phải để sau |
+| `pstKey` | bỏ dấu + hạ chữ thường + bỏ ký tự lạ — chỉ để **so nhãn**, không để hiển thị |
+| `pstParse` | khối chữ → `{tên ô: giá trị}` |
+| `pstField` | nhãn → ô nào (dùng "có chứa" + loại theo `no`) |
+| `pstNextIsLabel` | dòng kế tiếp là **nhãn khác**, không phải giá trị? Dấu hiệu: trùng khít một nhãn · có `*`/`:` ở cuối · tên ô nằm ở **cuối** dòng (`Phone Gara`). Giá trị thì tên ô nằm ở **đầu** (`Gara Hòa Bình`) |
+| `pstLooksLabel` `pstCutLabel` | cắt phần `Nhãn khác:…` lỡ dính vào sau một giá trị |
+| `pstStory` | câu kể của ô *Diễn biến tai nạn* → tên lái xe + ngày tổn thất |
+| `pstBks` `pstCode` `pstDate` `pstPhone` | lọc giá trị theo hình dạng; không đúng dạng thì trả **rỗng** (ô đó không được đề nghị) |
+| `pstPicked` `pasteCount` | các dòng còn tích → nút *Điền vào biểu mẫu* bật/tắt theo số đó |
+| `pstWipe` | xóa khung dán — gọi sau khi điền xong và trong `resetApp()` |
+
+`pstParse()` nhận **ba dạng** hay gặp khi copy từ màn hình hệ thống: `Nhãn: giá trị` · nhãn một
+dòng rồi giá trị ở dòng dưới · `nhãn<TAB>giá trị`. Nó còn tách thêm ở chỗ **2+ khoảng trắng đứng
+trước một "Nhãn:" khác** để hai cặp nằm cùng một dòng (copy từ bảng) không dính vào nhau, và
+**dò lại trên cả khối** cho `bks` + `maHs` khi không nhãn nào nhận ra (copy đúng một dòng bảng
+thì chỉ còn giá trị). Số điện thoại đi kèm tên GĐV (`Trần Văn Bình - 0987654321`) được tách
+sang ô Điện thoại GĐV.
+
+#### Màn hình hồ sơ thật (btxcg.pti.com.vn → `ClaimCar/DetailClaim`)
+
+Những gì đong được từ chính màn hình đó — **đừng thiết kế lại theo phỏng đoán**:
+
+| Sự thật | App làm gì |
+|---|---|
+| **Giá trị nằm trong `<input>`/`<textarea>`**, nên bôi đen cả trang rồi Ctrl+C **chỉ ra tên trường**, không có nội dung | `pstNextIsLabel()` chặn lấy nhãn này làm giá trị của nhãn kia; khối kết quả nói thẳng lý do và chỉ cách copy **từng ô** (bấm vào ô → Ctrl+A → Ctrl+C). Hướng dẫn mục A2 có khối ⚠️ riêng |
+| Chữ thường copy được: dòng `Số hồ sơ: 0012345/000-013/0009876/BT/013-XCG/XO/2026` + `Mã giám định viên: HUNG09` **nằm cùng một dòng** | `pstCutLabel()` cắt phần `Nhãn khác:…` dính sau giá trị; `Mã giám định viên` là **mã**, bị `no:['ma giam dinh']` chặn khỏi ô tên GĐV (bản ảnh in tên người) |
+| Biển số lưu **liền một dãy**: `14A99999` | `pstBks()` tách `14A-999.99` **chỉ khi** dãy 5 số không có dấu phân cách nào; `29A-12345` đã có dấu gạch thì giữ nguyên |
+| **Tên lái xe không có ô riêng** — chỉ nằm trong câu kể của ô *Diễn biến tai nạn* | `pstStory()` lấy tên giữa `anh/chị/ông/bà` và `điều khiển`, cộng ngày sau chữ `ngày`. Chỉ chạy khi khối chữ có từ chỉ dấu (`PST_STORY`), kẻo mọi ngày trong hồ sơ thành ngày tổn thất |
+| Chép riêng một ô thì **không có nhãn nào đi kèm** (`14A99999` · `Công Ty TNHH Ô Tô Minh Phát`) | biển số bắt theo hình dạng; tên ga-ra bắt theo **chữ mở đầu tên doanh nghiệp** (`PST_GARA_HEAD`: công ty · cty · gara · xưởng · DNTN · chi nhánh…), và chỉ khi ô ga-ra còn trống |
+| Bốn nhãn cùng chứa chữ "Gara": `Mã Gara sửa chữa` · `Tên Gara` · `Phone Gara` · `Email Gara` · `Thanh toán qua Gara` | chỉ `Tên Gara` được nhận; số còn lại nằm trong `no` của ô ga-ra |
+| Màn hình không có ô *Ngày giám định*, *Phòng / Khu vực*, *Loại xe* | không cố đoán — ba ô đó vẫn nhập tay / lấy từ bộ nhớ (`pti_phong_last`) |
+
+`pasteApply()` đi đúng đường của các hàm có sẵn, **không gán tay**: `fGdv` → `fillGdvTel()` rồi
+mới đến `fSdtGdv` → `rememberGdvTel()` (ngược lại thì số vừa dán bị số đã nhớ ghi đè) ·
+`fPhong` → `rememberPhong()` · hai ô ngày ghi vào input ẩn rồi `syncNgayPicker()` /
+`onDatePick()` đúng nếp mở hồ sơ · cuối cùng `updateLoaiPreview()` + `updateSummaries()` +
+`scheduleDraftSave(false)` + `bbTouch()`.
+
+**Ctrl+V ngay trên một ô** của khung ②/③/⑤ (`PST_INPUT_IDS`) cũng mở hộp này — nhưng **chỉ khi**
+khối dán có `\n` hoặc `\t` **và** nhận ra được ít nhất một ô; dán một giá trị lẻ thì để trình
+duyệt làm như thường. Cướp phím `Ctrl+V` rộng hơn thế là làm người dùng không dán nổi một chữ.
+Riêng **ảnh** thì cướp luôn: dán ảnh vào một ô chữ vốn chẳng làm được gì.
+
+#### Dán ẢNH CHỤP MÀN HÌNH hồ sơ (cùng hộp `#pasteModal`)
+
+Màn hình hồ sơ giữ giá trị trong `<input>`, nên **đường duy nhất lấy được trọn một hồ sơ trong
+một lần** là chụp màn hình. Ảnh dán vào hộp được đọc chữ **ngay trên máy** bằng `tesseract.js`
+(chính thư viện màn hình 4, `scLoadTess()` + `scOcrWords()`, nạp lười) rồi **dựng lại thành khối
+`Nhãn: giá trị`** và đi tiếp qua đúng `pstParse()` như chữ dán tay — không có nhánh song song nào.
+
+| Hàm | Việc |
+|---|---|
+| `pstClipImage(dt)` | lấy ảnh từ `clipboardData` / `dataTransfer` (xét cả `items` và `files`) |
+| `pstImgCv(file)` | ảnh → canvas **xám**, phóng to tới `PST_OCR_W` (2400px) nhưng **≤ 2,4×** và ≤ `PST_OCR_MAXP` (14 triệu điểm ảnh) |
+| `pstOcrLines(words)` | từ + khung bao → **dòng**, mỗi dòng chia thành **ô** khi khoảng trống ngang > `max(10, cao dòng × 1,1)`; bỏ từ có `confidence < 40` |
+| `pstOcrPairs(lines)` | ô **nhãn** ở trên ghép với ô ngay **dưới** chồng cột ≥ 45% → `"Nhãn: giá trị"` |
+| `pstOcrText(words, raw)` | các cặp ghép được đặt **TRƯỚC** (vì `pstParse` lấy lần đầu), rồi tới toàn văn dựng lại theo dòng/ô |
+| `pstReadImage(file)` | cả lượt: canvas → worker → `pstOcrText` → **nối thêm** vào `#pasteSrc` → `pasteScan()`; `finally` luôn `worker.terminate()` |
+
+**Vì sao phải ghép theo TOẠ ĐỘ, không đọc theo dòng chữ:** biểu mẫu đặt nhãn **ở trên** ô nhập và
+xếp nhiều cột, nên "một dòng chữ" của ảnh là nhiều ô của những trường khác nhau. Nối cả dòng
+thành một chuỗi thì nhãn cột này dính giá trị cột kia (`Biển số: Công Ty TNHH…`). Hai ngưỡng
+giữ cho việc ghép không bừa: cột phải **chồng ≥ 45%**, và hàng giá trị phải cách nhãn **≤ 2,6 lần
+chiều cao dòng** — xa hơn là một nhóm khác của biểu mẫu, thà **bỏ** còn hơn ghép sai.
+
+Phóng to ảnh là **bắt buộc**: chữ giao diện chỉ cao 12–16px, không phóng thì đọc sai rất nhiều.
+Nhưng chặn ở 2,4× và 14MP, kẻo ảnh 4K làm nghẽn tab. Ảnh đổi sang **xám** trước khi đọc.
+
+`_pstOcrBusy` chặn hai lượt đọc chồng nhau và **khoá nút *Điền vào biểu mẫu*** trong lúc đọc
+(`pasteCount()` xét nó) — điền dở khi bảng còn đang thay là mời sai dữ liệu.
+Chữ đọc được **nối thêm** vào khung chứ không ghi đè, nên chụp nhiều vùng rồi dán lần lượt được.
+
+> **Ảnh không rời khỏi máy** — không máy chủ, không khóa API, đúng nếp OCR của màn hình 4.
+> Đây vẫn là **cùng một ngoại lệ có chủ ý** về thư viện ngoài, không phải thư viện thứ hai.
+
+**Bốn bẫy đã sửa, đừng lặp lại** (`tests/test6.mjs` giữ phép thử cho cả bốn):
+1. Ở **dạng nhãn-trên-giá-trị-dưới**, nhận nhãn bằng "có chứa" thì mất đúng những giá trị có
+   chứa lại tên nhãn (tên ga-ra gần như luôn bắt đầu bằng chữ "Gara"); còn so **khít** thì
+   `Tên Gara` lại nuốt ngay `Phone Gara` của dòng dưới làm giá trị. Phải là `pstNextIsLabel()`
+   — xét cả `*`/`:` cuối dòng và **vị trí** của tên ô trong dòng.
+2. Nhãn *Điện thoại GĐV* có chứa `gdv` → ô `sdt` phải dò **trước** ô `gdv`, và `gdv` có
+   `no:['dien thoai','sdt',…]`; để ngược thì số điện thoại biến mất.
+3. Nhãn *Điện thoại chủ xe* / *Địa chỉ chủ xe* có chứa `chu xe`, *Địa điểm tổn thất* có chứa
+   `dia diem` → phải có danh sách `no`, kẻo số điện thoại khách hàng bị điền vào ô tên lái xe
+   và hiện trường tai nạn bị điền vào ô ga-ra.
+4. `pstBks()` chỉ được nhận chữ số sau khối chữ (biển `14B1-234.56`) khi **sau nó có dấu phân
+   cách**; không thì `29A12345` ra `29A1-2345`. `pstCode()` **giữ nguyên** dấu phân cách của hệ
+   thống (`XCG-2026-0042` vẫn ra dấu gạch), đừng chuẩn hóa về dấu chấm.
+
+> Số hồ sơ của hệ thống (`0012345/000-013/0009876/BT/013-XCG/XO/2026`) **không** khớp
+> `pstCode()`; nó đi theo đường `pstOneLine()` nên vào ô Số HSBT nguyên vẹn. Đừng siết
+> `pstCode()` chặt hơn tới mức chặn luôn nhánh dự phòng này.
 
 *Phần ảnh* — xem chi tiết bên dưới.
 
@@ -617,7 +728,10 @@ Bộ test **nằm trong repo**: `cd tests && npm install && npm test` (xem `test
 Nó **trích ba khối `<script>` cuối của `index.html`** — tìm theo dấu mốc `MÀN HÌNH 3` /
 `MÀN HÌNH 4` / `MÀN HÌNH 5` trong chú thích, **không** lấy theo thứ tự — rồi chạy bằng
 **Node + `vm.runInThisContext`** với `$`/`document` giả lập; không có bản sao mã nguồn nào,
-nên sửa app là test theo ngay.
+nên sửa app là test theo ngay. Riêng `test6.mjs` cắt **hai đoạn giữa** khối màn hình 1–2 —
+`DÁN THÔNG TIN TỪ MÀN HÌNH HỒ SƠ BỒI THƯỜNG` → `Hộp thoại dán`, và
+`Dán ẢNH CHỤP MÀN HÌNH hồ sơ` → `Kéo một ảnh thả thẳng vào khung dán` — vì phần còn lại của
+khối đó (và hai dòng gắn listener kéo-thả ở cuối đoạn sau) đụng DOM ngay lúc nạp.
 
 | File | Kiểm gì |
 |---|---|
@@ -626,6 +740,7 @@ nên sửa app là test theo ngay.
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
 | `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) — 41 mục |
 | `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) — 81 mục |
+| `test6.mjs` | **màn hình 1 · dán thông tin từ hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · điều kiện cướp phím Ctrl+V · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô) — 26 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 
@@ -1497,6 +1612,11 @@ Trên ≤700px mỗi nút chiếm trọn một hàng (`flex:1 1 100%` + viền t
 
 **Thẻ việc chính `.card.act`** — đầu thẻ tô vàng (`--sand-2` → `--sand`) thay cho xanh, dành cho
 thẻ mang hành động chính của màn hình (hiện chỉ `⚡ Xuất PDF` ở bước 2).
+
+**Dải mời dán `.pst-row`** — viền **chấm** màu `--brand` trên nền `--brand-soft`, đặt ở đầu
+khung ②. Viền chấm là quy ước "lối đi tắt, không bắt buộc" (giống `.stp.free` của thanh bước);
+bảng soát lại trong hộp thoại dùng `.pst-r` (lưới ô tích · nhãn · ô sửa giá trị), `.pst-r.off`
+cho dòng đã bỏ tích và `.pst-hit` là nháy xanh trên ô vừa được điền.
 
 **Quy ước đọc màu** (giải thích cho người dùng ở `huong-dan.html` mục A1):
 xanh nhạt = khung chứa dữ liệu · ô nhập liệu luôn **nền trắng** trong khung xanh ·

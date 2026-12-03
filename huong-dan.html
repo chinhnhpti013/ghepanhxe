@@ -350,10 +350,53 @@ td{color:var(--text-2)}
             <a href="#bien-ban">A7</a>.</td></tr>
   </table>
   </div>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · dán thông tin từ hồ sơ thay cho gõ tay từng ô</div>
+    <p>Ở đầu khung ❷ có nút <span class="btn-ex">📋 Dán thông tin từ hồ sơ</span>. Mở hồ sơ bồi
+       thường trên hệ thống, copy chỗ nào cũng được rồi dán vào (<b>Ctrl+V</b>) — dán được
+       <b>nhiều lần, nhiều chỗ</b> vào cùng một khung. Hai chỗ đáng copy nhất:</p>
+    <ul>
+      <li>Dòng <b>Số hồ sơ</b> ở giữa màn hình (bôi đen bằng chuột được).</li>
+      <li>Ô <b>Diễn biến tai nạn</b> — bấm vào ô, <b>Ctrl+A</b> rồi <b>Ctrl+C</b>. Câu kể trong
+          đó có sẵn <b>tên lái xe · ngày tai nạn · biển số</b>:</li>
+    </ul>
+    <pre>Số hồ sơ: 0012345/000-013/0009876/BT/013-XCG/XO/2026
+Khoảng 07h10 ngày 03/12/2026 tại Bắc Giang, anh:Nguyễn Văn Nam
+điều khiển xe 14A99999 lưu thông đường hẹp…
+Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
+    <p>Ứng dụng hiện một bảng: mỗi dòng là một ô sắp được điền, <b>sửa lại được</b>, ô nào không
+       muốn thì bỏ tích. Ô nào đang có chữ sẵn thì bảng báo rõ <i>“sẽ bị thay”</i>. Bấm
+       <span class="btn-ex">✅ Điền vào biểu mẫu</span> là xong — những ô vừa được điền
+       <b>nháy xanh một lát</b> cho dễ nhận. Biển số <code>14A99999</code> được viết lại thành
+       <code>14A-999.99</code> cho đúng lối của bản ảnh.</p>
+    <p>Thông tin nào không nhận ra thì bảng nói luôn là không thấy, bạn gõ tay ô đó như bình
+       thường. Khối dán có cả <b>tên lái xe · loại xe · ngày tổn thất</b> thì ba ô của khung ❺
+       cũng được điền sẵn.</p>
+    <p>Nhanh hơn nữa: <b>Ctrl+V ngay trên một ô</b> của khung ❷ / ❸ cũng mở bảng này. Còn dán
+       đúng một giá trị (chỉ cái biển số chẳng hạn) thì vẫn vào thẳng ô đó như thường.</p>
+  </div>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · chụp màn hình hồ sơ rồi dán cả ảnh vào</div>
+    <p>Không muốn copy từng ô thì <b>chụp màn hình hồ sơ</b> (phím <b>PrtSc</b>, hoặc
+       <b>Windows + Shift + S</b> để khoanh một vùng) rồi dán cả ảnh vào khung bằng
+       <b>Ctrl+V</b>. Kéo thả một tệp ảnh vào khung cũng được, hoặc bấm
+       <span class="btn-ex">🖼️ Đọc ảnh chụp màn hình</span> để chọn ảnh từ máy.</p>
+    <p>Ứng dụng <b>tự đọc chữ trên ảnh</b> rồi điền vào đúng bảng soát lại như trên — vẫn
+       sửa được, vẫn bỏ tích được trước khi điền. Có một vạch chạy báo đang đọc; lần đầu dùng
+       cần mạng và chờ vài chục giây để tải bộ đọc chữ tiếng Việt, những lần sau nhanh hơn.</p>
+    <p><b>Ảnh không gửi đi đâu cả</b> — máy bạn tự đọc. Chụp càng to càng rõ thì đọc càng đúng;
+       chữ nào đọc lệch thì sửa thẳng trong bảng, nhanh hơn gõ lại cả ô.</p>
+  </div>
+  <div class="warn">
+    ⚠️ <b>Bôi đen cả trang hồ sơ rồi copy thì không ăn thua.</b> Chữ nằm trong các <b>ô nhập</b>
+    của hệ thống (biển số, tên gara, ngày…) <b>không được copy theo</b> — dán ra chỉ còn tên các
+    trường. Hai cách chữa: <b>chụp màn hình rồi dán cả ảnh</b> (xem ví dụ ngay trên), hoặc copy
+    <b>từng ô</b> — bấm vào ô → <b>Ctrl+A</b> → <b>Ctrl+C</b>, dán lần lượt mấy ô vào khung.
+  </div>
   <div class="tip">
     💡 <b>Hai ô tự nhớ cho lần sau.</b> Ô <b>Giám định viên</b> và <b>Phòng / Khu vực</b> vừa gõ
     tay được, vừa bấm mũi tên <span class="btn-ex">▼</span> để chọn lại tên đã dùng. Gõ tìm
-    <b>không cần dấu</b> — gõ <i>"do quoc"</i> là ra <i>"Đỗ Quốc Việt"</i>. Riêng tên
+    <b>không cần dấu</b> — gõ <i>"do quoc"</i> là ra <i>"Phạm Quốc Việt"</i>. Riêng tên
     <b>Phòng</b> dùng lần gần nhất sẽ <b>tự điền lại</b> những lần mở app sau, còn
     <b>số điện thoại</b> được nhớ theo <b>từng tên giám định viên</b>.
   </div>
