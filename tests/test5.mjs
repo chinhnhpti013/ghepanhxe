@@ -895,5 +895,23 @@ try {
   c.o.speed = 1; c.o.aud = 'keep'; ev('vd').advOn = false;
 } catch (e) { bad('thời lượng file ra', e); }
 
+console.log('\n== Khối tùy chọn gấp gọn của thẻ Nén ==');
+try {
+  if (ev("foldOpen('vdEncOpt')")) throw new Error('mặc định phải là ẩn');
+  if ($('vdEncOptBd').style.display !== 'none') throw new Error('thân khối phải ẩn');
+  // Ẩn CHỈ là ẩn: ô trong khối vẫn có tác dụng (khác công tắc Nâng cao)
+  const c5 = ev('vdCur()'); c5.o.res = 720;
+  const geo5 = ev('vdGeom')(c5, c5.o);
+  if (Math.min(geo5.w, geo5.h) !== 720)
+    throw new Error('ẩn khối mà ô Độ phân giải lại ngừng tác dụng: ' + geo5.w + 'x' + geo5.h);
+  c5.o.res = 0;
+  ev("foldSet('vdEncOpt', true)");
+  if ($('vdEncOptBd').style.display !== '') throw new Error('bật rồi mà thân khối còn ẩn');
+  ev("foldSet('vdEncOpt', false)");
+  if ($('vdEncOptBd').style.display !== 'none') throw new Error('tắt rồi mà thân khối còn hiện');
+  ok('mặc định ẩn, bật/tắt được, và ẩn KHÔNG làm ô trong khối ngừng tác dụng');
+} catch (e) { bad('khối tùy chọn gấp gọn', e); }
+
+
 console.log(`\n═══ ${pass} đạt · ${fail} lỗi ═══\n`);
 process.exit(fail ? 1 : 0);

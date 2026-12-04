@@ -977,6 +977,36 @@ try {
   ok('bỏ cắt viền → 4 góc đúng bằng cả ảnh', `${sw}×${sh}`);
 } catch (e) { bad('scFullAll', e); }
 
+console.log('\n== Ba khối tùy chọn gấp gọn ==');
+try {
+  // Mặc định ẨN cả ba, và scRender() không được tự mở lại
+  ev('scRender()');
+  for (const id of ['scPgOpt', 'scExpOpt', 'scOcrOpt']) {
+    if (ev(`foldOpen('${id}')`)) throw new Error(id + ': mặc định phải là ẩn');
+    if ($(id + 'Bd').style.display !== 'none') throw new Error(id + ': thân khối phải ẩn');
+  }
+  ev("foldSet('scExpOpt', true)");
+  if ($('scExpOptBd').style.display !== '') throw new Error('bật rồi mà thân khối còn ẩn');
+  ev('scRender()');
+  if ($('scExpOptBd').style.display !== '') throw new Error('scRender() đóng mất khối đang mở');
+  ev("foldSet('scExpOpt', false)");
+  if ($('scExpOptBd').style.display !== 'none') throw new Error('tắt rồi mà thân khối còn hiện');
+  ok('bộ lọc · khổ trang PDF · ngôn ngữ OCR: mặc định ẩn, bật/tắt được, scRender giữ nguyên');
+
+  // Hai thẻ gấp gọn: thân đóng sẵn, nhưng ĐẦU THẺ (tên chức năng + chip) phải ở lại
+  for (const id of ['scSignFold', 'scEditFold']) {
+    if (ev(`foldOpen('${id}')`)) throw new Error(id + ': mặc định phải là đóng');
+    if ($(id + 'Bd').style.display !== 'none') throw new Error(id + ': thân thẻ phải đóng');
+  }
+  if ($('scSignCard').style.display === 'none') throw new Error('đầu thẻ Ký phải còn hiện');
+  if (!$('scSignTag').textContent) throw new Error('chip đếm vật đã đặt phải còn chữ');
+  ev("foldSet('scSignFold', true)");
+  ev('scRender()');
+  if ($('scSignFoldBd').style.display !== '') throw new Error('scRender() đóng mất thẻ đang mở');
+  ev("foldSet('scSignFold', false)");
+  ok('Ký · ghi chú · đóng dấu + Chỉnh sửa file PDF: thân đóng sẵn, đầu thẻ và chip ở lại');
+} catch (e) { bad('khối tùy chọn gấp gọn', e); }
+
 console.log('\n' + (fail ? `✗ ${fail} mục KHÔNG đạt (${pass} đạt).` : `Tất cả ${pass} mục đạt.`));
 console.log('File kết quả xem ở tests/.out/');
 process.exit(fail ? 1 : 0);

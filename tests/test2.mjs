@@ -76,6 +76,15 @@ Object.assign(G, {
              arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) };
   }
 });
+// localStorage cua Node 24 la thuoc tinh CHI DOC cua globalThis (xem test4.mjs),
+// phai dat bang defineProperty. Cong tac gap gon #tzOptOn nho trang thai vao day.
+const _ls = {};
+Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: {
+  getItem: k => (k in _ls ? _ls[k] : null),
+  setItem: (k, v) => { _ls[k] = String(v); },
+  removeItem: k => { delete _ls[k]; },
+} });
+
 vm.runInThisContext(code, { filename: 'man-hinh-3.js' });
 const ev = e => vm.runInThisContext(e);
 const ctx = G;
@@ -309,6 +318,40 @@ try {
   tzPgRender(); tzPgRot(0); tzPgGone(1); tzPgMove(0, 1); tzPgAll(); tzPgRotAll();
   ok('luoi trang: xoay / bo / doi cho / lay lai het');
 } catch (e) { bad('giao dien', e); }
+
+console.log('== Cong tac gap gon khoi tuy chon ==');
+try {
+  // Mac dinh AN, va nho vao localStorage
+  if (foldOpen('tzOpt')) throw new Error('mac dinh phai la AN');
+  tzOpen('merge');
+  if ($('tzOptWrap').style.display !== '') throw new Error('cong cu co tuy chon thi phai hien khung');
+  if ($('tzOptHd').style.display  !== '')  throw new Error('dau khoi phai hien');
+  if ($('tzOptBd').style.display  !== 'none') throw new Error('than khoi phai an khi chua bat');
+  if ($('tzOptOn').checked) throw new Error('cong tac phai dang tat');
+  ok('mac dinh an, dau khoi van hien de bat len');
+
+  foldSet('tzOpt', true);
+  if ($('tzOptBd').style.display !== '') throw new Error('bat roi ma than khoi con an');
+  if (localStorage.getItem('pti_fold') !== '{"tzOpt":1}')
+    throw new Error('chua ghi localStorage: ' + localStorage.getItem('pti_fold'));
+  tzOpen('number');                       // doi cong cu -> van mo, vi da nho
+  if ($('tzOptBd').style.display !== '') throw new Error('doi cong cu thi mat trang thai da nho');
+  foldSet('tzOpt', false);
+  if ($('tzOptBd').style.display !== 'none') throw new Error('tat roi ma than khoi con hien');
+  if (localStorage.getItem('pti_fold') !== '{}') throw new Error('tat roi ma chua xoa khoa');
+  ok('bat/tat duoc va nho vao localStorage', 'pti_fold');
+
+  // optsNeed = tuy chon chinh la noi dung cong viec -> luon mo, khong co cong tac
+  for (const id of ['split', 'pages']) {
+    tzOpen(id);
+    if (!TOOLS[id].optsNeed) throw new Error(id + ': phai khai optsNeed');
+    if ($('tzOptHd').style.display !== 'none') throw new Error(id + ': khong duoc co cong tac');
+    if ($('tzOptBd').style.display !== '')     throw new Error(id + ': tuy chon phai luon hien');
+  }
+  tzOpen('compress');                     // cac cong cu khac thi gap gon duoc
+  if ($('tzOptHd').style.display !== '') throw new Error('Nen PDF phai gap gon duoc');
+  ok('Tach PDF + Sap xep trang luon mo tuy chon, cac cong cu khac thi gap gon');
+} catch (e) { bad('cong tac gap gon', e); }
 
 const tail = skipped ? ` (${skipped} m\u1ee5c b\u1ecf qua v\u00ec thi\u1ebfu file m\u1eabu)` : '';
 console.log(fail ? `\n${pass} \u0111\u1ea1t / ${fail} KH\u00d4NG \u0110\u1ea0T${tail}\n`

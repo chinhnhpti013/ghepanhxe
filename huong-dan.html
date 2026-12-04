@@ -341,12 +341,13 @@ td{color:var(--text-2)}
             <b>Ngày giám định</b> — <b>ứng dụng tự điền hôm nay</b>, thường không phải sửa.</td></tr>
     <tr><td><b>❸ Nơi giám định &amp; người thực hiện</b></td>
         <td><b>Tên ga-ra *</b> · <b>Giám định viên *</b> · <b>Phòng / Khu vực *</b> (in ở chân
-            trang) · <b>Điện thoại GĐV</b> (chỉ in lên biên bản, không in lên bản ảnh).</td></tr>
+            trang).</td></tr>
     <tr><td><b>❹ Bố cục trang in</b></td>
         <td>A4 dọc hay ngang, và mỗi trang bao nhiêu ảnh.</td></tr>
     <tr><td><b>❺ Biên bản giám định</b><br><i>(khung vàng)</i></td>
         <td>Chỉ hiện ở kiểu <i>chi tiết thiệt hại</i>. Tích vào đây mới có biên bản, và mới hiện
-            thêm ba ô <b>Tên lái/chủ xe · Loại xe · Ngày tổn thất</b> — xem mục
+            thêm bốn ô <b>Tên lái/chủ xe · Loại xe · Ngày tổn thất · Điện thoại GĐV</b> — bốn ô này
+            <b>chỉ in lên biên bản</b>, không in lên bản ảnh. Xem mục
             <a href="#bien-ban">A7</a>.</td></tr>
   </table>
   </div>
@@ -801,10 +802,19 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
     <li>Chọn một ô công cụ.</li>
     <li><b>Kéo thả</b> file vào khung, hoặc bấm <b>Chọn file</b>. Công cụ nhận nhiều file thì xếp
         lại thứ tự bằng <b>▲ ▼</b>, bỏ bớt bằng <b>🗑</b>.</li>
-    <li>Chỉnh các tuỳ chọn rồi bấm nút <b>chạy</b> màu xanh ở dưới.</li>
+    <li>Bấm nút <b>chạy</b> màu xanh ở dưới. <b>Không phải chỉnh gì thêm</b> — xem khung
+        <i>⚙ Tùy chọn</i> ngay dưới.</li>
     <li>Bấm nút tải ở khối kết quả. <b>Ra nhiều file thì tải về một file ZIP.</b></li>
   </ol>
   <p>Bấm <b>← Tất cả công cụ</b> để về lưới, hoặc <b>← Về Lập bản ảnh</b> để về màn hình 1.</p>
+  <div class="tip">
+    💡 <b>Khung ⚙ Tùy chọn đóng sẵn.</b> Mỗi công cụ có thêm vài ô chọn (khổ giấy, cỡ chữ, mức
+    nén…), nhưng chúng <b>đã đặt sẵn giá trị dùng được ngay</b> nên khung để đóng cho gọn mắt.
+    Cần đổi thì gạt công tắc <b>Hiện</b> ở đầu khung. Chữ bên cạnh công tắc cho biết
+    <b>bạn đã đổi mấy ô</b> — đã đổi thì ô đó <b>vẫn có tác dụng</b> dù khung đang đóng.
+    Riêng <b>✂️ Tách PDF</b> và <b>🗂 Sắp xếp &amp; xoá trang</b> thì mở sẵn, vì ở đó bạn
+    <b>buộc phải</b> chọn trang.
+  </div>
 
   <h3 id="cc-bang">B2. Mười một công cụ</h3>
   <div class="tbl-wrap">
@@ -935,7 +945,8 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
 
   <h3 id="q-loc">C3. Làm rõ chữ</h3>
   <p>Chọn ở ô dưới mỗi trang (riêng từng trang) hoặc ở ô <b>Bộ lọc làm rõ cho tất cả</b>
-     (một lượt cho mọi trang).</p>
+     (một lượt cho mọi trang). Ô "cho tất cả" nằm trong khung <b>⚙ Bộ lọc &amp; độ phân giải</b> —
+     khung này <b>đóng sẵn</b>, gạt công tắc <b>Hiện</b> ở đầu khung là ra.</p>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:26%">Chọn</th><th>Hợp với</th></tr>
@@ -955,9 +966,9 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
     <tr><td><b>Không xử lý</b></td><td>Giữ nguyên ảnh, chỉ cắt viền và bẻ thẳng.</td></tr>
   </table>
   </div>
-  <p>Ô <b>Độ phân giải trang quét</b>: <i>Nhẹ</i> · <i>Chuẩn</i> (mặc định) · <i>Nét</i>. Càng nét thì xử lý
-     càng lâu và file càng nặng. Ứng dụng <b>không phóng to quá ảnh thật</b>, vì phóng lên chỉ
-     làm file nặng chứ không nét thêm.</p>
+  <p>Ô <b>Độ phân giải trang quét</b> (cùng khung ⚙ đó): <i>Nhẹ</i> · <i>Chuẩn</i> (mặc định) ·
+     <i>Nét</i>. Càng nét thì xử lý càng lâu và file càng nặng. Ứng dụng <b>không phóng to quá ảnh
+     thật</b>, vì phóng lên chỉ làm file nặng chứ không nét thêm.</p>
   <h4>Xem to để kiểm tra</h4>
   <p>Ảnh nhỏ trong lưới chỉ rộng bằng ngón tay, không đủ để biết bộ lọc có ăn mất nét chữ không.
      <b>Bấm vào ảnh nhỏ</b> để mở khung xem lớn:</p>
@@ -974,9 +985,12 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
   </ul>
 
   <h3 id="q-ky">C4. Ký &amp; đóng dấu</h3>
-  <p>Thẻ <b>✍️ Ký · ghi chú · đóng dấu</b> ngay dưới lưới các trang: chọn trang rồi bấm
-     <span class="btn-ex">✍️ Mở màn hình ký trang này</span>. (Hoặc bấm nút <b>✍️</b> chữ xanh ngay
-     dưới ảnh nhỏ của trang đó.)</p>
+  <p>Thẻ <b>✍️ Ký · ghi chú · đóng dấu</b> ngay dưới lưới các trang. Thẻ này <b>đóng sẵn cho gọn
+     mắt</b> — gạt công tắc <b>Mở</b> ở đầu thẻ, rồi chọn trang và bấm
+     <span class="btn-ex">✍️ Mở màn hình ký trang này</span>. (Hoặc bỏ qua thẻ, bấm luôn nút
+     <b>✍️</b> chữ xanh ngay dưới ảnh nhỏ của trang cần ký.)</p>
+  <p>Chữ bên phải đầu thẻ cho biết <b>đã đặt mấy vật trên mấy trang</b>, nên đóng thẻ lại vẫn
+     theo dõi được. <b>Đóng thẻ không xoá chữ ký đã đặt.</b></p>
   <p>Bốn thứ đặt lên trang được:</p>
   <ul>
     <li><b>✍️ Chữ ký</b> — <span class="btn-ex">✍️ Vẽ chữ ký mới</span> (vẽ bằng ngón tay, bút
@@ -1003,8 +1017,9 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:28%">Nút</th><th>Làm gì</th></tr>
-    <tr><td><b>📄 Xuất file PDF</b></td><td>Ghép mọi trang thành một PDF. Chọn khổ trang, lề và
-        chất lượng.</td></tr>
+    <tr><td><b>📄 Xuất file PDF</b></td><td>Ghép mọi trang thành một PDF. Bấm là ra ngay —
+        muốn đổi khổ trang, lề, chất lượng hay tên file thì gạt công tắc <b>Hiện</b> ở khung
+        <b>⚙ Khổ trang PDF &amp; tên file</b> phía trên dải nút.</td></tr>
     <tr><td><b>🖼 Xuất ảnh JPG</b></td><td>Mỗi trang một ảnh; nhiều trang thì gói thành một
         <b>ZIP</b>.</td></tr>
     <tr><td><b>📤 Chia sẻ PDF</b></td><td>Mở khung chia sẻ của chính thiết bị — gửi thẳng sang
@@ -1017,8 +1032,10 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
   </table>
   </div>
   <h4>Đọc chữ trên ảnh thành văn bản</h4>
-  <p>Chọn ngôn ngữ (<b>Tiếng Việt</b> / Việt + Anh / Anh) và quét tất cả trang hay chỉ trang đầu.
-     Chữ đọc được hiện trong ô văn bản, kèm bốn cách lấy ra:</p>
+  <p>Bấm <b>🔍 Nhận dạng chữ (OCR)</b> là chạy ngay với <b>Tiếng Việt</b> và <b>tất cả các
+     trang</b>. Cần tiếng Anh hay chỉ thử một trang thì gạt công tắc <b>Hiện</b> ở khung
+     <b>⚙ Ngôn ngữ &amp; phạm vi quét</b>. Chữ đọc được hiện trong ô văn bản, kèm bốn cách lấy
+     ra:</p>
   <ul>
     <li><b>📋 Sao chép toàn bộ</b> — dán thẳng vào email, Zalo, phần mềm nghiệp vụ.</li>
     <li><b>⬇ Tải file .txt</b> · <b>📝 Tải file Word</b> — mở ra sửa tiếp.</li>
@@ -1043,7 +1060,7 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
   <div class="tip">
     💡 Cần <b>nối file, tách trang, xoá trang, nén, đánh số, đóng dấu</b> thì dùng
     <b>mục 3 · Công cụ file</b>. Thẻ <b>🛠 Chỉnh sửa file PDF</b> ở cuối mục 4 có nút mở thẳng
-    từng công cụ đó.
+    từng công cụ đó — thẻ này <b>đóng sẵn</b>, gạt công tắc <b>Mở</b> ở đầu thẻ là ra 6 nút.
   </div>
 </section>
 
@@ -1147,6 +1164,10 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
      <b>giảm theo tỷ lệ %</b> so với file gốc · <b>tự nhập thông số</b> (cho người đã quen) ·
      <b>không nén</b> (chỉ cắt / xoay / chèn chữ, file ra có thể nặng hơn bản gốc).</p>
   <h4>Hình, định dạng và tiếng</h4>
+  <p>Ba mục này nằm trong khung <b>⚙ Hình ảnh · định dạng · âm thanh</b> —
+     <b>đóng sẵn</b> vì mặc định của cả ba là <i>giữ nguyên như video gốc</i>, dùng được ngay.
+     Cần đổi thì gạt công tắc <b>Hiện</b> ở đầu khung. Chữ bên cạnh công tắc cho biết
+     <b>bạn đã đổi mấy ô</b>; ô đã đổi thì <b>vẫn có tác dụng</b> dù khung đang đóng.</p>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:26%">Ô</th><th>Nên chọn gì</th></tr>

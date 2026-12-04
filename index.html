@@ -1141,8 +1141,27 @@ main > .foot{margin-top:auto}
 .tz-note b{color:var(--sand-tx)}
 .tz-warn{font-size:.76rem;line-height:1.6;color:var(--amber);margin-top:9px}
 
+/* ── Dải gấp gọn cho khối TÙY CHỌN (dùng chung cho màn hình 3, 4 và 5) ──
+   Mặc định ẨN: phần lớn hồ sơ chạy đúng với giá trị mặc định, bày hết ra chỉ rối.
+   Viền CHẤM là quy ước "lối đi tắt, không bắt buộc" của dự án (.stp.free, .pst-row). */
+.ofold{border:1px dashed var(--sky-b);border-radius:var(--r-sm);background:var(--surface);
+  margin:14px 0}
+.ofold-h{display:flex;align-items:center;gap:9px;padding:8px 12px;font-size:.75rem;
+  font-weight:800;color:var(--brand-d);text-transform:uppercase;letter-spacing:.04em}
+.ofold-h .sp{flex:1;min-width:4px}
+.ofold-h .tag{text-transform:none;letter-spacing:0;font-weight:600;font-size:.71rem;
+  color:var(--text-3)}
+.ofold-h .tag.fd-ch{color:var(--amber)}
+.ofold-h .sw{font-size:.74rem;color:var(--brand-d)}
+.ofold-h .sw-lb{font-weight:700}
+.ofold-bd{padding:2px 12px 13px}
+.ofold.plain{border:none;background:none;margin:0}
+.ofold.plain .ofold-bd{padding:0}
+.ofold-bd > .fsec:last-child,.ofold-bd > .tz-opt:last-child{margin-bottom:0}
+
 @media(max-width:700px){
   .stp-sep{margin:0 6px;height:24px}
+  .ofold-h{flex-wrap:wrap;gap:7px}
   .tool-grid{grid-template-columns:1fr;gap:10px}
   .tz-dz{flex-direction:column;align-items:stretch;text-align:center;gap:11px}
   .tz-run .btn{flex:1 1 100%}
@@ -1160,6 +1179,13 @@ main > .foot{margin-top:auto}
    Khối này đặt SAU phần CSS của màn hình 3, nên media query riêng của nó
    (ở cuối khối) nằm sau mọi khai báo gốc — xem bẫy thứ tự CSS ở CLAUDE.md.
    ──────────────────────────────────────────────────────────────────── */
+
+/* ── Công tắc mở/đóng THÂN THẺ (Ký · ghi chú · đóng dấu · Chỉnh sửa file PDF) ──
+   Đầu thẻ luôn hiện để còn chỗ bật lại và để cái tên chức năng không mất đi —
+   cùng nếp .vd-advhd của màn hình 5. */
+.sc-foldhd{flex-wrap:wrap;row-gap:7px}
+.sc-foldhd .sw{font-size:.76rem;color:var(--brand-d);letter-spacing:0}
+.sc-foldhd .sw-lb{font-weight:700}
 
 /* ── Lưới trang đã quét ── */
 .sc-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));margin-top:14px}
@@ -1609,7 +1635,7 @@ main > .foot{margin-top:auto}
             <div class="fsec-h"><span class="n">2</span>Hồ sơ &amp; xe<span class="sp"></span>
               <span class="tag">in ở đầu mỗi trang bản ảnh</span></div>
             <!-- Dán nhanh thông tin copy (hoặc ẢNH chụp màn hình) từ hồ sơ bồi thường.
-                 Điền cho cả khung ② và ③ (và 3 ô của khung ⑤ nếu khối dán có). -->
+                 Điền cho cả khung ② và ③ (và 4 ô của khung ⑤ nếu khối dán có). -->
             <div class="pst-row">
               <button class="btn btn-o btn-sm" id="btnPaste" onclick="openPaste()"
                       title="Dán chữ hoặc ảnh chụp màn hình hồ sơ bồi thường">📋 Dán thông tin từ hồ sơ</button>
@@ -1673,13 +1699,6 @@ main > .foot{margin-top:auto}
                   <button class="btn btn-n btn-icon" onclick="openPhongMgr()" title="Quản lý danh sách Phòng/khu vực">⚙️</button>
                 </div>
               </div>
-              <!-- Điện thoại GĐV — in lên Biên bản giám định (mục I). Nhớ theo từng GĐV
-                   ở localStorage pti_gdv_tel nên chọn lại tên là số tự điền. -->
-              <div class="fg">
-                <label>Điện thoại GĐV</label>
-                <input type="tel" id="fSdtGdv" inputmode="tel" placeholder="0987654321"
-                       autocomplete="off" onchange="rememberGdvTel()"/>
-              </div>
             </div>
           </div>
 
@@ -1737,11 +1756,21 @@ main > .foot{margin-top:auto}
                 </div>
                 <input type="hidden" id="fNgayTt"/>
               </div>
+              <!-- Điện thoại GĐV — CHỈ in lên Biên bản giám định (mục I), không in lên
+                   bản ảnh, nên nó ở đây cùng các ô tổn thất chứ không ở khung ③. Số vẫn
+                   được nhớ theo từng GĐV ở localStorage pti_gdv_tel (rememberGdvTel /
+                   fillGdvTel), nên chọn lại tên GĐV ở khung ③ là số tự điền vào đây. -->
+              <div class="fg">
+                <label>Điện thoại GĐV</label>
+                <input type="tel" id="fSdtGdv" inputmode="tel" placeholder="0987654321"
+                       autocomplete="off" onchange="rememberGdvTel()"/>
+              </div>
             </div>
             <span class="hint" id="ttHint" style="display:none;margin-top:8px">
-              Ba ô trên <b>không bắt buộc</b>, không in lên bản ảnh — chỉ dùng cho
+              Bốn ô trên <b>không bắt buộc</b>, không in lên bản ảnh — chỉ dùng cho
               <b>mục I · Thông tin cơ bản</b> của biên bản; bỏ trống thì biên bản in
-              dòng chấm để điền tay.</span>
+              dòng chấm để điền tay. Số điện thoại được <b>nhớ theo tên Giám định viên</b>,
+              lần sau chọn lại tên là tự điền.</span>
           </div>
 
           <div class="title-prev" id="loaiPreview"></div>
@@ -2070,8 +2099,26 @@ main > .foot{margin-top:auto}
         <!-- Danh sách file đã nạp -->
         <div class="tz-files" id="tzList"></div>
 
-        <!-- Tùy chọn riêng của từng công cụ -->
-        <div id="tzOpts"></div>
+        <!-- Lời giải thích ngắn về công cụ — LUÔN hiện -->
+        <div id="tzTip"></div>
+
+        <!-- Tùy chọn riêng của từng công cụ — gấp gọn, MẶC ĐỊNH ẨN.
+             Công cụ nào mà tùy chọn chính là nội dung công việc (Tách PDF phải
+             nhập khoảng trang, Sắp xếp trang phải thấy lưới trang) thì khai
+             optsNeed:true trong TOOLS — khối luôn mở và không có công tắc. -->
+        <div class="ofold" id="tzOptWrap" style="display:none">
+          <div class="ofold-h" id="tzOptHd"><span>⚙ Tùy chọn</span>
+            <span class="sp"></span>
+            <span class="tag" id="tzOptTag">đang ẩn · dùng mặc định</span>
+            <label class="sw"
+                   title="Hiện/ẩn các tùy chọn của công cụ này. Ẩn đi thì công cụ chạy bằng giá trị mặc định — giá trị đã đổi vẫn có tác dụng.">
+              <input type="checkbox" id="tzOptOn" onchange="foldSet('tzOpt', this.checked)"/>
+              <span class="sw-t"></span>
+              <span class="sw-lb">Hiện</span>
+            </label>
+          </div>
+          <div class="ofold-bd" id="tzOptBd" style="display:none"></div>
+        </div>
 
         <!-- Thanh chạy -->
         <div class="tz-run" id="tzRunBar" style="display:none">
@@ -2188,18 +2235,34 @@ main > .foot{margin-top:auto}
           <button class="btn btn-n btn-sm" onclick="scRotAll()">↻ Xoay tất cả 90°</button>
           <button class="btn btn-r btn-sm" onclick="scClearAll()">🗑 Xóa hết trang</button>
         </div>
-        <div class="tz-opt" style="margin-top:14px">
-          <div class="fg"><label>Bộ lọc làm rõ cho tất cả</label>
-            <!-- Danh sách bộ lọc do scFillFiltSelects() dựng từ SC_FILTS — đừng viết tay -->
-            <select id="scFiltAll" onchange="scFiltAllApply()"></select>
-            <span class="hint">trang mới nạp dùng <b>Màu — giữ màu, bỏ bóng tối</b></span></div>
-          <div class="fg"><label>Độ phân giải trang quét</label>
-            <select id="scQual" onchange="scReprocAll()">
-              <option value="1400">Nhẹ — cạnh dài 1400px (~150 DPI A4)</option>
-              <option value="2000" selected>Chuẩn — cạnh dài 2000px (~180 DPI A4)</option>
-              <option value="2800">Nét — cạnh dài 2800px (~250 DPI A4)</option>
-            </select>
-            <span class="hint">Càng nét thì xử lý càng lâu và file càng nặng.</span></div>
+        <!-- Bộ lọc + độ phân giải: gấp gọn, MẶC ĐỊNH ẨN (xem foldPaint ở khối
+             script màn hình 3). Bốn nút trên vẫn luôn hiện — đó là việc hay làm. -->
+        <div class="ofold" style="margin-top:14px">
+          <div class="ofold-h"><span>⚙ Bộ lọc &amp; độ phân giải</span>
+            <span class="sp"></span>
+            <span class="tag" id="scPgOptTag">đang ẩn · dùng mặc định</span>
+            <label class="sw"
+                   title="Hiện/ẩn các tùy chọn này. Ẩn đi thì ứng dụng dùng giá trị mặc định — giá trị bạn đã đổi vẫn có tác dụng.">
+              <input type="checkbox" id="scPgOptOn" onchange="foldSet('scPgOpt', this.checked)"/>
+              <span class="sw-t"></span>
+              <span class="sw-lb">Hiện</span>
+            </label>
+          </div>
+          <div class="ofold-bd" id="scPgOptBd" style="display:none">
+            <div class="tz-opt">
+              <div class="fg"><label>Bộ lọc làm rõ cho tất cả</label>
+                <!-- Danh sách bộ lọc do scFillFiltSelects() dựng từ SC_FILTS — đừng viết tay -->
+                <select id="scFiltAll" onchange="scFiltAllApply()"></select>
+                <span class="hint">trang mới nạp dùng <b>Màu — giữ màu, bỏ bóng tối</b></span></div>
+              <div class="fg"><label>Độ phân giải trang quét</label>
+                <select id="scQual" onchange="scReprocAll()">
+                  <option value="1400">Nhẹ — cạnh dài 1400px (~150 DPI A4)</option>
+                  <option value="2000" selected>Chuẩn — cạnh dài 2000px (~180 DPI A4)</option>
+                  <option value="2800">Nét — cạnh dài 2800px (~250 DPI A4)</option>
+                </select>
+                <span class="hint">Càng nét thì xử lý càng lâu và file càng nặng.</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2211,12 +2274,22 @@ main > .foot{margin-top:auto}
        PHẢI là một thẻ riêng. Trước đây đường vào duy nhất sau khi nạp file là nút ✍️
        nhỏ trong lưới 6 nút của từng trang, mà khối giới thiệu #scEmpty (chỗ nói
        "nạp trang xong còn ký được nữa") lại tắt đi ngay khi có trang — người dùng
-       báo "nạp file xong là mất chức năng ký". Đừng bỏ thẻ này đi. -->
+       báo "nạp file xong là mất chức năng ký". Đừng bỏ thẻ này đi.
+       Thân thẻ gấp gọn được (mặc định đóng), nhưng ĐẦU THẺ luôn hiện — cái tên
+       "Ký · ghi chú · đóng dấu" và chip đếm vật đã đặt phải nhìn thấy, nếu không
+       thì lại thành đúng lỗi người dùng đã báo. -->
   <div class="card" id="scSignCard" style="display:none">
-    <div class="card-hd"><span class="ico">✍️</span>Ký · ghi chú · đóng dấu
+    <div class="card-hd sc-foldhd"><span class="ico">✍️</span>Ký · ghi chú · đóng dấu
       <span class="sp"></span>
-      <span class="tag" id="scSignTag"></span></div>
-    <div class="card-bd">
+      <span class="tag" id="scSignTag"></span>
+      <label class="sw"
+             title="Mở/đóng phần Ký · ghi chú · đóng dấu. Đóng lại chỉ là cho gọn mắt — chữ ký và dấu đã đặt trên trang vẫn còn nguyên.">
+        <input type="checkbox" id="scSignFoldOn" onchange="foldSet('scSignFold', this.checked)"/>
+        <span class="sw-t"></span>
+        <span class="sw-lb">Mở</span>
+      </label>
+    </div>
+    <div class="card-bd" id="scSignFoldBd" style="display:none">
       <div class="tz-note" style="margin-bottom:14px">
         Vẽ chữ ký rồi <b>kéo vào đúng chỗ</b> trên trang; thêm được cả <b>ghi chú, con dấu
         và ngày</b>. Chữ ký được <b>nhớ lại trong máy</b> để lần sau dùng tiếp. Những vật này
@@ -2243,24 +2316,37 @@ main > .foot{margin-top:auto}
       <span class="sp"></span>
       <span class="tag" id="scExpTag"></span></div>
     <div class="card-bd">
-      <div class="fsec">
-        <div class="fsec-h"><span class="n">1</span>Khổ trang PDF</div>
-        <div class="tz-opt">
-          <div class="fg"><label>Khổ giấy</label>
-            <select id="scPgSize">
-              <option value="auto" selected>A4 tự chọn dọc/ngang theo trang</option>
-              <option value="a4">A4 dọc</option>
-              <option value="a4l">A4 ngang</option>
-              <option value="fit">Vừa đúng khổ ảnh quét</option>
-            </select></div>
-          <div class="fg"><label>Lề trang (mm)</label>
-            <input type="number" id="scPgPad" value="0" min="0" max="40" step="1"/>
-            <span class="hint">chỉ dùng khi chọn khổ A4</span></div>
-          <div class="fg"><label>Chất lượng JPEG trong PDF</label>
-            <input type="number" id="scPgQ" value="82" min="40" max="100" step="1"/>
-            <span class="hint">hạ xuống cho file nhẹ hơn khi gửi email</span></div>
-          <div class="fg"><label>Tên file</label>
-            <input type="text" id="scName" placeholder="Tai lieu quet"/></div>
+      <!-- Khổ trang PDF: gấp gọn, MẶC ĐỊNH ẨN — A4 tự chọn dọc/ngang là đúng
+           cho gần hết giấy tờ xe. Dải nút xuất bên dưới vẫn luôn hiện. -->
+      <div class="ofold">
+        <div class="ofold-h"><span>⚙ Khổ trang PDF &amp; tên file</span>
+          <span class="sp"></span>
+          <span class="tag" id="scExpOptTag">đang ẩn · dùng mặc định</span>
+          <label class="sw"
+                 title="Hiện/ẩn các tùy chọn này. Ẩn đi thì ứng dụng dùng giá trị mặc định — giá trị bạn đã đổi vẫn có tác dụng.">
+            <input type="checkbox" id="scExpOptOn" onchange="foldSet('scExpOpt', this.checked)"/>
+            <span class="sw-t"></span>
+            <span class="sw-lb">Hiện</span>
+          </label>
+        </div>
+        <div class="ofold-bd" id="scExpOptBd" style="display:none">
+          <div class="tz-opt">
+            <div class="fg"><label>Khổ giấy</label>
+              <select id="scPgSize">
+                <option value="auto" selected>A4 tự chọn dọc/ngang theo trang</option>
+                <option value="a4">A4 dọc</option>
+                <option value="a4l">A4 ngang</option>
+                <option value="fit">Vừa đúng khổ ảnh quét</option>
+              </select></div>
+            <div class="fg"><label>Lề trang (mm)</label>
+              <input type="number" id="scPgPad" value="0" min="0" max="40" step="1"/>
+              <span class="hint">chỉ dùng khi chọn khổ A4</span></div>
+            <div class="fg"><label>Chất lượng JPEG trong PDF</label>
+              <input type="number" id="scPgQ" value="82" min="40" max="100" step="1"/>
+              <span class="hint">hạ xuống cho file nhẹ hơn khi gửi email</span></div>
+            <div class="fg"><label>Tên file</label>
+              <input type="text" id="scName" placeholder="Tai lieu quet"/></div>
+          </div>
         </div>
       </div>
 
@@ -2294,18 +2380,33 @@ main > .foot{margin-top:auto}
       <span class="sp"></span>
       <span class="tag" id="scOcrTag"></span></div>
     <div class="card-bd">
-      <div class="tz-opt" style="margin-bottom:14px">
-        <div class="fg"><label>Ngôn ngữ</label>
-          <select id="scOcrLang">
-            <option value="vie" selected>Tiếng Việt</option>
-            <option value="vie+eng">Tiếng Việt + Anh</option>
-            <option value="eng">Tiếng Anh</option>
-          </select></div>
-        <div class="fg"><label>Quét trang nào</label>
-          <select id="scOcrScope">
-            <option value="all" selected>Tất cả các trang</option>
-            <option value="one">Chỉ trang đầu tiên (thử nhanh)</option>
-          </select></div>
+      <!-- Ngôn ngữ + phạm vi: gấp gọn, MẶC ĐỊNH ẨN (Tiếng Việt · tất cả các trang) -->
+      <div class="ofold" style="margin-bottom:14px">
+        <div class="ofold-h"><span>⚙ Ngôn ngữ &amp; phạm vi quét</span>
+          <span class="sp"></span>
+          <span class="tag" id="scOcrOptTag">đang ẩn · dùng mặc định</span>
+          <label class="sw"
+                 title="Hiện/ẩn các tùy chọn này. Ẩn đi thì ứng dụng dùng giá trị mặc định — giá trị bạn đã đổi vẫn có tác dụng.">
+            <input type="checkbox" id="scOcrOptOn" onchange="foldSet('scOcrOpt', this.checked)"/>
+            <span class="sw-t"></span>
+            <span class="sw-lb">Hiện</span>
+          </label>
+        </div>
+        <div class="ofold-bd" id="scOcrOptBd" style="display:none">
+          <div class="tz-opt">
+            <div class="fg"><label>Ngôn ngữ</label>
+              <select id="scOcrLang">
+                <option value="vie" selected>Tiếng Việt</option>
+                <option value="vie+eng">Tiếng Việt + Anh</option>
+                <option value="eng">Tiếng Anh</option>
+              </select></div>
+            <div class="fg"><label>Quét trang nào</label>
+              <select id="scOcrScope">
+                <option value="all" selected>Tất cả các trang</option>
+                <option value="one">Chỉ trang đầu tiên (thử nhanh)</option>
+              </select></div>
+          </div>
+        </div>
       </div>
       <textarea class="sc-tx" id="scOcrTx" placeholder="Chữ nhận dạng được sẽ hiện ở đây…"></textarea>
       <div class="sc-exp" style="margin-top:14px">
@@ -2320,10 +2421,17 @@ main > .foot{margin-top:auto}
 
   <!-- ── Chỉnh sửa PDF: dùng chung bộ công cụ của màn hình 3 ── -->
   <div class="card" id="scEditCard">
-    <div class="card-hd"><span class="ico">🛠</span>Chỉnh sửa file PDF
+    <div class="card-hd sc-foldhd"><span class="ico">🛠</span>Chỉnh sửa file PDF
       <span class="sp"></span>
-      <span class="tag">mở bằng bộ công cụ ở mục 3</span></div>
-    <div class="card-bd">
+      <span class="tag">mở bằng bộ công cụ ở mục 3</span>
+      <label class="sw"
+             title="Mở/đóng phần Chỉnh sửa file PDF — 6 nút mở thẳng công cụ tương ứng ở mục 3.">
+        <input type="checkbox" id="scEditFoldOn" onchange="foldSet('scEditFold', this.checked)"/>
+        <span class="sw-t"></span>
+        <span class="sw-lb">Mở</span>
+      </label>
+    </div>
+    <div class="card-bd" id="scEditFoldBd" style="display:none">
       <div class="tz-note" style="margin-bottom:14px">
         Nối file · tách trang · xóa và đổi thứ tự trang · nén dung lượng · đánh số trang ·
         đóng dấu chữ đều đã có sẵn ở <b>mục 3 · Công cụ file</b> — bấm một nút dưới đây là mở
@@ -2569,76 +2677,96 @@ main > .foot{margin-top:auto}
         </div>
       </div>
 
-      <div class="fsec">
-        <div class="fsec-h"><span class="n">2</span>Hình ảnh</div>
-        <div class="tz-opt">
-          <div class="fg"><label for="vdRes">Độ phân giải</label>
-            <select id="vdRes" onchange="vdOnOpt()">
-              <option value="0" selected>Giữ nguyên như video gốc</option>
-              <option value="2160">4K — 2160p</option>
-              <option value="1440">2K — 1440p</option>
-              <option value="1080">Full HD — 1080p</option>
-              <option value="720">HD — 720p</option>
-              <option value="480">480p</option>
-              <option value="360">360p</option>
-            </select>
-            <span class="hint">Luôn <b>giữ đúng tỷ lệ khung hình gốc</b>, không phóng to quá cỡ thật.</span></div>
-          <div class="fg"><label for="vdFps">Số khung hình / giây (FPS)</label>
-            <select id="vdFps" onchange="vdOnOpt()">
-              <option value="0" selected>Giữ nguyên như video gốc</option>
-              <option value="60">60 FPS</option>
-              <option value="30">30 FPS</option>
-              <option value="25">25 FPS</option>
-              <option value="24">24 FPS</option>
-              <option value="15">15 FPS — nhẹ nhất</option>
-            </select></div>
-          <div class="fg"><label for="vdQual">Chất lượng</label>
-            <select id="vdQual" onchange="vdOnOpt()">
-              <option value="hi">Cao — ưu tiên hình rõ nét</option>
-              <option value="med" selected>Trung bình — cân bằng</option>
-              <option value="lo">Thấp — ưu tiên file nhẹ</option>
-            </select>
-            <span class="hint">Chỉ có tác dụng khi <b>không</b> đặt dung lượng mục tiêu cụ thể.</span></div>
+      <!-- Hình ảnh · Định dạng &amp; codec · Âm thanh: gấp gọn thành MỘT khối,
+           MẶC ĐỊNH ẨN. Mặc định của cả ba mục là "giữ nguyên như video gốc", nên
+           hồ sơ thường chỉ cần mục ① ở trên. Ẩn ở đây CHỈ là ẩn — ô đã đổi vẫn có
+           tác dụng, và thẻ chú nói ra số ô đã đổi (xem foldPaint ở màn hình 3). -->
+      <div class="ofold">
+        <div class="ofold-h"><span>⚙ Hình ảnh · định dạng · âm thanh</span>
+          <span class="sp"></span>
+          <span class="tag" id="vdEncOptTag">đang ẩn · dùng mặc định</span>
+          <label class="sw"
+                 title="Hiện/ẩn ba mục tùy chọn bên dưới. Ẩn đi thì giữ nguyên như video gốc — giá trị bạn đã đổi vẫn có tác dụng.">
+            <input type="checkbox" id="vdEncOptOn" onchange="foldSet('vdEncOpt', this.checked)"/>
+            <span class="sw-t"></span>
+            <span class="sw-lb">Hiện</span>
+          </label>
         </div>
-      </div>
+        <div class="ofold-bd" id="vdEncOptBd" style="display:none">
 
-      <div class="fsec">
-        <div class="fsec-h"><span class="n">3</span>Định dạng &amp; codec
-          <span class="sp"></span><span class="tag">chỉ hiện thứ trình duyệt này làm được</span></div>
-        <div class="tz-opt">
-          <div class="fg"><label for="vdFmt">Định dạng file</label>
-            <select id="vdFmt" onchange="vdFmtChange()"></select></div>
-          <div class="fg"><label for="vdCodec">Codec hình</label>
-            <select id="vdCodec" onchange="vdOnOpt()"></select></div>
+        <div class="fsec">
+          <div class="fsec-h"><span class="n">2</span>Hình ảnh</div>
+          <div class="tz-opt">
+            <div class="fg"><label for="vdRes">Độ phân giải</label>
+              <select id="vdRes" onchange="vdOnOpt()">
+                <option value="0" selected>Giữ nguyên như video gốc</option>
+                <option value="2160">4K — 2160p</option>
+                <option value="1440">2K — 1440p</option>
+                <option value="1080">Full HD — 1080p</option>
+                <option value="720">HD — 720p</option>
+                <option value="480">480p</option>
+                <option value="360">360p</option>
+              </select>
+              <span class="hint">Luôn <b>giữ đúng tỷ lệ khung hình gốc</b>, không phóng to quá cỡ thật.</span></div>
+            <div class="fg"><label for="vdFps">Số khung hình / giây (FPS)</label>
+              <select id="vdFps" onchange="vdOnOpt()">
+                <option value="0" selected>Giữ nguyên như video gốc</option>
+                <option value="60">60 FPS</option>
+                <option value="30">30 FPS</option>
+                <option value="25">25 FPS</option>
+                <option value="24">24 FPS</option>
+                <option value="15">15 FPS — nhẹ nhất</option>
+              </select></div>
+            <div class="fg"><label for="vdQual">Chất lượng</label>
+              <select id="vdQual" onchange="vdOnOpt()">
+                <option value="hi">Cao — ưu tiên hình rõ nét</option>
+                <option value="med" selected>Trung bình — cân bằng</option>
+                <option value="lo">Thấp — ưu tiên file nhẹ</option>
+              </select>
+              <span class="hint">Chỉ có tác dụng khi <b>không</b> đặt dung lượng mục tiêu cụ thể.</span></div>
+          </div>
         </div>
-        <span class="hint" id="vdCodecNote" style="display:block;margin-top:10px"></span>
-      </div>
 
-      <div class="fsec">
-        <div class="fsec-h"><span class="n">4</span>Âm thanh</div>
-        <div class="tz-opt">
-          <div class="fg"><label for="vdAud">Xử lý tiếng</label>
-            <select id="vdAud" onchange="vdOnOpt()">
-              <option value="keep" selected>Giữ nguyên chất lượng âm thanh</option>
-              <option value="comp">Nén âm thanh để file nhẹ hơn</option>
-              <option value="mute">Tắt tiếng hoàn toàn</option>
-            </select></div>
-          <div class="fg" id="vdRowAbr"><label for="vdAbr">Bitrate tiếng</label>
-            <select id="vdAbr" onchange="vdOnOpt()">
-              <option value="192">192 kbps — nhạc, rõ nhất</option>
-              <option value="128" selected>128 kbps — chuẩn</option>
-              <option value="96">96 kbps — tiếng nói</option>
-              <option value="64">64 kbps — nhẹ nhất</option>
-            </select></div>
-          <div class="fg" id="vdRowVol"><label for="vdVol">Âm lượng <span class="vd-val" id="vdVolTx">100%</span></label>
-            <input type="range" id="vdVol" min="0" max="300" step="5" value="100" oninput="vdOnOpt()"/></div>
+        <div class="fsec">
+          <div class="fsec-h"><span class="n">3</span>Định dạng &amp; codec
+            <span class="sp"></span><span class="tag">chỉ hiện thứ trình duyệt này làm được</span></div>
+          <div class="tz-opt">
+            <div class="fg"><label for="vdFmt">Định dạng file</label>
+              <select id="vdFmt" onchange="vdFmtChange()"></select></div>
+            <div class="fg"><label for="vdCodec">Codec hình</label>
+              <select id="vdCodec" onchange="vdOnOpt()"></select></div>
+          </div>
+          <span class="hint" id="vdCodecNote" style="display:block;margin-top:10px"></span>
         </div>
-        <span class="hint" style="display:block;margin-top:10px">
-          ⏱ Việc nén chạy <b>theo thời gian thật</b> và <b>không rút ngắn được</b>: trình duyệt
-          ghi hình bằng đồng hồ thật, nên muốn nén nhanh gấp đôi thì video ra cũng <b>ngắn đi
-          một nửa</b>. Thật sự muốn một bản <b>tua nhanh</b> thì dùng ô <b>Tốc độ phát</b> ở thẻ
-          <b>🎨 Nâng cao</b> — ô đó nói rõ file ra dài bao nhiêu. Muốn xong sớm thì
-          <b>cắt ngắn bớt</b> hoặc hạ độ phân giải.</span>
+
+        <div class="fsec">
+          <div class="fsec-h"><span class="n">4</span>Âm thanh</div>
+          <div class="tz-opt">
+            <div class="fg"><label for="vdAud">Xử lý tiếng</label>
+              <select id="vdAud" onchange="vdOnOpt()">
+                <option value="keep" selected>Giữ nguyên chất lượng âm thanh</option>
+                <option value="comp">Nén âm thanh để file nhẹ hơn</option>
+                <option value="mute">Tắt tiếng hoàn toàn</option>
+              </select></div>
+            <div class="fg" id="vdRowAbr"><label for="vdAbr">Bitrate tiếng</label>
+              <select id="vdAbr" onchange="vdOnOpt()">
+                <option value="192">192 kbps — nhạc, rõ nhất</option>
+                <option value="128" selected>128 kbps — chuẩn</option>
+                <option value="96">96 kbps — tiếng nói</option>
+                <option value="64">64 kbps — nhẹ nhất</option>
+              </select></div>
+            <div class="fg" id="vdRowVol"><label for="vdVol">Âm lượng <span class="vd-val" id="vdVolTx">100%</span></label>
+              <input type="range" id="vdVol" min="0" max="300" step="5" value="100" oninput="vdOnOpt()"/></div>
+          </div>
+          <span class="hint" style="display:block;margin-top:10px">
+            ⏱ Việc nén chạy <b>theo thời gian thật</b> và <b>không rút ngắn được</b>: trình duyệt
+            ghi hình bằng đồng hồ thật, nên muốn nén nhanh gấp đôi thì video ra cũng <b>ngắn đi
+            một nửa</b>. Thật sự muốn một bản <b>tua nhanh</b> thì dùng ô <b>Tốc độ phát</b> ở thẻ
+            <b>🎨 Nâng cao</b> — ô đó nói rõ file ra dài bao nhiêu. Muốn xong sớm thì
+            <b>cắt ngắn bớt</b> hoặc hạ độ phân giải.</span>
+        </div>
+
+        </div>
       </div>
 
       <div class="vd-est" id="vdEst"></div>
@@ -3283,7 +3411,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-03';
+const APP_BUILD   = '2026-12-04';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -4545,14 +4673,14 @@ function setBbOn(on) {
   if (state.bbOn) { bbSyncRows(); bbRenderRows(); }
   updateSummaries(); scheduleDraftSave(false);
 }
-/** Ẩn/hiện công tắc, 3 ô thông tin tổn thất, thẻ biên bản ở bước 2
+/** Ẩn/hiện công tắc, 4 ô thông tin của biên bản, thẻ biên bản ở bước 2
  *  và dải nút phương án dưới mỗi ảnh */
 function applyBbVisible() {
   const isCt = $('fLoai').value === 'chitiet';
   const on = bbEnabled();
   if ($('fBbOn')) $('fBbOn').checked = !!state.bbOn;
   $('bbSwitchRow').style.display = isCt ? '' : 'none';
-  // Tên lái/chủ xe · Loại xe · Ngày tổn thất chỉ phục vụ Biên bản giám định
+  // Tên lái/chủ xe · Loại xe · Ngày tổn thất · Điện thoại GĐV chỉ phục vụ Biên bản giám định
   if ($('ttRow'))  $('ttRow').style.display  = on ? '' : 'none';
   if ($('ttHint')) $('ttHint').style.display = on ? 'block' : 'none';
   $('cardBienBan').style.display = on ? '' : 'none';
@@ -5543,7 +5671,7 @@ function syncNgayTtPicker() {
 // ════════════════════════════════════════════════════════
 //  DÁN THÔNG TIN TỪ MÀN HÌNH HỒ SƠ BỒI THƯỜNG
 //  Người dùng copy chữ (hoặc chụp màn hình) từ hồ sơ rồi dán vào #pasteModal;
-//  pstParse() tách thành từng ô của khung ② / ③ (và 3 ô của khung ⑤ nếu có).
+//  pstParse() tách thành từng ô của khung ② / ③ (và 4 ô của khung ⑤ nếu có).
 //
 //  KHÔNG BAO GIỜ điền thẳng vào biểu mẫu: nhãn trên mỗi màn hình mỗi khác, đoán
 //  sai mà điền thẳng thì người dùng không biết ô nào vừa bị thay. Luôn qua một
@@ -5622,7 +5750,7 @@ const PST_FIELDS = [
     al:['ngay giam dinh','ngay gd','ngay di giam dinh','thoi gian giam dinh'] },
   // Điện thoại GĐV phải dò TRƯỚC tên GĐV: nhãn "Điện thoại GĐV" có chứa "gdv",
   // để sau thì nó bị nhận thành ô tên GĐV và số điện thoại mất.
-  { k:'sdt', id:'fSdtGdv', sec:'③', lbl:'Điện thoại GĐV', cl:pstPhone,
+  { k:'sdt', id:'fSdtGdv', sec:'⑤', lbl:'Điện thoại GĐV', cl:pstPhone,
     al:['dien thoai gdv','sdt gdv','so dien thoai gdv','dien thoai giam dinh vien',
         'sdt giam dinh vien','dien thoai can bo','dien thoai nguoi giam dinh'] },
   { k:'gdv', id:'fGdv', sec:'③', lbl:'Giám định viên / Thụ lý',
@@ -5888,9 +6016,9 @@ function pasteApply() {
   });
   closeModal('pasteModal'); pstWipe();
   toast('Đã điền ' + n + ' ô từ khối thông tin vừa dán', 'o');
-  const bbData = v.laiXe || v.loaiXe || v.ngayTt;
+  const bbData = v.laiXe || v.loaiXe || v.ngayTt || v.sdt;
   if (bbData && typeof bbEnabled === 'function' && !bbEnabled())
-    toast('Ba ô của biên bản đã điền sẵn — tích "Lập Biên bản giám định" ở khung ⑤ mới dùng tới', 'w');
+    toast('Thông tin của biên bản đã điền sẵn — tích "Lập Biên bản giám định" ở khung ⑤ mới dùng tới', 'w');
 }
 
 // ──────── Dán ẢNH CHỤP MÀN HÌNH hồ sơ (đọc chữ ngay trên máy) ────────
@@ -8492,6 +8620,7 @@ const TOOLS = {
     ico: '✂️', grp: 'pdf', name: 'Tách PDF', desc: 'Chia một PDF thành nhiều file',
     tip: 'Nạp một file PDF rồi chọn cách tách. Ra nhiều file thì tải về dưới dạng một file ZIP.',
     exts: TZ_PDF, multi: false, min: 1, go: '✂️ Tách file',
+    optsNeed: true,                     // phải nhập khoảng trang mới tách được
     opts: () => `
       <div class="fsec">
         <div class="fsec-h"><span class="n">1</span>Cách tách</div>
@@ -8519,6 +8648,7 @@ const TOOLS = {
     tip: 'Nạp một file PDF để xem từng trang, rồi đổi thứ tự bằng ◀ ▶, xoay bằng ↻ và bỏ trang bằng 🗑. '
        + 'Bấm 🗑 lần nữa thì lấy lại trang đã bỏ.',
     exts: TZ_PDF, multi: false, min: 1, go: '💾 Lưu PDF mới',
+    optsNeed: true,                     // lưới trang chính là màn hình làm việc
     opts: () => `<div id="tzPgWrap"></div>`,
     run: tzRunPages
   },
@@ -8755,6 +8885,79 @@ const TOOLS = {
   }
 };
 
+// ════════════════════════════════════════════════════════════════════
+//  KHỐI TÙY CHỌN GẤP GỌN — dùng chung cho MÀN HÌNH 3, 4 và 5
+//
+//  Mỗi khối cần 3 id theo đúng nếp: {id}On (công tắc) · {id}Bd (thân khối) ·
+//  {id}Tag (thẻ chú). MẶC ĐỊNH ẨN, và lựa chọn được nhớ vào localStorage
+//  (khóa FOLD_KEY) để phiên sau không phải mở lại.
+//
+//  Ẩn ở đây CHỈ LÀ ẨN: mọi ô vẫn giữ giá trị và VẪN CÓ TÁC DỤNG — khác hẳn
+//  công tắc 🎨 Nâng cao của màn hình 5, nơi tắt là ngừng tác dụng (vdEffO).
+//  Vì vậy hễ có ô khác mặc định thì thẻ chú phải NÓI RA ("n ô đã đổi"), kẻo
+//  người dùng đóng khối lại rồi không hiểu vì sao file ra khác thường.
+//  Đừng đổi thành "ẩn là ngừng tác dụng": các ô này là khổ giấy, chất lượng,
+//  codec… tức là CÁCH làm việc chính, không phải hiệu ứng thêm vào.
+// ════════════════════════════════════════════════════════════════════
+const FOLD_KEY  = 'pti_fold';
+const _foldDef  = {};        // id khối → giá trị mặc định của từng ô trong khối
+const _foldWire = {};        // id khối → đã gắn listener đếm ô chưa
+
+const foldMap  = () => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch (e) { return {}; } };
+const foldOpen = id => foldMap()[id] === 1;
+
+/** Các ô nhập trong thân khối. Trả [] khi DOM không có querySelectorAll
+ *  (bộ kiểm thử ngoài trình duyệt dùng DOM giả) — đếm ô chỉ là việc phụ. */
+function _foldFields(bd) {
+  if (!bd || typeof bd.querySelectorAll !== 'function') return [];
+  return [...bd.querySelectorAll('input,select,textarea')]
+    .filter(e => e.type !== 'file' && e.type !== 'button');
+}
+/** Dải nút .segm không phải ô nhập (Mức nén của công cụ Nén PDF chỉ là 3 nút),
+ *  nên phải đếm riêng: MỖI dải một giá trị = chỉ số nút đang sáng. Lấy từng nút
+ *  thì đổi lựa chọn sẽ tính thành 2 ô đã đổi. */
+function _foldSegs(bd) {
+  if (!bd || typeof bd.querySelectorAll !== 'function') return [];
+  return [...bd.querySelectorAll('.segm')].map(g =>
+    'g' + [...g.querySelectorAll('button')].findIndex(b => b.classList.contains('on')));
+}
+const _foldSnap = bd => _foldFields(bd).map(
+  e => (e.type === 'checkbox' || e.type === 'radio') ? (e.checked ? '1' : '') : String(e.value))
+  .concat(_foldSegs(bd));
+
+/** Hiện/ẩn một khối rồi ghi nhớ. Gọi từ onchange của công tắc. */
+function foldSet(id, on) {
+  const m = foldMap();
+  if (on) m[id] = 1; else delete m[id];
+  try { localStorage.setItem(FOLD_KEY, JSON.stringify(m)); } catch (e) {}
+  foldPaint(id);
+}
+
+/** Dựng lại trạng thái khối: thân · công tắc · thẻ chú.
+ *  reset = true → lấy lại mốc "mặc định" theo giá trị ô đang có; dùng khi vừa
+ *  dựng lại HTML của khối (#tzOptBd đổi mỗi lần đổi công cụ) hoặc lúc khởi tạo,
+ *  SAU khi các droplist đã được dựng xong. */
+function foldPaint(id, reset) {
+  const bd = $(id + 'Bd'), sw = $(id + 'On'), tag = $(id + 'Tag');
+  if (!bd) return;
+  if (reset || !_foldDef[id]) _foldDef[id] = _foldSnap(bd);
+  if (!_foldWire[id] && typeof bd.addEventListener === 'function') {
+    _foldWire[id] = 1;
+    // Sự kiện của ô nhập nổi lên tới thân khối → một listener là đủ cho cả khối
+    ['change', 'input'].forEach(ev => bd.addEventListener(ev, () => foldPaint(id)));
+  }
+  const on = foldOpen(id);
+  bd.style.display = on ? '' : 'none';
+  if (sw) sw.checked = on;
+  if (!tag) return;
+  const now = _foldSnap(bd), def = _foldDef[id] || [];
+  let n = 0;
+  for (let i = 0; i < now.length; i++) if (def[i] !== undefined && now[i] !== def[i]) n++;
+  tag.textContent = n ? `${n} ô đã đổi · vẫn có tác dụng`
+                      : (on ? 'đang dùng giá trị mặc định' : 'đang ẩn · dùng mặc định');
+  tag.className = 'tag' + (n ? ' fd-ch' : '');
+}
+
 // ════════ KHUNG GIAO DIỆN ════════
 
 let _tzGridDone = false;
@@ -8798,12 +9001,22 @@ function tzOpen(id) {
   $('tzDzT').textContent  = T.multi ? 'Kéo thả file vào đây' : 'Kéo một file vào đây';
   $('tzDzP').innerHTML    = 'hoặc bấm để chọn từ máy · nhận <b>' + T.exts.join(' · ') + '</b>';
   $('tzPick').textContent = T.multi ? 'Chọn file' : 'Chọn 1 file';
-  $('tzOpts').innerHTML = `<div class="tipbox" style="margin:16px 0 14px"><div class="tz-note">${T.tip}</div></div>`
-                        + (T.opts ? T.opts() : '');
+  $('tzTip').innerHTML   = `<div class="tipbox" style="margin:16px 0 14px"><div class="tz-note">${T.tip}</div></div>`;
+  $('tzOptBd').innerHTML = T.opts ? T.opts() : '';
+  // optsNeed = tùy chọn CHÍNH LÀ nội dung công việc → bỏ khung gấp gọn, luôn mở
+  const need = !!T.optsNeed;
+  $('tzOptWrap').style.display = T.opts ? '' : 'none';
+  $('tzOptWrap').className     = need ? 'ofold plain' : 'ofold';
+  $('tzOptHd').style.display   = need ? 'none' : '';
+  if (need) $('tzOptBd').style.display = '';
   tzErr('');
   tzHideOut();
   if (id === 'split')    tzSpMode('ranges');
   if (id === 'compress') tzCpMode('mid');
+  // Lấy mốc "mặc định" SAU hai lệnh trên: dải nút Mức nén chỉ sáng từ tzCpMode(),
+  // đo trước thì lựa chọn mặc định bị tính thành "người dùng đã đổi".
+  // Mỗi công cụ một bộ ô khác nhau nên luôn đo lại (reset = true).
+  if (!need) foldPaint('tzOpt', true);
   tzRenderList();
   updateActionBar();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -11486,6 +11699,11 @@ function scRender() {
   const tot = scn.pages.reduce((s, p) => s + (p.out ? p.out.size : 0), 0);
   $('scExpTag').textContent = done ? `${done} trang · ảnh ${fmtBytes(tot)}` : 'chờ xử lý xong';
   scSignRender();
+  // 3 khối tùy chọn gấp gọn — vẽ lại thẻ chú; mở tài liệu đã lưu ghi thẳng vào
+  // #scName nên không có sự kiện nào cho listener của foldPaint bắt.
+  // Hai thẻ gấp gọn (Ký · Chỉnh sửa PDF) cũng vẽ lại ở đây, vì scSignRender()
+  // bật #scSignCard lên theo số trang nên thân thẻ phải đúng trạng thái ngay.
+  ['scPgOpt', 'scExpOpt', 'scOcrOpt', 'scSignFold', 'scEditFold'].forEach(id => foldPaint(id));
 
   const filtOpts = p => Object.keys(SC_FILTS).map(k =>
     `<option value="${k}"${p.filt === k ? ' selected' : ''}>${esc(SC_FILTS[k])}</option>`).join('');
@@ -12974,6 +13192,10 @@ function scCamUndo(id) {
     if (el) el.addEventListener('change', () => { scn.pdf = null; });
   });
   scFillFiltSelects();      // 3 droplist bộ lọc dựng từ SC_FILTS, trước khi scRender() đọc giá trị
+  // Mốc "mặc định" của 3 khối tùy chọn phải lấy SAU khi droplist đã có <option>,
+  // kẻo giá trị rỗng lúc đầu bị tính là "người dùng đã đổi"
+  ['scPgOpt', 'scExpOpt', 'scOcrOpt', 'scSignFold', 'scEditFold']
+    .forEach(id => foldPaint(id, true));
   scRender();
 })();
 </script>
@@ -13422,6 +13644,9 @@ function vdFillOpts(o) {
   $('vdCropB').value = Math.round(o.crop.b * 100);
   vdPaintLvl(o.lvl);
   vdPaintSplit(o.split);
+  // Đổi video đang sửa → ghi thẳng vào các ô, không có sự kiện nào cho listener
+  // của foldPaint bắt → vẽ lại thẻ chú "n ô đã đổi" của khối tùy chọn gấp gọn
+  foldPaint('vdEncOpt');
 }
 
 function vdSetLvl(lvl) {
@@ -15166,6 +15391,9 @@ document.addEventListener('keydown', e => {
 
   vdDetect();
   vdFillFmt();
+  // Mốc "mặc định" của khối tùy chọn gấp gọn phải lấy SAU vdFillFmt() — hai
+  // droplist định dạng/codec do nó dựng, trước đó giá trị còn rỗng
+  foldPaint('vdEncOpt', true);
   vdAdvLoad();
   vdPaintLvl('med');
   vdPaintSplit('one');

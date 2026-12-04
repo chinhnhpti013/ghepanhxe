@@ -77,10 +77,10 @@ mỗi lần cập nhật hướng dẫn** để người dùng thấy nhắc.
 | Mục | Nội dung |
 |---|---|
 | *(mở đầu)* | Ứng dụng làm được gì — 4 ô `.mini` cho 4 việc |
-| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu · **A2** 5 khung thông tin + dán thông tin từ hồ sơ (chữ hoặc ảnh chụp màn hình) + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
-| **B · Công cụ file** | **B1** cách dùng · **B2** bảng 11 công cụ · **B3** lưu ý Word/Excel/nén |
-| **C · Quét tài liệu** | **C1** nạp trang · **C2** cắt viền · **C3** bộ lọc + xem to · **C4** ký & đóng dấu · **C5** xuất · chia sẻ · OCR |
-| **D · Xử lý video** | **D1** nạp · **D2** cắt · **D3** nén 10MB + định dạng & tiếng · **D4** thẻ Nâng cao · **D5** xuất file |
+| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu · **A2** 5 khung thông tin (Điện thoại GĐV ở khung ⑤) + dán thông tin từ hồ sơ (chữ hoặc ảnh chụp màn hình) + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
+| **B · Công cụ file** | **B1** cách dùng + khung **⚙ Tùy chọn** đóng sẵn · **B2** bảng 11 công cụ · **B3** lưu ý Word/Excel/nén |
+| **C · Quét tài liệu** | **C1** nạp trang · **C2** cắt viền · **C3** bộ lọc (trong khung ⚙) + xem to · **C4** ký & đóng dấu · **C5** xuất · chia sẻ · OCR (ngôn ngữ trong khung ⚙) |
+| **D · Xử lý video** | **D1** nạp · **D2** cắt · **D3** nén 10MB + định dạng & tiếng (trong khung ⚙) · **D4** thẻ Nâng cao · **D5** xuất file |
 | **E · F · G** | bản ảnh in ra trông thế nào · xử lý sự cố · câu hỏi thường gặp |
 
 **Văn phong của hướng dẫn — ba luật, giữ đúng khi sửa** (soạn lại 02/12/2026 theo yêu cầu
@@ -111,13 +111,12 @@ thông tin (xem *Khung thông tin `.fsec`* ở phần hệ màu):
    — `<select>` nằm **thẳng trong `.fsec`**, không bọc `.fg`, nên bộ style ô nhập phải kể thêm
    `.fsec > select`. Khung này chứa luôn `#giaytoNote`
 2. **Hồ sơ & xe** — Số HSBT / Mã hồ sơ · Biển kiểm soát · Ngày giám định *(3 cột)*
-3. **Nơi giám định & người thực hiện** — Tên ga-ra · Giám định viên · Phòng / Khu vực ·
-   **Điện thoại GĐV** (`#fSdtGdv`, chỉ in lên biên bản) *(lưới 3 cột, ô thứ 4 xuống hàng)*
+3. **Nơi giám định & người thực hiện** — Tên ga-ra · Giám định viên · Phòng / Khu vực *(3 cột)*
 4. **Bố cục trang in** (`#layoutSection`) — A4 dọc/ngang · Số ảnh trên mỗi trang *(2 cột)*;
    `#layoutHint` giờ là `<span class="tag">` nằm trong `.fsec-h`
 5. **Biên bản giám định** (`#bbSwitchRow`, `.fsec.warm` nền vàng) — công tắc **`#fBbOn`** +
-   **Tên Lái/chủ xe · Loại xe · Ngày tổn thất** (`#ttRow`) + dòng ghi chú
-   `#ttHint`.
+   **Tên Lái/chủ xe · Loại xe · Ngày tổn thất · Điện thoại GĐV** (`#ttRow`, lưới 3 cột nên ô
+   thứ 4 xuống hàng) + dòng ghi chú `#ttHint`.
    Cả khung chỉ hiện khi `fLoai === 'chitiet'`; `#ttRow`/`#ttHint` chỉ hiện khi `bbEnabled()`.
    `updateSummaries()` cũng gọi `bbEnabled()` trước khi in các dòng tổn thất vào tóm tắt
    (bỏ tích rồi thì tóm tắt không được in lại tên lái xe đã gõ trước đó)
@@ -496,9 +495,14 @@ dòng trống (mẫu giấy không có dòng thừa — đừng thêm lại).
 | `Ngày tai nạn:` | `#fNgayTt` | khung ⑤ |
 | `Ngày giám định:` | `#fNgay` | khung ② |
 | `Tên GĐV:` | `#fGdv` | khung ③ |
-| `Điện thoại GĐV:` | **`#fSdtGdv`** | khung ③ |
+| `Điện thoại GĐV:` | **`#fSdtGdv`** | khung ⑤ |
 
-`#fSdtGdv` đặt ở khung ③ **cạnh tên GĐV** vì nó là thuộc tính của con người, không phải của hồ sơ:
+`#fSdtGdv` nằm ở **khung ⑤**, cùng với ba ô tổn thất: đó là nhóm *"chỉ in lên biên bản, không in
+lên bản ảnh"*, nên nó hiện/ẩn theo đúng `bbEnabled()` — không lập biên bản thì không có ô nào
+mời nhập một thứ chẳng dùng tới. (Trước đây ô này ở khung ③ cạnh tên GĐV; đã chuyển theo yêu cầu
+của người dùng. Đừng chuyển lại.)
+
+Số vẫn nhớ **theo tên GĐV** chứ không theo hồ sơ, dù ô nằm ở khung khác:
 `pti_gdv_tel` (`getGdvTelMap()`) nhớ **số theo từng tên GĐV**, `rememberGdvTel()` ghi khi rời ô,
 `fillGdvTel()` điền lại khi đổi tên — gọi từ `change` của `#fGdv`, từ `pickCombo('fGdv')`
 (bấm droplist **không** sinh `change`) và từ `useGdv()`. `fillGdvTel()` **chỉ ghi đè** khi ô số
@@ -645,7 +649,7 @@ cuối cùng** của `index.html` (sau khối Bộ đếm lượt truy cập), m
 #### Khung chung
 | Thành phần | Vai trò |
 |---|---|
-| `TOOLS` | **nguồn sự thật duy nhất** của mọi công cụ: `{ico, grp, name, desc, tip, exts, multi, min, go, opts(), run()}` |
+| `TOOLS` | **nguồn sự thật duy nhất** của mọi công cụ: `{ico, grp, name, desc, tip, exts, multi, min, go, opts(), optsNeed, run()}` |
 | `renderToolGrid()` | dựng 2 lưới ô công cụ (`#tgPdf` nhóm `pdf`, `#tgConv` nhóm `conv`), chỉ dựng một lần |
 | `tzOpen(id)` / `tzHome()` | đổi giữa lưới `#toolHome` và vùng làm việc `#toolWork` |
 | `tzAddFiles()` | **cửa duy nhất** nhận file: lọc theo `T.exts`, giới hạn `TZ_MAXF`=80 file / `TZ_MAXMB`=120MB |
@@ -661,12 +665,66 @@ cuối cùng** của `index.html` (sau khối Bộ đếm lượt truy cập), m
 `tzErr()` bật/tắt bằng **class `.show`**, không phải `style.display` — `.alert` mặc định là
 `display:none` (giống `#alertErr2` / `#alertErr3`).
 
+#### Khối tùy chọn GẤP GỌN — dùng chung cho màn hình 3, 4 và 5
+
+Mọi khối tùy chọn "không bắt buộc" của ba màn hình này nằm trong một khối gấp gọn
+**mặc định ẨN**: phần lớn hồ sơ chạy đúng với giá trị mặc định, bày hết ra chỉ làm rối.
+Mã nằm ở **khối script màn hình 3** (chạy trước 4 và 5 nên mọi tên đã sẵn sàng), tiền tố
+`fold` / `FOLD`.
+
+| Hàm / hằng | Việc |
+|---|---|
+| `FOLD_KEY` = `pti_fold` | localStorage: `{id khối: 1}` — **chỉ ghi khối đang MỞ**, nên mặc định là ẩn |
+| `foldOpen(id)` | khối đang mở? |
+| `foldSet(id, on)` | hiện/ẩn rồi ghi nhớ — gọi từ `onchange` của công tắc |
+| `foldPaint(id, reset)` | dựng lại thân · công tắc · thẻ chú. `reset` = đo lại mốc "mặc định" |
+| `_foldSnap` / `_foldFields` / `_foldSegs` | chụp giá trị mọi ô trong khối để **đếm số ô đã đổi** |
+
+**Mỗi khối cần đúng 3 id**: `{id}On` (công tắc `.sw`) · `{id}Bd` (thân) · `{id}Tag` (thẻ chú —
+**không bắt buộc**, thiếu thì `foldPaint()` thoát sớm, dùng cho khối không có "ô" để mà đếm).
+Khung ngoài là `.ofold` + `.ofold-h` (xem CSS cuối khối màn hình 3) — **hoặc** chính `.card-hd` +
+`.card-bd` của một thẻ, khi cả thân thẻ được gấp gọn (thêm class `.sc-foldhd` cho đầu thẻ).
+
+| id khối | Ở đâu | Khung |
+|---|---|---|
+| `tzOpt` | tùy chọn của từng công cụ, màn hình 3 | `.ofold` |
+| `scPgOpt` · `scExpOpt` · `scOcrOpt` | bộ lọc & độ phân giải · khổ trang PDF & tên file · ngôn ngữ OCR | `.ofold` |
+| **`scSignFold`** · **`scEditFold`** | **cả thân thẻ** *✍️ Ký · ghi chú · đóng dấu* và *🛠 Chỉnh sửa file PDF* | `.card-bd` |
+| `vdEncOpt` | ba mục Hình ảnh · Định dạng & codec · Âm thanh của thẻ Nén, màn hình 5 | `.ofold` |
+
+> **Hai thẻ gấp gọn cả thân thì ĐẦU THẺ phải luôn hiện** — tên chức năng và chip `#scSignTag`
+> (*n vật trên m trang*) là thứ duy nhất nói rằng app có việc ký. Giấu luôn đầu thẻ là tái hiện
+> đúng lỗi người dùng đã báo: *"nạp file xong là mất chức năng ký"*. Đóng thân thẻ **không** xóa
+> chữ ký hay dấu đã đặt trên trang — `page.ovs` nằm ở dữ liệu trang, không ở thẻ này. Nút `✍️`
+> của từng trang trong lưới vẫn là đường vào thứ hai, không phụ thuộc công tắc này.
+
+> **Ẩn ở đây CHỈ LÀ ẨN** — ô vẫn giữ giá trị và **vẫn có tác dụng**. Khác hẳn công tắc
+> 🎨 **Nâng cao** của màn hình 5, nơi tắt là **ngừng tác dụng** (`vdEffO`). Lý do: các ô này là
+> khổ giấy, chất lượng, codec, bộ lọc… tức là **CÁCH làm việc chính**, không phải hiệu ứng thêm
+> vào — ép chúng về trung tính khi ẩn thì người dùng mất luôn quyền chọn. Chính vì vậy thẻ chú
+> **phải nói ra** `n ô đã đổi · vẫn có tác dụng` (class `.fd-ch`, chữ vàng), kẻo đóng khối lại rồi
+> không hiểu vì sao file ra khác thường. **Đừng đổi thành "ẩn là ngừng tác dụng".**
+
+**Bốn bẫy đã sửa, đừng lặp lại:**
+1. `foldPaint(id, true)` phải chạy **SAU** khi droplist trong khối đã có `<option>` và sau các
+   lệnh tô dải nút (`tzSpMode` / `tzCpMode` / `scFillFiltSelects` / `vdFillFmt`) — đo trước thì
+   giá trị rỗng / nút chưa sáng bị tính thành "người dùng đã đổi".
+2. `_foldSegs()` đếm **mỗi dải `.segm` một giá trị** (chỉ số nút đang sáng), không đếm từng nút:
+   đổi lựa chọn làm 2 nút đổi class, đếm từng nút sẽ ra "2 ô đã đổi". Phải có nó vì *Mức nén* của
+   công cụ Nén PDF **chỉ là 3 nút**, không phải ô nhập.
+3. Ghi thẳng vào ô mà không sinh sự kiện thì listener của `foldPaint` không bắt được → phải gọi
+   `foldPaint(id)` tay: `scRender()` (mở tài liệu đã lưu ghi vào `#scName`) và `vdFillOpts()`
+   (đổi video đang sửa).
+4. `_foldFields()` phải chịu được DOM **không có `querySelectorAll`** (bộ kiểm thử ngoài trình
+   duyệt dùng DOM giả) và `localStorage` **không tồn tại** — đếm ô chỉ là việc phụ, không được
+   làm `tzOpen()` ném lỗi.
+
 #### 11 công cụ
 | id | Tên | Nhận | Ghi chú cài đặt |
 |---|---|---|---|
 | `merge` | 🔗 Nối PDF | PDF + JPG/PNG, ≥2 | `copyPages()`; ảnh đi qua `tzImgPage()`. File hỏng bị **bỏ qua và nêu tên**, không làm hỏng cả lượt |
-| `split` | ✂️ Tách PDF | 1 PDF | 3 chế độ `_tzSpMode`: `ranges` / `every` / `each`; tối đa 200 file |
-| `pages` | 🗂 Sắp xếp & xoá trang | 1 PDF ≤ `TZ_PG_MAX`=150 trang | `tzPgLoad()` raster hóa ảnh nhỏ bằng pdf.js; `tz.pages[] = {i, rot, gone}` |
+| `split` | ✂️ Tách PDF | 1 PDF | 3 chế độ `_tzSpMode`: `ranges` / `every` / `each`; tối đa 200 file. **`optsNeed: true`** |
+| `pages` | 🗂 Sắp xếp & xoá trang | 1 PDF ≤ `TZ_PG_MAX`=150 trang | `tzPgLoad()` raster hóa ảnh nhỏ bằng pdf.js; `tz.pages[] = {i, rot, gone}`. **`optsNeed: true`** |
 | `compress` | 🗜 Nén PDF | PDF | `TZ_CP` 3 mức (dpi + chất lượng JPEG); **mất lớp chữ** |
 | `number` | #️⃣ Đánh số trang | PDF | dạng chữ dùng token **`{n}` / `{t}`** |
 | `wmark` | 💧 Đóng dấu chữ | PDF | 1 dấu giữa trang hoặc rải 3×3; tự co cỡ chữ cho vừa đường chéo trang |
@@ -675,6 +733,11 @@ cuối cùng** của `index.html` (sau khối Bộ đếm lượt truy cập), m
 | `imgconv` | 🔄 Đổi định dạng / nén ảnh | JPG/PNG | `tzReencode()` qua canvas |
 | `doc2pdf` | 📝 Word → PDF | .docx | xem *Đọc Office* |
 | `xls2pdf` | 📊 Excel → PDF | .xlsx | xem *Đọc Office* |
+
+**`optsNeed: true`** = tùy chọn **chính là nội dung công việc** → khối không gấp gọn, luôn mở,
+không có công tắc (`tzOpen()` ẩn `#tzOptHd` và đổi khung sang `.ofold.plain`). Chỉ `split`
+(phải nhập khoảng trang) và `pages` (lưới trang chính là màn hình làm việc) được khai cờ này —
+gấp gọn hai công cụ đó là làm chúng không dùng được.
 
 **Dạng chữ của số trang dùng `{n}` và `{t}`**, không phải `n`/`t` trơn — `'Trang n'.replace('n', …)`
 sẽ thay đúng chữ `n` trong từ "Trang".
@@ -736,10 +799,10 @@ khối đó (và hai dòng gắn listener kéo-thả ở cuối đoạn sau) đ�
 | File | Kiểm gì |
 |---|---|
 | `test.mjs` | hàm tiện ích · đọc ZIP · Word/Excel → PDF (pdf-lib **giả lập**, ghi lại mọi lệnh vẽ) |
-| `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) — 20 mục |
+| `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) · **công tắc gấp gọn `tzOpt`** (mặc định ẩn · nhớ vào `localStorage` · `split`/`pages` luôn mở) — 23 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
-| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) — 41 mục |
-| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) — 81 mục |
+| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) · **ba khối tùy chọn gấp gọn** (mặc định ẩn · `scRender()` không đóng mất khối đang mở) · **hai thẻ gấp gọn cả thân** (*Ký · ghi chú · đóng dấu* và *Chỉnh sửa file PDF*: thân đóng sẵn, đầu thẻ + chip ở lại) — 43 mục |
+| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) · **khối tùy chọn gấp gọn `vdEncOpt`** (mặc định ẩn · ẩn mà ô *Độ phân giải* VẪN có tác dụng — khác công tắc Nâng cao) — 82 mục |
 | `test6.mjs` | **màn hình 1 · dán thông tin từ hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · điều kiện cướp phím Ctrl+V · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô) — 26 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
@@ -772,7 +835,10 @@ Khối CSS của màn hình 3 nằm **cuối `<style>`, ngay trước `@media pr
 nên media query riêng của nó (`≤700px`, `≤400px`) đặt ở cuối khối là đúng thứ tự.
 Class chính: `.tool-grid` / `.tool-tile` (lưới ô công cụ) · `.tz-dz` (vùng kéo thả) · `.tz-f`
 (một dòng file) · `.tz-opt` (lưới tùy chọn) · `.tz-run` · `.tz-out` (khối kết quả, nền xanh lá)
-· `.pg-grid` / `.pg` (lưới trang PDF) · `.stp-sep` / `.stp.free` (mục 3 **và 4** của thanh bước).
+· `.pg-grid` / `.pg` (lưới trang PDF) · `.stp-sep` / `.stp.free` (mục 3 **và 4** của thanh bước)
+· **`.ofold` / `.ofold-h` / `.ofold-bd`** (khối tùy chọn gấp gọn, **dùng chung với màn hình 4 và
+5** — viền **chấm** là quy ước "lối đi tắt, không bắt buộc" như `.stp.free` và `.pst-row`;
+`.ofold.plain` là biến thể không viền cho công cụ `optsNeed`).
 Tất cả dùng design token, trừ `.pg-cv` cố ý nền trắng — ảnh nhỏ của trang PDF là tờ giấy trắng.
 
 ### Màn hình 4 — Quét tài liệu (`#panel4`)
@@ -790,6 +856,16 @@ và tách khỏi `#stp3` bằng `.stp-sep`; `abGoBack()` từ mục 3 **hoặc 4
 phím `←` `→` vẫn chỉ đi lại giữa bước 1 và 2. `updateActionBar()` hỏi
 **`typeof scBarMeta === 'function'`** chứ không gọi thẳng — lúc `init()` chạy thì khối
 script cuối chưa thực thi (đúng như `tzBarMeta`).
+
+**Ba khối tùy chọn GẤP GỌN, mặc định ẩn** (cơ chế chung: xem *Khối tùy chọn gấp gọn* ở màn hình 3):
+`scPgOpt` (Bộ lọc & độ phân giải, trong thẻ *Các trang* — **4 nút việc hay làm vẫn luôn hiện**) ·
+`scExpOpt` (Khổ trang PDF & tên file, thẻ *Xuất & chia sẻ* — **dải nút xuất vẫn luôn hiện**) ·
+`scOcrOpt` (Ngôn ngữ & phạm vi quét, thẻ OCR) — cộng **hai thẻ gấp gọn cả thân**: `scSignFold`
+(*✍️ Ký · ghi chú · đóng dấu*) và `scEditFold` (*🛠 Chỉnh sửa file PDF*), đầu thẻ luôn hiện.
+`scRender()` gọi `foldPaint()` cho **cả năm**: thẻ chú *"n ô đã đổi"* phải khớp (mở tài liệu đã
+lưu ghi thẳng vào `#scName` nên không có sự kiện nào cho listener bắt), và `scSignRender()` bật
+`#scSignCard` lên theo số trang nên thân thẻ phải đúng trạng thái ngay lúc đó.
+Mốc "mặc định" đo **sau `scFillFiltSelects()`** trong IIFE khởi tạo.
 
 #### Đường đi của MỘT trang quét
 ```
@@ -1147,7 +1223,9 @@ của màn hình 3 (khối script của nó chạy trước nên mọi tên đã
 #### CSS
 Khối CSS của màn hình 4 nằm **cuối `<style>`, ngay trước `@media print`** — sau phần màn hình 3,
 nên media query riêng của nó (`≤700px`, `≤400px`) đặt ở cuối khối là đúng thứ tự.
-Class chính: `.sc-grid` / `.sc-pg` / `.sc-pv` / `.sc-a` (lưới trang) · `.sc-exp` (dải nút xuất)
+Class chính: `.ofold` (khối tùy chọn gấp gọn, khai ở khối CSS màn hình 3) ·
+**`.sc-foldhd`** (đầu thẻ có công tắc mở/đóng thân thẻ — cùng nếp `.vd-advhd` của màn hình 5) ·
+`.sc-grid` / `.sc-pg` / `.sc-pv` / `.sc-a` (lưới trang) · `.sc-exp` (dải nút xuất)
 · `#scEmpty` / `.sc-feat` (6 ô giới thiệu lúc màn hình trống)
 · `.sc-ov` / `.sc-ovt` / `.sc-stage` / `.sc-ovb` / `.sc-ovopt` (hai lớp phủ) · `.sc-loupe`
 (kính lúp) · `.sc-items` / `.sc-it` (chip vật đặt lên trang) · `.sc-lib` / `.sc-lb`.
@@ -1412,6 +1490,19 @@ file `.zip`**, để đính kèm email hoặc gửi Zalo / Drive mà không bị
 đúng nếp `#scEmpty` của màn hình 4, và vì cùng một lý do: rỗng không thì màn hình trông như chỉ
 có ô nạp file. `vdRender()` là nơi **duy nhất** bật/tắt chúng.
 
+#### Khối tùy chọn gấp gọn của thẻ Nén (`vdEncOpt`)
+
+Ba mục **② Hình ảnh · ③ Định dạng & codec · ④ Âm thanh** của `#vdEncCard` nằm trong **một** khối
+gấp gọn mặc định ẩn (cơ chế chung: xem *Khối tùy chọn gấp gọn* ở màn hình 3). Mục **① Dung lượng
+mong muốn** và khối dự tính `#vdEst` **luôn hiện** — đó là việc chính của màn hình.
+Mốc "mặc định" đo **sau `vdFillFmt()`** (hai droplist định dạng/codec do nó dựng), và
+`vdFillOpts()` gọi `foldPaint('vdEncOpt')` vì đổi video đang sửa là ghi thẳng vào ô, không sinh
+sự kiện nào.
+
+> **Đừng lẫn với công tắc 🎨 Nâng cao ngay dưới đây.** `vdEncOpt` ẩn thì **vẫn có tác dụng**;
+> `#vdAdvOn` tắt thì **ngừng tác dụng**. Khác nhau vì nội dung khác nhau: khổ hình và codec là
+> *cách nén*, còn cắt khung / đóng dấu / phụ đề là *hiệu ứng thêm vào video*.
+
 #### Công tắc ẩn/hiện thẻ Nâng cao (`#vdAdvOn`)
 
 Thẻ 🎨 **Nâng cao** dài gấp mấy lần mọi thẻ khác (5 mục: cắt khung · màu & tốc độ · chữ/logo ·
@@ -1461,7 +1552,8 @@ loạt tùy chọn rồi để nó im lặng không áp dụng cũng là một b
 #### CSS
 Khối CSS của màn hình 5 nằm **cuối `<style>`, ngay trước `@media print`** — sau phần màn hình 4,
 nên media query riêng của nó (`≤700px`, `≤560px`, `≤360px`) đặt ở cuối khối là đúng thứ tự.
-Class chính: `.vd-stage` (khung xem, **nền đen cố định** vì video có viền đen thật quanh hình) ·
+Class chính: `.ofold` (khối tùy chọn gấp gọn, khai ở khối CSS màn hình 3) ·
+`.vd-stage` (khung xem, **nền đen cố định** vì video có viền đen thật quanh hình) ·
 `.vd-ctl` · `.vd-tl` / `.vd-keep` / `.vd-mk` / `.vd-head` (thanh thời gian) · `.vd-acts` ·
 `.vd-segs` / `.vd-sg` · `.vd-est` · `.vd-run` · `.vd-cmp` · `.tz-f.vd-on` / `.vd-bad`
 (dùng lại `.tz-f` của màn hình 3, thêm trạng thái đang chọn / không mở được).
