@@ -1,4 +1,4 @@
-# Kiểm thử màn hình 3 (Công cụ file), 4 (Quét tài liệu), 5 (Xử lý video) và phần dán thông tin của màn hình 1
+# Kiểm thử màn hình 3 · 4 · 5, phần dán thông tin của màn hình 1 và trợ lý hướng dẫn
 
 Chạy **11 công cụ file**, **bộ quét tài liệu**, **bộ xử lý video** và **bộ tách thông tin
 dán từ màn hình hồ sơ** của
@@ -18,7 +18,7 @@ không bao giờ lệch bản.
 ```bash
 cd tests
 npm install        # lần đầu
-npm test           # cả 6 bộ
+npm test           # cả 7 bộ
 npm run t2         # chỉ một bộ
 npm run check      # kiểm cú pháp + kiểm id (cần Python)
 ```
@@ -31,6 +31,7 @@ npm run check      # kiểm cú pháp + kiểm id (cần Python)
 | `t4` · `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy · chỉnh thẳng · 5 bộ lọc làm rõ · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · xoay trang · chạy thử hai lớp phủ | pdf-lib + **node-canvas** + **pdfjs-dist** |
 | `t5` · `test5.mjs` | **màn hình 5**: mốc thời gian · đại số các đoạn cắt · khổ hình ra · quy dung lượng mục tiêu ra bitrate · dò định dạng/codec · đọc .srt/.vtt · tên file tự tạo · vẽ một khung hình (cắt khung · xoay · lật · chữ · phụ đề) · chụp ảnh · lịch sử | **node-canvas** |
 | `t6` · `test6.mjs` | **màn hình 1**: tách khối thông tin dán từ màn hình hồ sơ (3 dạng chữ · nhãn gài bẫy · **đúng màn hình hồ sơ PTI**: dòng *Số hồ sơ + Mã GĐV*, ô *Diễn biến tai nạn*, bốn nhãn chứa chữ "Gara", bôi đen cả trang chỉ còn nhãn · biển số · mã hồ sơ · ngày · điện thoại · **đọc ảnh chụp màn hình**: gộp từ thành ô, ghép nhãn-trên/giá-trị-dưới đúng cột, bỏ từ đọc kém) | — |
+| `t7` · `test7.mjs` | **trợ lý hướng dẫn (chatbot)**: kho hỏi đáp toàn vẹn (mã không trùng, mọi `[[id]]` · `lk` · `{{bai:…}}` có đích, không mảng nào rỗng) · bỏ dấu & tách từ · khái niệm đồng nghĩa · **58 câu hỏi tự do ra đúng mục** · mọi mục tự tìm lại được bằng chính câu hỏi của nó · không đoán bừa (chữ vô nghĩa và câu ngoài phạm vi phải ra *chưa chắc*) · markdown-lite (bảng, khối mã, chip liên kết, **không lọt thẻ HTML**) · ba trang đều nạp `assets/tro-ly.js` | — |
 | `check.py` | `node --check` từng khối `<script>`, báo tên khai báo trùng giữa các khối | — |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật; mọi `onclick=` có hàm thật | — |
 

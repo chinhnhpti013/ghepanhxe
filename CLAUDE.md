@@ -15,6 +15,7 @@ Có **2 cách dùng song song**, cùng một bố cục PDF:
 anh-giam-dinh-vcx-theo-ten-file/
 ├── index.html                    ← WEB APP v2.0 (toàn bộ UI + logic trong 1 file)
 ├── huong-dan.html                ← HƯỚNG DẪN SỬ DỤNG (trang độc lập, mở bằng nút `📖 Hướng dẫn sử dụng` / F1)
+├── tro-ly.html                   ← TRANG CHAT của trợ lý hướng dẫn (bản toàn màn hình)
 ├── input/                        ← ảnh gốc + file báo giá (CHỈ dùng cho luồng Python)
 │   ├── 0. Số khung xe/           ← ảnh nhận dạng xe (prefix 0)
 │   ├── 1. Cốp sau lõm bẹp/       ← ảnh hạng mục (prefix 1, 2, 3...)
@@ -23,6 +24,9 @@ anh-giam-dinh-vcx-theo-ten-file/
 ├── renamed/                      ← ảnh đã đổi tên (do dat_ten_file.py tạo)
 │   └── mapping.json              ← tên file → tên thư mục gốc (chú thích)
 ├── output/                       ← PDF kết xuất
+├── assets/tro-ly.js              ← TRỢ LÝ HƯỚNG DẪN: bộ tìm kiếm + cửa sổ chat (xem mục riêng)
+├── assets/tro-ly-kb.js           ← kho hỏi đáp của trợ lý (129 mục + 5 bài học) — CHỈ dữ liệu
+├── assets/tro-ly.css             ← giao diện trợ lý, dùng chung cho bong bóng và trang chat
 ├── assets/logo-ptisos.png        ← huy hiệu vuông, header BẢN ẢNH
 ├── assets/logo-pti-insurance.png ← logo "pti Insurance", góc trái BIÊN BẢN
 ├── assets/bb-footer.png          ← dải cam chân trang BIÊN BẢN
@@ -34,8 +38,8 @@ anh-giam-dinh-vcx-theo-ten-file/
 ├── dat_ten_file.py               ← Giai đoạn 1 (Python)
 ├── ghep_anh.py                   ← Giai đoạn 2 (Python)
 ├── chay_doc.bat / chay_ngang.bat ← chạy nhanh bằng double-click
-├── tests/                        ← kiểm thử màn hình 3 + 4 + 5 và bộ tách thông tin dán
-│                                   của màn hình 1, bằng Node (xem mục riêng ở cuối)
+├── tests/                        ← kiểm thử màn hình 3 + 4 + 5, bộ tách thông tin dán của
+│                                   màn hình 1 và trợ lý hướng dẫn, bằng Node (mục riêng ở cuối)
 └── requirements.txt
 ```
 
@@ -61,6 +65,8 @@ Thư viện CDN: `pdf-lib` + `@pdf-lib/fontkit` (dựng PDF) nạp sẵn ở `<h
 việc đọc ảnh chụp màn hình hồ sơ ở màn hình 1, chỉ khi người dùng bấm nút / dán ảnh.
 **Ngoài 5 thư viện đó thì không dùng thư viện nào khác** — tesseract.js là ngoại lệ có chủ ý,
 xem *Màn hình 4 → Nhận dạng chữ* và *Dán ẢNH CHỤP MÀN HÌNH hồ sơ*.
+**Trợ lý hướng dẫn không thêm thư viện nào** — bộ tìm kiếm tự viết, linh vật là SVG nội tuyến,
+đọc / nghe bằng Web Speech API **có sẵn trong trình duyệt**; xem *Trợ lý hướng dẫn (chatbot)*.
 
 **Hướng dẫn sử dụng** nằm ở `huong-dan.html` — trang HTML độc lập, tự chứa CSS, không phụ thuộc
 `index.html`. Nút `📖 Hướng dẫn sử dụng` (ngoài cùng bên phải thanh tiêu đề, cạnh 🌙) và phím `F1` mở nó trong
@@ -76,12 +82,12 @@ mỗi lần cập nhật hướng dẫn** để người dùng thấy nhắc.
 
 | Mục | Nội dung |
 |---|---|
-| *(mở đầu)* | Ứng dụng làm được gì — 4 ô `.mini` cho 4 việc |
-| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu · **A2** 5 khung thông tin (Điện thoại GĐV ở khung ⑤) + dán thông tin từ hồ sơ (chữ hoặc ảnh chụp màn hình) + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
+| *(mở đầu)* | Ứng dụng làm được gì — 4 ô `.mini` cho 4 việc, cộng khối `.ex` **💬 hỏi trợ lý** |
+| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu + bong bóng 💬 Trợ lý · **A2** 5 khung thông tin (Điện thoại GĐV ở khung ⑤) + dán thông tin từ hồ sơ (chữ hoặc ảnh chụp màn hình) + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
 | **B · Công cụ file** | **B1** cách dùng + khung **⚙ Tùy chọn** đóng sẵn · **B2** bảng 11 công cụ · **B3** lưu ý Word/Excel/nén |
 | **C · Quét tài liệu** | **C1** nạp trang · **C2** cắt viền · **C3** bộ lọc (trong khung ⚙) + xem to · **C4** ký & đóng dấu · **C5** xuất · chia sẻ · OCR (ngôn ngữ trong khung ⚙) |
 | **D · Xử lý video** | **D1** nạp · **D2** cắt · **D3** nén 10MB + định dạng & tiếng (trong khung ⚙) · **D4** thẻ Nâng cao · **D5** xuất file |
-| **E · F · G** | bản ảnh in ra trông thế nào · xử lý sự cố · câu hỏi thường gặp |
+| **E · F · G** | bản ảnh in ra trông thế nào · xử lý sự cố · câu hỏi thường gặp (**câu đầu của G nói về trợ lý 💬**) |
 
 **Văn phong của hướng dẫn — ba luật, giữ đúng khi sửa** (soạn lại 02/12/2026 theo yêu cầu
 "ngắn gọn, bỏ từ kỹ thuật, cho ví dụ"; từ 16.240 còn 9.670 chữ):
@@ -807,6 +813,9 @@ nên sửa app là test theo ngay. Riêng `test6.mjs` cắt **hai đoạn giữa
 `DÁN THÔNG TIN TỪ MÀN HÌNH HỒ SƠ BỒI THƯỜNG` → `Hộp thoại dán`, và
 `Dán ẢNH CHỤP MÀN HÌNH hồ sơ` → `Kéo một ảnh thả thẳng vào khung dán` — vì phần còn lại của
 khối đó (và hai dòng gắn listener kéo-thả ở cuối đoạn sau) đụng DOM ngay lúc nạp.
+`test7.mjs` thì **không phải cắt gì** — trợ lý nằm ở file riêng, nó nạp thẳng
+`assets/tro-ly-kb.js` + `assets/tro-ly.js` với một DOM giả có `readyState === 'loading'`,
+nên cửa sổ chat không được dựng mà `window.TroLy` vẫn đủ để kiểm.
 
 | File | Kiểm gì |
 |---|---|
@@ -816,6 +825,7 @@ khối đó (và hai dòng gắn listener kéo-thả ở cuối đoạn sau) đ�
 | `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) · **ba khối tùy chọn gấp gọn** (mặc định ẩn · `scRender()` không đóng mất khối đang mở) · **hai thẻ gấp gọn cả thân** (*Ký · ghi chú · đóng dấu* và *Chỉnh sửa file PDF*: thân đóng sẵn, đầu thẻ + chip ở lại) — 43 mục |
 | `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) · **khối tùy chọn gấp gọn `vdEncOpt`** (mặc định ẩn · ẩn mà ô *Độ phân giải* VẪN có tác dụng — khác công tắc Nâng cao) — 82 mục |
 | `test6.mjs` | **màn hình 1 · dán thông tin từ hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · điều kiện cướp phím Ctrl+V · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa · **trọn màn hình “Tiếp nhận hồ sơ và báo giá” ra đúng 5 ô người dùng đòi** · *Ngày nhập Call* không chen vào ô Ngày giám định) · **bảng mã GĐV** (7 mã ra 7 tên · chép hoa/thường lẫn lộn · OCR chen dấu cách vào giữa mã · mã lạ trả rỗng · tên người thật giữ nguyên) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô · **ô nhập canh phải vẫn ghép đúng cột** · cột có hai ô thì không ghép) — 33 mục |
+| `test7.mjs` | **trợ lý hướng dẫn (chatbot)**: kho hỏi đáp toàn vẹn (129 mục, không trùng mã, **mọi `[[id]]` · `lk` · `{{bai:…}}` đều có đích**, không mảng nào rỗng) · bỏ dấu (kể cả `đ`) · tách từ · khái niệm đồng nghĩa · **58 câu hỏi tự do ra đúng mục, câu nào cũng *chắc*** · mọi mục tự tìm lại được bằng chính câu hỏi của nó · lọc theo mảng · **không đoán bừa** (chữ vô nghĩa và câu ngoài phạm vi phải ra *chưa chắc*; `TL_COV ≥ 0,45`; 4 câu từng bị một mục dài cướp) · markdown-lite (bảng · khối mã · trích dẫn · dòng tiếp của một mục · 4 thẻ hành động · **không lọt thẻ HTML** · dấu `*` trong `` `mã` `` không thành chữ đậm · dựng cả kho ra ~100KB HTML) · `window.TroLy` đủ hàm · ba trang đều nạp `assets/tro-ly.js` — 26 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 
@@ -1579,6 +1589,144 @@ Class chính: `.ofold` (khối tùy chọn gấp gọn, khai ở khối CSS màn
    thì recorder mất nguồn hình và file ra đứt giữa.
 4. Đừng gọi `scheduleDraftSave()` từ đây: tên nó cũng bắt đầu bằng "sc", nhưng mục 5 cố ý không
    ghi gì vào bản nháp của bản ảnh.
+
+### Trợ lý hướng dẫn (chatbot) — `assets/tro-ly.js` · `tro-ly-kb.js` · `tro-ly.css` · `tro-ly.html`
+
+Cửa sổ chat trả lời câu hỏi về **toàn bộ dự án** (cả 5 màn hình + luồng Python), chạy
+**hoàn toàn trong trình duyệt**: không máy chủ, không khóa API, **không thêm thư viện nào**.
+Câu hỏi của người dùng không rời khỏi máy. Nạp vào trang bằng **đúng một dòng**:
+
+```html
+<script src="assets/tro-ly.js" defer></script>
+```
+
+`tro-ly.js` tự nạp `tro-ly.css` + `tro-ly-kb.js` theo `TL_BASE` (suy từ `document.currentScript.src`,
+thiếu thì `'assets/'`), nên đặt dòng đó ở đâu cũng được và **không phải sửa `<head>`**.
+Ba nơi đang nạp: `index.html` · `huong-dan.html` · `tro-ly.html`.
+
+| File | Việc |
+|---|---|
+| `assets/tro-ly-kb.js` | **CHỈ dữ liệu**: `window.TL_KB = {mang, muc, bai, tudien, boqua}` |
+| `assets/tro-ly.js` | bộ tìm kiếm + dựng câu trả lời + cửa sổ chat + `window.TroLy` |
+| `assets/tro-ly.css` | giao diện, **dùng chung** cho bong bóng nổi và trang chat |
+| `tro-ly.html` | **trang chat toàn màn hình** — tự chứa bảng design token như `huong-dan.html` |
+
+**Hai hình dáng, một bộ mã.** Mặc định là **bong bóng nổi** góc dưới-phải. Đặt
+`window.TL_PAGE = '#id'` **trước** thẻ script thì nó gắn bảng chat vào ô đó và **không** dựng
+bong bóng (`tro-ly.html` làm đúng vậy). Vào trang chat từ: nút `💬 Trợ lý` trong hộp thoại
+Hướng dẫn của `index.html`, và các liên kết trong `huong-dan.html`.
+
+#### Kho hỏi đáp (`TL_KB`)
+`129 mục` hỏi đáp · `9 mảng` chủ đề · `5 bài` học theo bước · `45` nhóm đồng nghĩa ·
+`44` từ bỏ qua. Mã mảng: `0` tổng quan · `1` lập bản ảnh · `2` xuất file/biên bản ·
+`3` công cụ file · `4` quét tài liệu · `5` xử lý video · `k` phím tắt · `s` sự cố · `p` Python.
+
+```js
+muc[] = { id, mh, t, k, a, lk }   // t: câu hỏi · k: các cách hỏi khác, cách nhau '·'
+                                  // a: markdown-lite · lk: mã các mục liên quan
+bai[] = { id, t, d, buoc: [{t, a}] }        // bai-1…bai-5 (6·4·5·5·4 bước)
+```
+
+> **Kho hỏi đáp phải khớp `huong-dan.html`.** Hai bên nói cùng một việc cho cùng một người đọc;
+> sửa tính năng thì sửa **cả hai**. Khác nhau ở chỗ: hướng dẫn xếp theo mục lục để đọc từ đầu,
+> kho hỏi đáp xếp theo **câu người dùng sẽ hỏi**. Vì vậy mỗi mục phải có `k` — các cách hỏi
+> khác — và cách hỏi mới nên **thêm vào `k`** chứ không nên đi nới hằng số của bộ tìm kiếm.
+
+#### Bộ tìm kiếm — BM25F + thưởng khái niệm
+`tlKey()` bỏ dấu bằng NFD rồi **thay `đ → d` riêng** (chữ `đ` không tách ra dấu dưới NFD, bỏ
+bước này thì "đổi tên" và "doi ten" không gặp nhau). `tlTok()` tách từ và bỏ `boqua`.
+
+| Hằng | Giá trị | Ý nghĩa |
+|---|---|---|
+| `TL_FW` | `{t:3.4, k:4.2, a:1.0}` | trọng số 3 trường; `k` **nặng hơn** `t` vì nó chính là cách người dùng hỏi |
+| `TL_B` `TL_K1` | `0.60` `1.30` | chuẩn hóa độ dài · bão hòa tần số của BM25 |
+| `TL_CON_TK` `TL_CON_A` | `2.2` `0.7` | thưởng **khái niệm** (nhóm đồng nghĩa) ở `t`/`k` · ở `a` |
+| `TL_MIN` `TL_COV` | `1.15` `0.45` | điểm sàn · tỷ lệ từ của **chính câu hỏi** phải có mặt |
+| `TL_DIEM_CAO` `TL_DIEM_VUA` | `10` `6` | 3 mức huy hiệu *khớp cao · khớp vừa · khớp một phần* |
+
+Cộng thêm: `+3.2` khi `t` chứa trọn câu hỏi · `+min(4.6, 1.2 + 0.9 × số từ)` khi một cách hỏi
+khác nằm trong câu hỏi · `+1.6` khi cách hỏi chứa câu hỏi · `+1.15` mỗi **cặp từ liền** trùng.
+
+**Đồng nghĩa là THƯỞNG CÓ TRẦN, không phải nhồi từ.** Bản đầu bơm mọi từ đồng nghĩa vào chỉ số;
+mục nào dài nhất liền trúng mọi câu ("tách pdf", "xoay ảnh", "lộ trình học" đều ra một mục nói
+về dữ liệu). Nay `tlKhaiNiem()` chỉ trả **tập chỉ số nhóm** và phần thưởng bị kẹp ở
+`2 × TL_CON_TK`, nên đồng nghĩa chỉ **xếp lại thứ tự** những mục đã liên quan, không tự tạo
+ra liên quan.
+
+**Không chắc thì nói là không chắc.** `tlTim()` trả `{kq, chac}`; `chac` đòi **cả hai**:
+điểm ≥ `TL_MIN` **và** độ phủ ≥ `TL_COV`. Không chắc thì `tlAsk()` in *"chưa chắc"* kèm **4 mục
+gần nhất** + dải 9 chủ đề + nút mở hướng dẫn — **đừng đổi thành đoán một câu rồi trả lời chắc
+nịch**: trả lời sai mà tự tin là thứ tệ hơn cả không trả lời.
+
+**Năm bẫy đã sửa, đừng lặp lại** (`tests/test7.mjs` giữ phép thử cho cả năm):
+1. **Nhồi từ đồng nghĩa** → thưởng có trần, như trên.
+2. **`'anh'` và `'chi'` KHÔNG được làm từ bỏ qua**, dù chúng là đại từ: bỏ dấu thì "ảnh" ra đúng
+   `anh` và "chi tiết" ra `chi tiet`. Bỏ `anh` đi thì "ảnh in ra bị mờ" mất hết từ khóa.
+3. **`'bot'` không được là từ đồng nghĩa của trợ lý**: "làm sao cho file **nhẹ bớt**" bỏ dấu ra
+   `nhe bot` và nhảy sang mục nói về chính con trợ lý.
+4. **Thưởng cho cách hỏi khác phải theo SỐ TỪ** của nó: một con số cố định thì cụm 4 từ khớp
+   nguyên văn vẫn thua một mục dài trúng vài từ lẻ.
+5. **`TL_COV = 0.30` là quá thấp** — "giá vàng hôm nay" khớp đúng một từ mà vẫn ra *chắc*.
+   `0.45` là mức đã đo trên 58 câu hỏi thật.
+
+> **Giới hạn thật, không phải lỗi:** đây là tìm kiếm theo từ khóa trên máy, nên **không có
+> ngưỡng điểm nào** tách được câu một từ đúng phạm vi ("mờ", điểm ~0,9) khỏi câu dài ngoài phạm
+> vi (có thể tới ~5,8). Vì vậy app chọn cách **khai báo độ chắc** bằng huy hiệu và mời chọn chủ
+> đề, thay vì giả vờ chắc chắn.
+
+#### Câu trả lời — markdown-lite tự viết
+`tlMd()` **escape HTML trước**, rồi mới dựng thẻ — không có đường nào để chữ trong kho biến
+thành thẻ thật. Hỗ trợ: tiêu đề `##`/`###`, danh sách có/không số (kể cả dòng tiếp của một mục),
+bảng, trích dẫn `>`, khối mã (ba dấu nháy ngược) và `` `mã` `` (giữ bằng ô trống `\0n\0` nên dấu `*` trong mã
+không thành chữ đậm), `**đậm**`. Bốn **thẻ hành động** riêng của dự án:
+
+| Viết trong `a` | Ra cái gì |
+|---|---|
+| `[[id\|nhãn]]` | chip mở mục hỏi đáp khác |
+| `{{di:N\|nhãn}}` | nút **đi tới màn hình N** — `goStep(N)` nếu đang ở trong app, không thì mở `index.html?muc=N` (`tlJump()` đọc tham số đó) |
+| `{{hd:anchor\|nhãn}}` | nút mở `huong-dan.html#anchor` — `openGuide()` rồi đặt hash của iframe, hỏng thì mở tab mới |
+| `{{bai:id\|nhãn}}` | nút bắt đầu một bài học theo bước |
+
+Chip được dựng **sau** khi trang nạp, nên cả bảng chat dùng **một handler `click` duy nhất**
+(uỷ quyền sự kiện), không gắn listener cho từng chip.
+
+#### Linh vật NỀN TRONG SUỐT là SVG nội tuyến (`tlBotSvg()`)
+Vẽ bằng mã ngay trong `tro-ly.js`: **trong suốt do bản chất**, không có file ảnh để đi kèm,
+không thêm một lượt tải mạng, và **chạy được cả khi mở bằng `file://`**. Đừng thay bằng file
+PNG/WebP: nền trong suốt khi đó lại phụ thuộc vào chính file đó, và trang hướng dẫn in ra giấy
+sẽ đi tìm một ảnh không có.
+
+#### Chỗ đứng trên màn hình — đừng để nó che gì
+- `.tl-fab` dùng `bottom: calc(var(--tl-b, 74px) + env(safe-area-inset-bottom))`. Biến
+  **`--tl-b`** là chiều cao dải nút cố định `.actbar` của `index.html`; trang nào không có dải
+  nút đó thì giá trị dự phòng `74px` là đủ.
+- `z-index` **840** (bong bóng) và **845** (bảng chat) — **dưới mọi lớp phủ của app**
+  (`.ov` 900 · `.sc-ov` 920 · `.sig-ov` 950 · `.cam` 985). Trợ lý là thứ phụ, không được nằm
+  trên màn hình chụp ảnh hay bảng ký.
+- `Esc` bắt ở **pha capture** kèm `stopPropagation()`, nhưng chỉ khi `tlBlocked()` nói là
+  **không** có lớp phủ nào của app đang mở (`TL_OV`). Thiếu phép kiểm đó thì `Esc` đóng trợ lý
+  trong lúc người dùng muốn đóng màn hình cắt viền.
+- **Chặn iframe**: `tlStart()` thoát ngay khi `window.self !== window.top`. `huong-dan.html`
+  được `index.html` nhúng vào iframe, không chặn thì có **hai** bong bóng chồng nhau.
+- `@media print` ẩn cả bong bóng và bảng chat.
+
+#### Nhớ gì vào máy
+| Khóa | Giữ gì |
+|---|---|
+| `pti_tl_seen` | `TL_BUILD` đã xem — khác thì bong bóng có **chấm cam** mời xem |
+| `pti_tl_voice` | bật/tắt **tự đọc** câu trả lời |
+
+**Tăng `TL_BUILD` mỗi lần sửa kho hỏi đáp** — đúng nếp `APP_BUILD` của hướng dẫn.
+Đọc / nghe dùng `speechSynthesis` và `SpeechRecognition` của trình duyệt; máy nào không có thì
+`tlVoiceInit()` / `tlMicInit()` **ẩn luôn nút** chứ không để một nút bấm vào không ăn.
+
+#### `window.TroLy` — cũng là cửa cho `tests/test7.mjs`
+`mo` `dong` `batTat` `hoi(q)` `mucLuc(id)` `loTrinh(id)` (giao diện) ·
+`tim` `key` `tach` `khaiNiem` `coCum` `md` `tron` `mucId` `baiId` `nguong` (**thuần toán, không
+đụng DOM** nên kiểm được bằng Node) · `build` · `_dung`.
+Phần toán tách khỏi phần DOM là **có chủ ý**: nhờ vậy `test7.mjs` nạp hai file thật bằng
+`vm.runInThisContext` với một DOM giả có `readyState === 'loading'` — cửa sổ chat không bao giờ
+được dựng, mà bộ tìm kiếm vẫn kiểm được trọn vẹn.
 
 ### Thanh bước (`.stepper-wrap`) — 5 mục, tên LUÔN hiện
 

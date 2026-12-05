@@ -276,6 +276,17 @@ td{color:var(--text-2)}
       <p><b>Cắt · ghép · nén video</b> hiện trường xuống dưới 10MB để gửi email hoặc đưa lên
          hệ thống BTXCG.</p></div>
   </div>
+  <div class="ex">
+    <div class="ex-h">💬 Không nhớ chỗ nào thì hỏi trợ lý</div>
+    <p>Góc dưới bên phải màn hình ứng dụng có <b>bong bóng “Trợ lý”</b>. Bấm vào rồi gõ câu hỏi
+       bằng tiếng Việt thường ngày — <i>“làm sao cho file nhẹ bớt”</i>, <i>“ảnh in ra bị mờ”</i>,
+       <i>“đặt tên file giấy tờ xe”</i> — là nó chỉ ngay việc cần làm.</p>
+    <p>Trợ lý còn có <b>🎓 lộ trình học theo bước</b>: nó dẫn bạn làm xong một bản ảnh đầu tiên,
+       một bộ giấy tờ xe, một biên bản giám định, một bản quét, một lần nén video. Bấm
+       <b>Tiếp →</b> để đi từng bước.</p>
+    <p>Muốn mở trợ lý thành <b>một trang riêng</b> (để vừa đọc vừa làm ở cửa sổ khác) thì vào
+       <a href="tro-ly.html">tro-ly.html</a>.</p>
+  </div>
   <div class="note">
     🔒 <b>Mọi thứ chạy ngay trên máy bạn.</b> Ảnh, video, giấy tờ và thông tin hồ sơ
     <b>không được gửi lên mạng</b>. Vì vậy hồ sơ có thông tin khách hàng vẫn dùng được an tâm.
@@ -315,6 +326,8 @@ td{color:var(--text-2)}
     <li><span class="btn-ex">📖 Hướng dẫn sử dụng</span> — mở lại trang này (hoặc phím
         <span class="kbd">F1</span>).</li>
   </ul>
+  <p>Và ở <b>góc dưới bên phải</b> có bong bóng <span class="btn-ex">💬 Trợ lý</span> — hỏi gì
+     cũng được, trả lời ngay trên máy. <span class="kbd">Esc</span> để đóng.</p>
   <h4>Nhìn màu là biết chỗ nào làm gì</h4>
   <div class="tbl-wrap">
   <table>
@@ -1353,6 +1366,23 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
   <h2 class="sec">❓ G · Câu hỏi thường gặp</h2>
 
   <details class="faq">
+    <summary>Bong bóng 💬 Trợ lý ở góc dưới dùng thế nào?</summary>
+    <div class="faq-b">
+      <p>Bấm vào là mở khung chat. Gõ câu hỏi bằng tiếng Việt thường ngày — không cần đúng từ
+        ngữ trong hướng dẫn. Dưới mỗi câu trả lời có mấy <b>câu hỏi liên quan</b> bấm được, và
+        vài câu trả lời có <b>nút đi thẳng tới đúng mục</b> của ứng dụng.</p>
+      <p>Nút <b>🎓 lộ trình</b> dẫn bạn làm từng bước tới khi xong việc. Nút <b>🔊</b> đọc câu
+        trả lời thành tiếng, nút <b>🎤</b> cho bạn <b>nói</b> câu hỏi thay vì gõ (máy nào không
+        hỗ trợ thì hai nút đó tự ẩn). <span class="kbd">Esc</span> để đóng.</p>
+      <p>Trợ lý tra <b>kho hỏi đáp nằm ngay trong trang</b>, nên nó chạy cả khi không có mạng và
+        câu hỏi của bạn <b>không được gửi đi đâu</b>. Đổi lại, nó chỉ biết những gì có trong
+        hướng dẫn này: gặp câu ngoài phạm vi thì nó nói thẳng là <i>“chưa chắc”</i> rồi mời bạn
+        chọn chủ đề, chứ không đoán bừa.</p>
+      <p>Muốn một trang riêng để vừa đọc vừa làm: <a href="tro-ly.html">tro-ly.html</a>.</p>
+    </div>
+  </details>
+
+  <details class="faq">
     <summary>Ảnh của tôi có bị tải lên mạng không?</summary>
     <div class="faq-b"><p>Không. Ứng dụng đọc ảnh và dựng PDF ngay trong trình duyệt trên máy bạn.
       Hồ sơ "lưu trên máy" cũng nằm trong bộ nhớ trình duyệt, không gửi đi đâu.</p></div>
@@ -1451,5 +1481,10 @@ window.addEventListener('beforeprint',
   targets.forEach(t => io.observe(t.el));
 })();
 </script>
+
+<!-- TRỢ LÝ HƯỚNG DẪN — chỉ hiện khi trang này được mở TRỰC TIẾP. Lúc nó nằm
+     trong iframe của hộp thoại Hướng dẫn ở index.html thì tro-ly.js tự bỏ qua,
+     vì một bong bóng thứ hai bên trong iframe là vô nghĩa và che mất nội dung. -->
+<script src="assets/tro-ly.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#1565C0"/>
+<title>Trợ lý hướng dẫn — Tiện ích ghép ảnh giám định</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════════
+   TRANG CHAT TOÀN MÀN HÌNH của trợ lý hướng dẫn.
+
+   Trang này TỰ CHỨA bảng design token — đúng nếp của huong-dan.html — để mở
+   trực tiếp bằng link mà không phụ thuộc index.html. Giá trị token phải KHỚP
+   với index.html và huong-dan.html; đổi màu giao diện thì đổi cả ba file.
+
+   Mọi thứ còn lại (bảng chat, bong bóng, câu trả lời) do assets/tro-ly.css lo —
+   file đó được assets/tro-ly.js tự nạp.
+   ══════════════════════════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#1565C0; --brand-d:#0D47A1; --brand-m:#1976D2; --brand-soft:#E3F2FD;
+  --green:#2E7D32; --green-soft:#E8F5E9;
+  --red:#C62828;   --red-soft:#FFEBEE;
+  --amber:#9A6700; --amber-soft:#FFF6DA;
+  --sky:#DCEBFA; --sky-2:#EFF6FE; --sky-b:#C7DEF5;
+  --sand:#FFFCF2; --sand-2:#FFF6DC; --sand-b:#EBD9A8; --sand-tx:#7A5B0B;
+  --bg:#E9F2FB; --surface:#FFFFFF; --surface-2:#F4F9FE;
+  --border:#D9E7F6; --border-s:#B8D2EC;
+  --text:#102A43; --text-2:#44607C; --text-3:#5A7691;
+  --r:16px; --r-sm:11px; --r-xs:8px;
+  --sh-1:0 1px 2px rgba(16,42,67,.05), 0 1px 3px rgba(16,42,67,.05);
+  --sh-2:0 4px 8px -2px rgba(16,42,67,.09), 0 2px 4px -2px rgba(16,42,67,.06);
+  --sh-3:0 14px 28px -10px rgba(21,101,192,.22), 0 4px 10px -4px rgba(16,42,67,.10);
+  --ring:0 0 0 3px rgba(21,101,192,.16);
+}
+:root[data-theme="dark"]{
+  --brand:#5B9DF0; --brand-d:#8FC0FA; --brand-m:#4A8FE8; --brand-soft:#16293F;
+  --green:#6BBF73; --green-soft:#14271A;
+  --red:#F2847E;   --red-soft:#2C1618;
+  --amber:#E8BE6A; --amber-soft:#2E2614;
+  --sky:#101C29; --sky-2:#16263A; --sky-b:#2A4460;
+  --sand:#221D11; --sand-2:#2A2416; --sand-b:#4A3E22; --sand-tx:#E8C877;
+  --bg:#0B1017; --surface:#141D28; --surface-2:#1A2432;
+  --border:#263546; --border-s:#36495F;
+  --text:#E6EDF5; --text-2:#A3B6C9; --text-3:#6D8299;
+  --sh-1:0 1px 2px rgba(0,0,0,.4);
+  --sh-2:0 4px 10px rgba(0,0,0,.45);
+  --sh-3:0 14px 28px rgba(0,0,0,.55);
+  --ring:0 0 0 3px rgba(91,157,240,.22);
+}
+html,body{min-height:100%}
+body{
+  font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text); -webkit-text-size-adjust:100%;
+}
+.hd{
+  background:linear-gradient(135deg,var(--brand),var(--brand-d));
+  color:#fff; border-bottom:3px solid #F2C86A;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+}
+.hd-in{max-width:948px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.hd-ico{
+  width:44px;height:44px;flex:none;display:grid;place-items:center;
+  background:rgba(255,255,255,.14);border-radius:13px;font-size:1.3rem
+}
+.hd h1{font-size:1.05rem;font-weight:800;letter-spacing:.1px}
+.hd p{font-size:.76rem;opacity:.85;margin-top:2px}
+.hd-sp{flex:1}
+.btn-w{
+  flex:none;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);
+  border-radius:10px;padding:7px 12px;font:600 .8rem/1 inherit;
+  cursor:pointer;text-decoration:none;transition:background .18s
+}
+.btn-w:hover{background:rgba(255,255,255,.3)}
+#tlHost{max-width:948px;margin:0 auto;width:100%}
+.foot{
+  max-width:948px;margin:0 auto;padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  font-size:.72rem;color:var(--text-3);text-align:center;line-height:1.7
+}
+@media(max-width:560px){
+  .hd h1{font-size:.95rem}
+  .hd p{display:none}
+  .hd-ico{width:38px;height:38px;font-size:1.1rem}
+  .btn-w span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <div class="hd-ico">💬</div>
+    <div>
+      <h1>Trợ lý hướng dẫn</h1>
+      <p>Tiện ích ghép ảnh giám định · Phòng Cứu hộ &amp; Giám định khu vực Quảng Ninh — PTI SOS</p>
+    </div>
+    <span class="hd-sp"></span>
+    <button class="btn-w" id="btnTheme" type="button" title="Chế độ sáng / tối">🌙</button>
+    <a class="btn-w" href="huong-dan.html">📖<span> Hướng dẫn</span></a>
+    <a class="btn-w" href="index.html">←<span> Về ứng dụng</span></a>
+  </div>
+</header>
+
+<!-- Bảng chat được assets/tro-ly.js gắn vào đây, nhờ window.TL_PAGE bên dưới -->
+<div id="tlHost"></div>
+
+<div class="foot">
+  Trợ lý trả lời từ kho hỏi đáp <b>nằm ngay trong trang này</b> — câu hỏi của bạn không được
+  gửi ra internet.<br/>
+  Cần tra cứu theo mục lục thì mở <a href="huong-dan.html">bản hướng dẫn sử dụng đầy đủ</a>.
+</div>
+
+<script>
+/* Nói cho tro-ly.js biết đây là TRANG chat, không phải cửa sổ nổi: nó sẽ gắn
+   bảng chat vào #tlHost và không dựng bong bóng. Phải đặt TRƯỚC thẻ script kia. */
+window.TL_PAGE = '#tlHost';
+
+/* Sáng/tối: nhận ?theme=… (để index.html mở trang này trong iframe được) rồi
+   mới tới lựa chọn đã lưu, cuối cùng là cài đặt của hệ điều hành. Dùng chung
+   khóa pti_theme với app để hai bên không lệch nhau. */
+(function () {
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+  var saved = null;
+  try { saved = localStorage.getItem('pti_theme'); } catch (e) {}
+  var t = q || saved ||
+    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var put = function (v) {
+    document.documentElement.setAttribute('data-theme', v);
+    var b = document.getElementById('btnTheme');
+    if (b) b.textContent = v === 'dark' ? '☀️' : '🌙';
+    var m = document.querySelector('meta[name=theme-color]');
+    if (m) m.content = v === 'dark' ? '#102B47' : '#1565C0';
+  };
+  put(t);
+  document.addEventListener('DOMContentLoaded', function () {
+    put(document.documentElement.getAttribute('data-theme'));
+    document.getElementById('btnTheme').addEventListener('click', function () {
+      var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('pti_theme', n); } catch (e) {}
+      put(n);
+    });
+  });
+})();
+</script>
+<script src="assets/tro-ly.js" defer></script>
+
+</body>
+</html>

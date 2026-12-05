@@ -13,6 +13,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+<!-- TRỢ LÝ HƯỚNG DẪN (chatbot) — bong bóng nổi góc dưới-phải.
+     Một dòng là đủ: assets/tro-ly.js tự nạp assets/tro-ly.css và kho hỏi đáp
+     assets/tro-ly-kb.js. Nạp kiểu defer nên không làm chậm lúc mở app, và nó
+     KHÔNG gọi ra internet — câu hỏi chỉ được so với kho nằm trong trang.
+     Trang chat toàn màn hình: tro-ly.html -->
+<script src="assets/tro-ly.js" defer></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -3395,6 +3401,8 @@ main > .foot{margin-top:auto}
     <div class="gd-hd">
       <h2>📖 Hướng dẫn sử dụng</h2>
       <span class="sp" style="flex:1"></span>
+      <a class="btn btn-n btn-sm" href="tro-ly.html" target="_blank" rel="noopener"
+         title="Trợ lý hướng dẫn — hỏi bằng tiếng Việt thường ngày, trả lời ngay trên máy">💬 Trợ lý</a>
       <a class="btn btn-n btn-sm" id="gdNewTab" href="huong-dan.html" target="_blank"
          rel="noopener" title="Mở bản hướng dẫn trong tab mới để vừa đọc vừa làm">↗️ Mở tab mới</a>
       <button class="btn btn-p btn-sm" onclick="closeModal('guideModal')">Đóng</button>
@@ -3411,7 +3419,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-05';
+const APP_BUILD   = '2026-12-05.2';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',

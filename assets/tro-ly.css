@@ -1,0 +1,284 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   TRỢ LÝ HƯỚNG DẪN (chatbot)  —  assets/tro-ly.css
+   ──────────────────────────────────────────────────────────────────────────────
+   Dùng chung cho CỬA SỔ NỔI (index.html · huong-dan.html) và TRANG CHAT TOÀN
+   MÀN HÌNH (tro-ly.html). File này do assets/tro-ly.js tự nạp, không phải khai
+   trong HTML.
+
+   Mọi màu lấy từ DESIGN TOKEN của dự án, kèm giá trị dự phòng để file vẫn đúng
+   màu khi nhúng vào một trang không có bảng token (tro-ly.html có bảng riêng).
+   Vì vậy ĐỔI MÀU GIAO DIỆN thì không phải sửa file này.
+
+   z-index: 840 (bong bóng) · 845 (bảng chat) — nằm TRÊN thanh nút cố định
+   (.actbar 70) và droplist (.combo-pop 80), nhưng DƯỚI mọi lớp phủ của app
+   (.ov 900 · .sc-ov 920 · .sig-ov 950 · .viewer 980 · .cam 985), để hộp thoại
+   nào đang mở cũng che được trợ lý.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.tl-wrap, .tl-wrap *, .tl-wrap *::before, .tl-wrap *::after { box-sizing: border-box; }
+
+/* ════════ BONG BÓNG NỔI ════════ */
+/* Ảnh linh vật là SVG NỀN TRONG SUỐT, không có nền tròn đục phía sau: nó nổi
+   thẳng trên trang. Chỉ có một vầng sáng rất nhẹ để còn thấy trên nền trắng. */
+.tl-fab {
+  position: fixed;
+  right: 16px;
+  /* --tl-b do tro-ly.js đặt trên <html>: 74px khi trang có thanh nút cố định
+     (.actbar của index.html), 16px khi không có (huong-dan.html). Phải là một
+     biến chứ không phải số cố định, vì media query bên dưới còn đổi nó. */
+  bottom: calc(var(--tl-b, 74px) + env(safe-area-inset-bottom));
+  z-index: 840;
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--sky-b, #C7DEF5);
+  border-radius: 40px;
+  background: color-mix(in srgb, var(--surface, #fff) 86%, transparent);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  box-shadow: var(--sh-3, 0 14px 28px -10px rgba(21,101,192,.22));
+  color: var(--brand, #1565C0);
+  font: 700 .85rem/1.2 inherit;
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.4,0,.2,1), box-shadow .18s, background .18s;
+}
+.tl-fab:hover { transform: translateY(-2px); background: var(--surface, #fff); }
+.tl-fab:active { transform: translateY(0) scale(.97); }
+.tl-fab:focus-visible { outline: none; box-shadow: var(--ring, 0 0 0 3px rgba(21,101,192,.16)), var(--sh-3); }
+.tl-fab .tl-bot { width: 46px; height: 46px; flex: none; animation: tl-bob 3.4s ease-in-out infinite; }
+@keyframes tl-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+@media (prefers-reduced-motion: reduce) { .tl-fab .tl-bot { animation: none } }
+
+/* Chấm nhắc "có trợ lý mới" — cùng quy ước chấm cam của nút Hướng dẫn */
+.tl-fab.new::after {
+  content: ''; position: absolute; top: 4px; right: 8px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #FFC94D; box-shadow: 0 0 0 2px var(--surface, #fff);
+}
+.tl-fab[aria-expanded="true"] .tl-fab-txt { display: none; }
+.tl-fab[aria-expanded="true"] { padding: 6px; }
+
+/* ════════ BẢNG CHAT (cửa sổ nổi) ════════ */
+.tl-panel {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--tl-b, 74px) + 58px + env(safe-area-inset-bottom));
+  z-index: 845;
+  width: 414px;
+  height: min(620px, calc(100vh - 200px));
+  display: flex; flex-direction: column;
+  background: var(--surface, #fff);
+  border: 1px solid var(--sky-b, #C7DEF5);
+  border-radius: var(--r, 16px);
+  box-shadow: var(--sh-3, 0 14px 28px -10px rgba(21,101,192,.22));
+  overflow: hidden;
+  color: var(--text, #102A43);
+  font-size: .87rem;
+}
+.tl-panel[hidden] { display: none; }
+
+/* ════════ ĐẦU BẢNG ════════ */
+.tl-head {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 10px 9px 12px;
+  background: linear-gradient(135deg, var(--brand, #1565C0), var(--brand-d, #0D47A1));
+  color: #fff; flex: none;
+}
+.tl-head .tl-bot { width: 34px; height: 34px; flex: none; }
+.tl-ttl { flex: 1; min-width: 0; }
+.tl-ttl b { display: block; font-size: .92rem; font-weight: 800; letter-spacing: .1px; }
+.tl-sub { display: block; font-size: .7rem; opacity: .82; margin-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-hbtn {
+  flex: none; width: 30px; height: 30px; border: 0; border-radius: 9px;
+  background: rgba(255,255,255,.15); color: #fff; font-size: .95rem;
+  cursor: pointer; transition: background .18s;
+}
+.tl-hbtn:hover { background: rgba(255,255,255,.3); }
+.tl-hbtn.on { background: #fff; color: var(--brand, #1565C0); }
+
+/* ════════ THANH GIỌNG ĐỌC ════════ */
+.tl-voice {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  padding: 8px 12px; font-size: .76rem;
+  background: var(--sand-2, #FFF6DC); border-bottom: 1px solid var(--sand-b, #EBD9A8);
+  color: var(--sand-tx, #7A5B0B);
+}
+.tl-voice[hidden] { display: none; }
+.tl-voice select, .tl-voice input[type=range] { font: inherit; max-width: 150px; }
+.tl-voice select { padding: 3px 5px; border: 1px solid var(--sand-b, #EBD9A8);
+  border-radius: var(--r-xs, 8px); background: var(--surface, #fff); color: var(--text, #102A43); }
+.tl-voice label { display: flex; align-items: center; gap: 4px; }
+
+/* ════════ VÙNG TIN NHẮN ════════ */
+.tl-log {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 13px 12px 15px;
+  background: var(--sky-2, #EFF6FE);
+  display: flex; flex-direction: column; gap: 11px;
+}
+.tl-msg { max-width: 100%; }
+.tl-msg.user {
+  align-self: flex-end; max-width: 86%;
+  background: var(--brand, #1565C0); color: #fff;
+  padding: 8px 12px; border-radius: 14px 14px 4px 14px;
+  font-weight: 600; line-height: 1.5; word-break: break-word;
+}
+.tl-msg.bot { display: flex; gap: 8px; align-items: flex-start; }
+.tl-msg.bot .tl-bot { width: 28px; height: 28px; flex: none; margin-top: 2px; }
+.tl-card {
+  flex: 1; min-width: 0;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #D9E7F6);
+  border-radius: 4px 14px 14px 14px;
+  padding: 10px 12px 11px;
+  box-shadow: var(--sh-1, 0 1px 3px rgba(16,42,67,.05));
+}
+.tl-card.warm { background: var(--sand, #FFFCF2); border-color: var(--sand-b, #EBD9A8); }
+
+/* Hàng huy hiệu trên đầu câu trả lời */
+.tl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+.tl-badge {
+  font-size: .67rem; font-weight: 700; padding: 2px 7px; border-radius: 30px;
+  background: var(--brand-soft, #E3F2FD); color: var(--brand, #1565C0);
+  border: 1px solid var(--sky-b, #C7DEF5);
+}
+.tl-badge.ok  { background: var(--green-soft, #E8F5E9); color: var(--green, #2E7D32); border-color: var(--green, #2E7D32); }
+.tl-badge.mid { background: var(--sand-2, #FFF6DC); color: var(--amber, #9A6700); border-color: var(--sand-b, #EBD9A8); }
+
+/* ════════ NỘI DUNG CÂU TRẢ LỜI ════════ */
+.tl-a { line-height: 1.62; word-break: break-word; }
+.tl-a > *:first-child { margin-top: 0 }
+.tl-a > *:last-child  { margin-bottom: 0 }
+.tl-a h3 { font-size: .93rem; font-weight: 800; margin: 0 0 7px; color: var(--brand, #1565C0); }
+.tl-a h4 { font-size: .83rem; font-weight: 800; margin: 11px 0 5px; color: var(--brand, #1565C0);
+  text-transform: uppercase; letter-spacing: .4px; }
+.tl-a p { margin: 7px 0 }
+.tl-a ul, .tl-a ol { margin: 7px 0 7px 19px; padding: 0 }
+.tl-a li { margin: 3px 0 }
+.tl-a b, .tl-a strong { font-weight: 700; color: var(--text, #102A43) }
+.tl-a code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: .82em; padding: 1px 5px; border-radius: 5px;
+  background: var(--surface-2, #F4F9FE); border: 1px solid var(--border, #D9E7F6);
+  word-break: break-all;
+}
+.tl-a pre {
+  margin: 8px 0; padding: 9px 11px; overflow-x: auto;
+  background: var(--surface-2, #F4F9FE); border: 1px solid var(--border, #D9E7F6);
+  border-radius: var(--r-xs, 8px); font-size: .78rem; line-height: 1.55;
+}
+.tl-a pre code { background: none; border: 0; padding: 0; font-size: inherit }
+.tl-a blockquote {
+  margin: 9px 0; padding: 8px 11px;
+  background: var(--sand-2, #FFF6DC); border-left: 3px solid var(--amber, #9A6700);
+  border-radius: var(--r-xs, 8px); font-size: .84rem;
+}
+.tl-a blockquote p { margin: 4px 0 }
+.tl-a table {
+  width: 100%; margin: 9px 0; border-collapse: collapse; font-size: .78rem;
+  display: block; overflow-x: auto;
+}
+.tl-a th, .tl-a td {
+  border: 1px solid var(--border, #D9E7F6); padding: 5px 7px;
+  text-align: left; vertical-align: top;
+}
+.tl-a th { background: var(--sky, #DCEBFA); font-weight: 700; white-space: nowrap }
+
+/* ════════ CHIP ════════ */
+.tl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px }
+.tl-chips.top { margin: 0 0 9px }
+.tl-chip {
+  font: 600 .78rem/1.3 inherit; text-align: left;
+  padding: 6px 11px; border-radius: 30px; cursor: pointer;
+  background: var(--surface, #fff); color: var(--brand, #1565C0);
+  border: 1px solid var(--sky-b, #C7DEF5);
+  transition: background .18s, transform .12s;
+}
+.tl-chip:hover { background: var(--brand-soft, #E3F2FD); transform: translateY(-1px) }
+.tl-chip.q { border-style: dashed }
+.tl-chip.act {
+  background: var(--brand, #1565C0); color: #fff; border-color: var(--brand, #1565C0);
+}
+.tl-chip.act:hover { background: var(--brand-d, #0D47A1) }
+.tl-chip.lesson { background: var(--sand-2, #FFF6DC); color: var(--sand-tx, #7A5B0B);
+  border-color: var(--sand-b, #EBD9A8) }
+.tl-chip.lesson:hover { background: var(--sand, #FFFCF2) }
+.tl-chip.sm { font-size: .72rem; padding: 4px 9px }
+
+/* ════════ MÀN HÌNH ĐẦU ════════ */
+.tl-home { display: flex; flex-direction: column; gap: 10px }
+.tl-hi {
+  background: var(--surface, #fff); border: 1px solid var(--border, #D9E7F6);
+  border-radius: var(--r-sm, 11px); padding: 12px 13px;
+}
+.tl-hi h3 { margin: 0 0 4px; font-size: .95rem; color: var(--brand, #1565C0) }
+.tl-hi p { margin: 0; font-size: .81rem; color: var(--text-2, #44607C); line-height: 1.6 }
+.tl-grp { font-size: .7rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  color: var(--text-3, #5A7691); margin: 4px 0 -3px }
+
+/* ════════ LỘ TRÌNH ════════ */
+.tl-step-hd {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  font-size: .72rem; font-weight: 700; color: var(--amber, #9A6700); margin-bottom: 6px;
+}
+.tl-dots { display: flex; gap: 3px }
+.tl-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--sand-b, #EBD9A8) }
+.tl-dots i.on { background: var(--amber, #9A6700) }
+.tl-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px }
+
+/* ════════ Ô NHẬP ════════ */
+.tl-form {
+  flex: none; display: flex; gap: 7px; align-items: flex-end;
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  background: var(--surface, #fff); border-top: 1px solid var(--border, #D9E7F6);
+}
+.tl-input {
+  flex: 1; min-width: 0; resize: none; font: inherit; line-height: 1.45;
+  max-height: 104px; padding: 9px 11px;
+  border: 1px solid var(--border-s, #B8D2EC); border-radius: var(--r-sm, 11px);
+  background: var(--surface, #fff); color: var(--text, #102A43);
+}
+.tl-input:focus { outline: none; border-color: var(--brand, #1565C0);
+  box-shadow: var(--ring, 0 0 0 3px rgba(21,101,192,.16)) }
+.tl-btn {
+  flex: none; height: 38px; min-width: 38px; padding: 0 12px;
+  border: 1px solid var(--border-s, #B8D2EC); border-radius: var(--r-sm, 11px);
+  background: var(--surface, #fff); color: var(--text-2, #44607C);
+  font: 700 .85rem/1 inherit; cursor: pointer; transition: background .18s;
+}
+.tl-btn:hover { background: var(--surface-2, #F4F9FE) }
+.tl-btn.p { background: var(--brand, #1565C0); border-color: var(--brand, #1565C0); color: #fff }
+.tl-btn.p:hover { background: var(--brand-d, #0D47A1) }
+.tl-btn.rec { background: var(--red, #C62828); border-color: var(--red, #C62828); color: #fff }
+.tl-btn[hidden] { display: none }
+
+/* ════════ TRANG CHAT TOÀN MÀN HÌNH (tro-ly.html) ════════ */
+.tl-page .tl-panel {
+  position: static; right: auto; bottom: auto;
+  width: 100%; max-width: 920px; height: auto; min-height: 0;
+  flex: 1; margin: 0 auto; border-radius: var(--r, 16px);
+}
+.tl-page .tl-fab { display: none }
+.tl-page { display: flex; flex-direction: column; min-height: 100vh; padding: 14px;
+  gap: 0; background: var(--bg, #E9F2FB) }
+.tl-page .tl-log { max-height: none }
+
+/* ════════ MÀN HÌNH HẸP ════════ */
+@media (max-width: 700px) {
+  /* Bảng chiếm trọn màn hình: 414px không vừa máy 360px, mà chat thì cần chỗ đọc */
+  .tl-panel {
+    right: 0; left: 0; bottom: 0; top: 0;
+    width: auto; height: auto; border-radius: 0; border: 0;
+    font-size: .9rem;
+  }
+  .tl-fab { right: 12px; padding: 5px 12px 5px 5px }
+  .tl-fab .tl-bot { width: 40px; height: 40px }
+  .tl-log { padding: 12px 11px 14px }
+  .tl-input { font-size: 16px }  /* dưới 16px thì iOS tự phóng to cả trang */
+  .tl-btn { height: 42px; min-width: 42px }
+  .tl-page { padding: 0 }
+}
+@media (max-width: 420px) {
+  .tl-fab .tl-fab-txt { display: none }
+  .tl-fab { padding: 5px }
+}
+@media print { .tl-fab, .tl-panel { display: none !important } }
