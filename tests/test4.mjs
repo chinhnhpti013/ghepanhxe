@@ -977,21 +977,33 @@ try {
   ok('bỏ cắt viền → 4 góc đúng bằng cả ảnh', `${sw}×${sh}`);
 } catch (e) { bad('scFullAll', e); }
 
-console.log('\n== Ba khối tùy chọn gấp gọn ==');
+console.log('\n== Khối tùy chọn gấp gọn ==');
 try {
-  // Mặc định ẨN cả ba, và scRender() không được tự mở lại
+  // Mặc định ẨN cả hai, và scRender() không được tự mở lại
   ev('scRender()');
-  for (const id of ['scPgOpt', 'scExpOpt', 'scOcrOpt']) {
+  for (const id of ['scExpOpt', 'scOcrOpt']) {
     if (ev(`foldOpen('${id}')`)) throw new Error(id + ': mặc định phải là ẩn');
     if ($(id + 'Bd').style.display !== 'none') throw new Error(id + ': thân khối phải ẩn');
   }
+  // "Bộ lọc & độ phân giải" của mục 1 KHÔNG còn gấp gọn — luôn hiện, không công
+  //  tắc. Phải soát trên CHÍNH index.html: $() của bộ test là DOM giả, nó tự dựng
+  //  ra phần tử cho bất cứ id nào được hỏi nên không chứng minh được điều gì.
+  for (const bad of ['scPgOptOn', 'scPgOptBd', 'scPgOptTag'])
+    if (html.includes('id="' + bad + '"'))
+      throw new Error('khối Bộ lọc & độ phân giải không được còn công tắc ẩn/hiện: ' + bad);
+  if (code4.includes("'scPgOpt'"))
+    throw new Error("vẫn còn gọi foldPaint('scPgOpt')");
+  for (const need of ['scFiltAll', 'scQual'])
+    if (!html.includes('id="' + need + '"'))
+      throw new Error('ô ' + need + ' phải còn nguyên và luôn hiện');
   ev("foldSet('scExpOpt', true)");
   if ($('scExpOptBd').style.display !== '') throw new Error('bật rồi mà thân khối còn ẩn');
   ev('scRender()');
   if ($('scExpOptBd').style.display !== '') throw new Error('scRender() đóng mất khối đang mở');
   ev("foldSet('scExpOpt', false)");
   if ($('scExpOptBd').style.display !== 'none') throw new Error('tắt rồi mà thân khối còn hiện');
-  ok('bộ lọc · khổ trang PDF · ngôn ngữ OCR: mặc định ẩn, bật/tắt được, scRender giữ nguyên');
+  ok('khổ trang PDF · ngôn ngữ OCR: mặc định ẩn, bật/tắt được, scRender giữ nguyên');
+  ok('Bộ lọc & độ phân giải: luôn hiện, không còn công tắc ẩn/hiện');
 
   // Hai thẻ gấp gọn: thân đóng sẵn, nhưng ĐẦU THẺ (tên chức năng + chip) phải ở lại
   for (const id of ['scSignFold', 'scEditFold']) {

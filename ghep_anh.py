@@ -80,7 +80,13 @@ HEAD_PAD      = 2           # chừa trên/dưới khối chữ header (point)
 HEAD_LINE_SP  = 2           # giãn dòng header (point)
 HEAD_X_MM     = 12          # khoảng cách từ mép phải logo tới chữ tiêu đề
 HEAD_SEG_MM   = 10          # khoảng cách giữa 2 đoạn chữ trên cùng một dòng header
-FOOTER_FS     = 13 * 2 / 3  # cỡ chữ chân trang = 2/3 cỡ cũ (13pt)
+# Cỡ chữ chân trang = 2/3 của 13×2/3 ≈ 5,78pt. Phải khớp `C.FOOTER_FS` của index.html.
+FOOTER_FS     = 13 * 2 / 3 * 2 / 3
+FOOT_SKEW_DEG = 12          # độ nghiêng GIẢ của chân trang — xem _draw_italic()
+# Địa chỉ trang web của dự án, in ở GIỮA chân trang. Đổi thì đổi cả `SITE_URL`
+# trong index.html.
+SITE_URL      = "https://chinhnhpti013.github.io/ghepanhxe/"
+SITE_LINE     = "Website : " + SITE_URL
 ASC, DESC     = 0.78, 0.22  # tỉ lệ ascender / descender của Be Vietnam Pro
 
 # ── Fonts ─────────────────────────────────────────────────────────────────────
@@ -647,21 +653,48 @@ def _draw_wrapped(c: Canvas, text: str, x, y, max_w, font_size, color):
         y -= font_size + _pts(1)
 
 
-def draw_footer(c: Canvas, page_w, page_num: int, phong: str = "", total_pages: int = 0):
-    """Vẽ footer: tên Phòng/khu vực bên trái, "số trang/tổng số trang" bên phải.
+def _draw_italic(c: Canvas, x, y, txt: str, fs: float, color):
+    """Vẽ chữ NGHIÊNG bằng phép xô ngang (faux italic).
 
-    Cỡ chữ FOOTER_FS = 2/3 của 13pt — giữ khớp hằng `C.FOOTER_FS` của index.html.
+    Dự án chỉ nhúng Be Vietnam Pro Regular + Bold; thêm một file font Italic chỉ
+    để in một dòng chân trang là không đáng. Dịch gốc toạ độ tới (x, y) rồi xô
+    ma trận `(1, 0, tan θ, 1)` — đỉnh chữ đổ sang phải, chân chữ đứng yên, đúng
+    phép mà `ySkew` của pdf-lib làm trong index.html, nên hai bản in giống nhau.
+
+    Phải translate TRƯỚC khi xô: xô quanh gốc trang thì chữ bị đẩy ngang thêm
+    `y · tan θ`, tức là lệch khỏi chỗ cần vẽ.
     """
-    margin  = _pts(MARGIN_MM)
+    c.saveState()
+    c.setFillColor(color)
+    c.setFont("BVP", fs)
+    c.translate(x, y)
+    c.transform(1, 0, math.tan(math.radians(FOOT_SKEW_DEG)), 1, 0, 0)
+    c.drawString(0, 0, txt)
+    c.restoreState()
+
+
+def draw_footer(c: Canvas, page_w, page_num: int, phong: str = "", total_pages: int = 0):
+    """Vẽ footer: tên Phòng/khu vực bên trái, địa chỉ trang web ở giữa,
+    "số trang/tổng số trang" bên phải — **cả ba đoạn in chữ nghiêng**.
+
+    Cỡ chữ FOOTER_FS ≈ 5,78pt — giữ khớp hằng `C.FOOTER_FS` của index.html.
+    """
+    margin   = _pts(MARGIN_MM)
     footer_y = margin / 2
+    left     = phong or PHONG_DEFAULT
 
-    c.setFont("BVP", FOOTER_FS)
-    c.setFillColor(GRAY_FOOTER)
-    c.drawString(margin, footer_y, phong or PHONG_DEFAULT)
+    _draw_italic(c, margin, footer_y, left, FOOTER_FS, GRAY_FOOTER)
 
-    c.setFillColor(BLUE_HEADER)
     page_text = f"{page_num}/{total_pages}" if total_pages else str(page_num)
-    c.drawRightString(page_w - margin, footer_y, page_text)
+    pn_w = c.stringWidth(page_text, "BVP", FOOTER_FS)
+    _draw_italic(c, page_w - margin - pn_w, footer_y, page_text, FOOTER_FS, BLUE_HEADER)
+
+    # Căn giữa trang, nhưng không bao giờ chồng lên tên Phòng bên trái: ở cỡ
+    # 5,78pt cả ba đoạn chỉ chiếm ~1/2 bề ngang nên mốc giữa gần như luôn thắng.
+    site_w   = c.stringWidth(SITE_LINE, "BVP", FOOTER_FS)
+    left_end = margin + c.stringWidth(left, "BVP", FOOTER_FS)
+    _draw_italic(c, max((page_w - site_w) / 2, left_end + 6), footer_y,
+                 SITE_LINE, FOOTER_FS, GRAY_FOOTER)
 
 
 def draw_image_grid(c: Canvas, page_w, page_h, images_captions: list,

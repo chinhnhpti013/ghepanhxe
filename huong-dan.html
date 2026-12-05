@@ -434,8 +434,8 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
     <tr><th style="width:27%">Chọn kiểu</th><th style="width:30%">Tiêu đề in ra</th><th>Cách chia trang</th></tr>
     <tr><td><b>Chi tiết thiệt hại</b></td>
         <td><i>Giám định chi tiết xe ô tô BKS : …</i></td>
-        <td>Ảnh nhận dạng xe (hạng mục bắt đầu bằng số <code>0</code>: số khung, tem đăng kiểm,
-            tổng thể xe) ra <b>trang đầu riêng</b>, các hạng mục còn lại ghép liên tục.</td></tr>
+        <td>Toàn bộ ảnh ghép liên tục <b>theo thứ tự hạng mục</b>. Kiểu này còn lập được
+            <b>biên bản giám định</b>.</td></tr>
     <tr><td><b>Hiện trường / Xác minh hiện trường</b></td>
         <td><i>Giám định hiện trường xe ô tô BKS : …</i></td>
         <td>Toàn bộ ảnh ghép liên tục theo thứ tự hạng mục.</td></tr>
@@ -478,11 +478,13 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
   <div class="ex">
     <div class="ex-h">Ví dụ · cách đặt thư mục cho một hồ sơ</div>
     <pre><code>Ho so 14C-402.84/
-├── 0. So khung xe/          → in ra trang đầu riêng
-├── 1. Cop sau lom bep/      → hạng mục thiệt hại
-├── 2. Den pha nut vo/
-└── 3. Tai xe phai lom rach/</code></pre>
+├── 1. So khung xe/          → hạng mục đầu tiên
+├── 2. Cop sau lom bep/
+├── 3. Den pha nut vo/
+└── 4. Tai xe phai lom rach/</code></pre>
     Số ở đầu tên thư mục quyết định <b>thứ tự hạng mục</b> trong file PDF.
+    <b>Đánh số từ <code>1.</code></b> — mọi hạng mục đều được ghép liên tục như nhau,
+    không có thư mục nào được tách ra một trang riêng.
   </div>
   <p>Nhận các loại ảnh <b>JPG · PNG · BMP · WEBP</b>; riêng kiểu <i>Giấy tờ xe</i> nhận thêm
      <b>PDF</b>. Bấm vào tiêu đề một hạng mục để mở / đóng nhóm đó; nút
@@ -968,8 +970,9 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
 
   <h3 id="q-loc">C3. Làm rõ chữ</h3>
   <p>Chọn ở ô dưới mỗi trang (riêng từng trang) hoặc ở ô <b>Bộ lọc làm rõ cho tất cả</b>
-     (một lượt cho mọi trang). Ô "cho tất cả" nằm trong khung <b>⚙ Bộ lọc &amp; độ phân giải</b> —
-     khung này <b>đóng sẵn</b>, gạt công tắc <b>Hiện</b> ở đầu khung là ra.</p>
+     (một lượt cho mọi trang). Ô "cho tất cả" nằm trong khung
+     <b>⚙ Bộ lọc &amp; độ phân giải</b> ở mục <b>1 · Làm cho tất cả các trang</b> —
+     khung này <b>luôn hiện sẵn</b>, không phải mở gì.</p>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:26%">Chọn</th><th>Hợp với</th></tr>
@@ -1218,9 +1221,11 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
   </div>
 
   <h3 id="v-nangcao">D4. Nâng cao — cắt khung · chữ · logo · phụ đề</h3>
-  <p>Thẻ <b>🎨 Nâng cao</b> có <b>nút gạt ngay ở đầu thẻ</b>, <b>mặc định tắt</b> cho màn hình gọn
-     — chỉ cắt và nén thì không cần gì ở đây. Khi tắt thì mọi cài đặt trong thẻ cũng
-     <b>ngừng tác dụng</b> (nhưng <b>không bị xoá</b> — bật lại là có ngay).</p>
+  <p>Thẻ <b>🎨 Nâng cao</b> có <b>nút gạt ngay ở đầu thẻ</b>. <b>Mỗi lần mở ứng dụng, thẻ này
+     luôn bắt đầu ở trạng thái <i>đang tắt · không bắt buộc</i></b> cho màn hình gọn — chỉ cắt
+     và nén thì không cần gì ở đây. Khi tắt thì mọi cài đặt trong thẻ cũng
+     <b>ngừng tác dụng</b> (nhưng <b>không bị xoá</b> trong phiên làm việc — bật lại là có
+     ngay). Cần dùng thì gạt nút <b>Bật</b>.</p>
   <div class="tbl-wrap">
   <table>
     <tr><th style="width:26%">Việc</th><th>Cách làm</th></tr>
@@ -1284,8 +1289,9 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
     <tr><td>Khung ảnh</td><td>Bo góc mềm, ảnh <b>hiện đủ không cắt mép</b>, canh giữa ô</td></tr>
     <tr><td>Chú thích</td><td>Chữ trắng trên nền xanh dương nhạt dưới mỗi ảnh, bắt đầu bằng
         <b>số thứ tự ảnh</b> chạy liên tục qua các trang, chữ dài thì tự thu nhỏ</td></tr>
-    <tr><td>Chân trang</td><td>Tên <b>Phòng / Khu vực</b> bên trái, <b>số trang / tổng trang</b>
-        bên phải</td></tr>
+    <tr><td>Chân trang</td><td>Tên <b>Phòng / Khu vực</b> bên trái, <b>địa chỉ trang web của
+        ứng dụng</b> ở giữa, <b>số trang / tổng trang</b> bên phải. Cả dòng in
+        <i>chữ nghiêng, nhỏ và mờ</i> để không tranh chỗ với ảnh.</td></tr>
     <tr><td>Độ nét ảnh</td><td><b>Bản gốc nét chuẩn in</b>: phóng to vẫn đọc được biển số, số khung,
         vết xước. Ứng dụng không phóng to quá ảnh thật — ảnh gốc nhỏ thì giữ đúng cỡ thật.
         Bản nén nhẹ hơn theo mức bạn chọn (mục <a href="#xuat">A6</a>).</td></tr>

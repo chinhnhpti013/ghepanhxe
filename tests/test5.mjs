@@ -738,17 +738,25 @@ try {
   if (!$('vdAdvOn').checked) throw new Error('công tắc phải ở trạng thái bật');
   ok('thân thẻ ẩn/hiện, đầu thẻ ở lại', 'thẻ chú nói rõ "đang tắt"');
 
-  // Nhớ vào localStorage để phiên sau không phải bật lại
-  ev('vdSetAdv(false)');
-  if (localStorage.getItem('pti_vd_adv') !== '0') throw new Error('chưa ghi localStorage');
-  ev('vd').advOn = true;
-  ev('vdAdvLoad()');
-  if (ev('vd').advOn !== false) throw new Error('vdAdvLoad không đọc lại đúng');
+  // KHÔNG nhớ trạng thái: mỗi lần mở app đều bắt đầu ở "đang tắt · không bắt buộc"
   ev('vdSetAdv(true)');
-  ev('vdAdvLoad()');
-  if (ev('vd').advOn !== true) throw new Error('vdAdvLoad không đọc lại đúng');
-  ev('vd').subs = null;
-  ok('nhớ trạng thái công tắc vào localStorage', 'pti_vd_adv');
+  if (localStorage.getItem('pti_vd_adv') != null)
+    throw new Error('không được ghi trạng thái công tắc vào localStorage');
+  if (ev('typeof vdAdvLoad') !== 'undefined')
+    throw new Error('vdAdvLoad phải bị bỏ — công tắc không còn được nhớ');
+  ev('vdSetAdv(false)');
+  ev('vdRender()');
+  if (ev('vd').advOn !== false) throw new Error('tắt rồi mà cờ còn bật');
+  // Chưa đổi tùy chọn nào trong thẻ → thẻ chú đúng câu mặc định
+  ev('vd').subs = null; ev('vd').logo = null;
+  const keep = c.o;
+  c.o = ev('vdDefOpts()');
+  ev('vdRender()');
+  if ($('vdAdvTag').textContent !== 'đang tắt · không bắt buộc')
+    throw new Error('thẻ chú mặc định phải là "đang tắt · không bắt buộc": '
+                    + $('vdAdvTag').textContent);
+  c.o = keep;
+  ok('mặc định "đang tắt · không bắt buộc", không nhớ vào localStorage');
 } catch (e) { bad('công tắc Nâng cao', e); }
 
 console.log('\n═══ 12. Chất lượng khung hình: hạ FPS trước khi hạ khổ hình ═══');

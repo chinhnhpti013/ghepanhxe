@@ -154,8 +154,9 @@ không bắt buộc.
   k: 'quy trinh · tu dau den cuoi · trinh tu · cac buoc · lam mot ho so · workflow',
   a: `### Trước khi mở app
 Đặt ảnh của hồ sơ vào **một thư mục**, trong đó mỗi hạng mục thiệt hại là **một thư mục con**
-tên \`{số}. {tên hạng mục}\` — ví dụ \`1. Cốp sau lõm bẹp\`. Ảnh nhận dạng xe (số khung,
-số máy, tổng thể) để trong thư mục \`0. Số khung xe\`.
+tên \`{số}. {tên hạng mục}\`, **đánh số từ \`1.\`** — ví dụ \`1. Số khung xe\`,
+\`2. Cốp sau lõm bẹp\`. Ảnh nhận dạng xe (số khung, số máy, tổng thể) cũng là **một hạng
+mục như mọi hạng mục khác**.
 
 ### Trên app
 1. **Mục 1** — chọn kiểu bản ảnh, điền hồ sơ & xe, nơi giám định, bố cục trang.
@@ -289,8 +290,7 @@ sáng/tối của hệ điều hành.
   a: `- **Khung xanh nhạt** — nhóm thông tin sẽ **in ra bản ảnh**. Ô nhập trong khung luôn
   **nền trắng**.
 - **Khung vàng nhạt** — chỗ **cần thao tác hoặc cần để ý**: thanh công cụ, vùng kéo thả,
-  khối tóm tắt, công tắc Biên bản giám định. Hạng mục tiền tố \`0.\` (ảnh nhận dạng xe)
-  cũng có tiêu đề vàng.
+  khối tóm tắt, công tắc Biên bản giám định.
 - **Xanh dương đậm hơn** ở khối xem trước — đúng **màu sẽ in lên PDF**.
 - **Viền chấm** — lối đi tắt, không bắt buộc: mục 3/4/5 trên thanh bước, dải
   *📋 Dán thông tin từ hồ sơ*, các khối **⚙ Tùy chọn**.
@@ -321,12 +321,36 @@ Khi có bản cập nhật, trên nút sẽ có một **chấm cam** nhỏ.
   đường đi nhanh nhất.
 - Nút **🎓 Lộ trình** mở các bài học theo bước, có nút **Tiếp →**.
 - Nút **🔊** đọc câu trả lời thành tiếng; nút **🎤** cạnh ô nhập để **nói** thay vì gõ
-  (cả hai dùng sẵn của trình duyệt, máy nào không có thì nút tự ẩn).
+  (cả hai dùng sẵn của trình duyệt, máy nào không có thì nút tự ẩn). Máy chưa có
+  **giọng tiếng Việt** thì thanh 🔊 nói ra ngay và chỉ cách cài — xem
+  [[tq-giong|cài giọng tiếng Việt]].
 - Nút **🏠** về màn hình đầu · **🧹** xóa hội thoại.
 
 Trợ lý trả lời **từ kho hỏi đáp cài sẵn trong trang**, không gọi ra internet, nên câu hỏi
 của bạn cũng không đi đâu cả.`,
-  lk: ['tq-huongdan', 'tq-batdau', 'tq-dulieu']
+  lk: ['tq-huongdan', 'tq-batdau', 'tq-dulieu', 'tq-giong']
+},
+{
+  id: 'tq-giong', mh: '0',
+  t: 'Giọng đọc phát âm sai, đọc như tiếng Anh — sửa thế nào?',
+  k: 'giong doc sai · phat am sai · doc nhu tieng anh · cai giong tieng viet · chua co giong tieng viet'
+     + ' · them giong noi · giong noi windows · loa doc sai',
+  a: `Máy bạn **chưa có giọng tiếng Việt**. Trợ lý vẫn đọc được, nhưng phải mượn một giọng
+tiếng nước khác nên **mọi dấu đều sai**. Bấm nút **🔊** là thanh giọng đọc nói ra đúng điều
+này ngay.
+
+**Cài thêm giọng tiếng Việt trên Windows:**
+
+\`\`\`
+Cài đặt → Thời gian & ngôn ngữ → Giọng nói → Thêm giọng → chọn Tiếng Việt
+\`\`\`
+
+Cài xong **tải lại trang**, rồi mở lại thanh **🔊** — ô **Giọng** sẽ có giọng tiếng Việt
+đứng đầu danh sách, và trợ lý tự chọn nó.
+
+> Trên điện thoại Android/iPhone thì giọng tiếng Việt thường có sẵn, không phải cài gì.
+> Giọng đọc chỉ ảnh hưởng đến việc **nghe** — chữ trả lời thì không đổi.`,
+  lk: ['tq-troly', 'tq-huongdan']
 },
 
 /* ─────────────────────────── 1 · LẬP BẢN ẢNH ─────────────────────────── */
@@ -373,7 +397,7 @@ không in ra.`,
   k: 'kieu ban anh · chi tiet thiet hai · hien truong · giay to xe · chon loai · loai nao · xac minh',
   a: `| Kiểu | Tiêu đề in ra | Cách xếp trang |
 |---|---|---|
-| **Chi tiết thiệt hại** | \`Giám định chi tiết xe ô tô BKS …\` | ảnh tiền tố \`0.\` ra **trang đầu riêng**, rồi ảnh hạng mục ghép liên tục |
+| **Chi tiết thiệt hại** | \`Giám định chi tiết xe ô tô BKS …\` | toàn bộ ảnh ghép liên tục theo thứ tự hạng mục |
 | **Hiện trường / xác minh** | \`Giám định hiện trường xe ô tô BKS …\` | toàn bộ ảnh ghép liên tục |
 | **Giấy tờ xe** | \`Giám định giấy tờ xe ô tô BKS …\` | **tự chọn bố cục theo tiền tố số** của tên ảnh — trộn được trang ngang và trang dọc trong cùng một file |
 
@@ -417,7 +441,14 @@ cho hồ sơ sau.`,
   id: 'm1-phong', mh: '1',
   t: 'Ô Phòng / Khu vực in ra ở đâu?',
   k: 'phong khu vuc · phong ban · chan trang · footer · in o dau · phong giam dinh',
-  a: `In ở **chân mỗi trang bản ảnh**, góc trái, chữ xám nhỏ — bên phải là số trang.
+  a: `In ở **chân mỗi trang bản ảnh**, góc trái. Cả dòng chân trang có **ba phần**, đều là
+chữ **nghiêng, nhỏ và mờ**:
+
+| Chỗ | Nội dung |
+|---|---|
+| trái | tên **Phòng / Khu vực** bạn nhập |
+| giữa | **địa chỉ trang web của ứng dụng** — app tự in, không phải nhập |
+| phải | **số trang / tổng số trang** |
 
 Lần đầu dùng app ô này **để trống**, không có tên mặc định nào. Sau khi bạn nhập một lần,
 app nhớ tên đó và điền sẵn cho các hồ sơ sau.
@@ -576,14 +607,14 @@ Nên đặt tên thư mục con theo nếp \`{số}. {tên hạng mục}\`:
 
 \`\`\`
 14A-999.99 - Ho so 0012345/
-├─ 0. Số khung xe/        ← ảnh nhận dạng xe, ra trang đầu riêng
-├─ 1. Cốp sau lõm bẹp/
-├─ 2. Đèn hậu phải vỡ/
-└─ 3. Cản sau xước/
+├─ 1. Số khung xe/
+├─ 2. Cốp sau lõm bẹp/
+├─ 3. Đèn hậu phải vỡ/
+└─ 4. Cản sau xước/
 \`\`\`
 
 Con số đầu quyết định **thứ tự các hạng mục** và, với kiểu giấy tờ xe, quyết định cả
-**bố cục trang**.
+**bố cục trang**. **Đánh số từ \`1.\`** — không có thư mục nào được tách ra một trang riêng.
 
 > Nút này cần Chrome hoặc Edge trên máy tính. Trình duyệt khác thì dùng kéo thả.`,
   lk: ['m1-hangmuc', 'm1-tienso0', 'tq-trinhduyet']
@@ -608,17 +639,18 @@ Tên hạng mục được dùng cho **ba việc**:
 },
 {
   id: 'm1-tienso0', mh: '1',
-  t: 'Tiền tố 0. dùng cho ảnh gì?',
-  k: 'tien to 0 · so khung xe · anh nhan dang · trang dau · anh tong the · so may',
-  a: `Tiền tố \`0.\` dành cho **ảnh nhận dạng xe**: số khung, số máy, tem kiểm định, ảnh tổng thể
-bốn góc — đặt trong thư mục \`0. Số khung xe\`.
+  t: 'Ảnh nhận dạng xe (số khung, số máy) để ở đâu?',
+  k: 'anh nhan dang · so khung xe · so may · anh tong the · tien to 0 · thu muc 0 · trang dau rieng',
+  a: `Để trong **một hạng mục như mọi hạng mục khác** — ví dụ thư mục \`1. Số khung xe\`.
 
-Với kiểu **chi tiết thiệt hại**, nhóm ảnh này được đưa ra **trang đầu riêng**, rồi ảnh các
-hạng mục mới ghép liên tục từ trang sau. Trên màn hình, hạng mục này có **tiêu đề nền vàng**
-để bạn nhận ra ngay.
+> **Thư mục \`0.\` không còn được xử lý riêng.** Trước đây hạng mục bắt đầu bằng \`0.\` được
+> tự nhận là *ảnh nhận dạng xe*: in ra một **trang đầu riêng** và có tiêu đề nền vàng trên
+> màn hình. Nay **bỏ hẳn** — hãy **đánh số thư mục từ \`1.\`**.
 
-Số ảnh nhận dạng còn được đếm riêng trên chip của thẻ *Nguồn ảnh*.`,
-  lk: ['m1-kieu', 'm1-hangmuc']
+Mọi hạng mục giờ được **ghép liên tục** theo đúng thứ tự con số ở đầu tên thư mục, kể cả
+với kiểu *chi tiết thiệt hại*. Muốn nhóm ảnh nhận dạng nằm riêng một trang thì cứ đặt nó
+là hạng mục **\`1.\`** rồi chọn số ảnh mỗi trang cho vừa.`,
+  lk: ['m1-kieu', 'm1-hangmuc', 'm1-thumuc']
 },
 {
   id: 'm1-giayto-tienso', mh: '1',
@@ -1548,7 +1580,9 @@ Xoay một trang cũng đưa nó **về trọn ảnh** trên khung mới.`,
   id: 'm4-loc', mh: '4',
   t: 'Sáu bộ lọc làm rõ chữ',
   k: 'bo loc · lam ro chu · 6 bo loc · tu dong · xam · den trang · mau · mau net ro · de nguyen',
-  a: `Chọn trong khối **⚙ Bộ lọc & độ phân giải**, cho từng trang hoặc cho tất cả:
+  a: `Chọn trong khối **⚙ Bộ lọc & độ phân giải** — khối này nằm ở mục
+**1 · Làm cho tất cả các trang** và **luôn hiện sẵn**, không phải mở gì. Đặt được cho
+từng trang hoặc cho tất cả:
 
 | Bộ lọc | Làm gì |
 |---|---|
@@ -1907,7 +1941,8 @@ tắc "không thư viện" của dự án.`,
   t: 'Thẻ 🎨 Nâng cao — bật lên thế nào, gồm gì?',
   k: 'the nang cao · cong tac nang cao · cat khung · toc do phat · an di · ngung tac dung',
   a: `Thẻ 🎨 **Nâng cao** dài gấp mấy lần các thẻ khác, mà phần lớn hồ sơ chỉ cần **cắt + nén**.
-Nên nó có một **nút gạt ở đầu thẻ**, **mặc định TẮT**, và app nhớ lựa chọn.
+Nên nó có một **nút gạt ở đầu thẻ**, và **mỗi lần mở ứng dụng thẻ luôn bắt đầu ở
+*đang tắt · không bắt buộc*** — app **không nhớ** lần bật trước. Cần dùng thì gạt **Bật**.
 
 Năm mục trong thẻ: **cắt khung hình** · **màu & tốc độ phát** · **chèn chữ / logo** ·
 **phụ đề** · **📸 chụp ảnh từ video**.
@@ -2452,8 +2487,9 @@ App **chỉnh thẳng phối cảnh**, nên trang chụp xiên ra hình chữ nh
 
 > Trang cần xoay thì **xoay trước, cắt sau** — xoay làm trang trở về trọn ảnh.` },
     { t: 'Bước 3 · Chọn bộ lọc đúng',
-      a: `Mở khối **⚙ Bộ lọc & độ phân giải**. Mặc định là **Màu** — và với giấy tờ xe thì cứ
-để vậy: nó **giữ được con dấu đỏ và chữ ký bút xanh**.
+      a: `Khối **⚙ Bộ lọc & độ phân giải** ở mục **1 · Làm cho tất cả các trang** luôn hiện
+sẵn. Mặc định là **Màu** — và với giấy tờ xe thì cứ để vậy: nó **giữ được con dấu đỏ và
+chữ ký bút xanh**.
 
 Đổi khi:
 - Giấy có **watermark / chữ "BẢN SAO" in mờ / nền hoa văn** → **Màu — nét rõ**.

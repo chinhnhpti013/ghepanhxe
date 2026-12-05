@@ -62,8 +62,11 @@
   right: 16px;
   bottom: calc(var(--tl-b, 74px) + 58px + env(safe-area-inset-bottom));
   z-index: 845;
-  width: 414px;
-  height: min(620px, calc(100vh - 200px));
+  /* Hẹp hơn 10mm và cao hơn 10mm so với bản đầu (414px / 620px): khung chat
+     đọc dễ hơn khi cao, mà bớt bề ngang thì che ít nội dung của app hơn.
+     10mm = 37,8px ở 96dpi — đổi số thì đổi cả hai dòng cho khớp. */
+  width: 376px;
+  height: min(658px, calc(100vh - 162px));
   display: flex; flex-direction: column;
   background: var(--surface, #fff);
   border: 1px solid var(--sky-b, #C7DEF5);
@@ -107,6 +110,11 @@
 .tl-voice select { padding: 3px 5px; border: 1px solid var(--sand-b, #EBD9A8);
   border-radius: var(--r-xs, 8px); background: var(--surface, #fff); color: var(--text, #102A43); }
 .tl-voice label { display: flex; align-items: center; gap: 4px; }
+/* Dòng mách nước khi máy KHÔNG có giọng tiếng Việt — chiếm trọn một hàng của
+   thanh (thanh là flex-wrap), chỉ hiện khi tlVoiceInit() đo được là thiếu giọng. */
+.tl-voice .tl-vnote { flex: 1 1 100%; margin: 2px 0 0; font-size: .73rem; line-height: 1.58; }
+.tl-voice .tl-vnote[hidden] { display: none; }
+.tl-voice .tl-vnote b { font-weight: 800; }
 
 /* ════════ VÙNG TIN NHẮN ════════ */
 .tl-log {
@@ -264,7 +272,7 @@
 
 /* ════════ MÀN HÌNH HẸP ════════ */
 @media (max-width: 700px) {
-  /* Bảng chiếm trọn màn hình: 414px không vừa máy 360px, mà chat thì cần chỗ đọc */
+  /* Bảng chiếm trọn màn hình: 376px không vừa máy 360px, mà chat thì cần chỗ đọc */
   .tl-panel {
     right: 0; left: 0; bottom: 0; top: 0;
     width: auto; height: auto; border-radius: 0; border: 0;

@@ -24,9 +24,15 @@
 'use strict';
 
 /* Tăng số này mỗi lần sửa kho hỏi đáp đáng kể → chấm cam nhắc lại trên bong bóng */
-const TL_BUILD = '2026-12-05';
+const TL_BUILD = '2026-12-05.3';
 const TL_SEEN  = 'pti_tl_seen';
 const TL_VOICE = 'pti_tl_voice';
+/* Máy Windows mặc định KHÔNG có giọng tiếng Việt. Lúc đó speechSynthesis vẫn đọc,
+   nhưng bằng giọng tiếng Anh nên mọi dấu đều sai. Nói thẳng ra và chỉ đường cài,
+   thay vì để người dùng tưởng ứng dụng hỏng. */
+const TL_VI_NOTE =
+  '⚠️ <b>Máy chưa có giọng tiếng Việt</b> — vẫn đọc được nhưng phát âm sẽ sai. ' +
+  'Windows: <b>Cài đặt → Thời gian &amp; ngôn ngữ → Giọng nói → Thêm giọng tiếng Việt</b>.';
 
 /* Đường dẫn thư mục của chính file này — nhờ vậy nạp được từ trang nằm ở thư
    mục khác, và không phải sửa gì khi đổi tên thư mục assets. */
@@ -439,6 +445,7 @@ function tlPanelHtml() {
     '<label>Tốc độ <input type="range" id="tlToc" min="0.6" max="1.6" step="0.1" value="1"/></label>' +
     '<label><input type="checkbox" id="tlTuDoc"/> tự đọc</label>' +
     '<button type="button" class="tl-chip sm" data-tl-act="stopsay">⏹ Ngừng đọc</button>' +
+    '<p class="tl-vnote" id="tlVoiceNote" hidden>' + TL_VI_NOTE + '</p>' +
   '</div>' +
   '<div class="tl-log" id="tlLog" role="log" aria-live="polite"></div>' +
   '<form class="tl-form" id="tlForm">' +
@@ -788,6 +795,10 @@ function tlVoiceInit() {
     sel.innerHTML = vi.concat(rest).map(v =>
       '<option value="' + tlEsc(v.name) + '">' + tlEsc(v.name + ' · ' + v.lang) + '</option>').join('');
     if (p.giong) sel.value = p.giong;
+    /* Thiếu giọng tiếng Việt thì mách nước ngay trong thanh. Chỉ xét khi đã có
+       danh sách giọng (Chrome nạp chậm, trả mảng rỗng ở lần gọi đầu). */
+    const note = tlEl('tlVoiceNote');
+    if (note) note.hidden = vi.length > 0;
   };
   fill();
   window.speechSynthesis.addEventListener &&

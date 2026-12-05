@@ -304,10 +304,9 @@ input[type=file]{display:none}
   background:linear-gradient(180deg,var(--sky-2) 0,var(--sky) 100%);
   cursor:pointer;transition:var(--t)}
 .grp-hd:hover{background:var(--brand-soft)}
-/* Nhóm ảnh nhận dạng xe (tiền tố 0.) dùng nền vàng nhạt cho dễ nhận ra */
-.grp.is-cover .grp-hd{background:linear-gradient(180deg,var(--sand) 0,var(--sand-2) 100%)}
+/* Mọi hạng mục dùng CHUNG một kiểu: tiền tố `0.` không còn được xử lý riêng
+   (xem renderGroups / buildPagesRaw), nên không còn class .is-cover. */
 .grp-cv{width:3px;align-self:stretch;border-radius:3px;background:var(--brand);flex-shrink:0}
-.grp.is-cover .grp-cv{background:var(--green)}
 .grp-th{width:50px;height:38px;object-fit:cover;border-radius:var(--r-xs);flex-shrink:0;
   background:var(--border);border:1px solid var(--border)}
 .grp-i{flex:1;min-width:0}
@@ -699,8 +698,12 @@ details.fold .fold-bd{padding:11px 13px;font-size:.77rem;line-height:1.6;color:v
 .pv-cap{background:#1976D2;color:#fff;text-align:center;flex-shrink:0;display:flex;
   align-items:center;justify-content:center;overflow:hidden;padding:0 2px}
 .pv-cap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1}
-.pvf{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;color:#757575}
+.pvf{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;color:#757575;
+  font-style:italic}
 .pvf .pn{color:#1976D2;font-weight:600}
+/* Đoạn giữa (địa chỉ trang web) chiếm phần trống còn lại rồi tự căn giữa, nên
+   khớp với mốc "giữa trang" mà bản PDF dùng. */
+.pvf .st{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
 
 /* ════════ PROGRESS ════════ */
 .prog{margin:14px 0}
@@ -2241,20 +2244,15 @@ main > .foot{margin-top:auto}
           <button class="btn btn-n btn-sm" onclick="scRotAll()">↻ Xoay tất cả 90°</button>
           <button class="btn btn-r btn-sm" onclick="scClearAll()">🗑 Xóa hết trang</button>
         </div>
-        <!-- Bộ lọc + độ phân giải: gấp gọn, MẶC ĐỊNH ẨN (xem foldPaint ở khối
-             script màn hình 3). Bốn nút trên vẫn luôn hiện — đó là việc hay làm. -->
+        <!-- Bộ lọc + độ phân giải: LUÔN HIỆN, không còn công tắc ẩn/hiện.
+             Đổi bộ lọc là việc hay làm nhất của màn hình này — bắt người dùng
+             gạt một công tắc mới thấy ô chọn là thêm một bước vô ích. -->
         <div class="ofold" style="margin-top:14px">
           <div class="ofold-h"><span>⚙ Bộ lọc &amp; độ phân giải</span>
             <span class="sp"></span>
-            <span class="tag" id="scPgOptTag">đang ẩn · dùng mặc định</span>
-            <label class="sw"
-                   title="Hiện/ẩn các tùy chọn này. Ẩn đi thì ứng dụng dùng giá trị mặc định — giá trị bạn đã đổi vẫn có tác dụng.">
-              <input type="checkbox" id="scPgOptOn" onchange="foldSet('scPgOpt', this.checked)"/>
-              <span class="sw-t"></span>
-              <span class="sw-lb">Hiện</span>
-            </label>
+            <span class="tag">áp dụng cho mọi trang</span>
           </div>
-          <div class="ofold-bd" id="scPgOptBd" style="display:none">
+          <div class="ofold-bd">
             <div class="tz-opt">
               <div class="fg"><label>Bộ lọc làm rõ cho tất cả</label>
                 <!-- Danh sách bộ lọc do scFillFiltSelects() dựng từ SC_FILTS — đừng viết tay -->
@@ -2792,7 +2790,7 @@ main > .foot{margin-top:auto}
         <span class="sw-t"></span>
         <span class="sw-lb">Bật</span>
       </label>
-      <span class="tag" id="vdAdvTag">đang tắt</span></div>
+      <span class="tag" id="vdAdvTag">đang tắt · không bắt buộc</span></div>
     <div class="card-bd" id="vdAdvBd" style="display:none">
 
       <span class="hint" style="display:block;margin-bottom:14px">
@@ -3024,7 +3022,7 @@ main > .foot{margin-top:auto}
 
 <div class="foot">
   Tiện ích ghép ảnh - phát triển bằng AI Claude Code<br>
-  Mọi ý kiến đóng góp xin liên hệ Chinh05
+  Mọi ý kiến đóng góp xin liên hệ chinhnh@pti.com.vn / chinhnh.pti@gmail.com
 </div>
 </main>
 
@@ -3419,7 +3417,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-05.2';
+const APP_BUILD   = '2026-12-05.4';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -4453,14 +4451,10 @@ function defaultCapOf(it, g) {
 // ──────── Render gallery ────────
 function renderGroups() {
   if (!state.groups.length) { showEmpty(); return; }
-  const coverN = state.groups.filter(g => /^0/.test(g.src)).reduce((s, g) => s + g.items.length, 0);
-  const mainN = totalImgs() - coverN;
-
   const noMap = printNoMap();   // số thứ tự đúng như sẽ in ra bản ảnh
   $('groupList').innerHTML = state.groups.map(g => {
-    const isCover = /^0/.test(g.src);
     const nCustom = g.items.filter(it => it.cap.trim()).length;
-    return `<div class="grp ${g.open ? 'open' : ''} ${isCover ? 'is-cover' : ''}" data-g="${g.id}">
+    return `<div class="grp ${g.open ? 'open' : ''}" data-g="${g.id}">
       <div class="grp-hd" onclick="toggleGroup('${g.id}')">
         <span class="grp-cv"></span>
         <span class="grp-ck" data-gck="${g.id}" onclick="event.stopPropagation();toggleGroupSel('${g.id}')"
@@ -4468,9 +4462,9 @@ function renderGroups() {
         <img class="grp-th" data-thumb="${g.items[0] ? g.items[0].id : ''}" alt=""/>
         <div class="grp-i">
           <div class="grp-nm">${esc(g.name)}</div>
-          <div class="grp-ct">${g.items.length} ảnh${nCustom ? ` · ${nCustom} chú thích riêng` : ''}${isCover ? ' · trang nhận dạng xe' : ''}</div>
+          <div class="grp-ct">${g.items.length} ảnh${nCustom ? ` · ${nCustom} chú thích riêng` : ''}</div>
         </div>
-        <span class="chip ${isCover ? 'chip-g' : 'chip-b'}">${isCover ? '0. Nhận dạng' : 'Hạng mục'}</span>
+        <span class="chip chip-b">Hạng mục</span>
         <button class="btn btn-n btn-icon" onclick="event.stopPropagation();openGrpRename('${g.id}')" title="Đổi tên hạng mục">📝</button>
         <button class="btn btn-n btn-icon" onclick="event.stopPropagation();deleteGroup('${g.id}')" title="Xóa hạng mục">🗑️</button>
         <span class="grp-caret">▾</span>
@@ -4522,8 +4516,7 @@ function renderGroups() {
   $('emptyState').style.display = 'none';
   loadThumbs();
   $('btnClearAll').style.display = '';
-  $('chipSrc').textContent = `${totalImgs()} ảnh · ${state.groups.length} hạng mục` +
-    (coverN ? ` (${coverN} nhận dạng + ${mainN} hạng mục)` : '');
+  $('chipSrc').textContent = `${totalImgs()} ảnh · ${state.groups.length} hạng mục`;
   $('chipSrc').className = 'chip chip-g';
   updateToggleAllLabel(); paintSel(); updateActionBar(); updateSummaries();
 }
@@ -5543,8 +5536,17 @@ const C = {
   HEAD_PAD:   2,         // chừa trên/dưới khối chữ header (point)
   LINE_SP:    2,         // giãn dòng header (point)
   SEG_GAP:    10 * MM,   // khoảng cách giữa 2 đoạn chữ trên cùng một dòng header
-  FOOTER_FS:  13 * 2 / 3,// cỡ chữ chân trang = 2/3 cỡ cũ (13pt)
+  // Cỡ chữ chân trang = 2/3 của 13×2/3 ≈ 5,78pt — người dùng xin nhỏ thêm 2/3 lần
+  // nữa (05/12/2026). Chân trang chỉ là dòng ghi chú, không phải nội dung bản ảnh.
+  // Phải khớp hằng `FOOTER_FS` của ghep_anh.py.
+  FOOTER_FS:  13 * 2 / 3 * 2 / 3,
+  FOOT_SKEW:  12,        // độ nghiêng GIẢ của chân trang, tính bằng độ — xem drawFooter
 };
+
+/** Địa chỉ trang web của dự án — in ở GIỮA chân trang mỗi bản ảnh.
+ *  Đổi địa chỉ thì đổi cả `SITE_URL` trong ghep_anh.py. */
+const SITE_URL  = 'https://chinhnhpti013.github.io/ghepanhxe/';
+const SITE_LINE = 'Website : ' + SITE_URL;
 
 // Tỉ lệ ascender / descender ước lượng của Be Vietnam Pro
 const ASC = 0.78, DESC = 0.22;
@@ -6429,18 +6431,9 @@ function buildPagesRaw() {
     return pages;
   }
 
-  if (loai === 'chitiet') {
-    const cover = [], main = [];
-    state.groups.forEach(g => {
-      const arr = /^0/.test(g.src) ? cover : main;
-      g.items.forEach(it => arr.push(cell(it, g)));
-    });
-    if (cover.length) chunk(cover, per, pw, ph, cols, rows);   // trang nhận dạng xe
-    chunk(main, per, pw, ph, cols, rows);
-    return pages;
-  }
-
-  // hientruong / xacminh — ghép liên tục toàn bộ ảnh
+  // chitiet / hientruong / xacminh — ghép liên tục toàn bộ ảnh theo thứ tự hạng mục.
+  // Tiền tố `0.` KHÔNG còn được tách ra một trang đầu riêng: thứ tự bắt đầu từ
+  // hạng mục `1.` như mọi hạng mục khác (yêu cầu của người dùng, 05/12/2026).
   const all = [];
   state.groups.forEach(g => g.items.forEach(it => all.push(cell(it, g))));
   chunk(all, per, pw, ph, cols, rows);
@@ -6545,10 +6538,7 @@ function updateSummaries() {
   const rowIf = (l, v) => (String(v || '').trim() ? row(l, v) : '');
   let extra = '';
 
-  if (loai === 'chitiet') {
-    const cover = state.groups.filter(g => /^0/.test(g.src)).reduce((s,g) => s+g.items.length, 0);
-    extra = row('Ảnh nhận dạng xe (0.)', cover + ' ảnh') + row('Ảnh hạng mục', (nImg - cover) + ' ảnh');
-  } else if (loai === 'giayto') {
+  if (loai === 'giayto') {
     const by = {};
     state.groups.forEach(g => g.items.forEach(it => {
       const sp = giaytoSpec(prefixOf(it, g));
@@ -6680,7 +6670,7 @@ function renderPreview() {
         ${cells.join('')}
       </div>
       <div class="pvf" style="height:${px(C.FOOTER_H)};margin:0 ${px(C.MARGIN)};font-size:${px(C.FOOTER_FS)}">
-        <span>${esc(footerText())}</span><span class="pn">${pi+1}/${pages.length}</span>
+        <span>${esc(footerText())}</span><span class="st">${esc(SITE_LINE)}</span><span class="pn">${pi+1}/${pages.length}</span>
       </div>
       </div>
     </div>`;
@@ -6936,12 +6926,27 @@ async function generatePDF(opts) {
       ty -= (p.l.size * fit + sp);   // bước dòng theo cỡ KHAI BÁO, không theo cỡ đã co
     });
 
-    // ── Footer ──
+    // ── Footer: {Phòng} trái · {Website} giữa · {trang}/{tổng} phải ──
+    //  Cả ba đoạn in CHỮ NGHIÊNG. Dự án không nhúng font Italic (xem CLAUDE.md),
+    //  nên nghiêng bằng `ySkew` của pdf-lib — nó đặt text matrix thành
+    //  [1 0 tan(θ) 1 x y], tức là đổ đỉnh chữ sang phải đúng kiểu chữ nghiêng.
+    //  ĐỪNG đổi sang `xSkew`: cái đó đổ theo trục kia, chữ sẽ nằm ngửa.
     const fy = C.MARGIN / 2;
     const ffs = C.FOOTER_FS;
-    page.drawText(footerText(), { x: C.MARGIN, y: fy, size: ffs, font: fontReg, color: GRAY() });
+    const fsk = PDFLib.degrees(C.FOOT_SKEW);
+    const ital = (txt, x, color) =>
+      page.drawText(txt, { x, y: fy, size: ffs, font: fontReg, color, ySkew: fsk });
+
+    ital(footerText(), C.MARGIN, GRAY());
+
     const pn = `${pi + 1}/${pages.length}`, pnW = fontReg.widthOfTextAtSize(pn, ffs);
-    page.drawText(pn, { x: P.w - C.MARGIN - pnW, y: fy, size: ffs, font: fontReg, color: BLUE() });
+    ital(pn, P.w - C.MARGIN - pnW, BLUE());
+
+    //  Căn giữa trang, nhưng không bao giờ chồng lên tên Phòng bên trái: ở cỡ
+    //  5,78pt cả ba đoạn chỉ chiếm ~1/2 bề ngang nên mốc giữa gần như luôn thắng.
+    const siteW = fontReg.widthOfTextAtSize(SITE_LINE, ffs);
+    const leftEnd = C.MARGIN + fontReg.widthOfTextAtSize(footerText(), ffs);
+    ital(SITE_LINE, Math.max((P.w - siteW) / 2, leftEnd + 6), GRAY());
 
     // ── Lưới ảnh ──
     for (let idx = 0; idx < P.cells.length; idx++) {
@@ -11766,11 +11771,12 @@ function scRender() {
   const tot = scn.pages.reduce((s, p) => s + (p.out ? p.out.size : 0), 0);
   $('scExpTag').textContent = done ? `${done} trang · ảnh ${fmtBytes(tot)}` : 'chờ xử lý xong';
   scSignRender();
-  // 3 khối tùy chọn gấp gọn — vẽ lại thẻ chú; mở tài liệu đã lưu ghi thẳng vào
+  // 2 khối tùy chọn gấp gọn — vẽ lại thẻ chú; mở tài liệu đã lưu ghi thẳng vào
   // #scName nên không có sự kiện nào cho listener của foldPaint bắt.
+  // (Khối "Bộ lọc & độ phân giải" KHÔNG còn gấp gọn — nó luôn hiện.)
   // Hai thẻ gấp gọn (Ký · Chỉnh sửa PDF) cũng vẽ lại ở đây, vì scSignRender()
   // bật #scSignCard lên theo số trang nên thân thẻ phải đúng trạng thái ngay.
-  ['scPgOpt', 'scExpOpt', 'scOcrOpt', 'scSignFold', 'scEditFold'].forEach(id => foldPaint(id));
+  ['scExpOpt', 'scOcrOpt', 'scSignFold', 'scEditFold'].forEach(id => foldPaint(id));
 
   const filtOpts = p => Object.keys(SC_FILTS).map(k =>
     `<option value="${k}"${p.filt === k ? ' selected' : ''}>${esc(SC_FILTS[k])}</option>`).join('');
@@ -13259,9 +13265,9 @@ function scCamUndo(id) {
     if (el) el.addEventListener('change', () => { scn.pdf = null; });
   });
   scFillFiltSelects();      // 3 droplist bộ lọc dựng từ SC_FILTS, trước khi scRender() đọc giá trị
-  // Mốc "mặc định" của 3 khối tùy chọn phải lấy SAU khi droplist đã có <option>,
+  // Mốc "mặc định" của các khối tùy chọn phải lấy SAU khi droplist đã có <option>,
   // kẻo giá trị rỗng lúc đầu bị tính là "người dùng đã đổi"
-  ['scPgOpt', 'scExpOpt', 'scOcrOpt', 'scSignFold', 'scEditFold']
+  ['scExpOpt', 'scOcrOpt', 'scSignFold', 'scEditFold']
     .forEach(id => foldPaint(id, true));
   scRender();
 })();
@@ -13358,7 +13364,7 @@ const vd = {
   fx: false,        // đang xem trước có hiệu ứng
   busy: false,
   abort: false,
-  advOn: false,     // công tắc thẻ Nâng cao — xem vdEffO(); nhớ ở localStorage
+  advOn: false,     // công tắc thẻ Nâng cao — xem vdEffO(); LUÔN bắt đầu ở tắt
   logo: null, logoName: '',   // ảnh logo dùng chung cho mọi video
   subs: null, subName: '',    // phụ đề dùng chung
   outs: [],         // kết quả lần xuất gần nhất: [{blob, name, url}]
@@ -13589,8 +13595,6 @@ function vdDefOpts() {
 //  CÔNG TẮC THẺ "NÂNG CAO" (#vdAdvOn)
 // ══════════════════════════════════════════════════════
 
-const VD_ADV_KEY = 'pti_vd_adv';
-
 /** Giá trị TRUNG TÍNH của mọi tùy chọn thuộc thẻ Nâng cao — đúng bản mặc định của
  *  vdDefOpts(). Thêm một ô nhập mới vào thẻ đó thì phải thêm tên vào đây. */
 const VD_ADV_OFF = {
@@ -13626,14 +13630,16 @@ function vdAdvNum(o) {
   return n;
 }
 
-/** Bật/tắt thẻ Nâng cao. Nhố vào localStorage để ai luôn dùng thì không phải
- *  bật lại mỗi phiên, và ai không dùng thì không bị dài màn hình. */
+/** Bật/tắt thẻ Nâng cao.
+ *  KHÔNG nhớ vào localStorage: mỗi lần mở ứng dụng, thẻ này phải bắt đầu ở
+ *  **"đang tắt · không bắt buộc"** (yêu cầu của người dùng, 05/12/2026). Tắt thì
+ *  mọi cài đặt trong thẻ NGỪNG tác dụng (vdEffO), nên một phiên trước bật lên rồi
+ *  để đó là mời xuất video bị cắt khung / đóng dấu mà không hiểu vì sao. Cài đặt
+ *  vẫn nằm nguyên trong `clip.o` trong suốt phiên — bật lại là có ngay. */
 function vdSetAdv(on) {
   vd.advOn = !!on;
-  try { localStorage.setItem(VD_ADV_KEY, vd.advOn ? '1' : '0'); } catch (_) {}
   vdRender();
 }
-const vdAdvLoad = () => { try { vd.advOn = localStorage.getItem(VD_ADV_KEY) === '1'; } catch (_) {} };
 
 /** Đọc toàn bộ ô nhập của mục 5 vào cài đặt của video đang chọn */
 function vdReadOpts(o) {
@@ -15461,7 +15467,6 @@ document.addEventListener('keydown', e => {
   // Mốc "mặc định" của khối tùy chọn gấp gọn phải lấy SAU vdFillFmt() — hai
   // droplist định dạng/codec do nó dựng, trước đó giá trị còn rỗng
   foldPaint('vdEncOpt', true);
-  vdAdvLoad();
   vdPaintLvl('med');
   vdPaintSplit('one');
   vdRender();

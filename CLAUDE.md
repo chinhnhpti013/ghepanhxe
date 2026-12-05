@@ -17,15 +17,15 @@ anh-giam-dinh-vcx-theo-ten-file/
 ├── huong-dan.html                ← HƯỚNG DẪN SỬ DỤNG (trang độc lập, mở bằng nút `📖 Hướng dẫn sử dụng` / F1)
 ├── tro-ly.html                   ← TRANG CHAT của trợ lý hướng dẫn (bản toàn màn hình)
 ├── input/                        ← ảnh gốc + file báo giá (CHỈ dùng cho luồng Python)
-│   ├── 0. Số khung xe/           ← ảnh nhận dạng xe (prefix 0)
-│   ├── 1. Cốp sau lõm bẹp/       ← ảnh hạng mục (prefix 1, 2, 3...)
+│   ├── 1. Số khung xe/           ← ảnh hạng mục (prefix 1, 2, 3...)
+│   ├── 2. Cốp sau lõm bẹp/       ← thứ tự hạng mục theo con số đầu tên
 │   ├── Bao_gia.xlsx              ← nguồn BKS + tên ga-ra (chỉ luồng Python)
 │   └── Bao-gia.jpg               ← ảnh báo giá → Gemini Vision OCR (chỉ luồng Python)
 ├── renamed/                      ← ảnh đã đổi tên (do dat_ten_file.py tạo)
 │   └── mapping.json              ← tên file → tên thư mục gốc (chú thích)
 ├── output/                       ← PDF kết xuất
 ├── assets/tro-ly.js              ← TRỢ LÝ HƯỚNG DẪN: bộ tìm kiếm + cửa sổ chat (xem mục riêng)
-├── assets/tro-ly-kb.js           ← kho hỏi đáp của trợ lý (129 mục + 5 bài học) — CHỈ dữ liệu
+├── assets/tro-ly-kb.js           ← kho hỏi đáp của trợ lý (130 mục + 5 bài học) — CHỈ dữ liệu
 ├── assets/tro-ly.css             ← giao diện trợ lý, dùng chung cho bong bóng và trang chat
 ├── assets/logo-ptisos.png        ← huy hiệu vuông, header BẢN ẢNH
 ├── assets/logo-pti-insurance.png ← logo "pti Insurance", góc trái BIÊN BẢN
@@ -85,8 +85,8 @@ mỗi lần cập nhật hướng dẫn** để người dùng thấy nhắc.
 | *(mở đầu)* | Ứng dụng làm được gì — 4 ô `.mini` cho 4 việc, cộng khối `.ex` **💬 hỏi trợ lý** |
 | **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu + bong bóng 💬 Trợ lý · **A2** 5 khung thông tin (Điện thoại GĐV ở khung ⑤) + dán thông tin từ hồ sơ (chữ hoặc ảnh chụp màn hình) + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
 | **B · Công cụ file** | **B1** cách dùng + khung **⚙ Tùy chọn** đóng sẵn · **B2** bảng 11 công cụ · **B3** lưu ý Word/Excel/nén |
-| **C · Quét tài liệu** | **C1** nạp trang · **C2** cắt viền · **C3** bộ lọc (trong khung ⚙) + xem to · **C4** ký & đóng dấu · **C5** xuất · chia sẻ · OCR (ngôn ngữ trong khung ⚙) |
-| **D · Xử lý video** | **D1** nạp · **D2** cắt · **D3** nén 10MB + định dạng & tiếng (trong khung ⚙) · **D4** thẻ Nâng cao · **D5** xuất file |
+| **C · Quét tài liệu** | **C1** nạp trang · **C2** cắt viền · **C3** bộ lọc (khung ⚙ **luôn hiện**) + xem to · **C4** ký & đóng dấu · **C5** xuất · chia sẻ · OCR (ngôn ngữ trong khung ⚙) |
+| **D · Xử lý video** | **D1** nạp · **D2** cắt · **D3** nén 10MB + định dạng & tiếng (trong khung ⚙) · **D4** thẻ Nâng cao (**luôn mở ở trạng thái tắt**) · **D5** xuất file |
 | **E · F · G** | bản ảnh in ra trông thế nào · xử lý sự cố · câu hỏi thường gặp (**câu đầu của G nói về trợ lý 💬**) |
 
 **Văn phong của hướng dẫn — ba luật, giữ đúng khi sửa** (soạn lại 02/12/2026 theo yêu cầu
@@ -706,7 +706,7 @@ Khung ngoài là `.ofold` + `.ofold-h` (xem CSS cuối khối màn hình 3) — 
 | id khối | Ở đâu | Khung |
 |---|---|---|
 | `tzOpt` | tùy chọn của từng công cụ, màn hình 3 | `.ofold` |
-| `scPgOpt` · `scExpOpt` · `scOcrOpt` | bộ lọc & độ phân giải · khổ trang PDF & tên file · ngôn ngữ OCR | `.ofold` |
+| `scExpOpt` · `scOcrOpt` | khổ trang PDF & tên file · ngôn ngữ OCR | `.ofold` |
 | **`scSignFold`** · **`scEditFold`** | **cả thân thẻ** *✍️ Ký · ghi chú · đóng dấu* và *🛠 Chỉnh sửa file PDF* | `.card-bd` |
 | `vdEncOpt` | ba mục Hình ảnh · Định dạng & codec · Âm thanh của thẻ Nén, màn hình 5 | `.ofold` |
 
@@ -822,11 +822,11 @@ nên cửa sổ chat không được dựng mà `window.TroLy` vẫn đủ để
 | `test.mjs` | hàm tiện ích · đọc ZIP · Word/Excel → PDF (pdf-lib **giả lập**, ghi lại mọi lệnh vẽ) |
 | `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) · **công tắc gấp gọn `tzOpt`** (mặc định ẩn · nhớ vào `localStorage` · `split`/`pages` luôn mở) — 23 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
-| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) · **ba khối tùy chọn gấp gọn** (mặc định ẩn · `scRender()` không đóng mất khối đang mở) · **hai thẻ gấp gọn cả thân** (*Ký · ghi chú · đóng dấu* và *Chỉnh sửa file PDF*: thân đóng sẵn, đầu thẻ + chip ở lại) — 43 mục |
-| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) · **khối tùy chọn gấp gọn `vdEncOpt`** (mặc định ẩn · ẩn mà ô *Độ phân giải* VẪN có tác dụng — khác công tắc Nâng cao) — 82 mục |
+| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) · **hai khối tùy chọn gấp gọn** (mặc định ẩn · `scRender()` không đóng mất khối đang mở) · **khối ⚙ Bộ lọc & độ phân giải luôn hiện** (không còn `scPgOpt{On,Bd,Tag}` trong `index.html`) · **hai thẻ gấp gọn cả thân** (*Ký · ghi chú · đóng dấu* và *Chỉnh sửa file PDF*: thân đóng sẵn, đầu thẻ + chip ở lại) — 44 mục |
+| `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · **không nhớ vào localStorage**, mặc định là `đang tắt · không bắt buộc`) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) · **khối tùy chọn gấp gọn `vdEncOpt`** (mặc định ẩn · ẩn mà ô *Độ phân giải* VẪN có tác dụng — khác công tắc Nâng cao) — 82 mục |
 | `test6.mjs` | **màn hình 1 · dán thông tin từ hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · điều kiện cướp phím Ctrl+V · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa · **trọn màn hình “Tiếp nhận hồ sơ và báo giá” ra đúng 5 ô người dùng đòi** · *Ngày nhập Call* không chen vào ô Ngày giám định) · **bảng mã GĐV** (7 mã ra 7 tên · chép hoa/thường lẫn lộn · OCR chen dấu cách vào giữa mã · mã lạ trả rỗng · tên người thật giữ nguyên) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô · **ô nhập canh phải vẫn ghép đúng cột** · cột có hai ô thì không ghép) — 33 mục |
-| `test7.mjs` | **trợ lý hướng dẫn (chatbot)**: kho hỏi đáp toàn vẹn (129 mục, không trùng mã, **mọi `[[id]]` · `lk` · `{{bai:…}}` đều có đích**, không mảng nào rỗng) · bỏ dấu (kể cả `đ`) · tách từ · khái niệm đồng nghĩa · **58 câu hỏi tự do ra đúng mục, câu nào cũng *chắc*** · mọi mục tự tìm lại được bằng chính câu hỏi của nó · lọc theo mảng · **không đoán bừa** (chữ vô nghĩa và câu ngoài phạm vi phải ra *chưa chắc*; `TL_COV ≥ 0,45`; 4 câu từng bị một mục dài cướp) · markdown-lite (bảng · khối mã · trích dẫn · dòng tiếp của một mục · 4 thẻ hành động · **không lọt thẻ HTML** · dấu `*` trong `` `mã` `` không thành chữ đậm · dựng cả kho ra ~100KB HTML) · `window.TroLy` đủ hàm · ba trang đều nạp `assets/tro-ly.js` — 26 mục |
-| `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
+| `test7.mjs` | **trợ lý hướng dẫn (chatbot)**: kho hỏi đáp toàn vẹn (130 mục, không trùng mã, **mọi `[[id]]` · `lk` · `{{bai:…}}` đều có đích**, không mảng nào rỗng) · bỏ dấu (kể cả `đ`) · tách từ · khái niệm đồng nghĩa · **58 câu hỏi tự do ra đúng mục, câu nào cũng *chắc*** · mọi mục tự tìm lại được bằng chính câu hỏi của nó · lọc theo mảng · **không đoán bừa** (chữ vô nghĩa và câu ngoài phạm vi phải ra *chưa chắc*; `TL_COV ≥ 0,45`; 4 câu từng bị một mục dài cướp) · markdown-lite (bảng · khối mã · trích dẫn · dòng tiếp của một mục · 4 thẻ hành động · **không lọt thẻ HTML** · dấu `*` trong `` `mã` `` không thành chữ đậm · dựng cả kho ra ~100KB HTML) · `window.TroLy` đủ hàm · ba trang đều nạp `assets/tro-ly.js` — 26 mục |
+| `check.py` | `node --check` từng khối `<script>` · báo tên khai báo trùng giữa các khối · soát **hằng thiết kế PDF dùng chung** (`FOOTER_FS` · `FOOT_SKEW` · `SITE_URL`) khớp giữa `index.html` và `ghep_anh.py` |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 
 **Năm bẫy đã sửa, đừng lặp lại:**
@@ -879,15 +879,21 @@ phím `←` `→` vẫn chỉ đi lại giữa bước 1 và 2. `updateActionBar
 **`typeof scBarMeta === 'function'`** chứ không gọi thẳng — lúc `init()` chạy thì khối
 script cuối chưa thực thi (đúng như `tzBarMeta`).
 
-**Ba khối tùy chọn GẤP GỌN, mặc định ẩn** (cơ chế chung: xem *Khối tùy chọn gấp gọn* ở màn hình 3):
-`scPgOpt` (Bộ lọc & độ phân giải, trong thẻ *Các trang* — **4 nút việc hay làm vẫn luôn hiện**) ·
+**Hai khối tùy chọn GẤP GỌN, mặc định ẩn** (cơ chế chung: xem *Khối tùy chọn gấp gọn* ở màn hình 3):
 `scExpOpt` (Khổ trang PDF & tên file, thẻ *Xuất & chia sẻ* — **dải nút xuất vẫn luôn hiện**) ·
 `scOcrOpt` (Ngôn ngữ & phạm vi quét, thẻ OCR) — cộng **hai thẻ gấp gọn cả thân**: `scSignFold`
 (*✍️ Ký · ghi chú · đóng dấu*) và `scEditFold` (*🛠 Chỉnh sửa file PDF*), đầu thẻ luôn hiện.
-`scRender()` gọi `foldPaint()` cho **cả năm**: thẻ chú *"n ô đã đổi"* phải khớp (mở tài liệu đã
+`scRender()` gọi `foldPaint()` cho **cả bốn**: thẻ chú *"n ô đã đổi"* phải khớp (mở tài liệu đã
 lưu ghi thẳng vào `#scName` nên không có sự kiện nào cho listener bắt), và `scSignRender()` bật
 `#scSignCard` lên theo số trang nên thân thẻ phải đúng trạng thái ngay lúc đó.
 Mốc "mặc định" đo **sau `scFillFiltSelects()`** trong IIFE khởi tạo.
+
+> **Khối ⚙ Bộ lọc & độ phân giải của mục ① KHÔNG gấp gọn — nó LUÔN HIỆN** (yêu cầu của người
+> dùng, 05/12/2026; `scPgOpt` đã bị bỏ khỏi cả HTML lẫn hai danh sách `foldPaint`). Đổi bộ lọc
+> là việc hay làm nhất của màn hình này, bắt gạt một công tắc mới thấy ô chọn là thêm một bước
+> vô ích. `tests/test4.mjs` soát trên chính `index.html` rằng ba id `scPgOpt{On,Bd,Tag}` không
+> còn — `$()` của bộ test là DOM giả, nó tự dựng phần tử cho mọi id nên không chứng minh được
+> gì. **Đừng dựng lại công tắc này.**
 
 #### Đường đi của MỘT trang quét
 ```
@@ -1529,8 +1535,14 @@ sự kiện nào.
 
 Thẻ 🎨 **Nâng cao** dài gấp mấy lần mọi thẻ khác (5 mục: cắt khung · màu & tốc độ · chữ/logo ·
 phụ đề · chụp ảnh), mà phần lớn hồ sơ chỉ cần **cắt + nén**. Một **nút gạt `.sw` ở ĐẦU thẻ**
-(`#vdAdvOn` → `vdSetAdv()`) ẩn/hiện toàn bộ thân thẻ `#vdAdvBd`; **mặc định TẮT**, nhớ vào
-`localStorage` (`pti_vd_adv`, đọc bằng `vdAdvLoad()` lúc khởi tạo).
+(`#vdAdvOn` → `vdSetAdv()`) ẩn/hiện toàn bộ thân thẻ `#vdAdvBd`.
+
+**Mỗi lần mở ứng dụng thẻ LUÔN bắt đầu ở `đang tắt · không bắt buộc`** — trạng thái công tắc
+**không còn được nhớ** (yêu cầu của người dùng, 05/12/2026; `VD_ADV_KEY` / `pti_vd_adv` /
+`vdAdvLoad()` đã bị bỏ, `vd.advOn` khởi tạo bằng `false`). Vì tắt là **ngừng tác dụng**, một
+phiên trước bật lên rồi để đó chính là mời xuất video bị cắt khung / đóng dấu mà không hiểu vì
+sao. Thẻ chú tĩnh trong HTML cũng ghi đúng câu đó cho khớp. **Đừng dựng lại việc nhớ trạng
+thái.** Cài đặt vẫn nằm nguyên trong `clip.o` trong suốt phiên, bật lại là có ngay.
 
 **Tắt thì mọi cài đặt trong thẻ cũng NGỪNG tác dụng** — ẩn một chức năng đi mà nó vẫn âm thầm
 cắt khung hay đóng dấu lên video là bẫy: người dùng sẽ không còn chỗ nào để hiểu vì sao hình bị
@@ -1617,7 +1629,7 @@ bong bóng (`tro-ly.html` làm đúng vậy). Vào trang chat từ: nút `💬 T
 Hướng dẫn của `index.html`, và các liên kết trong `huong-dan.html`.
 
 #### Kho hỏi đáp (`TL_KB`)
-`129 mục` hỏi đáp · `9 mảng` chủ đề · `5 bài` học theo bước · `45` nhóm đồng nghĩa ·
+`130 mục` hỏi đáp · `9 mảng` chủ đề · `5 bài` học theo bước · `45` nhóm đồng nghĩa ·
 `44` từ bỏ qua. Mã mảng: `0` tổng quan · `1` lập bản ảnh · `2` xuất file/biên bản ·
 `3` công cụ file · `4` quét tài liệu · `5` xử lý video · `k` phím tắt · `s` sự cố · `p` Python.
 
@@ -1695,6 +1707,24 @@ Vẽ bằng mã ngay trong `tro-ly.js`: **trong suốt do bản chất**, không
 không thêm một lượt tải mạng, và **chạy được cả khi mở bằng `file://`**. Đừng thay bằng file
 PNG/WebP: nền trong suốt khi đó lại phụ thuộc vào chính file đó, và trang hướng dẫn in ra giấy
 sẽ đi tìm một ảnh không có.
+
+#### Cỡ bảng chat (`.tl-panel`)
+`width: 376px` · `height: min(658px, calc(100vh - 162px))` — **hẹp hơn 10mm và cao hơn 10mm**
+so với bản đầu (414px / 620px; 10mm = 37,8px ở 96dpi), theo yêu cầu của người dùng 05/12/2026:
+khung cao thì đọc câu trả lời dễ hơn, mà bớt bề ngang thì che ít nội dung của app hơn.
+Đổi số thì **đổi cả hai dòng của `height`** cho khớp. Bản **trang chat toàn màn hình**
+(`.tl-page .tl-panel`) ghi đè cả hai, nên thay đổi này chỉ ăn vào bong bóng nổi.
+
+#### Máy chưa có giọng tiếng Việt → nói thẳng ra
+Windows mặc định **không có giọng tiếng Việt**. `speechSynthesis` vẫn đọc, nhưng mượn giọng
+tiếng khác nên **mọi dấu đều sai** — người dùng tưởng app hỏng. Vì vậy thanh 🔊 có dòng
+`#tlVoiceNote` (`.tl-vnote`, nội dung ở hằng **`TL_VI_NOTE`**) chỉ đường cài:
+*Cài đặt → Thời gian & ngôn ngữ → Giọng nói → Thêm giọng tiếng Việt*.
+
+`fill()` trong `tlVoiceInit()` bật/tắt nó bằng `note.hidden = vi.length > 0`, và chỉ xét
+**sau khi `getVoices()` đã có danh sách** — Chrome nạp giọng chậm, lần gọi đầu trả mảng rỗng
+rồi mới nổ `voiceschanged`; xét lúc đó thì máy nào cũng bị mách nước oan.
+Kho hỏi đáp có mục **`tq-giong`** nói cùng một việc.
 
 #### Chỗ đứng trên màn hình — đừng để nó che gì
 - `.tl-fab` dùng `bottom: calc(var(--tl-b, 74px) + env(safe-area-inset-bottom))`. Biến
@@ -1845,7 +1875,7 @@ và `:root[data-theme="dark"]`.
 | `--brand` `--brand-d` `--brand-m` `--brand-soft` | `#1565C0` `#0D47A1` `#1976D2` `#E3F2FD` | Màu nhấn của **giao diện**: nút, viền, đầu thẻ |
 | `--print` | `#1976D2` (tối: `#5B9DF0`) | **Màu in ra PDF** — nền dải tiêu đề + nền chú thích ảnh, chữ trắng. Dùng ở `.title-prev`; xem *Màu in của bản ảnh* bên dưới |
 | `--sky` `--sky-2` `--sky-b` | `#DCEBFA` `#EFF6FE` `#C7DEF5` | Nền trang · `.card-hd` · `.grp-hd` · `.th-acts` · `.rec` · `.pv-scroll` · viền thẻ |
-| `--sand` `--sand-2` `--sand-b` `--sand-tx` | `#FFFCF2` `#FFF6DC` `#EBD9A8` `#7A5B0B` | `.toolbar` · `.dz` · `.sum` · `.pv-bar` · `.tipbox` · `#emptyState` · `.grp.is-cover .grp-hd` |
+| `--sand` `--sand-2` `--sand-b` `--sand-tx` | `#FFFCF2` `#FFF6DC` `#EBD9A8` `#7A5B0B` | `.toolbar` · `.dz` · `.sum` · `.pv-bar` · `.tipbox` · `#emptyState` |
 | `--bg-grad` | chuyển sắc xanh dọc trang | `body{background-image}` + `background-attachment:fixed` |
 | `--r` `--r-sm` `--r-xs` | `16px` `11px` `8px` | bo góc (đã nới từ 14/9/6) |
 
@@ -1872,8 +1902,10 @@ cho dòng đã bỏ tích và `.pst-hit` là nháy xanh trên ô vừa được 
 
 **Quy ước đọc màu** (giải thích cho người dùng ở `huong-dan.html` mục A1):
 xanh nhạt = khung chứa dữ liệu · ô nhập liệu luôn **nền trắng** trong khung xanh ·
-vàng nhạt = khối cần thao tác hoặc cần để ý · `.grp.is-cover` (hạng mục tiền tố `0.`) nền vàng ·
+vàng nhạt = khối cần thao tác hoặc cần để ý ·
 xanh dương nhạt `--print` = màu sẽ in ra PDF (khối `#loaiPreview` và preview trang A4).
+Mọi hạng mục dùng **chung một kiểu** — class `.grp.is-cover` (tiêu đề nền vàng của hạng mục
+tiền tố `0.`) đã **bỏ hẳn**, xem ghi chú *Tiền tố `0.`* ở mục **Kiểu bản ảnh & logic phân trang**.
 
 **Màu in của bản ảnh** — nền dải tiêu đề và nền chú thích ảnh là `#1976D2`, chữ trắng
 (tương phản 4,60:1, vừa đạt WCAG AA — **nhạt hơn nữa là chữ trắng mờ**, lúc đó phải đổi chữ
@@ -1960,7 +1992,7 @@ section, bảng còn `min-width:430px`).
 
 | Kiểu (`--loai`) | Tiêu đề header | Phân trang |
 |---|---|---|
-| `chitiet` | Giám định chi tiết xe ô tô BKS | Ảnh prefix `0.` ra **trang đầu riêng**, sau đó ảnh hạng mục ghép liên tục |
+| `chitiet` | Giám định chi tiết xe ô tô BKS | Toàn bộ ảnh ghép liên tục (web app). **Python vẫn tách prefix `0.` ra trang đầu riêng** — xem ghi chú dưới bảng |
 | `hientruong` | Giám định hiện trường xe ô tô BKS | Toàn bộ ảnh ghép liên tục |
 | `giayto` | Giám định giấy tờ xe ô tô BKS | **Bố cục tự động theo tiền tố số** — trộn được trang ngang và dọc trong cùng file |
 | `xacminh` | Ảnh xác minh hiện trường xe ô tô BKS | Toàn bộ ảnh ghép liên tục |
@@ -1968,6 +2000,23 @@ section, bảng còn `min-width:430px`).
 > Droplist của web app chỉ còn **3 lựa chọn**: `chitiet` · `hientruong` (gộp hiện trường + xác minh
 > hiện trường) · `giayto`. Kiểu `xacminh` chỉ còn dùng cho luồng Python (`--loai xacminh`) và cho
 > hồ sơ/bản nháp cũ — mở lại thì `normLoai()` trong `index.html` gộp về `hientruong`.
+
+> ### Tiền tố `0.` — web app đã BỎ, Python thì chưa
+> Người dùng yêu cầu (05/12/2026) **bỏ hẳn việc tự nhận diện thư mục con `0.`** ở khung
+> *Nguồn ảnh*: **thứ tự hạng mục bắt đầu từ thư mục `1.`**. Vì vậy trong `index.html` không còn
+> `/^0/.test(g.src)` ở bất cứ đâu — mất cả ba thứ đi kèm: trang đầu riêng của `chitiet`
+> (`buildPagesRaw` nay dùng chung nhánh "ghép liên tục" với `hientruong`/`xacminh`), class
+> **`.grp.is-cover`** (tiêu đề hạng mục nền vàng + vạch xanh lá) và chip *"0. Nhận dạng"* /
+> hai dòng tóm tắt *"Ảnh nhận dạng xe (0.)"* + *"Ảnh hạng mục"* (tóm tắt `chitiet` nay in
+> **`Tổng ảnh`** như `hientruong`). Chip `#chipSrc` cũng không còn đoạn
+> `(n nhận dạng + m hạng mục)`.
+>
+> `sortGroupsOrder()` **không đổi**: nó vẫn xếp theo con số đầu tên, nên thư mục `0.` còn sót
+> lại chỉ đứng đầu như một hạng mục thường — đúng ý "bỏ chức năng tự nhận diện".
+>
+> **`ghep_anh.py` thì GIỮ NGUYÊN** nếp cũ (`build_pages()` còn tách `cover`/`main`), vì yêu cầu
+> nói đúng về khung *Nguồn ảnh* của web app, mà luồng Python không có khung đó. Đây là chỗ
+> **duy nhất** hai bản phân trang khác nhau — đừng "sửa cho khớp" bên nào mà không hỏi lại.
 
 Bố cục tự động của `giayto` — đọc tiền tố `{chính}.{phụ}` của **tên ảnh**
 (không có thì lấy tiền tố **tên thư mục**); tiền tố phụ bỏ trống được coi như `.1`:
@@ -2081,13 +2130,41 @@ mỗi trang tự mang khổ giấy riêng nên `giayto` trộn được trang ng
 | Ảnh trong ô | **Thu vừa khung (contain), canh giữa, không cắt mép, không tự xoay** |
 | Độ phân giải ảnh (web) | `PDF_DPI` = **300 DPI** · `PDF_JPEG_Q` = **0,95** · thu từng nửa (`fitCanvas`) + unsharp 1px (`IMG_SHARPEN` = 0,42) · **không phóng to quá ảnh thật**. Python vẫn nạp ảnh gốc qua `ImageReader` nên không có tham số tương ứng |
 | Bo góc ảnh | 4% cạnh ngắn của vùng ảnh vẽ ra · khoảng cách ô `2mm` · lề `8mm` |
-| Footer | Tên **Phòng / Khu vực** do người dùng nhập (xám trái) + `{trang}/{tổng trang}` (xanh phải), `C.FOOTER_FS` / `FOOTER_FS` = **13 × 2/3 ≈ 8,7pt** |
+| Footer | **Ba đoạn, tất cả CHỮ NGHIÊNG**: tên **Phòng / Khu vực** (xám trái) · **`Website : {SITE_URL}`** (xám giữa) · `{trang}/{tổng trang}` (xanh phải). `C.FOOTER_FS` / `FOOTER_FS` = **13 × 2/3 × 2/3 ≈ 5,78pt** — xem *Chân trang* bên dưới |
 | Caption | 14pt, tự thu nhỏ nếu tràn |
 | Tiêu đề header | **căn trái**, cách mép phải logo `C.HEAD_X` / `HEAD_X_MM` = **12mm** · **3 dòng**: ① `{loại} : {BKS}  -  Ngày: {ngày}` 15pt Bold · ② `Số HSBT: {mã hồ sơ}` + **cách 10mm** + `{GĐV}` (cùng một dòng, 14pt) · ③ `{ga-ra}` 14pt |
 | Khoảng cách 2 đoạn trên dòng 2 | `C.SEG_GAP` / `HEAD_SEG_MM` = **10mm** — giữ nguyên khi dòng bị co |
 | Thu nhỏ tiêu đề | tự co theo `headerMetrics()` / `fit` để vừa 20mm — khối 3 dòng (15+14+14) cao ~47,8pt nên `fit` = 1 (không co theo chiều dọc). Riêng **dòng 1 trên A4 dọc luôn dài hơn vùng chữ** nên tự hạ cỡ chữ (chitiet ~14,5pt · hientruong/xacminh ~13,5pt). **Đừng giảm `HEAD_X` để chữa**: muốn giữ đủ 15pt thì `chitiet` cần `HEAD_X` ≤ 4,7mm, còn `hientruong`/`xacminh` cần số âm — tự co là bắt buộc. A4 ngang thì luôn đủ 15pt |
 | Dòng 2 & 3 co chung | hai dòng mang `grp:'b'` (web) / nhóm `"b"` (Python) → **luôn cùng một cỡ chữ**: đo riêng từng dòng rồi lấy **cỡ nhỏ nhất** của nhóm. Ga-ra dài làm cả dòng Số HSBT/GĐV nhỏ theo, và ngược lại |
 | Giãn dòng header | **2 point** (không phải 2mm) — xem bẫy kỹ thuật #5 |
+
+### Chân trang bản ảnh — ba đoạn, chữ nghiêng, cỡ 5,78pt
+
+Vẽ ở `generatePDF()` (web, khối script bản ảnh) và `draw_footer()` (`ghep_anh.py`).
+**Hai bên phải cho ra cùng một dòng** — `tests/check.py` soát ba hằng dùng chung và
+`exit 1` khi lệch:
+
+| Hằng | index.html | ghep_anh.py | Giá trị |
+|---|---|---|---|
+| cỡ chữ | `C.FOOTER_FS` | `FOOTER_FS` | `13 × 2/3 × 2/3` ≈ **5,78pt** |
+| độ nghiêng | `C.FOOT_SKEW` | `FOOT_SKEW_DEG` | **12°** |
+| địa chỉ web | `SITE_URL` | `SITE_URL` | `https://chinhnhpti013.github.io/ghepanhxe/` |
+
+**Chữ nghiêng là nghiêng GIẢ (faux italic), không phải font Italic.** Dự án chỉ nhúng
+Be Vietnam Pro Regular + Bold; thêm một file font chỉ để in một dòng chân trang là không
+đáng (cùng lý do với biên bản giám định, xem *Chữ của biên bản*). Cả hai bên xô ma trận
+`(1, 0, tan 12°, 1)` — đỉnh chữ đổ sang phải, chân chữ đứng yên:
+
+- **web**: `page.drawText(..., { ySkew: PDFLib.degrees(C.FOOT_SKEW) })`. pdf-lib dựng
+  `Tm = [1, tan(xSkew), tan(ySkew), 1, x, y]`, mà `c` (ô thứ ba) mới là hệ số đổ ngang —
+  nên phải là **`ySkew`**. Đặt nhầm `xSkew` thì chữ nằm ngửa chứ không nghiêng.
+- **Python**: `_draw_italic()` — `translate(x, y)` **trước** rồi mới `transform(1,0,k,1,0,0)`.
+  Xô quanh gốc trang thì chữ bị đẩy ngang thêm `y · tan θ`, tức lệch khỏi chỗ cần vẽ.
+
+**Đoạn giữa căn giữa TRANG, có chặn trái** `max((w − siteW)/2, leftEnd + 6)`: ở 5,78pt ba
+đoạn chỉ chiếm ~302/550pt trên A4 dọc (đo thật với tên phòng 46 ký tự) nên mốc giữa gần như
+luôn thắng, nhưng tên Phòng dài bất thường cũng không bị chồng chữ.
+Preview A4 khớp bằng `.pvf{font-style:italic}` + `.pvf .st{flex:1;text-align:center}`.
 
 ### Bẫy kỹ thuật đã gặp — đừng lặp lại
 
