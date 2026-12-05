@@ -198,6 +198,83 @@ Email Gara
 Thanh toán qua Gara
 Đòi qũy hiệp hội`, {}, ['gara', 'bks', 'ngay', 'ngayTt', 'gdv', 'maHs', 'laiXe', 'loaiXe', 'sdt']);
 
+// Trọn màn hình "Tiếp nhận hồ sơ và báo giá" chép ra chữ — 5 ô người dùng đòi
+// phải khớp từng chữ: Số hồ sơ · Biển số · Ngày nhập · Tên Gara · Mã giám định viên
+chk('màn hình "Tiếp nhận hồ sơ và báo giá" → 5 ô đúng khớp', `Đơn vị Quản lý*
+013 | Quảng Ninh
+Khu vực quản lý*
+Khu vực Quảng Ninh
+Biển số *
+14K54321
+Ngày nhập*
+02/12/2026
+Ngày nhập Call
+02/12/2026
+Số hợp đồng
+I013TN260000999
+Tình trạng hồ sơ
+Đã bảo lãnh
+Ngày quyết định
+Ngày xảy ra*
+02/12/2026
+Ngày thông báo*
+02/12/2026
+Số hồ sơ:  0043216/000-013/0005678/BT/013-04/XO/2026    Mã giám định viên: CHINH05
+Mã nguyên nhân *
+NNTT.1.1
+Khu vực *
+07069
+Diễn biến tai nạn *
+Khoảng 5h45 Ngày 02/12/2026 tại Mạo Khê Đông Triều Quảng Ninh, lái xe Lê Văn Khoa  điều khiển xe 14K54321 bất ngờ bị đá văng làm nứt kinh trước.
+Mã Gara sửa chữa
+1234567890.1234567890
+Tên Gara
+Công Ty TNHH Ô Tô Minh Phát
+Phone Gara
+Email Gara`, {
+  maHs: '0043216/000-013/0005678/BT/013-04/XO/2026',
+  bks:  '14K-543.21',
+  ngay: '02/12/2026',
+  gara: 'Công Ty TNHH Ô Tô Minh Phát',
+  gdv:  'Nguyễn Hồng Chinh',
+  ngayTt: '02/12/2026', laiXe: 'Lê Văn Khoa',
+});
+
+// "Ngày nhập" là ngày đi giám định; "Ngày nhập Call" của tổng đài phải bị chặn —
+// nếu không, hồ sơ vào hệ thống muộn hơn cuộc gọi sẽ lấy nhầm ngày của tổng đài.
+chk('"Ngày nhập Call" không chen vào ô Ngày giám định',
+  'Ngày nhập Call: 28/11/2026\nNgày nhập*: 02/12/2026', { ngay: '02/12/2026' });
+
+console.log('\n── 3b. Mã giám định viên → tên giám định viên');
+
+try {
+  const t = [
+    ['CHINH05',  'Nguyễn Hồng Chinh'],
+    ['TUYENLM',  'Lương Minh Tuyến'],
+    ['DUYNT',    'Nguyễn Thế Duy'],
+    ['VIETNT05', 'Nguyễn Tiến Việt'],
+    ['SONTT',    'Trần Thanh Sơn'],
+    ['HUONGNV',  'Nguyễn Văn Hướng'],
+    ['TUNGHX',   'Hoàng Xuân Tùng'],
+    ['chinh05',  'Nguyễn Hồng Chinh'],          // chép thường/hoa lẫn lộn vẫn nhận
+    [' CHINH 05 ', 'Nguyễn Hồng Chinh'],        // OCR chen dấu cách vào giữa mã
+    ['HUNG09',   ''],                           // mã LẠ → không đề nghị điền ô nào
+    ['CONSTRUCTOR', ''],                        // khóa của Object.prototype không thành "tên"
+    ['Trần Văn Bình', 'Trần Văn Bình'],          // tên người thật thì giữ nguyên
+    ['Trần Văn Bình - 0987654321', 'Trần Văn Bình'],
+  ];
+  for (const [a, b] of t) {
+    const g = pstGdvVal(a);
+    if (g !== b) throw new Error(`"${a}" → "${g}" mà phải là "${b}"`);
+  }
+  ok('pstGdvVal: 7 mã trong bảng + mã lạ + tên người', 'HUNG09 (mã lạ) trả rỗng');
+} catch (e) { bad('pstGdvVal', e); }
+
+chk('nhãn "Mã giám định viên" ra TÊN, không ra mã',
+  'Mã giám định viên: TUNGHX', { gdv: 'Hoàng Xuân Tùng' });
+chk('mã lạ thì ô Giám định viên để trống, không điền mã vào bản ảnh',
+  'Mã giám định viên: ABC99', {}, ['gdv']);
+
 console.log('\n── 4. Biển số và mã hồ sơ');
 
 try {
@@ -327,6 +404,40 @@ try {
   if (pairs.length) throw new Error('vẫn ghép: ' + pairs.join(' | '));
   ok('giá trị cách nhãn quá xa thì KHÔNG ghép', 'thà bỏ còn hơn ghép bừa');
 } catch (e) { bad('pstOcrPairs: khoảng cách dọc', e); }
+
+try {
+  // Ô nhập của hệ thống CANH PHẢI: nhãn "Ngày nhập*" hẹp nằm bên trái, ngày nằm
+  // sát mép phải ô — hai khối KHÔNG chồng nhau chút nào, nhưng vẫn cùng một cột.
+  const lbl = [
+    W('Biển', 963, 168, 999, 186), W('số', 1007, 168, 1025, 186), W('*', 1033, 168, 1042, 186),
+    W('Ngày', 1278, 168, 1322, 186), W('nhập*', 1330, 168, 1385, 186),
+    W('Ngày', 1590, 168, 1634, 186), W('nhập', 1642, 168, 1686, 186),
+    W('Call', 1694, 168, 1730, 186),
+  ];
+  const val = [
+    W('14K54321', 975, 195, 1047, 213),
+    W('02/12/2026', 1430, 195, 1520, 213),
+    W('02/12/2026', 1745, 195, 1835, 213),
+  ];
+  const pairs = pstOcrPairs(pstOcrLines(lbl.concat(val)));
+  const j = pairs.join('\n');
+  if (!/Ngày nhập:\s*02\/12\/2026/.test(j)) throw new Error('thiếu cặp ngày nhập: ' + j);
+  if (!/Biển số:\s*14K54321/.test(j)) throw new Error('thiếu cặp biển số: ' + j);
+  // "Ngày nhập Call" của tổng đài không được thành một cặp nào
+  if (/Call/.test(j)) throw new Error('nhận cả Ngày nhập Call: ' + j);
+  const got = pstParse(pstOcrText(lbl.concat(val), ''));
+  if (got.ngay !== '02/12/2026') throw new Error('ô Ngày giám định: ' + got.ngay);
+  ok('ô nhập CANH PHẢI vẫn ghép đúng cột', 'nhãn và giá trị không chồng nhau');
+} catch (e) { bad('pstOcrPairs: ô nhập canh phải', e); }
+
+try {
+  // Cột có HAI ô giá trị thì không đoán — thà bỏ còn hơn ghép bừa
+  const lbl = [W('Biển', 10, 100, 60, 118), W('số', 65, 100, 95, 118)];
+  const val = [W('AAAAA', 200, 130, 260, 148), W('BBBBB', 300, 130, 360, 148)];
+  const pairs = pstOcrPairs(pstOcrLines(lbl.concat(val)));
+  if (pairs.length) throw new Error('vẫn ghép: ' + pairs.join(' | '));
+  ok('cột có hai ô thì KHÔNG ghép', 'không chồng cột + không duy nhất');
+} catch (e) { bad('pstOcrPairs: cột nhập nhằng', e); }
 
 try {
   const dirty = ROW_LBL.concat(ROW_VAL, [W('|lll~', 200, 100, 260, 118, 12)]);

@@ -159,6 +159,7 @@ nhận được thành một dòng `.pst-r` = ô tích + nhãn (kèm `⚠️ đa
 | `pstNextIsLabel` | dòng kế tiếp là **nhãn khác**, không phải giá trị? Dấu hiệu: trùng khít một nhãn · có `*`/`:` ở cuối · tên ô nằm ở **cuối** dòng (`Phone Gara`). Giá trị thì tên ô nằm ở **đầu** (`Gara Hòa Bình`) |
 | `pstLooksLabel` `pstCutLabel` | cắt phần `Nhãn khác:…` lỡ dính vào sau một giá trị |
 | `pstStory` | câu kể của ô *Diễn biến tai nạn* → tên lái xe + ngày tổn thất |
+| `PST_GDV_CODES` `pstGdvName` `pstGdvVal` | **mã giám định viên của hệ thống → TÊN người** (`CHINH05` → *Nguyễn Hồng Chinh*). Thêm người mới = thêm một dòng vào `PST_GDV_CODES` |
 | `pstBks` `pstCode` `pstDate` `pstPhone` | lọc giá trị theo hình dạng; không đúng dạng thì trả **rỗng** (ô đó không được đề nghị) |
 | `pstPicked` `pasteCount` | các dòng còn tích → nút *Điền vào biểu mẫu* bật/tắt theo số đó |
 | `pstWipe` | xóa khung dán — gọi sau khi điền xong và trong `resetApp()` |
@@ -177,12 +178,13 @@ Những gì đong được từ chính màn hình đó — **đừng thiết k�
 | Sự thật | App làm gì |
 |---|---|
 | **Giá trị nằm trong `<input>`/`<textarea>`**, nên bôi đen cả trang rồi Ctrl+C **chỉ ra tên trường**, không có nội dung | `pstNextIsLabel()` chặn lấy nhãn này làm giá trị của nhãn kia; khối kết quả nói thẳng lý do và chỉ cách copy **từng ô** (bấm vào ô → Ctrl+A → Ctrl+C). Hướng dẫn mục A2 có khối ⚠️ riêng |
-| Chữ thường copy được: dòng `Số hồ sơ: 0012345/000-013/0009876/BT/013-XCG/XO/2026` + `Mã giám định viên: HUNG09` **nằm cùng một dòng** | `pstCutLabel()` cắt phần `Nhãn khác:…` dính sau giá trị; `Mã giám định viên` là **mã**, bị `no:['ma giam dinh']` chặn khỏi ô tên GĐV (bản ảnh in tên người) |
+| Chữ thường copy được: dòng `Số hồ sơ: 0043216/000-013/0005678/BT/013-04/XO/2026` + `Mã giám định viên: HUNG09` **nằm cùng một dòng** | `pstCutLabel()` cắt phần `Nhãn khác:…` dính sau giá trị; nhãn `Mã giám định viên` **được nhận**, và `pstGdvVal()` đổi mã ra tên theo `PST_GDV_CODES` — mã **không có trong bảng** thì trả **rỗng** (ô đó không được đề nghị), vì bản ảnh và biên bản in tên người chứ không in mã |
+| Ô ngày của màn hình là **`Ngày nhập`** — không có ô nào tên *Ngày giám định* | `ngay` nhận thêm nhãn `ngay nhap`, kèm `no:['call']` để **`Ngày nhập Call`** (của tổng đài) không chen vào |
 | Biển số lưu **liền một dãy**: `14A99999` | `pstBks()` tách `14A-999.99` **chỉ khi** dãy 5 số không có dấu phân cách nào; `29A-12345` đã có dấu gạch thì giữ nguyên |
-| **Tên lái xe không có ô riêng** — chỉ nằm trong câu kể của ô *Diễn biến tai nạn* | `pstStory()` lấy tên giữa `anh/chị/ông/bà` và `điều khiển`, cộng ngày sau chữ `ngày`. Chỉ chạy khi khối chữ có từ chỉ dấu (`PST_STORY`), kẻo mọi ngày trong hồ sơ thành ngày tổn thất |
+| **Tên lái xe không có ô riêng** — chỉ nằm trong câu kể của ô *Diễn biến tai nạn* | `pstStory()` lấy tên giữa `anh/chị/ông/bà/lái xe/tài xế` và `điều khiển`, cộng ngày sau chữ `ngày`. Chỉ chạy khi khối chữ có từ chỉ dấu (`PST_STORY`), kẻo mọi ngày trong hồ sơ thành ngày tổn thất |
 | Chép riêng một ô thì **không có nhãn nào đi kèm** (`14A99999` · `Công Ty TNHH Ô Tô Minh Phát`) | biển số bắt theo hình dạng; tên ga-ra bắt theo **chữ mở đầu tên doanh nghiệp** (`PST_GARA_HEAD`: công ty · cty · gara · xưởng · DNTN · chi nhánh…), và chỉ khi ô ga-ra còn trống |
 | Bốn nhãn cùng chứa chữ "Gara": `Mã Gara sửa chữa` · `Tên Gara` · `Phone Gara` · `Email Gara` · `Thanh toán qua Gara` | chỉ `Tên Gara` được nhận; số còn lại nằm trong `no` của ô ga-ra |
-| Màn hình không có ô *Ngày giám định*, *Phòng / Khu vực*, *Loại xe* | không cố đoán — ba ô đó vẫn nhập tay / lấy từ bộ nhớ (`pti_phong_last`) |
+| Màn hình không có ô *Phòng / Khu vực*, *Loại xe* | không cố đoán — hai ô đó vẫn nhập tay / lấy từ bộ nhớ (`pti_phong_last`) |
 
 `pasteApply()` đi đúng đường của các hàm có sẵn, **không gán tay**: `fGdv` → `fillGdvTel()` rồi
 mới đến `fSdtGdv` → `rememberGdvTel()` (ngược lại thì số vừa dán bị số đã nhớ ghi đè) ·
@@ -207,7 +209,7 @@ một lần** là chụp màn hình. Ảnh dán vào hộp được đọc chữ
 | `pstClipImage(dt)` | lấy ảnh từ `clipboardData` / `dataTransfer` (xét cả `items` và `files`) |
 | `pstImgCv(file)` | ảnh → canvas **xám**, phóng to tới `PST_OCR_W` (2400px) nhưng **≤ 2,4×** và ≤ `PST_OCR_MAXP` (14 triệu điểm ảnh) |
 | `pstOcrLines(words)` | từ + khung bao → **dòng**, mỗi dòng chia thành **ô** khi khoảng trống ngang > `max(10, cao dòng × 1,1)`; bỏ từ có `confidence < 40` |
-| `pstOcrPairs(lines)` | ô **nhãn** ở trên ghép với ô ngay **dưới** chồng cột ≥ 45% → `"Nhãn: giá trị"` |
+| `pstOcrPairs(lines)` | ô **nhãn** ở trên ghép với ô ngay **dưới** chồng cột ≥ 45% → `"Nhãn: giá trị"`. Không chồng chút nào thì xét theo **cột** của nhãn (từ mép trái nhãn tới chỗ bắt đầu ô kế tiếp cùng hàng), và chỉ nhận khi cột đó có **đúng một** ô |
 | `pstOcrText(words, raw)` | các cặp ghép được đặt **TRƯỚC** (vì `pstParse` lấy lần đầu), rồi tới toàn văn dựng lại theo dòng/ô |
 | `pstReadImage(file)` | cả lượt: canvas → worker → `pstOcrText` → **nối thêm** vào `#pasteSrc` → `pasteScan()`; `finally` luôn `worker.terminate()` |
 
@@ -216,6 +218,13 @@ xếp nhiều cột, nên "một dòng chữ" của ảnh là nhiều ô của n
 thành một chuỗi thì nhãn cột này dính giá trị cột kia (`Biển số: Công Ty TNHH…`). Hai ngưỡng
 giữ cho việc ghép không bừa: cột phải **chồng ≥ 45%**, và hàng giá trị phải cách nhãn **≤ 2,6 lần
 chiều cao dòng** — xa hơn là một nhóm khác của biểu mẫu, thà **bỏ** còn hơn ghép sai.
+
+**Ô nhập của hệ thống hay CANH PHẢI**, nên nhãn và giá trị của *cùng một trường* có thể **không
+chồng nhau chút nào**: ô `Ngày nhập` rộng gấp ba nhãn, ngày nằm sát mép phải. Vì vậy khi phép đo
+chồng cột trượt hẳn, `pstOcrPairs()` lùi về **cột của nhãn** — khoảng từ mép trái nhãn tới chỗ
+bắt đầu ô kế tiếp trên cùng hàng — và chỉ ghép khi trong khoảng đó có **đúng một** ô ở hàng dưới.
+Hai ô trở lên là đoán, thà bỏ. Thiếu nhánh này thì ảnh chụp màn hình **không bao giờ ra được ô
+Ngày giám định**.
 
 Phóng to ảnh là **bắt buộc**: chữ giao diện chỉ cao 12–16px, không phóng thì đọc sai rất nhiều.
 Nhưng chặn ở 2,4× và 14MP, kẻo ảnh 4K làm nghẽn tab. Ảnh đổi sang **xám** trước khi đọc.
@@ -241,9 +250,12 @@ Chữ đọc được **nối thêm** vào khung chứ không ghi đè, nên ch�
    cách**; không thì `29A12345` ra `29A1-2345`. `pstCode()` **giữ nguyên** dấu phân cách của hệ
    thống (`XCG-2026-0042` vẫn ra dấu gạch), đừng chuẩn hóa về dấu chấm.
 
-> Số hồ sơ của hệ thống (`0012345/000-013/0009876/BT/013-XCG/XO/2026`) **không** khớp
-> `pstCode()`; nó đi theo đường `pstOneLine()` nên vào ô Số HSBT nguyên vẹn. Đừng siết
-> `pstCode()` chặt hơn tới mức chặn luôn nhánh dự phòng này.
+> **Số hồ sơ của hệ thống phải vào ô Số HSBT NGUYÊN VẸN.** Trong
+> `0043216/000-013/0005678/BT/013-04/XO/2026` có đoạn `BT/013-04` khớp y hệt dạng mã hồ sơ,
+> nên `pstCode()` từng cắt cụt cả dãy còn đúng mảnh đó. Nay `pstCode()` **bỏ qua mảnh nằm giữa
+> một dãy dài** — có dấu phân cách / chữ số đứng ngay trước, hoặc có `/` ngay sau — rồi
+> `pstOneLine()` giữ trọn số hồ sơ. Đừng nới `pstCode()` rộng lại, cũng đừng siết nó chặt tới
+> mức chặn luôn nhánh dự phòng `pstCode(raw)` trên cả khối.
 
 *Phần ảnh* — xem chi tiết bên dưới.
 
@@ -803,7 +815,7 @@ khối đó (và hai dòng gắn listener kéo-thả ở cuối đoạn sau) đ�
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
 | `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) · **ba khối tùy chọn gấp gọn** (mặc định ẩn · `scRender()` không đóng mất khối đang mở) · **hai thẻ gấp gọn cả thân** (*Ký · ghi chú · đóng dấu* và *Chỉnh sửa file PDF*: thân đóng sẵn, đầu thẻ + chip ở lại) — 43 mục |
 | `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · nhớ vào localStorage) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) · **khối tùy chọn gấp gọn `vdEncOpt`** (mặc định ẩn · ẩn mà ô *Độ phân giải* VẪN có tác dụng — khác công tắc Nâng cao) — 82 mục |
-| `test6.mjs` | **màn hình 1 · dán thông tin từ hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · điều kiện cướp phím Ctrl+V · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô) — 26 mục |
+| `test6.mjs` | **màn hình 1 · dán thông tin từ hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · điều kiện cướp phím Ctrl+V · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa · **trọn màn hình “Tiếp nhận hồ sơ và báo giá” ra đúng 5 ô người dùng đòi** · *Ngày nhập Call* không chen vào ô Ngày giám định) · **bảng mã GĐV** (7 mã ra 7 tên · chép hoa/thường lẫn lộn · OCR chen dấu cách vào giữa mã · mã lạ trả rỗng · tên người thật giữ nguyên) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô · **ô nhập canh phải vẫn ghép đúng cột** · cột có hai ô thì không ghép) — 33 mục |
 | `check.py` | `node --check` từng khối `<script>` + báo tên khai báo trùng giữa các khối |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 

@@ -3411,7 +3411,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-04';
+const APP_BUILD   = '2026-12-05';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -5729,11 +5729,53 @@ function pstBks(s) {
   return m[1] + m[2].toUpperCase() + (m[3] || '') + '-' + num + dec;
 }
 /** Mã hồ sơ dạng XCG.2026.001234 (chữ . số . số) trong một đoạn chữ.
- *  Giữ nguyên dấu phân cách của hệ thống (XCG-2026-0042 vẫn ra dấu gạch). */
+ *  Giữ nguyên dấu phân cách của hệ thống (XCG-2026-0042 vẫn ra dấu gạch).
+ *
+ *  BỎ QUA mảnh nằm giữa một dãy dài của hệ thống: số hồ sơ thật trên màn hình
+ *  bồi thường là "0043216/000-013/0005678/BT/013-04/XO/2026" — trong đó đoạn
+ *  "BT/013-04" khớp y hệt dạng mã hồ sơ, nhận nó là cắt cụt mất cả dãy. Mảnh có
+ *  dấu phân cách / chữ số đứng ngay trước, hoặc có "/" ngay sau, là mảnh giữa dãy
+ *  → trả rỗng để pstOneLine giữ nguyên trọn số hồ sơ. */
 function pstCode(s) {
-  const m = String(s == null ? '' : s)
-    .match(/\b[A-Za-z]{2,5}\s*[.\-\/]\s*\d{2,4}\s*[.\-\/]\s*\d{2,10}\b/);
-  return m ? m[0].replace(/\s+/g, '').toUpperCase() : '';
+  const t = String(s == null ? '' : s);
+  const re = /\b[A-Za-z]{2,5}\s*[.\-\/]\s*\d{2,4}\s*[.\-\/]\s*\d{2,10}\b/g;
+  let m;
+  while ((m = re.exec(t))) {
+    const bf = t[m.index - 1] || '', af = t[m.index + m[0].length] || '';
+    if (/[\/\-.\d]/.test(bf) || af === '/') continue;
+    return m[0].replace(/\s+/g, '').toUpperCase();
+  }
+  return '';
+}
+
+/** Mã giám định viên của hệ thống → TÊN người, vì bản ảnh và biên bản in tên.
+ *  Màn hình hồ sơ bồi thường chỉ có ô "Mã giám định viên: CHINH05", không có ô
+ *  tên — nên không có bảng này thì ô Giám định viên luôn phải nhập tay.
+ *  THÊM NGƯỜI MỚI: thêm một dòng "MÃ": "Họ và tên" vào bảng dưới đây. */
+const PST_GDV_CODES = {
+  CHINH05 : 'Nguyễn Hồng Chinh',
+  TUYENLM : 'Lương Minh Tuyến',
+  DUYNT   : 'Nguyễn Thế Duy',
+  VIETNT05: 'Nguyễn Tiến Việt',
+  SONTT   : 'Trần Thanh Sơn',
+  HUONGNV : 'Nguyễn Văn Hướng',
+  TUNGHX  : 'Hoàng Xuân Tùng',
+};
+/** Một từ viết hoa không dấu, có thể kèm số — hình dạng của MÃ, không phải tên người */
+const PST_GDV_CODE_RE = /^[A-Z]{2,12}\d{0,3}$/;
+/** "CHINH05" → "Nguyễn Hồng Chinh"; không có trong bảng thì trả rỗng */
+function pstGdvName(v) {
+  const t = String(v == null ? '' : v).trim().toUpperCase().replace(/\s+/g, '');
+  return Object.prototype.hasOwnProperty.call(PST_GDV_CODES, t) ? PST_GDV_CODES[t] : '';
+}
+/** Giá trị của ô Giám định viên: mã đã biết → tên · mã lạ → RỖNG (không đề nghị
+ *  điền, vì bản ảnh in tên người) · còn lại giữ nguyên tên, bỏ số điện thoại dính kèm */
+function pstGdvVal(v) {
+  const nm = pstGdvName(v);
+  if (nm) return nm;
+  const s = pstOneLine(String(v == null ? '' : v)
+    .replace(/(?:\+?84|0)\s*\d[\d\s.\-]{7,12}\d/, ' '));
+  return PST_GDV_CODE_RE.test(s) ? '' : s;
 }
 
 /** Các ô nhận được từ khối dán. Thứ tự trong mảng = thứ tự dò nhãn VÀ thứ tự
@@ -5746,19 +5788,22 @@ const PST_FIELDS = [
         'so bt','ma bt','so vu ton that','ma ton that','so thong bao ton that','so khieu nai'] },
   { k:'bks', id:'fBks', sec:'②', lbl:'Biển kiểm soát', cl:pstBks,
     al:['bien kiem soat','bien so xe','bien so','bks','so bien kiem soat','bien khien soat'] },
+  // "Ngày nhập" là ngày hồ sơ vào hệ thống — trên màn hình bồi thường đó chính là
+  // ngày đi giám định. "Ngày nhập Call" là của tổng đài, phải chặn bằng `no`.
   { k:'ngay', id:'fNgayPick', cur:'fNgay', sec:'②', lbl:'Ngày giám định', cl:pstDate,
-    al:['ngay giam dinh','ngay gd','ngay di giam dinh','thoi gian giam dinh'] },
+    al:['ngay giam dinh','ngay gd','ngay di giam dinh','thoi gian giam dinh','ngay nhap'],
+    no:['call'] },
   // Điện thoại GĐV phải dò TRƯỚC tên GĐV: nhãn "Điện thoại GĐV" có chứa "gdv",
   // để sau thì nó bị nhận thành ô tên GĐV và số điện thoại mất.
   { k:'sdt', id:'fSdtGdv', sec:'⑤', lbl:'Điện thoại GĐV', cl:pstPhone,
     al:['dien thoai gdv','sdt gdv','so dien thoai gdv','dien thoai giam dinh vien',
         'sdt giam dinh vien','dien thoai can bo','dien thoai nguoi giam dinh'] },
-  { k:'gdv', id:'fGdv', sec:'③', lbl:'Giám định viên / Thụ lý',
-    cl:v => pstOneLine(String(v).replace(/(?:\+?84|0)\s*\d[\d\s.\-]{7,12}\d/, ' ')),
+  // Nhận cả nhãn "Mã giám định viên" — pstGdvVal() đổi mã của hệ thống ra TÊN
+  // theo bảng PST_GDV_CODES; mã lạ thì trả rỗng nên ô đó không được đề nghị điền.
+  { k:'gdv', id:'fGdv', sec:'③', lbl:'Giám định viên / Thụ lý', cl:pstGdvVal,
     al:['giam dinh vien','gdv','can bo giam dinh','nguoi giam dinh','can bo thu ly',
         'nguoi thu ly','thu ly','can bo xu ly','nguoi xu ly'],
-    // "Mã giám định viên: HUNG09" là MÃ, không phải tên — bản ảnh in tên người
-    no:['dien thoai','sdt','email','ma so','ma giam dinh','ma gd','ma can bo','ngay'] },
+    no:['dien thoai','sdt','email','ngay'] },
   { k:'phong', id:'fPhong', sec:'③', lbl:'Phòng / Khu vực giám định', cl:pstOneLine,
     al:['phong giam dinh','phong khu vuc','khu vuc giam dinh','phong ban','don vi giam dinh'],
     no:['ton that','tai nan'] },
@@ -5846,7 +5891,9 @@ function pstStory(raw) {
   const t = String(raw == null ? '' : raw).replace(/\s+/g, ' ');
   const out = {};
   if (!PST_STORY.test(t)) return out;
-  const nm = t.match(/(?:anh|chị|ông|bà|cháu)\s*[:.\-]?\s*(\p{Lu}[\p{L}]*(?:\s+\p{Lu}[\p{L}]*){1,4})\s+(?:điều khiển|lái xe|cầm lái|lùi xe)/u);
+  // Người dẫn vào tên: "anh/chị/ông/bà" hoặc chính chữ "lái xe" / "tài xế"
+  // ("…tại Mạo Khê Đông Triều, lái xe Lê Văn Khoa điều khiển xe 14K-543.21…")
+  const nm = t.match(/(?:anh|chị|ông|bà|cháu|lái xe|tài xế|người điều khiển)\s*[:.\-]?\s*(\p{Lu}[\p{L}]*(?:\s+\p{Lu}[\p{L}]*){1,4})\s+(?:điều khiển|lái xe|cầm lái|lùi xe|đang|khi)/u);
   if (nm) out.laiXe = pstOneLine(nm[1]);
   const dt = t.match(/ngày\s*(\d{1,2}\s*[\/\-.]\s*\d{1,2}\s*[\/\-.]\s*\d{2,4})/i);
   if (dt) { const v = pstDate(dt[1]); if (v) out.ngayTt = v; }
@@ -6101,16 +6148,28 @@ function pstOcrPairs(lines) {
   for (let i = 0; i + 1 < lines.length; i++) {
     const L = lines[i], N = lines[i + 1];
     if (N.y0 - L.y1 > L.h * 2.6) continue;      // cách quá xa thì không phải ô của nhãn này
-    L.cells.forEach(c => {
+    L.cells.forEach((c, j) => {
       if (/[:：]\s*\S/.test(c.tx)) return;      // ô này đã có sẵn "nhãn: giá trị"
       if (!pstField(c.tx)) return;
+      const cw = c.x1 - c.x0;
+      // CỘT của nhãn này: từ mép trái nó tới chỗ bắt đầu ô kế tiếp cùng hàng
+      const colL = c.x0 - cw * .15, colR = L.cells[j + 1] ? L.cells[j + 1].x0 : Infinity;
       let best = null, bov = 0;
+      const inCol = [];
       N.cells.forEach(v => {
         const ov = Math.min(c.x1, v.x1) - Math.max(c.x0, v.x0);
         if (ov > bov) { bov = ov; best = v; }
+        const mid = (v.x0 + v.x1) / 2;
+        if (mid >= colL && mid < colR) inCol.push(v);
       });
-      if (!best) return;
-      if (bov < Math.min(c.x1 - c.x0, best.x1 - best.x0) * .45) return;
+      // Chồng cột đủ nhiều thì lấy ngay. KHÔNG chồng chút nào thì mới xét theo cột:
+      // ô nhập của hệ thống hay CANH PHẢI (ô "Ngày nhập" rộng gấp ba nhãn, ngày nằm
+      // sát mép phải) nên nhãn và giá trị của cùng một trường có thể rời hẳn nhau.
+      // Chỉ nhận khi cột đó có ĐÚNG MỘT ô — hai ô trở lên là đoán, thà bỏ.
+      if (!best || bov < Math.min(cw, best.x1 - best.x0) * .45) {
+        if (inCol.length !== 1) return;
+        best = inCol[0];
+      }
       if (pstNextIsLabel(best.tx)) return;
       out.push(c.tx.replace(/[*\s:：]+$/, '') + ': ' + best.tx);
     });
