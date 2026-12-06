@@ -3,7 +3,7 @@
 báo tên khai báo top-level bị trùng giữa các khối (các <script> cổ điển dùng
 chung một phạm vi toàn cục nên khai lại là lỗi), và soát các hằng THIẾT KẾ PDF
 phải khớp nhau giữa index.html và ghep_anh.py."""
-import io, os, re, sys
+import io, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -31,6 +31,27 @@ for i, (line, code) in enumerate(blocks):
         if name in decl and decl[name] != i:
             dup.append((name, decl[name], i))
         decl.setdefault(name, i)
+
+# Chạy node --check cho từng khối. Trước đây bước này chỉ được NÊU trong chú thích
+# và phải gõ tay, nên một chuỗi bị xuống dòng giữa chừng vẫn lọt qua cả bộ kiểm.
+node = shutil.which('node')
+if not node:
+    print('\n(khong thay node — bo qua buoc node --check)')
+else:
+    bad = []
+    for i, _ in enumerate(blocks):
+        f = os.path.join(OUT, 'b%02d.js' % i)
+        r = subprocess.run([node, '--check', f], capture_output=True, text=True)
+        if r.returncode:
+            bad.append((i, (r.stderr or r.stdout).strip().splitlines()))
+    if bad:
+        print('\n!! LOI CU PHAP JavaScript:')
+        for i, lines in bad:
+            print('   b%02d.js' % i)
+            for ln in lines[:6]:
+                print('      ' + ln)
+        sys.exit(1)
+    print('node --check: %d khoi deu dung cu phap.' % len(blocks))
 
 if dup:
     print('\n!! TEN KHAI BAO TRUNG giua cac khoi script:')

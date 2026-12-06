@@ -385,16 +385,38 @@ try {
   ok('pstPhone: 5 dạng số', '+84 ra 0…');
 } catch (e) { bad('pstPhone', e); }
 
-console.log('\n── 5. Dán MỘT giá trị lẻ thì không được cướp phím Ctrl+V');
+console.log('\n── 5. Hộp dán CHỈ nhận ẢNH — chữ dán tay đã bỏ hẳn');
+
+/* Soát trên chính index.html: $() của bộ test là DOM giả, nó tự dựng phần tử cho
+   mọi id nên không chứng minh được là một ô đã bị bỏ đi thật. */
+const srcHas = (re) => re.test(html);
+
 try {
-  // Điều kiện của listener paste: có \n hoặc \t VÀ nhận ra ít nhất một ô.
-  const block = 'Biển kiểm soát: 14C-402.84\nGiám định viên: Lê Văn E';
-  const lone  = '14C-402.84';
-  const isBlock = s => /[\n\t]/.test(s.trim()) && Object.keys(pstParse(s)).length > 0;
-  if (!isBlock(block)) throw new Error('khối nhiều dòng phải mở hộp soát lại');
-  if (isBlock(lone)) throw new Error('một giá trị lẻ phải dán như bình thường');
-  ok('một giá trị lẻ dán thẳng vào ô, cả khối thì mở hộp soát lại');
-} catch (e) { bad('điều kiện mở hộp dán', e); }
+  if (srcHas(/pasteSrc/)) throw new Error('vẫn còn khung chữ #pasteSrc trong index.html');
+  if (srcHas(/openPaste\(txt\)/)) throw new Error('listener vẫn mở hộp dán bằng CHỮ');
+  ok('không còn khung nhập chữ, cũng không còn nhánh mở hộp bằng chữ');
+} catch (e) { bad('bỏ hẳn đường dán chữ', e); }
+
+try {
+  for (const id of ['pstDrop', 'pstShots', 'pstImgFile'])
+    if (!srcHas(new RegExp('id="' + id + '"'))) throw new Error('thiếu #' + id);
+  if (!srcHas(/function pstSrcText\(\)[^\n]*pstShots/))
+    throw new Error('chữ của hộp dán phải dựng từ pstShots');
+  ok('hộp dán có khung thả ảnh, dải ảnh đã đọc và ô chọn tệp');
+} catch (e) { bad('hộp dán chỉ nhận ảnh', e); }
+
+/* Dán CHỮ lên một ô của khung ②/③/⑤ phải vào thẳng ô đó như thường — listener chỉ
+   chặn khi bộ nhớ tạm có ẢNH. Đo đúng điều kiện ấy trên đoạn mã của listener. */
+try {
+  const L = html.slice(html.indexOf("document.addEventListener('paste'"));
+  const body = L.slice(0, L.indexOf('\n});'));
+  if (!/const img = pstClipImage\(cb\);/.test(body))
+    throw new Error('listener không lấy ảnh từ bộ nhớ tạm');
+  if (!/if \(!img\) \{[\s\S]*?return;/.test(body))
+    throw new Error('không có ảnh thì listener phải nhả phím cho trình duyệt');
+  if (/pstParse\(/.test(body)) throw new Error('listener không được tách chữ nữa');
+  ok('không có ảnh thì Ctrl+V nhả cho trình duyệt — chữ vẫn dán thẳng vào ô');
+} catch (e) { bad('điều kiện cướp phím Ctrl+V', e); }
 
 console.log('\n── 6. Đọc chữ trên ẢNH CHỤP MÀN HÌNH hồ sơ (hình học nhãn/giá trị)');
 
@@ -507,6 +529,327 @@ try {
   if (pstOcrText(null, '') !== '') throw new Error('rỗng phải ra rỗng');
   ok('không đọc được từ nào thì lùi về toàn văn thô');
 } catch (e) { bad('pstOcrText: không có từ', e); }
+
+console.log('\n── 7. Số HSBT dài của hệ thống (dãy ngăn bằng "/")');
+
+const HSBT = '0043216/000-013/0005678/BT/013-04/XO/2026';
+
+/* Bảy đường vào — chữ dán tay chỉ đi được đường đầu, chữ do OCR dựng lại thì
+   thiếu dấu hai chấm, thừa dấu cách, hoặc hỏng hẳn cái nhãn. */
+for (const [name, txt] of [
+  ['có dấu hai chấm',              'Số hồ sơ: ' + HSBT],
+  ['OCR nuốt dấu hai chấm',        'Số hồ sơ ' + HSBT],
+  ['nuốt dấu, lại dính mã GĐV',    'Số hồ sơ ' + HSBT + '   Mã giám định viên HUNG09'],
+  ['OCR chen dấu cách quanh "/"',  'Số hồ sơ 0043216 / 000-013 / 0005678 / BT / 013-04 / XO / 2026'],
+  ['chỉ còn dãy số, không nhãn',   HSBT],
+  ['nhãn đọc hỏng hẳn',            'Sỗ hô sα ' + HSBT],
+  ['nhãn trên, giá trị dòng dưới', 'Số hồ sơ\n' + HSBT],
+]) {
+  try {
+    const g = pstParse(txt);
+    if (g.maHs !== HSBT) throw new Error('nhận "' + (g.maHs || '') + '"');
+    ok('Số HSBT nguyên dãy — ' + name);
+  } catch (e) { bad('Số HSBT — ' + name, e); }
+}
+
+/* pstSplitLabel cắt nhãn khỏi giá trị khi không có dấu hai chấm — nhưng chỉ cho
+   các ô có HÌNH DẠNG riêng, và `no` phải soát trên cả dòng. */
+try {
+  if (pstParse('Ngày nhập Call 03/12/2026').ngay)
+    throw new Error('ngày của tổng đài chui vào ô Ngày giám định');
+  if (pstParse('Ngày nhập 03/12/2026').ngay !== '03/12/2026')
+    throw new Error('mất ngày nhập');
+  if (pstParse('Biển số 14A99999').bks !== '14A-999.99') throw new Error('mất biển số');
+  if (pstParse('Mã giám định viên CHINH05').gdv !== 'Nguyễn Hồng Chinh')
+    throw new Error('mất tên GĐV');
+  ok('cắt nhãn không dấu hai chấm: biển số · ngày · mã GĐV', '"Ngày nhập Call" vẫn bị chặn');
+} catch (e) { bad('pstSplitLabel', e); }
+
+try {
+  if (pstHsbt('03/12/2026')) throw new Error('ngày bị nhận thành số hồ sơ');
+  if (pstHsbt('Thời gian 07:10 ngày 03/12/2026')) throw new Error('giờ + ngày bị nhận');
+  if (pstHsbt('14A-999.99')) throw new Error('biển số bị nhận');
+  if (pstHsbt('a/b/c/d')) throw new Error('dãy quá ngắn vẫn bị nhận');
+  if (pstHsbt(HSBT) !== HSBT) throw new Error('không nhận chính số hồ sơ');
+  ok('pstHsbt đòi ≥ 4 nhóm và ≥ 15 ký tự', 'ngày 3 nhóm không lọt');
+} catch (e) { bad('pstHsbt', e); }
+
+/* Ô chữ tự do KHÔNG được cắt bừa giữa dòng khi thiếu dấu hai chấm: một dòng kể
+   chuyện có chữ "gara" mà cắt ra thì ô ga-ra nhận phải nửa câu. */
+try {
+  const g = pstParse('Xe đã vào gara từ hôm qua chờ duyệt giá');
+  if (g.gara === 'từ hôm qua chờ duyệt giá')
+    throw new Error('ô ga-ra bị cắt bừa giữa dòng');
+  ok('ô chữ tự do không bị cắt theo nhãn khi thiếu dấu hai chấm');
+} catch (e) { bad('không cắt ô chữ tự do', e); }
+
+console.log('\n── 8. Mã GĐV nằm CÙNG DÒNG với số hồ sơ (nhãn ở giữa dòng)');
+
+const HS2 = '0043216/000-013/0005678/BT/013-04/XO/2026';
+
+for (const [name, txt, wantHs] of [
+  ['nhãn riêng một dòng',           'Mã giám định viên: CHINH05', false],
+  ['nhãn, không dấu hai chấm',      'Mã giám định viên CHINH05', false],
+  ['cùng dòng, 2+ dấu cách',        'Số hồ sơ: ' + HS2 + '   Mã giám định viên: CHINH05', true],
+  ['cùng dòng, MỘT dấu cách',       'Số hồ sơ: ' + HS2 + ' Mã giám định viên: CHINH05', true],
+  ['cùng dòng, mất cả hai dấu :',   'Số hồ sơ ' + HS2 + '   Mã giám định viên CHINH05', true],
+  ['cùng dòng, mất :, một dấu cách','Số hồ sơ ' + HS2 + ' Mã giám định viên CHINH05', true],
+  ['nhãn trên, mã ở dòng dưới',     'Mã giám định viên\nCHINH05', false],
+  ['mã trơ trọi, không nhãn',       'CHINH05', false],
+  ['OCR chen dấu cách giữa mã',     'Mã giám định viên CHINH 05', false],
+]) {
+  try {
+    const g = pstParse(txt);
+    if (g.gdv !== 'Nguyễn Hồng Chinh') throw new Error('gdv = "' + (g.gdv || '') + '"');
+    if (wantHs && g.maHs !== HS2) throw new Error('mất Số HSBT: "' + (g.maHs || '') + '"');
+    ok('mã GĐV ra tên — ' + name, wantHs ? 'Số HSBT vẫn nguyên dãy' : '');
+  } catch (e) { bad('mã GĐV — ' + name, e); }
+}
+
+/* Mã LẠ phải ghi vào _pstGdvMiss để bảng soát lại mời gán tên — kể cả khi nó nằm
+   cùng dòng với số hồ sơ. Mã lạ TRƠ TRỌI thì không được đoán. */
+try {
+  pstParse('Số hồ sơ ' + HS2 + ' Mã giám định viên HUNG09');
+  if (_pstGdvMiss !== 'HUNG09') throw new Error('_pstGdvMiss = "' + _pstGdvMiss + '"');
+  const g = pstParse('ABCXYZ');
+  if (g.gdv) throw new Error('mã lạ trơ trọi bị đoán thành "' + g.gdv + '"');
+  ok('mã lạ giữa dòng vẫn mời gán tên; mã lạ trơ trọi thì không đoán');
+} catch (e) { bad('mã GĐV lạ', e); }
+
+try {
+  if (pstGdvCodeTok('CHINH05') !== 'CHINH05') throw new Error('mã thường bị loại');
+  if (pstGdvCodeTok('CHINH 05') !== 'CHINH05') throw new Error('dấu cách OCR chen vào');
+  if (pstGdvCodeTok('TUNGHX') !== 'TUNGHX') throw new Error('mã không số bị loại');
+  if (pstGdvCodeTok('Chinh')) throw new Error('một chữ thường bị nhận là mã');
+  if (pstGdvCodeTok('Nguyễn Hồng Chinh')) throw new Error('tên người bị nhận là mã');
+  if (pstGdvCodeTok('Lê Văn E')) throw new Error('tên ngắn bị nhận là mã');
+  ok('pstGdvCodeTok: không số thì phải viết hoa cả cụm', 'tên người không lọt');
+} catch (e) { bad('pstGdvCodeTok', e); }
+
+/* Mã OCR đọc ra chữ hoa/thường lẫn lộn ("Hung09") KHÔNG được rơi vào ô Giám định
+   viên như một cái tên — đó đúng là thứ người dùng thấy trên màn hình. */
+try {
+  for (const v of ['HUNG09', 'Hung09', 'hung09', 'PHUONGNV']) {
+    const g = pstParse('Mã giám định viên: ' + v);
+    if (g.gdv) throw new Error('"' + v + '" bị điền vào ô như một cái tên: "' + g.gdv + '"');
+    if (!_pstGdvMiss) throw new Error('"' + v + '" không được ghi nhận là mã lạ');
+  }
+  if (pstParse('Giám định viên: Lê Văn Em').gdv !== 'Lê Văn Em')
+    throw new Error('tên người thật bị chặn');
+  ok('mã hoa/thường lẫn lộn vẫn là MÃ, không thành tên', 'tên người thật vẫn qua');
+} catch (e) { bad('mã hoa/thường lẫn lộn', e); }
+
+/* Quét nhãn giữa dòng KHÔNG được phá các dòng chữ tự do của hồ sơ. */
+for (const [name, txt, badf] of [
+  ['câu kể tai nạn',      'Giám định viên đã đến gara lúc 9h sáng kiểm tra hiện trường',
+                          g => g.gdv || g.gara],
+  ['điện thoại chủ xe',   'Điện thoại chủ xe 0987654321', g => g.sdt || g.laiXe],
+  ['địa điểm tổn thất',   'Địa điểm tổn thất Bắc Giang',  g => g.gara],
+  ['ngày nhập Call',      'Ngày nhập Call 02/12/2026',    g => g.ngay],
+  ['Phone Gara',          'Phone Gara 02033123456',       g => g.gara || g.sdt],
+]) {
+  try {
+    const got = badf(pstParse(txt));
+    if (got) throw new Error('nhận bừa "' + got + '"');
+    ok('không cắt bừa giữa dòng — ' + name);
+  } catch (e) { bad('cắt bừa — ' + name, e); }
+}
+
+/* Ô ga-ra chỉ được cắt khi phần còn lại mở đầu đúng kiểu tên doanh nghiệp. */
+try {
+  const g = pstParse('Tên Gara Công Ty TNHH Ô Tô Minh Phát');
+  if (g.gara !== 'Công Ty TNHH Ô Tô Minh Phát') throw new Error('gara = "' + (g.gara || '') + '"');
+  ok('ga-ra không dấu hai chấm vẫn ra, nhờ phép thử tên doanh nghiệp');
+} catch (e) { bad('ga-ra giữa dòng', e); }
+
+console.log('\n── 9. Mã lạ → hộp hỏi TÊN, lưu một lần dùng mãi');
+
+/* Khối này đụng DOM nên phải nạp riêng với DOM giả, đúng nếp test4/test5.
+   Cắt theo dấu mốc trong chú thích của index.html. */
+{
+  const C = html.indexOf('// ──────── Mã lạ → hỏi TÊN ngay');
+  const D = html.indexOf('function useGdv(i) {');
+  if (C < 0 || D < 0 || D < C) { bad('cắt khối hỏi tên GĐV', new Error('không thấy dấu mốc')); }
+  else {
+    const store = {};
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+      getItem: k => (k in store ? store[k] : null),
+      setItem: (k, v) => { store[k] = String(v); },
+      removeItem: k => { delete store[k]; } } });
+    const els = {};
+    const say = [];
+    globalThis.$ = id => (els[id] ||= { id, value: '', innerHTML: '', textContent: '',
+      classList: { contains: () => true, add() {}, remove() {} }, focus() {} });
+    globalThis.esc = s => String(s);
+    globalThis.toast = () => {};
+    globalThis.openOverlay = id => say.push('mở ' + id);
+    globalThis.closeModal  = id => say.push('đóng ' + id);
+    globalThis.openPaste = () => say.push('về bảng dán');
+    globalThis.setTimeout = f => f();
+    globalThis.getGdvList = () => { try { return JSON.parse(localStorage.getItem('pti_gdv_list')) || []; } catch { return []; } };
+    globalThis.setGdvList = a => localStorage.setItem('pti_gdv_list', JSON.stringify(a));
+    globalThis.getGdvCodes = () => { try { return JSON.parse(localStorage.getItem('pti_gdv_codes')) || {}; } catch { return {}; } };
+    globalThis.setGdvCodes = o => localStorage.setItem('pti_gdv_codes', JSON.stringify(o));
+    for (const n of ['refreshGdvDatalist','fillGdvTel','updateSummaries','scheduleDraftSave'])
+      globalThis[n] = () => {};
+    globalThis.pstFlash = ids => say.push('nháy ' + ids.join('+'));
+    vm.runInThisContext(html.slice(C, D));
+
+    try {
+      gdvAsk('hung 09');                       // OCR chen dấu cách vào giữa mã
+      if (els.gdvAskCode.textContent !== 'HUNG09') throw new Error('mã hiện ra sai');
+      els.gdvAskName.value = 'Nguyễn Văn Hùng';
+      gdvAskSave();
+      if (getGdvCodes().HUNG09 !== 'Nguyễn Văn Hùng') throw new Error('không lưu được mã');
+      if (!getGdvList().includes('Nguyễn Văn Hùng')) throw new Error('tên không vào danh sách');
+      if (els.fGdv.value !== 'Nguyễn Văn Hùng') throw new Error('không điền vào ô Giám định viên');
+      ok('lưu tên cho mã lạ rồi điền thẳng vào ô', 'mã chuẩn hóa: hung 09 → HUNG09');
+    } catch (e) { bad('hỏi tên cho mã lạ', e); }
+
+    try {
+      gdvAsk('HUNG10');
+      if (!/Nguyễn Văn Hùng/.test(els.gdvAskPick.innerHTML)) throw new Error('không bày tên đã có');
+      gdvAskUse(0);                            // bấm chip tên đã có
+      const m = getGdvCodes();
+      if (m.HUNG10 !== 'Nguyễn Văn Hùng' || m.HUNG09 !== 'Nguyễn Văn Hùng')
+        throw new Error('một tên phải nhận được nhiều mã');
+      ok('bấm chip tên đã có — một tên nhận nhiều mã');
+    } catch (e) { bad('chip tên đã có', e); }
+
+    try {
+      els.fGdv.value = ''; say.length = 0;
+      _gdvAskBack = true;                      // mở từ bảng dán
+      gdvAsk('ABC12');
+      els.gdvAskName.value = 'Trần Thị Mai';
+      gdvAskSave();
+      if (els.fGdv.value) throw new Error('không được ghi thẳng vào ô khi còn bảng dán');
+      if (!say.includes('về bảng dán')) throw new Error('phải quay lại bảng dán');
+      if (getGdvCodes().ABC12 !== 'Trần Thị Mai') throw new Error('không lưu được mã');
+      ok('mở từ bảng dán thì lưu xong quay lại bảng dán');
+    } catch (e) { bad('quay lại bảng dán', e); }
+
+    try {
+      const before = JSON.stringify(getGdvCodes());
+      gdvAsk('ZZZ99'); gdvAskSkip();
+      if (JSON.stringify(getGdvCodes()) !== before) throw new Error('Bỏ qua mà vẫn lưu');
+      gdvAsk('YYY88'); els.gdvAskName.value = '   '; gdvAskSave();
+      if ('YYY88' in getGdvCodes()) throw new Error('tên trống mà vẫn lưu');
+      ok('Bỏ qua / để trống tên thì không lưu gì');
+    } catch (e) { bad('không lưu bừa', e); }
+
+    delete globalThis.getGdvCodes;             // trả lại nguyên trạng
+    delete globalThis.getGdvList;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════
+//  10. Hồ sơ thật 06/12/2026 — dãy số hồ sơ bị OCR tách thành nhiều "từ",
+//      và mã GĐV không có chữ số (SONPT) bị đọc lẫn hoa/thường.
+//      Hai lỗi người dùng báo: ô Số HSBT nhận dãy CẮT CỤT, ô Giám định viên
+//      nhận chính cái mã làm TÊN người.
+// ════════════════════════════════════════════════════════════════════════
+console.log('\n── 10. Dãy số hồ sơ bị tách rời & mã GĐV không có chữ số');
+
+const HS3 = '0076782/000-002/0002036/BT/002-KDBH5/XO/2026';
+
+[
+  ['nguyên dãy',                     HS3],
+  ['tách sau dấu gạch',              '0076782/000-002/0002036/BT/002- KDBH5/XO/2026'],
+  ['tách giữa chữ và số',            '0076782/000-002/0002036/BT/002-KDBH 5/XO/2026'],
+  ['tách ở HAI chỗ liền nhau',       '0076782/000-002/0002036/BT/002- KDBH 5/XO/2026'],
+  ['hai ô của ảnh, cách 3 dấu cách', '0076782/000-002/0002036/BT/002-   KDBH5/XO/2026'],
+  ['dấu cách quanh mọi dấu "/"',     '0076782 / 000-002 / 0002036 / BT / 002-KDBH5 / XO / 2026'],
+].forEach(([n, v]) => {
+  try {
+    const g = pstHsbt(v);
+    if (g !== HS3) throw new Error(`nhận "${g}"`);
+    ok('pstHsbt nguyên dãy — ' + n);
+  } catch (e) { bad('pstHsbt — ' + n, e); }
+});
+
+chk('dòng thật: dãy bị tách + mã GĐV cùng dòng',
+  'Số hồ sơ: 0076782/000-002/0002036/BT/002- KDBH5/XO/2026    Mã giám định viên: SONPT',
+  { maHs: HS3 }, ['gdv']);
+
+// Cặp nhãn→giá trị do pstOcrPairs ghép chỉ lấy được MỘT ô, nên nửa sau của dãy nằm
+// ở dòng toàn văn bên dưới. put() lấy lần đầu nên ô Số HSBT bị cắt cụt — phải được
+// vá lại bằng vòng dò trên cả khối.
+chk('cặp ghép từ ảnh chỉ có nửa dãy → vá lại từ cả khối',
+  'Số hồ sơ: 0076782/000-002/0002036/BT/002-\n'
+  + 'Biển số: 14K54321\n'
+  + 'Số hồ sơ:   0076782/000-002/0002036/BT/002-   KDBH5/XO/2026   Mã giám định viên: SONPT',
+  { maHs: HS3, bks: '14K-543.21' });
+
+chk('nửa SAU của dãy cũng được vá lại cho đủ',
+  'Số hồ sơ: KDBH5/XO/2026\nSố hồ sơ 0076782/000-002/0002036/BT/002-KDBH5/XO/2026',
+  { maHs: HS3 });
+
+// ── Chốt an toàn của phép gộp: không được hút chữ xung quanh vào dãy ──
+try {
+  const t = [
+    // nhãn đứng ngay trước dãy, không có dấu hai chấm
+    ['Số hồ sơ 0076782/000-002/0002036/BT/002-KDBH5/XO/2026', HS3],
+    // ngày của dòng kế đứng sau dãy trên cùng một dòng (chữ không dấu)
+    ['So ho so 0076782/000-002/0002036/BT/002-KDBH5/XO/2026 Ngay nhap 02/12/2026', HS3],
+    // dãy đứng sau một dãy số khác, cách nhau bằng dấu cách
+    ['Khu vuc 07069 0076782/000-002/0002036/BT/002-KDBH5/XO/2026', HS3],
+  ];
+  for (const [a, b] of t) {
+    const g = pstHsbt(a);
+    if (g !== b) throw new Error(`"${a}" → "${g}"`);
+  }
+  // ngày tháng thường KHÔNG được thành số hồ sơ
+  if (pstHsbt('Ngày nhập 02/12/2026')) throw new Error('ngày tháng lọt vào ô Số HSBT');
+  if (pstHsbt('Khoảng 5h45 ngày 02/12/2026 tại Mạo Khê, lái xe'))
+    throw new Error('câu kể tai nạn lọt vào ô Số HSBT');
+  ok('phép gộp không hút nhãn / ngày / dãy số bên cạnh vào dãy', '5 phép thử');
+} catch (e) { bad('chốt an toàn của phép gộp', e); }
+
+// ── Mã GĐV không có chữ số: hoa/thường gì cũng là MÃ, không thành TÊN ──
+try {
+  const t = [
+    ['SONPT',  ''],   // viết hoa cả cụm — đã đúng từ trước
+    ['SonPT',  ''],   // OCR đọc lẫn hoa/thường: có chữ HOA ở giữa cụm ⇒ vẫn là mã
+    ['SONPt',  ''],
+    ['sONPT',  ''],
+  ];
+  for (const [a, b] of t) {
+    const g = pstGdvVal(a);
+    if (g !== b) throw new Error(`"${a}" → "${g}" mà phải là mã lạ (rỗng)`);
+    if (_pstGdvMiss !== a.toUpperCase()) throw new Error(`"${a}" không được nhớ làm mã lạ`);
+  }
+  // Tên người một tiếng thì KHÔNG được thành mã
+  for (const a of ['Chinh', 'Hung', 'Son', 'chinh'])
+    if (pstGdvVal(a) !== a) throw new Error(`"${a}" bị hiểu là mã`);
+  ok('mã không có chữ số, hoa/thường lẫn lộn ⇒ vẫn là MÃ', '4 mã + 4 tên');
+} catch (e) { bad('mã không có chữ số', e); }
+
+// Nhãn nói "mã" thì chữ thường cũng là mã — nhãn không nói thì giữ nguyên là tên
+chk('"Mã giám định viên: sonpt" ⇒ mã lạ, ô Giám định viên để trống',
+  'Mã giám định viên: sonpt', {}, ['gdv']);
+try {
+  pstParse('Mã giám định viên: sonpt');
+  if (_pstGdvMiss !== 'SONPT') throw new Error('mã lạ chữ thường không được nhớ, nhận "' + _pstGdvMiss + '"');
+  pstParse('Mã GĐV: son-pt');
+  if (_pstGdvMiss !== 'SONPT') throw new Error('mã có gạch nối không ra đúng, nhận "' + _pstGdvMiss + '"');
+  pstParse('Mã giám định viên: SON PT');
+  if (_pstGdvMiss !== 'SONPT') throw new Error('mã bị OCR chen dấu cách không ra đúng, nhận "' + _pstGdvMiss + '"');
+  // …nhưng tên hai tiếng viết không dấu thì KHÔNG được thành mã khi nhãn không nói "mã"
+  if (pstGdvVal('Van Binh') !== 'Van Binh') throw new Error('tên hai tiếng không dấu bị hiểu là mã');
+  ok('nhãn nói "mã" ⇒ chữ thường / dấu cách giữa mã vẫn là mã', '_pstGdvMiss = SONPT');
+} catch (e) { bad('nhãn nói "mã"', e); }
+
+chk('nhãn KHÔNG nói "mã" thì tên người vẫn là tên',
+  'Thụ lý: Trần Thanh Sơn', { gdv: 'Trần Thanh Sơn' });
+
+// Mã đã có tên vẫn được nhớ lại ở _pstGdvSrc, để bảng soát lại in "đọc được mã: …"
+try {
+  pstParse('Mã giám định viên: SONTT');
+  if (_pstGdvSrc !== 'SONTT') throw new Error('không nhớ mã đã đọc, nhận "' + _pstGdvSrc + '"');
+  pstParse('Giám định viên: Trần Văn Bình');
+  if (_pstGdvSrc) throw new Error('tên người không được coi là mã');
+  ok('mã đã có tên vẫn được nhớ để in ra bảng soát lại', '_pstGdvSrc');
+} catch (e) { bad('_pstGdvSrc', e); }
 
 console.log(`\n═══ ${pass} đạt · ${fail} lỗi ═══\n`);
 process.exit(fail ? 1 : 0);

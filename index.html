@@ -509,9 +509,9 @@ body.bb-on .th-pa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .fsec.warm .fsec-h .n{background:var(--amber)}
 .fsec.warm .fsec-h .tag{color:var(--sand-tx);opacity:.9}
 
-/* ════════ DÁN THÔNG TIN TỪ MÀN HÌNH HỒ SƠ ════════
-   Dải mời dán ở đầu khung ②; hộp thoại #pasteModal tách khối chữ (hoặc chữ đọc
-   được từ ảnh chụp màn hình) thành từng ô rồi cho người dùng soát lại TRƯỚC khi điền. */
+/* ════════ DÁN ẢNH CHỤP MÀN HÌNH HỒ SƠ ════════
+   Dải mời dán ở đầu khung ②; hộp thoại #pasteModal chỉ nhận ẢNH — đọc chữ trên ảnh
+   ngay tại máy rồi tách thành từng ô cho người dùng soát lại TRƯỚC khi điền. */
 .pst-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;
   padding:9px 11px;border:1px dashed var(--brand);border-radius:var(--r-xs);background:var(--brand-soft)}
 .pst-row .pst-tx{flex:1;min-width:170px;font-size:.73rem;line-height:1.5;color:var(--text-2)}
@@ -532,8 +532,41 @@ body.bb-on .th-pa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   color:var(--text-3);margin-top:2px;word-break:break-word}
 .pst-r .pst-v{padding:8px 10px}
 .pst-none{font-size:.76rem;line-height:1.55;color:var(--text-3);margin-top:4px}
-/* Khung dán nhận cả ẢNH chụp màn hình: kéo thả vào đây hoặc Ctrl+V */
-#pasteSrc.drop{border-color:var(--brand);background:var(--brand-soft)}
+/* Khung nhận ảnh: Ctrl+V, kéo thả, hoặc bấm để chọn tệp.
+   Viền CHẤM như .pst-row — cùng một quy ước "chỗ này thả được vào". */
+.pst-dz{display:block;width:100%;padding:22px 16px;text-align:center;cursor:pointer;
+  border:2px dashed var(--brand);border-radius:var(--r-sm);background:var(--brand-soft);
+  color:var(--text-2);font-family:inherit;font-size:.83rem;line-height:1.6;transition:var(--t)}
+.pst-dz:hover{background:var(--sky);border-color:var(--brand-d)}
+.pst-dz.drop{background:var(--sky);border-color:var(--brand-d);border-style:solid}
+.pst-dz b{display:block;font-size:.95rem;color:var(--brand-d);margin-bottom:3px}
+.pst-dz .ic{font-size:1.9rem;line-height:1;display:block;margin-bottom:7px}
+.pst-dz i{font-style:normal;font-size:.75rem;color:var(--text-3)}
+/* Dải ảnh đã đọc — thấy được mình đã nạp những vùng nào của màn hình hồ sơ */
+.pst-shots{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.pst-sh{position:relative;width:104px;border:1px solid var(--sky-b);border-radius:var(--r-xs);
+  background:var(--sky-2);padding:5px;overflow:hidden}
+.pst-sh img{display:block;width:100%;height:62px;object-fit:cover;border-radius:4px;background:#fff}
+.pst-sh span{display:block;font-size:.68rem;font-weight:700;color:var(--text-3);
+  margin-top:4px;text-align:center}
+.pst-sh button{position:absolute;top:3px;right:3px;width:22px;height:22px;padding:0;
+  border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;
+  font-weight:800;line-height:1;cursor:pointer}
+.pst-sh button:hover{background:var(--red)}
+/* Hộp "mã GĐV chưa có tên": chọn nhanh một tên đã có thay cho gõ lại */
+.gdv-ask-pick{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px}
+.gdv-ask-pick .h{flex:1 1 100%;font-size:.73rem;font-weight:700;color:var(--text-3)}
+/* Chữ OCR đọc được — đóng sẵn. Nhận dạng chữ không bao giờ đúng 100%, nên phải
+   có chỗ nhìn xem app đọc ra cái gì thì mới hiểu vì sao một ô bị bỏ sót. */
+.pst-raw{margin-top:10px;border:1px solid var(--sky-b);border-radius:var(--r-xs);
+  background:var(--sky-2);overflow:hidden}
+.pst-raw summary{cursor:pointer;padding:8px 11px;font-size:.75rem;font-weight:700;
+  color:var(--text-2);user-select:none}
+.pst-raw summary:hover{background:var(--sky)}
+.pst-raw pre{margin:0;padding:10px 11px;border-top:1px solid var(--sky-b);
+  background:var(--surface);max-height:190px;overflow:auto;white-space:pre-wrap;
+  word-break:break-word;font-family:ui-monospace,Consolas,monospace;
+  font-size:.72rem;line-height:1.5;color:var(--text-2)}
 .pst-ocr{margin:2px 0 10px;padding:9px 11px;border:1px solid var(--sky-b);
   border-radius:var(--r-xs);background:var(--sky-2)}
 .pst-ocr-tx{font-size:.76rem;font-weight:700;color:var(--brand-d);margin-bottom:7px}
@@ -1651,16 +1684,16 @@ main > .foot{margin-top:auto}
           <div class="fsec">
             <div class="fsec-h"><span class="n">2</span>Hồ sơ &amp; xe<span class="sp"></span>
               <span class="tag">in ở đầu mỗi trang bản ảnh</span></div>
-            <!-- Dán nhanh thông tin copy (hoặc ẢNH chụp màn hình) từ hồ sơ bồi thường.
-                 Điền cho cả khung ② và ③ (và 4 ô của khung ⑤ nếu khối dán có). -->
+            <!-- Dán ẢNH CHỤP MÀN HÌNH hồ sơ bồi thường (màn hình 1) — ứng dụng đọc chữ
+                 trên ảnh rồi điền cho khung ② và ③ (và 4 ô của khung ⑤ nếu ảnh có). -->
             <div class="pst-row">
               <button class="btn btn-o btn-sm" id="btnPaste" onclick="openPaste()"
-                      title="Dán chữ hoặc ảnh chụp màn hình hồ sơ bồi thường">📋 Dán thông tin từ hồ sơ</button>
-              <span class="pst-tx">Trên màn hình hồ sơ bồi thường, copy /paste Màn hình 1 hồ sơ
-                bồi thường — dòng
-                <i>Số hồ sơ</i>, ô <i>Diễn biến tai nạn</i>, <i>Tên Gara</i>… — hoặc <b>chụp màn hình</b>
-                rồi dán cả ảnh vào. Ứng dụng tự tách ra và điền cho <b>khung ②</b> và <b>khung ③</b>,
-                bạn soát lại trước khi điền. Hoặc <b>Ctrl+V</b> thẳng lên một ô bên dưới.</span>
+                      title="Dán ảnh chụp màn hình hồ sơ bồi thường">🖼️ Dán ảnh chụp màn hình hồ sơ</button>
+              <span class="pst-tx">Chụp <b>Màn hình 1</b> của hồ sơ bồi thường
+                (<b>Windows + Shift + S</b> hoặc <b>PrtSc</b>) rồi <b>Ctrl+V</b> vào đây.
+                Ứng dụng <b>đọc chữ trên ảnh ngay tại máy này</b> và điền cho <b>khung ②</b> và
+                <b>khung ③</b>, bạn soát lại trước khi điền. Hoặc <b>Ctrl+V</b> ảnh thẳng lên một
+                ô bên dưới.</span>
             </div>
             <div class="fgrid3">
               <div class="fg">
@@ -3084,7 +3117,7 @@ main > .foot{margin-top:auto}
     <h2>⚙️ Danh sách giám định viên</h2>
     <p>Danh sách này lưu trong trình duyệt máy này để chọn nhanh ở bước 2.
        Gán thêm <b>mã GĐV trên hệ thống</b> (<i>CHINH05</i>, <i>TUNGHX</i>…) thì mỗi lần
-       <b>dán thông tin từ hồ sơ bồi thường</b>, mã đó tự đổi thành đúng tên ở đây.
+       <b>dán ảnh chụp màn hình hồ sơ bồi thường</b>, mã đó tự đổi thành đúng tên ở đây.
        Một người gán được <b>nhiều mã</b> — gõ cách nhau bằng dấu phẩy.</p>
     <div class="gdv-add">
       <input type="text" id="gdvNew" placeholder="Nhập tên GĐV rồi bấm Thêm"
@@ -3114,24 +3147,56 @@ main > .foot{margin-top:auto}
   </div>
 </div>
 
-<!-- ════════ MODAL: DÁN THÔNG TIN TỪ MÀN HÌNH HỒ SƠ ════════ -->
+<!-- ════════ MODAL: MÃ GĐV CHƯA CÓ TÊN ════════
+     Hồ sơ bồi thường chỉ ghi MÃ (CHINH05), mà bản ảnh và biên bản in TÊN người.
+     Gặp mã lạ thì hỏi tên ngay một lần rồi nhớ mãi, thay vì để ô Giám định viên
+     trống trơn và người dùng không hiểu vì sao. -->
+<div class="ov hidden" id="gdvAskModal">
+  <div class="mdl">
+    <h2>👤 Mã giám định viên chưa có tên</h2>
+    <p>Hồ sơ ghi mã <b id="gdvAskCode">…</b> — bản ảnh và biên bản thì in <b>tên người</b>.
+       Nhập tên một lần, <b>từ lần sau mã này tự ra tên</b>, khỏi gõ lại mỗi hồ sơ.</p>
+    <div class="gdv-ask-pick" id="gdvAskPick"></div>
+    <input type="text" id="gdvAskName" spellcheck="false"
+           placeholder="Nhập tên GĐV — vd. Nguyễn Hồng Chinh"
+           onkeydown="if(event.key==='Enter')gdvAskSave()"/>
+    <div style="height:14px"></div>
+    <div class="mdl-f">
+      <button class="btn btn-n" onclick="gdvAskSkip()">Bỏ qua, tôi tự nhập</button>
+      <button class="btn btn-p" onclick="gdvAskSave()">💾 Lưu tên và điền</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MODAL: DÁN ẢNH CHỤP MÀN HÌNH HỒ SƠ ════════
+     Hộp này CHỈ nhận ảnh. Màn hình hồ sơ bồi thường giữ mọi giá trị bên trong các ô
+     nhập, nên bôi đen cả trang rồi Ctrl+C chỉ ra tên trường — ảnh chụp màn hình là
+     đường duy nhất lấy được trọn một hồ sơ trong một lần. -->
 <div class="ov hidden" id="pasteModal">
   <div class="mdl wide">
-    <h2>📋 Dán thông tin từ màn hình hồ sơ</h2>
-    <p>Dán vào khung dưới bằng <b>Ctrl+V</b> — dán được <b>nhiều lần</b>, mỗi lần một chỗ.
-       Ứng dụng tự tách ra từng ô — <b>soát lại rồi mới bấm điền</b>, ô nào không cần thì bỏ tích.<br>
-       🖼️ <b>Dán thẳng ẢNH CHỤP MÀN HÌNH hồ sơ cũng được</b> (Ctrl+V, hoặc kéo thả ảnh vào khung):
-       ứng dụng đọc chữ trên ảnh <b>ngay trên máy này</b>, ảnh không gửi đi đâu cả. Đó là cách lấy
-       được chữ nằm trong <b>ô nhập</b> của hệ thống — thứ mà bôi đen cả trang không copy được.</p>
+    <h2>🖼️ Dán ảnh chụp màn hình hồ sơ</h2>
+    <p>Chụp <b>Màn hình 1</b> của hồ sơ bồi thường (<b>Windows + Shift + S</b> để khoanh một vùng,
+       hoặc <b>PrtSc</b>) rồi dán vào khung dưới bằng <b>Ctrl+V</b> — kéo thả tệp ảnh hoặc bấm
+       vào khung để chọn ảnh cũng được. Dán được <b>nhiều ảnh</b>, mỗi ảnh một vùng màn hình.<br>
+       Ứng dụng đọc chữ trên ảnh <b>ngay trên máy này</b>, ảnh không gửi đi đâu cả. Chữ đọc được
+       tách thành từng ô — <b>soát lại rồi mới bấm điền</b>, ô nào không cần thì bỏ tích.</p>
     <div class="mdl-bd">
-      <textarea id="pasteSrc" rows="6" spellcheck="false" oninput="pasteScan()"
-        placeholder="Dán chữ hoặc ảnh chụp màn hình vào đây… Ví dụ:&#10;Số hồ sơ: 0012345/000-013/0009876/BT/013-XCG/XO/2026&#10;Biển số: 14A99999&#10;Tên Gara: Công Ty TNHH Ô Tô Minh Phát&#10;Khoảng 07h10 ngày 03/12/2026 tại Bắc Giang, anh:Nguyễn Văn Nam điều khiển xe 14A99999 lưu thông đường hẹp…"></textarea>
+      <button type="button" class="pst-dz" id="pstDrop" onclick="pstImgOpen()">
+        <span class="ic">🖼️</span>
+        <b>Dán ảnh vào đây — Ctrl+V</b>
+        <i>hoặc kéo thả tệp ảnh vào khung · bấm để chọn ảnh từ máy</i>
+      </button>
+      <div class="pst-shots" id="pstShots"></div>
+      <details class="pst-raw" id="pstRawWrap" hidden>
+        <summary>👁 Xem chữ ứng dụng đọc được trên ảnh</summary>
+        <pre id="pstRaw"></pre>
+      </details>
       <div class="pst-acts">
-        <button class="btn btn-o btn-sm" onclick="pasteFromClip()">📥 Dán từ bộ nhớ tạm</button>
-        <button class="btn btn-o btn-sm" onclick="pstImgOpen()">🖼️ Đọc ảnh chụp màn hình</button>
+        <button class="btn btn-o btn-sm" onclick="pasteFromClip()">📥 Dán ảnh từ bộ nhớ tạm</button>
+        <button class="btn btn-o btn-sm" onclick="pstImgOpen()">🖼️ Chọn ảnh từ máy</button>
         <input type="file" id="pstImgFile" accept="image/*" style="display:none"
                onchange="pstPickImg(this)"/>
-        <button class="btn btn-n btn-sm" onclick="pasteClear()">✖ Xóa khung dán</button>
+        <button class="btn btn-n btn-sm" onclick="pasteClear()">✖ Xóa hết ảnh</button>
         <span class="sp"></span>
         <span class="pst-cnt" id="pasteCnt"></span>
       </div>
@@ -3432,7 +3497,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-06.1';
+const APP_BUILD   = '2026-12-06.5';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -3735,10 +3800,7 @@ function fillGdvTel() {
   if (tel && tel !== cur && isOld) { el.value = tel; return; }
   if (!tel && cur && isOld) el.value = '';
 }
-// Hộp này được mở từ bảng dán (gán tên cho một mã vừa gặp) → thêm xong thì quay lại
-let _gdvFromPaste = false;
 function openGdvMgr() {
-  _gdvFromPaste = false;
   renderGdvMgr(); openOverlay('gdvModal'); setTimeout(() => $('gdvNew').focus(), 80);
 }
 function renderGdvMgr() {
@@ -3768,7 +3830,6 @@ function addGdv() {
   // setGdvCode() tự vẽ lại danh sách và tự báo kết quả
   if (code) setGdvCode(list.indexOf(v), code);
   else { renderGdvMgr(); toast('Đã thêm "' + v + '"', 'o'); }
-  if (_gdvFromPaste) { _gdvFromPaste = false; closeModal('gdvModal'); openPaste(); }
 }
 function delGdv(i) {
   const list = getGdvList(); const n = list[i];
@@ -3779,6 +3840,59 @@ function delGdv(i) {
   if (hit) setGdvCodes(map);
   refreshGdvDatalist(); renderGdvMgr(); toast('Đã xóa "' + n + '"');
 }
+// ──────── Mã lạ → hỏi TÊN ngay, lưu một lần dùng mãi ────────
+//  Hồ sơ chỉ ghi mã, bản ảnh in tên. Trước đây mã lạ chỉ để lại một dòng mời
+//  trong bảng soát lại; bấm "Điền vào biểu mẫu" xong là ô Giám định viên trống
+//  trơn mà không ai biết vì sao (người dùng báo 06/12/2026). Nay hỏi thẳng.
+let _gdvAskCode = '';
+let _gdvAskBack = false;      // mở từ bảng dán → lưu xong quay lại bảng đó
+function gdvAsk(code) {
+  _gdvAskCode = pstGdvKey(code);
+  if (!_gdvAskCode) { _gdvAskBack = false; return; }
+  $('gdvAskCode').textContent = _gdvAskCode;
+  $('gdvAskName').value = '';
+  const list = getGdvList();
+  // Phần lớn trường hợp người đó ĐÃ có trong danh sách, chỉ thiếu cái mã —
+  // bày sẵn để bấm một nhát, khỏi gõ lại tên có dấu.
+  $('gdvAskPick').innerHTML = list.length
+    ? '<span class="h">Chọn nhanh một tên đã có:</span>' + list.map((n, i) =>
+        '<button type="button" class="btn btn-o btn-sm" onclick="gdvAskUse(' + i + ')">'
+        + esc(n) + '</button>').join('')
+    : '';
+  openOverlay('gdvAskModal');
+  setTimeout(() => $('gdvAskName').focus(), 80);
+}
+function gdvAskUse(i) { $('gdvAskName').value = getGdvList()[i] || ''; gdvAskSave(); }
+function gdvAskSkip() {
+  closeModal('gdvAskModal');
+  const back = _gdvAskBack;
+  _gdvAskBack = false; _gdvAskCode = '';
+  if (back) openPaste();
+}
+function gdvAskSave() {
+  const name = $('gdvAskName').value.trim();
+  if (!name) { toast('Nhập tên GĐV đã', 'w'); $('gdvAskName').focus(); return; }
+  if (!_gdvAskCode) { closeModal('gdvAskModal'); return; }
+  const list = getGdvList();
+  if (!list.includes(name)) { list.push(name); setGdvList(list); }
+  const map = getGdvCodes(), old = map[_gdvAskCode];
+  map[_gdvAskCode] = name; setGdvCodes(map);
+  refreshGdvDatalist();
+  closeModal('gdvAskModal');
+  toast(old && old !== name
+    ? 'Mã ' + _gdvAskCode + ' nay trỏ về "' + name + '"'
+    : 'Đã lưu: mã ' + _gdvAskCode + ' → "' + name + '". Lần sau tự điền.', 'o');
+  _gdvAskCode = '';
+  // Mở từ bảng dán thì quay lại đó — pasteScan() chạy lại nên dòng Giám định
+  // viên lần này ra tên. Mở sau khi đã điền thì ghi thẳng vào ô.
+  if (_gdvAskBack) { _gdvAskBack = false; openPaste(); return; }
+  $('fGdv').value = name;
+  fillGdvTel();
+  updateSummaries(); scheduleDraftSave(false);
+  if (typeof bbTouch === 'function') bbTouch();
+  pstFlash(['fGdv', 'fSdtGdv']);
+}
+
 function useGdv(i) {
   $('fGdv').value = getGdvList()[i];
   fillGdvTel();                       // chọn GĐV từ hộp quản lý → điền số đã nhớ
@@ -5834,6 +5948,143 @@ function pstCode(s) {
   return '';
 }
 
+/** Số hồ sơ DÀI của hệ thống bồi thường, nhận theo HÌNH DẠNG:
+ *  `0043216/000-013/0005678/BT/013-04/XO/2026` — nhiều nhóm chữ-số ngăn bằng `/`.
+ *
+ *  Đòi **≥ 4 nhóm** và dài ≥ 15 ký tự, nên ngày `03/12/2026` (3 nhóm, 10 ký tự)
+ *  không lọt vào. Dấu cách OCR chen quanh dấu `/` được gộp lại — chữ đọc từ ảnh
+ *  rất hay có `0043216 / 000-013 / …`.
+ *
+ *  pstCode() KHÔNG thay được việc này: nó tìm dạng `XCG.2026.001234` (chữ rồi số),
+ *  còn dãy trên bắt đầu bằng chữ số, và mảnh `BT/013-04` nằm giữa dãy thì pstCode
+ *  cố ý bỏ qua để khỏi cắt cụt. Thiếu pstHsbt thì ô Số HSBT không có đường nào
+ *  nhận ra khi nhãn đọc hỏng. */
+const PST_CH = '[0-9A-Za-z][0-9A-Za-z.\\-]*';
+/** Gộp dấu cách mà OCR chen vào GIỮA một nhóm của dãy số hồ sơ.
+ *  Nhận dạng chữ tách `…/BT/002-KDBH5/XO/2026` thành nhiều "từ" rồi nối lại bằng
+ *  dấu cách, nên dãy hay ra `…/BT/002- KDBH5/XO/2026` hoặc `…/002-KDBH 5/XO/2026`
+ *  — chuỗi khớp dừng ngay ở chỗ đó và ô Số HSBT nhận phải một dãy CẮT CỤT
+ *  (người dùng báo 06/12/2026).
+ *
+ *  Hai chốt giữ cho việc gộp không hút bừa chữ xung quanh, **đừng nới**:
+ *  ① chữ TRƯỚC dấu cách phải là một nhóm có dấu `/` ngay trước — nhờ vậy nhãn đứng
+ *     trước dãy (`Số hồ sơ 0076782/…`) không bị gộp vào giá trị;
+ *  ② chữ SAU dấu cách phải còn dấu `/` của chính dãy, trong tầm **2 từ** — nhờ vậy
+ *     chữ đứng sau dãy (`… Mã giám định viên: SONPT`) và dòng có ngày đứng kế
+ *     (`…/XO/2026 Ngay nhap 02/12/2026`) không bị hút vào. */
+const PST_GLUE = new RegExp('(\\/' + PST_CH + ')[ \\t]+(?=' + PST_CH
+  + '(?:[ \\t]+' + PST_CH + ')?[ \\t]*\\/)', 'g');
+function pstGlueChain(s) {
+  let t = String(s == null ? '' : s), prev = '';
+  // Một lượt replace không gộp nổi dãy bị tách ở hai chỗ liền nhau — chạy tới khi yên
+  for (let i = 0; i < 6 && t !== prev; i++) { prev = t; t = t.replace(PST_GLUE, '$1'); }
+  return t;
+}
+const PST_CHAIN = '(?:' + PST_CH + ')(?:\\s*\\/\\s*(?:' + PST_CH + ')){3,}';
+/** MỌI dãy số hồ sơ có trong một khối chữ — DÀI NHẤT đứng trước.
+ *  Cần cho bước vá dãy bị cắt cụt: ảnh chụp màn hình cho ra cả nửa dãy (từ cặp
+ *  nhãn→giá trị mà pstOcrPairs ghép) lẫn dãy đủ (ở dòng toàn văn), mà nửa dãy
+ *  lại đứng TRƯỚC — lấy dãy đầu tiên thì vẫn cụt. */
+function pstHsbtAll(s) {
+  const t = pstGlueChain(s);
+  const re = new RegExp(PST_CHAIN, 'g');
+  const out = [];
+  let m;
+  while ((m = re.exec(t))) {
+    const v = m[0].replace(/\s*\/\s*/g, '/').replace(/\s+/g, '').toUpperCase();
+    if (v.length >= 15) out.push(v);
+  }
+  return out.sort((a, b) => b.length - a.length);
+}
+function pstHsbt(s) {
+  const t = pstGlueChain(s);
+  const m = t.match(new RegExp(PST_CHAIN));
+  if (!m) return '';
+  const v = m[0].replace(/\s*\/\s*/g, '/').replace(/\s+/g, '').toUpperCase();
+  return v.length >= 15 ? v : '';
+}
+
+/** Một giá trị có đúng hình dạng MÃ giám định viên của hệ thống?
+ *  `CHINH05` · `TUNGHX` · `CHINH 05` (OCR chen dấu cách) → trả mã đã gộp; còn lại rỗng.
+ *
+ *  Mã KHÔNG có chữ số (`SONPT`) thì phải có một dấu hiệu "đây là mã", kẻo một cái
+ *  tên trơ trọi ("Chinh") cũng thành mã. Nhận một trong hai dấu hiệu:
+ *    · `isCode` — **nhãn nói là "mã"** (`Mã giám định viên: sonpt`), lúc đó chữ
+ *      hoa/thường không còn nói lên gì cả;
+ *    · có **chữ HOA ở giữa cụm** (`SONPT` · `SonPT` · `SONPt`) — tên người viết
+ *      một tiếng thì không bao giờ như vậy, mà OCR thì rất hay đọc lẫn hoa/thường.
+ *  Thiếu nhánh thứ hai thì mã đọc ra `SonPT` bị coi là TÊN và rơi thẳng vào ô
+ *  Giám định viên (người dùng báo 06/12/2026) — đúng lỗi mà `PST_GDV_CODE_RE` đã
+ *  mắc trước đây. Tên có dấu không lọt được vì khung chữ chỉ nhận A–Z. */
+function pstGdvCodeTok(v, isCode) {
+  const t = String(v == null ? '' : v).trim();
+  const m = t.match(/^([A-Za-z]{2,12})(?:[\s\-]([A-Za-z]{1,10}))?[\s\-]?(\d{0,3})$/);
+  if (!m) return '';
+  // Hai cụm chữ rời ("SON PT") chỉ được gộp khi NHÃN đã nói là mã — tên hai tiếng
+  // viết không dấu ("Van Binh") thì cũng đúng hình dạng đó.
+  if (m[2] && !isCode) return '';
+  const w = m[1] + (m[2] || '');
+  if (!m[3] && !isCode && !/[A-Z]/.test(w.slice(1))) return '';
+  return w + m[3];
+}
+/** Nhãn (đã qua pstKey) có nói rằng giá trị của nó là một MÃ? */
+const pstLabIsCode = lab => /(^|\s)ma(\s|$)/.test(String(lab == null ? '' : lab));
+
+/** Lọc giá trị khi nhãn được bắt ở GIỮA dòng — chặt hơn `cl` của PST_FIELDS.
+ *  Chỉ những ô có hình dạng riêng mới được dò kiểu này: cắt sai giữa một dòng chữ
+ *  tự do (câu kể tai nạn có chữ "gara", "lái xe"…) thì ô đó nhận phải nửa câu. */
+const PST_MID = {
+  maHs : v => pstHsbt(v) || pstCode(v),
+  bks  : pstBks,
+  ngay : pstDate,
+  ngayTt: pstDate,
+  sdt  : pstPhone,
+  // pstGdvVal() trả rỗng cho mã lạ nhưng vẫn ghi _pstGdvMiss → bảng soát lại mời gán tên
+  gdv  : (v, lab) => { const t = pstGdvCodeTok(v, pstLabIsCode(lab));
+                       return t ? pstGdvVal(t, lab) : ''; },
+  // Ga-ra là ô chữ tự do, nhưng tên doanh nghiệp có hình dạng riêng: phải mở đầu
+  // bằng "Công ty" / "Gara" / "Xưởng"… Không có phép thử này thì câu "giám định
+  // viên đã đến gara lúc 9h" sẽ nhét "lúc 9h" vào ô Tên ga-ra.
+  gara : v => PST_GARA_HEAD.test(v) ? pstOneLine(v) : '',
+};
+
+/** MỌI cặp `nhãn → giá trị` nằm trên MỘT dòng, nhãn có thể ở giữa dòng.
+ *
+ *  Màn hình hồ sơ in `Số hồ sơ: … <khoảng trắng> Mã giám định viên: HUNG09` trên
+ *  cùng một dòng. Vòng tách sẵn có chỉ cắt được khi giữa hai cặp có **2+ dấu cách
+ *  và cặp sau có dấu hai chấm** — mà chữ đọc từ ảnh thì hay chỉ còn một dấu cách,
+ *  hoặc mất hẳn dấu `:`. Khi đó cặp thứ hai bị nuốt vào giá trị của cặp đầu và
+ *  **mã giám định viên mất trắng** (người dùng báo 06/12/2026).
+ *
+ *  Nhãn phải **TRÙNG KHÍT** một bí danh (không phải "có chứa"): khít thì biết đúng
+ *  chỗ nhãn bắt đầu, nên giá trị của cặp trước không bị cắt cụt mất một từ.
+ *  `no` vẫn soát trên **cả dòng** — `Ngày nhập Call …` phải bị chặn. */
+function pstLinePairs(line) {
+  const w = String(line == null ? '' : line).trim().split(/\s+/).filter(Boolean);
+  if (w.length < 2) return [];
+  const whole = pstKey(line);
+  const hits = [];
+  for (let j = 0; j < w.length; j++) {
+    for (let n = 1; n <= 5 && j - n + 1 >= 0; n++) {
+      const head = pstKey(w.slice(j - n + 1, j + 1).join(' '));
+      if (head.length < 2) continue;
+      const f = PST_FIELDS.find(x => PST_MID[x.k]
+        && !(x.no && x.no.some(q => whole.includes(q)))
+        && x.al.indexOf(head) >= 0);
+      if (f) { hits.push({ f, at: j - n + 1, end: j, lab: head }); break; }
+    }
+  }
+  const out = [];
+  hits.forEach((h, i) => {
+    const stop = hits[i + 1] ? hits[i + 1].at : w.length;
+    const val = w.slice(h.end + 1, stop).join(' ').replace(/^[\s:：.\-–—]+/, '').trim();
+    if (!val) return;
+    const got = PST_MID[h.f.k](val, h.lab);
+    if (got) out.push({ f: h.f, val: got, lab: h.lab });
+  });
+  return out;
+}
+
 /** Mã giám định viên của hệ thống → TÊN người, vì bản ảnh và biên bản in tên.
  *  Màn hình hồ sơ bồi thường chỉ có ô "Mã giám định viên: CHINH05", không có ô
  *  tên — nên không có bảng này thì ô Giám định viên luôn phải nhập tay.
@@ -5848,14 +6099,15 @@ const PST_GDV_CODES = {
   HUONGNV : 'Nguyễn Văn Hướng',
   TUNGHX  : 'Hoàng Xuân Tùng',
 };
-/** Một từ viết hoa không dấu, có thể kèm số — hình dạng của MÃ, không phải tên người */
-const PST_GDV_CODE_RE = /^[A-Z]{2,12}\d{0,3}$/;
 /** Chuẩn hóa một mã để so khớp: viết hoa rồi bỏ mọi thứ không phải chữ/số —
  *  OCR hay chen dấu cách hoặc gạch vào giữa mã ("CHINH 05", "CHINH-05"). */
 const pstGdvKey = v => String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
 /** Mã gặp trong khối dán mà CHƯA có tên nào nhận — để bảng soát lại mời gán tên.
  *  pstParse() đặt lại về rỗng ở đầu mỗi lượt đọc. */
 let _pstGdvMiss = '';
+/** Mã giám định viên đọc được ở lượt này, KỂ CẢ mã đã có tên — bảng soát lại in nó
+ *  ra để một mã bị OCR đọc lệch (SONPT → SONTT) không lặng lẽ thành tên người khác. */
+let _pstGdvSrc = '';
 /** "CHINH05" → "Nguyễn Hồng Chinh"; không có trong bảng nào thì trả rỗng.
  *  Bảng người dùng tự gán (hộp ⚙️ Danh sách GĐV) được hỏi TRƯỚC bảng cài sẵn. */
 function pstGdvName(v) {
@@ -5868,14 +6120,25 @@ function pstGdvName(v) {
   return own.call(PST_GDV_CODES, t) ? PST_GDV_CODES[t] : '';
 }
 /** Giá trị của ô Giám định viên: mã đã biết → tên · mã lạ → RỖNG (không đề nghị
- *  điền, vì bản ảnh in tên người) · còn lại giữ nguyên tên, bỏ số điện thoại dính kèm */
-function pstGdvVal(v) {
+ *  điền, vì bản ảnh in tên người) · còn lại giữ nguyên tên, bỏ số điện thoại dính kèm.
+ *  `lab` = nhãn đã qua pstKey; nhãn nói "mã" thì giá trị là MÃ, hoa/thường gì cũng vậy. */
+function pstGdvVal(v, lab) {
+  const isCode = pstLabIsCode(lab);
   const nm = pstGdvName(v);
-  if (nm) return nm;
+  if (nm) {
+    // Nhớ lại chính cái mã đã đọc được, để bảng soát lại in ra "đọc được mã: …" —
+    // OCR đọc SONPT thành SONTT thì người dùng phải THẤY mã mới biết tên bị sai ai.
+    const c = pstGdvCodeTok(v, true);
+    if (c) _pstGdvSrc = pstGdvKey(c);
+    return nm;
+  }
   const s = pstOneLine(String(v == null ? '' : v)
     .replace(/(?:\+?84|0)\s*\d[\d\s.\-]{7,12}\d/, ' '));
-  if (!PST_GDV_CODE_RE.test(s)) return s;
-  _pstGdvMiss = s.toUpperCase();      // mã lạ — mời người dùng gán tên cho nó
+  // Phép thử mã phải chịu được chữ hoa/thường lẫn lộn: bản cũ chỉ nhận CHỮ HOA,
+  // nên mã OCR đọc ra "Hung09" bị coi là TÊN và rơi thẳng vào ô Giám định viên.
+  const code = pstGdvCodeTok(s, isCode);
+  if (!code) return s;
+  _pstGdvSrc = _pstGdvMiss = pstGdvKey(code);   // mã lạ — mời người dùng gán tên cho nó
   return '';
 }
 
@@ -5884,7 +6147,10 @@ function pstGdvVal(v) {
  *  al = các nhãn nhận ra (đã bỏ dấu, chữ thường) · no = nhãn chứa chữ này thì BỎ
  *  · cur = ô đọc giá trị đang có (ô ẩn giữ DD/MM/YYYY), id = ô nháy xanh sau khi điền. */
 const PST_FIELDS = [
-  { k:'maHs', id:'fMaHs', sec:'②', lbl:'Số HSBT / Mã hồ sơ', cl:v => pstCode(v) || pstOneLine(v),
+  // pstHsbt TRƯỚC pstCode: số hồ sơ dài của hệ thống bắt đầu bằng chữ số nên
+  // pstCode không nhận, mà để pstOneLine lo thì dấu cách OCR chen vào vẫn còn.
+  { k:'maHs', id:'fMaHs', sec:'②', lbl:'Số HSBT / Mã hồ sơ',
+    cl:v => pstHsbt(v) || pstCode(v) || pstOneLine(v),
     al:['so hsbt','hsbt','so ho so boi thuong','so ho so','ma ho so','so hs','ma hs',
         'so bt','ma bt','so vu ton that','ma ton that','so thong bao ton that','so khieu nai'] },
   { k:'bks', id:'fBks', sec:'②', lbl:'Biển kiểm soát', cl:pstBks,
@@ -6007,35 +6273,66 @@ function pstStory(raw) {
  *  Tách thêm ở chỗ 2+ khoảng trắng đứng trước một "Nhãn:" khác, để hai cặp
  *  nằm cùng một dòng (hay gặp khi copy bảng) không bị dính vào nhau. */
 function pstParse(raw) {
-  _pstGdvMiss = '';
+  _pstGdvMiss = _pstGdvSrc = '';
   const lines = String(raw == null ? '' : raw).replace(/\r/g, '').split(/\n+/)
     .flatMap(l => l.split(/\t+|\s*\|\s*/))
     .flatMap(l => l.split(/\s{2,}(?=[^:：]{2,40}[:：])/))
     .map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
   const got = {}, rawv = {};
-  const put = (f, v0) => {
+  // `lab` (nhãn đã qua pstKey) đi cùng giá trị: ô Giám định viên phải biết nhãn có
+  // nói "mã" hay không, vì "Mã giám định viên: sonpt" là MÃ còn "Thụ lý: Sơn" là TÊN.
+  const put = (f, v0, lab) => {
     if (got[f.k]) return;                       // lần đầu thắng — nhãn đứng trên cùng là chính
     const v = pstCutLabel(v0);
-    const val = (f.cl ? f.cl(v) : pstOneLine(v)) || '';
+    const val = (f.cl ? f.cl(v, pstKey(lab || '')) : pstOneLine(v)) || '';
     if (val) { got[f.k] = val; rawv[f.k] = v; }
   };
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(/^([^:：]{2,60})[:：]\s*(.*)$/);
     const lab = m ? m[1] : lines[i];
     let val = m ? m[2].trim() : '';
-    const f = pstField(lab);
+    let f = pstField(lab);
+    // Dòng không có dấu hai chấm (OCR hay nuốt mất) → cắt nhãn ra khỏi giá trị
+    let lab2 = lab;
+    if (!m) {
+      const sp = pstLinePairs(lines[i])[0];
+      if (sp) { f = sp.f; val = sp.val; lab2 = sp.lab; }
+    }
     if (!f) continue;
     if (!val) {                                 // nhãn đứng một mình → giá trị ở dòng kế
       const nx = lines[i + 1] || '';
       if (!nx || pstNextIsLabel(nx) || /[:：]\s*\S/.test(nx)) continue;
       val = nx; i++;
     }
-    put(f, val);
+    put(f, val, lab2);
+  }
+  // Vòng 2 — nhãn nằm GIỮA dòng. Hồ sơ in "Số hồ sơ: … Mã giám định viên: HUNG09"
+  // trên cùng một dòng; vòng 1 chỉ lấy được cặp đầu rồi cắt phần sau đi. put() bỏ
+  // qua ô đã có nên vòng này chỉ bù vào chỗ trống, không ghi đè gì của vòng 1.
+  for (const ln of lines) for (const x of pstLinePairs(ln)) put(x.f, x.val, x.lab);
+  // Mã GĐV đứng trơ một mình, không nhãn (chép riêng một ô). Chỉ nhận mã ĐÃ BIẾT
+  // tên — mã lạ mà đoán theo hình dạng thì một mẩu chữ bất kỳ cũng thành mã.
+  if (!got.gdv) {
+    for (const ln of lines) {
+      const t = pstGdvCodeTok(ln), nm = t && pstGdvName(t);
+      if (nm) { got.gdv = nm; break; }
+    }
+  }
+  // Dãy số hồ sơ bị CẮT CỤT: ảnh chụp màn hình hay tách dãy thành hai ô / hai "từ"
+  // nên cặp nhãn→giá trị chỉ lấy được một nửa. Dò lại trên CẢ KHỐI: dãy nào dài hơn
+  // mà vẫn bắt đầu (hoặc kết thúc) bằng đúng nửa đã có thì chính là nó — nối cho đủ.
+  // Phải đi qua phép thử "nửa kia khớp" chứ không lấy thẳng dãy dài nhất, kẻo hồ sơ
+  // có hai dãy thì ô Số HSBT nhận phải dãy của việc khác.
+  if (got.maHs) {
+    const cur = got.maHs;
+    const full = pstHsbtAll(raw).find(v =>
+      v.length > cur.length && (v.startsWith(cur) || v.endsWith(cur)));
+    if (full) got.maHs = full;
   }
   // Dò lại trên cả khối cho 2 ô có hình dạng riêng, khi không có nhãn nào nhận ra
   // (copy từ một dòng bảng thì chỉ còn giá trị, không còn nhãn).
   if (!got.bks)  { const v = pstBks(raw);  if (v) got.bks  = v; }
-  if (!got.maHs) { const v = pstCode(raw); if (v) got.maHs = v; }
+  if (!got.maHs) { const v = pstHsbt(raw) || pstCode(raw); if (v) got.maHs = v; }
   // Chép riêng ô "Tên Gara" thì dán ra một dòng trơ, không có nhãn nào — nhận theo
   // chữ mở đầu của tên doanh nghiệp. Chỉ đoán khi ô ga-ra còn trống.
   if (!got.gara) {
@@ -6052,26 +6349,70 @@ function pstParse(raw) {
 }
 
 // ──────── Hộp thoại dán ────────
-let pstGot = {};
+//  CHỈ nhận ẢNH. Chữ dán tay đã bỏ hẳn: màn hình hồ sơ bồi thường giữ mọi giá trị
+//  bên trong các ô nhập, nên bôi đen cả trang rồi Ctrl+C chỉ ra tên trường — người
+//  dùng dán đi dán lại mà không ra gì. Ảnh chụp màn hình lấy được trọn một hồ sơ
+//  trong một lần, nên nó là đường duy nhất.
+let pstGot   = {};
+let pstShots = [];        // ảnh đã đọc: {url, txt} — xóa được từng ảnh một
 
-function openPaste(txt) {
+/** Chữ đọc được từ TẤT CẢ ảnh đang có, nối lại cho pstParse() */
+function pstSrcText() { return pstShots.map(s => s.txt).join('\n'); }
+
+function openPaste() {
   openOverlay('pasteModal');
-  if (typeof txt === 'string' && txt.trim()) $('pasteSrc').value = txt;
+  pstRenderShots();
   pasteScan();
-  setTimeout(() => $('pasteSrc').focus(), 80);
+  // Đưa tiêu điểm vào khung thả ảnh: Ctrl+V được bắt ở cấp tài liệu, nhưng có
+  // tiêu điểm thì người dùng bàn phím mới bấm Space/Enter chọn ảnh được ngay.
+  setTimeout(() => { const d = $('pstDrop'); if (d) d.focus(); }, 80);
 }
-/** Xóa khung dán (không đưa con trỏ vào) — dùng sau khi điền xong và ở resetApp() */
-function pstWipe() { $('pasteSrc').value = ''; pasteScan(); }
-function pasteClear() { pstWipe(); $('pasteSrc').focus(); }
+/** Bỏ hết ảnh (và chữ đọc được) — dùng sau khi điền xong và ở resetApp() */
+function pstWipe() {
+  pstShots.forEach(s => { try { URL.revokeObjectURL(s.url); } catch (e) {} });
+  pstShots = [];
+  pstRenderShots(); pasteScan();
+}
+function pasteClear() {
+  if (!pstShots.length) return;
+  pstWipe();
+  toast('Đã bỏ hết ảnh — dán ảnh mới vào khung', 'o');
+}
+function pstDelShot(i) {
+  const s = pstShots[i]; if (!s) return;
+  try { URL.revokeObjectURL(s.url); } catch (e) {}
+  pstShots.splice(i, 1);
+  pstRenderShots(); pasteScan();
+}
+/** Dải ảnh đã đọc — không có nó thì dán xong chẳng thấy app nhận được gì */
+function pstRenderShots() {
+  const box = $('pstShots'); if (!box) return;
+  box.innerHTML = pstShots.map((s, i) =>
+    '<div class="pst-sh"><img src="' + s.url + '" alt="Ảnh chụp màn hình ' + (i + 1) + '"/>'
+    + '<span>Ảnh ' + (i + 1) + '</span>'
+    + '<button type="button" onclick="pstDelShot(' + i + ')" title="Bỏ ảnh này">✕</button></div>'
+  ).join('');
+}
 
+/** Lấy ẢNH thẳng từ bộ nhớ tạm. Chrome cho phép khi trang đang được người dùng
+ *  thao tác; trình duyệt từ chối thì chỉ còn đường Ctrl+V, nói rõ cho người dùng. */
 async function pasteFromClip() {
+  if (!navigator.clipboard || !navigator.clipboard.read) {
+    toast('Trình duyệt này không cho tự đọc bộ nhớ tạm — bấm vào khung rồi Ctrl+V', 'w');
+    return;
+  }
   try {
-    const t = await navigator.clipboard.readText();
-    if (!t || !t.trim()) { toast('Bộ nhớ tạm đang trống', 'w'); return; }
-    $('pasteSrc').value = t; pasteScan();
+    const items = await navigator.clipboard.read();
+    for (const it of items) {
+      const ty = (it.types || []).find(t => /^image\//.test(t));
+      if (!ty) continue;
+      const blob = await it.getType(ty);
+      pstReadImage(new File([blob], 'anh-chup-man-hinh.png', { type: ty }));
+      return;
+    }
+    toast('Bộ nhớ tạm không có ảnh — chụp màn hình hồ sơ rồi thử lại', 'w');
   } catch (e) {
     toast('Trình duyệt không cho tự đọc bộ nhớ tạm — bấm vào khung rồi Ctrl+V', 'w');
-    $('pasteSrc').focus();
   }
 }
 
@@ -6085,36 +6426,42 @@ function pstGdvMissHtml() {
     + '<button class="btn btn-o btn-sm" onclick="pstAddGdvCode(&quot;' + c + '&quot;)">'
     + '⚙️ Gán tên cho mã ' + c + '</button></div>';
 }
-/** Mở hộp Danh sách GĐV với mã đã điền sẵn; thêm tên xong thì quay lại bảng dán.
+/** Mở hộp hỏi tên cho một mã lạ; lưu xong thì quay lại bảng dán.
  *  Phải đóng hộp dán trước — hai hộp cùng lớp .ov nên không chồng lên nhau được. */
 function pstAddGdvCode(code) {
   closeModal('pasteModal');
-  openGdvMgr();
-  _gdvFromPaste = true;                       // đặt SAU openGdvMgr(), vì nó tự hạ cờ
-  $('gdvNewCode').value = String(code || '');
+  _gdvAskBack = true;
+  gdvAsk(code);
 }
 
-/** Đọc lại khung dán → dựng bảng soát lại */
+/** Chữ OCR đọc được, để người dùng soi khi một ô bị bỏ sót.
+ *  Đóng sẵn: phần lớn lần dùng không cần tới, nhưng thiếu nó thì "app không nhận
+ *  ra ô nào" là một lời phàn nàn không ai dò được nguyên nhân. */
+function pstShowRaw(src) {
+  const w = $('pstRawWrap'), pre = $('pstRaw');
+  if (!w || !pre) return;
+  w.hidden = !src.trim();
+  pre.textContent = src;
+}
+
+/** Đọc lại chữ của mọi ảnh đang có → dựng bảng soát lại */
 function pasteScan() {
-  pstGot = pstParse($('pasteSrc').value);
-  const box = $('pasteOut'), has = !!$('pasteSrc').value.trim();
+  const src = pstSrcText();
+  pstGot = pstParse(src);
+  pstShowRaw(src);
+  const box = $('pasteOut');
   const hit = PST_FIELDS.filter(f => pstGot[f.k]);
-  if (!has) {
-    box.innerHTML = '<div class="pst-none">Khung dán đang trống — dán khối thông tin vào trên.</div>';
+  if (!pstShots.length) {
+    box.innerHTML = '<div class="pst-none">Chưa có ảnh nào — dán ảnh chụp màn hình hồ sơ '
+      + 'vào khung trên.</div>';
   } else if (!hit.length) {
-    // Bôi đen cả trang hồ sơ thì trình duyệt chỉ copy được NHÃN: chữ nằm trong ô
-    // nhập không thuộc vùng bôi đen. Phải nói thẳng điều đó, kẻo người dùng dán
-    // đi dán lại mà không hiểu vì sao không ra gì.
-    const onlyLabels = $('pasteSrc').value.split(/\n+/)
-      .filter(l => l.trim() && pstNextIsLabel(l)).length >= 3;
-    box.innerHTML = '<div class="alert alert-e show">❌ Không nhận ra ô nào trong khối vừa dán.'
-      + (onlyLabels
-        ? '<br><br>Khối này <b>chỉ có tên trường, không có nội dung</b> — bôi đen cả trang hồ sơ '
-          + 'thì chữ nằm trong các ô nhập <b>không được copy theo</b>. Cách nhanh nhất: '
-          + '<b>chụp màn hình rồi dán cả ảnh vào đây</b>. Hoặc copy từng ô một '
-          + '(bấm vào ô → <b>Ctrl+A</b> → <b>Ctrl+C</b>).'
-        : '<br><br>Hãy copy kèm <b>tên trường</b> (vd. <i>Biển số:</i>, <i>Tên Gara:</i>) chứ không '
-          + 'chỉ copy mỗi nội dung, rồi dán lại.')
+    // Nhận dạng chữ không bao giờ đúng 100%; nói thẳng cách chụp lại cho dễ đọc
+    // thay vì để người dùng dán đi dán lại cùng một tấm ảnh.
+    box.innerHTML = '<div class="alert alert-e show">❌ Không nhận ra ô nào trên ảnh vừa đọc.'
+      + '<br><br>Thử lại theo mấy cách này:'
+      + '<br>· Chụp <b>sát vùng thông tin</b> thay vì cả màn hình — chữ to ra thì đọc đúng hơn.'
+      + '<br>· <b>Phóng to trang hồ sơ</b> (<b>Ctrl</b> và dấu <b>+</b>) rồi chụp lại.'
+      + '<br>· Chụp <b>từng vùng</b> rồi dán lần lượt — các ảnh được cộng dồn, không ghi đè.'
       + '</div>' + pstGdvMissHtml();
   } else {
     const miss = PST_FIELDS.filter(f => !pstGot[f.k]).map(f => f.lbl);
@@ -6126,12 +6473,14 @@ function pasteScan() {
         + '<div class="pst-l">' + f.sec + ' ' + esc(f.lbl)
         +   (f.note ? '<i>' + esc(f.note) + '</i>' : '')
         +   (cur ? '<i>⚠️ đang có "' + esc(cur) + '" — sẽ bị thay</i>' : '')
+        +   (f.k === 'gdv' && _pstGdvSrc
+              ? '<i>đọc được mã: ' + esc(_pstGdvSrc) + '</i>' : '')
         + '</div>'
         + '<input type="text" class="pst-v" id="pstV_' + f.k + '" value="' + esc(pstGot[f.k])
         +   '" oninput="pasteCount()" aria-label="' + esc(f.lbl) + '"/>'
         + '</div>';
     }).join('')
-      + (miss.length ? '<div class="pst-none">Không thấy trong khối dán: ' + esc(miss.join(' · '))
+      + (miss.length ? '<div class="pst-none">Không thấy trên ảnh: ' + esc(miss.join(' · '))
          + '. Những ô đó nhập tay như bình thường.</div>' : '')
       + pstGdvMissHtml();
   }
@@ -6157,6 +6506,15 @@ function pasteCount() {
   $('btnPasteApply').disabled = !n || _pstOcrBusy;
 }
 
+/** Nháy xanh những ô vừa bị đổi — không nháy thì không ai thấy app vừa làm gì */
+function pstFlash(ids) {
+  (ids || []).forEach(id => {
+    const el = $(id); if (!el || !el.classList) return;
+    el.classList.remove('pst-hit'); void el.offsetWidth; el.classList.add('pst-hit');
+    setTimeout(() => el.classList.remove('pst-hit'), 1800);
+  });
+}
+
 /** Điền các ô đã tích vào biểu mẫu màn hình 1 */
 function pasteApply() {
   const v = pstPicked(), n = Object.keys(v).length;
@@ -6177,24 +6535,26 @@ function pasteApply() {
 
   updateLoaiPreview(); updateSummaries(); scheduleDraftSave(false);
   if (typeof bbTouch === 'function') bbTouch();
-  // Nháy xanh đúng những ô vừa bị đổi — nếu không thì không ai thấy app vừa làm gì
-  hit.forEach(id => {
-    const el = $(id); if (!el) return;
-    el.classList.remove('pst-hit'); void el.offsetWidth; el.classList.add('pst-hit');
-    setTimeout(() => el.classList.remove('pst-hit'), 1800);
-  });
+  pstFlash(hit);
   closeModal('pasteModal'); pstWipe();
-  toast('Đã điền ' + n + ' ô từ khối thông tin vừa dán', 'o');
+  toast('Đã điền ' + n + ' ô đọc được từ ảnh chụp màn hình', 'o');
   const bbData = v.laiXe || v.loaiXe || v.ngayTt || v.sdt;
   if (bbData && typeof bbEnabled === 'function' && !bbEnabled())
     toast('Thông tin của biên bản đã điền sẵn — tích "Lập Biên bản giám định" ở khung ⑤ mới dùng tới', 'w');
+  // Hồ sơ có mã GĐV mà mã đó chưa ai nhận → hỏi tên ngay. Để ô Giám định viên
+  // trống trơn thì người dùng không biết app đã đọc được mã hay chưa.
+  if (_pstGdvMiss && !$('fGdv').value.trim()) {
+    const c = _pstGdvMiss;
+    setTimeout(() => gdvAsk(c), 280);         // chờ hộp dán đóng hẳn
+  }
 }
 
 // ──────── Dán ẢNH CHỤP MÀN HÌNH hồ sơ (đọc chữ ngay trên máy) ────────
 //  Màn hình hồ sơ để giá trị trong ô nhập nên bôi đen cả trang không copy được
 //  chữ. Chụp màn hình thì lấy được TẤT CẢ — nên ảnh dán vào đây được đọc bằng
 //  tesseract.js (chính thư viện màn hình 4 đã dùng, nạp lười) rồi dựng lại thành
-//  khối "Nhãn: giá trị" và đi tiếp qua đúng pstParse() như chữ dán tay.
+//  khối "Nhãn: giá trị" và đi tiếp qua đúng pstParse() — đây là đường DUY NHẤT
+//  đưa dữ liệu vào hộp dán.
 //
 //  Ảnh KHÔNG rời khỏi máy: không có máy chủ, không có khóa API — thư viện chạy
 //  ngay trong trình duyệt, lần đầu chỉ tải mã thư viện + bộ chữ tiếng Việt.
@@ -6332,7 +6692,7 @@ function pstPickImg(el) {
   if (f) pstReadImage(f);
 }
 
-/** Ảnh chụp màn hình hồ sơ → chữ → nối vào khung dán rồi tách như thường */
+/** Ảnh chụp màn hình hồ sơ → chữ → thêm một ảnh vào dải rồi tách như thường */
 async function pstReadImage(file) {
   if (_pstOcrBusy) { toast('Đang đọc một ảnh khác — chờ xong đã', 'w'); return; }
   if (!file || !/^image\//.test(file.type || '')) { toast('Chỉ đọc được tệp ảnh', 'w'); return; }
@@ -6357,8 +6717,9 @@ async function pstReadImage(file) {
     catch (_) { r = await worker.recognize(cv); }
     const txt = pstOcrText(scOcrWords(r && r.data), (r && r.data && r.data.text) || '');
     if (!txt.trim()) { toast('Không đọc được chữ nào trên ảnh', 'w'); return; }
-    const old = $('pasteSrc').value.trim();
-    $('pasteSrc').value = (old ? old + '\n' : '') + txt;
+    // Chữ của từng ảnh giữ riêng, nhờ vậy bỏ một ảnh đọc hỏng là bỏ đúng chữ của nó
+    pstShots.push({ url: URL.createObjectURL(file), txt });
+    pstRenderShots();
     pasteScan();
     const n = Object.keys(pstGot).length;
     toast(n ? 'Đã đọc ảnh — nhận ra ' + n + ' ô' : 'Đọc xong ảnh nhưng chưa nhận ra ô nào',
@@ -6375,25 +6736,25 @@ async function pstReadImage(file) {
 }
 
 // Kéo một ảnh thả thẳng vào khung dán
-$('pasteSrc').addEventListener('dragover', e => {
+$('pstDrop').addEventListener('dragover', e => {
   if ((((e.dataTransfer || {}).types) || []).indexOf('Files') < 0) return;
   e.preventDefault();
-  $('pasteSrc').classList.add('drop');
+  $('pstDrop').classList.add('drop');
 });
-$('pasteSrc').addEventListener('dragleave', () => $('pasteSrc').classList.remove('drop'));
-$('pasteSrc').addEventListener('drop', e => {
+$('pstDrop').addEventListener('dragleave', () => $('pstDrop').classList.remove('drop'));
+$('pstDrop').addEventListener('drop', e => {
   const f = pstClipImage(e.dataTransfer);
-  $('pasteSrc').classList.remove('drop');
+  $('pstDrop').classList.remove('drop');
   if (!f) return;
   e.preventDefault();
   pstReadImage(f);
 });
 
-/** Ctrl+V ở màn hình 1:
- *  · **ảnh chụp màn hình** (ở bất cứ đâu khi hộp dán đang mở, hoặc ngay trên một ô
- *    của khung ②/③/⑤) → mở hộp dán rồi đọc chữ trên ảnh;
- *  · **chữ** trên một ô: dán đúng MỘT giá trị thì để trình duyệt làm như thường,
- *    dán cả một KHỐI (nhiều dòng / có tab) mà nhận ra được ô nào thì mở hộp soát lại. */
+/** Ctrl+V ở màn hình 1 — CHỈ bắt ẢNH:
+ *  · hộp dán đang mở: ảnh ở bất cứ đâu cũng được đọc;
+ *  · ngay trên một ô của khung ②/③/⑤: ảnh thì mở hộp dán rồi đọc (dán ảnh vào một
+ *    ô chữ vốn chẳng làm được gì), còn CHỮ thì để trình duyệt dán như thường —
+ *    cướp phím Ctrl+V của chữ là làm người dùng không dán nổi một giá trị lẻ. */
 document.addEventListener('paste', e => {
   const open = !$('pasteModal').classList.contains('hidden');
   const t = e.target;
@@ -6402,18 +6763,16 @@ document.addEventListener('paste', e => {
   const cb = e.clipboardData || window.clipboardData;
   if (!cb) return;
   const img = pstClipImage(cb);
-  if (img) {                         // ảnh chụp màn hình hồ sơ
-    e.preventDefault();
-    if (!open) openPaste();
-    pstReadImage(img);
+  if (!img) {
+    // Dán chữ vào hộp này thì không có chỗ nào nhận — phải nói ra, kẻo người dùng
+    // tưởng app treo. Ngoài hộp thì im lặng để chữ vào thẳng ô như thường.
+    if (open && (cb.getData('text') || '').trim())
+      toast('Hộp này chỉ nhận ẢNH chụp màn hình — chụp hồ sơ rồi Ctrl+V lại', 'w');
     return;
   }
-  if (open) return;                  // đang trong hộp thì chữ cứ dán thẳng vào khung
-  const txt = cb.getData('text');
-  if (!txt || !/[\n\t]/.test(txt.trim())) return;
-  if (!Object.keys(pstParse(txt)).length) return;
   e.preventDefault();
-  openPaste(txt);
+  if (!open) openPaste();
+  pstReadImage(img);
 });
 
 /** Kiểm tra phần thông tin bắt buộc (ở đầu bước 1) */

@@ -24,7 +24,7 @@
 'use strict';
 
 /* Tăng số này mỗi lần sửa kho hỏi đáp đáng kể → chấm cam nhắc lại trên bong bóng */
-const TL_BUILD = '2026-12-06.1';
+const TL_BUILD = '2026-12-06.5';
 const TL_SEEN  = 'pti_tl_seen';
 const TL_VOICE = 'pti_tl_voice';
 /* Máy Windows mặc định KHÔNG có giọng tiếng Việt. Lúc đó speechSynthesis vẫn đọc,

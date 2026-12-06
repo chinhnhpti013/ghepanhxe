@@ -293,7 +293,7 @@ sáng/tối của hệ điều hành.
   khối tóm tắt, công tắc Biên bản giám định.
 - **Xanh dương đậm hơn** ở khối xem trước — đúng **màu sẽ in lên PDF**.
 - **Viền chấm** — lối đi tắt, không bắt buộc: mục 3/4/5 trên thanh bước, dải
-  *📋 Dán thông tin từ hồ sơ*, các khối **⚙ Tùy chọn**.
+  *🖼️ Dán ảnh chụp màn hình hồ sơ*, các khối **⚙ Tùy chọn**.
 - **Chữ đỏ đậm** — nút xóa. Trên cảm ứng không có hover nên nút phá luôn đỏ sẵn.`,
   lk: ['m1-thongtin', 'tq-sangtoi']
 },
@@ -372,7 +372,7 @@ bạn bật công tắc.
 
 Dưới cùng thẻ có khối **xem trước tiêu đề bản in** — nó hiện đúng mấy dòng sẽ in lên đầu
 mỗi trang PDF và cập nhật ngay khi bạn gõ.`,
-  lk: ['m1-batbuoc', 'm1-kieu', 'm1-dan-chu']
+  lk: ['m1-batbuoc', 'm1-kieu', 'm1-dan-anh']
 },
 {
   id: 'm1-batbuoc', mh: '1',
@@ -460,11 +460,16 @@ một lần mã đó ứng với tên nào, từ đó **dán hồ sơ nào ô Gi
 - Xóa trắng ô mã là **bỏ mã** của tên đó. Xóa cả tên thì mã cũng mất theo.
 - Mã gõ hoa hay thường đều được; app chỉ giữ chữ và số.
 
-Đang dán dở mà gặp mã lạ, bảng soát lại hiện ngay nút **⚙️ Gán tên cho mã…** — bấm vào,
-gõ tên, bấm Thêm là app **quay lại đúng bảng dán vừa nãy** với ô Giám định viên đã có tên.
+**Không phải khai trước.** Cứ dán ảnh như thường: gặp mã chưa ai nhận, app **hỏi tên ngay**
+trong một hộp nhỏ. Gõ tên — hoặc bấm một tên đã có bày sẵn ở trên ô — rồi bấm
+**💾 Lưu tên và điền**: ô Giám định viên được điền luôn, và **từ lần sau mã đó tự ra tên**.
+Chưa muốn khai thì bấm **Bỏ qua, tôi tự nhập**.
+
+Dòng **⚙️ Gán tên cho mã…** trong bảng soát lại cũng mở đúng hộp ấy; lưu xong app **quay lại
+bảng dán vừa nãy** với ô Giám định viên đã có tên.
 
 > App có sẵn vài mã thường gặp. Mã bạn tự gán **thắng** mã cài sẵn, nên gán lại là đổi được tên.`,
-  lk: ['m1-gdv', 'm1-dan-chu', 'm1-dan-bang']
+  lk: ['m1-gdv', 'm1-dan-anh', 'm1-dan-bang']
 },
 {
   id: 'm1-phong', mh: '1',
@@ -501,68 +506,72 @@ Số điện thoại được nhớ **theo tên giám định viên**, không th
 },
 {
   id: 'm1-dan-chu', mh: '1',
-  t: 'Dán thông tin từ màn hình hồ sơ bồi thường',
-  k: 'dan thong tin · copy tu he thong · dan tu ho so · paste · btxcg · dien tu dong · khoi dan',
-  a: `Không phải gõ tay lại từng ô. Ở đầu khung ② có dải **📋 Dán thông tin từ hồ sơ**:
+  t: 'Copy chữ trên hồ sơ rồi dán vào có được không?',
+  k: 'dan chu · copy tu he thong · paste chu · dan thong tin · ctrl c ctrl v · dan van ban · khong dan duoc chu',
+  a: `**Không — hộp này chỉ nhận ẢNH chụp màn hình.** Đường dán chữ đã bỏ hẳn, và đây là lý do:
 
-1. Trên màn hình hồ sơ bồi thường, **copy** khối thông tin (bôi đen rồi \`Ctrl+C\`).
-2. Bấm **📋 Dán thông tin từ hồ sơ**, dán vào khung lớn (\`Ctrl+V\`).
-3. App tách ra và hiện **bảng soát lại** — mỗi ô một dòng, có ô tích và ô sửa được giá trị.
-4. Bỏ tích những dòng không muốn, sửa lại chỗ đọc sai, rồi bấm **Điền vào biểu mẫu**.
+Màn hình hồ sơ bồi thường giữ mọi giá trị **bên trong các ô nhập**. Bôi đen cả trang rồi
+\`Ctrl+C\` thì chữ trong những ô đó **không được copy theo** — dán ra chỉ còn **tên các trường**,
+không có nội dung. Copy từng ô một thì được, nhưng một hồ sơ có cả chục ô.
 
-Ô vừa được điền sẽ **nháy xanh** một lúc để bạn thấy app vừa thay gì.
+Chụp màn hình lấy được **trọn một hồ sơ trong một lần**, nên app chỉ làm theo đường đó —
+xem [[m1-dan-anh]].
 
-App nhận cả ba dạng chữ hay gặp: \`Nhãn: giá trị\` · nhãn một dòng rồi giá trị ở dòng dưới ·
-nhãn và giá trị cách nhau bằng dấu Tab (copy từ bảng). **Mã giám định viên** trong khối dán
-được đổi thành **tên người** — gán mã cho tên ở [[m1-ma-gdv]].
-
-> Bạn cũng có thể **\`Ctrl+V\` thẳng lên một ô** của khung ②/③/⑤ — nếu khối dán là nhiều dòng
-> và app nhận ra được ít nhất một ô, hộp này sẽ tự mở.`,
+> Dán chữ **thẳng vào một ô** của biểu mẫu thì vẫn bình thường như mọi ô nhập khác: app
+> không cướp phím \`Ctrl+V\` của chữ.`,
   lk: ['m1-dan-anh', 'm1-dan-khongra', 'm1-dan-bang', 'm1-ma-gdv']
 },
 {
   id: 'm1-dan-khongra', mh: '1',
-  t: 'Dán xong mà chỉ ra tên trường, không có nội dung',
-  k: 'dan khong ra · chi ra ten truong · dan rong · boi den ca trang · khong nhan duoc gi · dan loi',
-  a: `Đó là chuyện bình thường, không phải lỗi của app.
+  t: 'Dán ảnh xong mà app không nhận ra ô nào',
+  k: 'dan khong ra · khong nhan duoc gi · doc anh khong ra · ocr sai · anh mo · khong tach duoc o · dan loi',
+  a: `Nhận dạng chữ không bao giờ đúng 100% — ảnh càng nhỏ chữ càng dễ đọc sai. Thử lần lượt:
 
-Màn hình hồ sơ bồi thường giữ giá trị **bên trong các ô nhập**, nên bôi đen cả trang rồi
-\`Ctrl+C\` thì bạn chỉ copy được **nhãn các trường**, không có nội dung bên trong.
+- **Chụp sát vùng thông tin** thay vì cả màn hình (\`Win\`+\`Shift\`+\`S\` để khoanh vùng).
+  Chữ to ra thì đọc đúng hơn hẳn.
+- **Phóng to trang hồ sơ** trước khi chụp: \`Ctrl\` và dấu \`+\`.
+- **Chụp từng vùng** rồi dán lần lượt — các ảnh **cộng dồn**, không ghi đè nhau.
+- Ảnh nào đọc hỏng thì bấm **✕** trên ảnh đó để bỏ riêng nó ra, rồi chụp lại.
+- Mở khối **👁 Xem chữ ứng dụng đọc được trên ảnh** (dưới dải ảnh) để biết app đọc ra gì —
+  nhìn vào đó là hiểu ngay vì sao một ô bị bỏ sót.
 
-Hai cách chữa:
-- **Copy từng ô**: bấm vào ô → \`Ctrl+A\` → \`Ctrl+C\` → dán. Làm lần lượt vài ô quan trọng.
-- **Chụp màn hình rồi dán cả ảnh** — xem [[m1-dan-anh]]. Đây là cách lấy được trọn một hồ sơ
-  trong một lần.
-
-App cố ý **không nhận bừa** những nhãn đó làm giá trị, và nói thẳng lý do trong khối kết quả.`,
-  lk: ['m1-dan-anh', 'm1-dan-chu']
+Ô nào app vẫn không nhận ra thì gõ tay như bình thường — bảng soát lại nói rõ những ô
+**không thấy trên ảnh**.`,
+  lk: ['m1-dan-anh', 'm1-dan-bang']
 },
 {
   id: 'm1-dan-anh', mh: '1',
-  t: 'Chụp màn hình hồ sơ rồi dán cả ảnh vào',
-  k: 'dan anh chup man hinh · screenshot · dan hinh · doc chu tu anh · ocr ho so · chup man hinh he thong',
-  a: `Được, và đây là cách lấy trọn một hồ sơ trong một lần:
+  t: 'Dán ảnh chụp màn hình hồ sơ để khỏi gõ tay từng ô',
+  k: 'dan anh chup man hinh · screenshot · dan hinh · doc chu tu anh · ocr ho so · dan thong tin tu ho so · btxcg · dien tu dong · chup man hinh he thong',
+  a: `Ở đầu khung ② có dải **🖼️ Dán ảnh chụp màn hình hồ sơ**. Cách lấy trọn một hồ sơ
+trong một lần:
 
-1. Chụp màn hình hồ sơ (\`Win\`+\`Shift\`+\`S\`, hoặc \`PrtSc\`).
-2. Bấm **📋 Dán thông tin từ hồ sơ**, rồi **\`Ctrl+V\` vào khung dán** — hoặc **kéo file ảnh
-   thả thẳng** vào khung đó.
-3. App **đọc chữ trên ảnh ngay tại máy bạn** rồi dựng lại thành các cặp *Nhãn: giá trị*, và
-   hiện đúng **bảng soát lại** như khi dán chữ.
+1. Mở **Màn hình 1** của hồ sơ bồi thường trên hệ thống.
+2. Chụp màn hình: \`Win\`+\`Shift\`+\`S\` để khoanh đúng vùng có thông tin, hoặc \`PrtSc\`.
+3. Bấm **🖼️ Dán ảnh chụp màn hình hồ sơ** rồi **\`Ctrl+V\`** vào khung. Kéo thả tệp ảnh vào
+   khung, hoặc bấm vào khung để chọn ảnh từ máy, cũng được.
+4. App **đọc chữ trên ảnh ngay tại máy bạn** rồi hiện **bảng soát lại** — xem [[m1-dan-bang]].
+5. Sửa chỗ nào đọc lệch, bỏ tích dòng nào không muốn, rồi bấm **Điền vào biểu mẫu**.
+   Ô vừa được điền **nháy xanh** một lúc.
 
 > **Ảnh không rời khỏi máy** — không máy chủ, không khóa API. Lần đầu cần mạng để tải bộ
-> nhận dạng chữ về.
+> nhận dạng chữ về, những lần sau nhanh hơn.
 
-Mấy điều giúp đọc đúng hơn:
-- Chụp **rõ và đủ to**; đừng thu nhỏ cửa sổ trước khi chụp.
-- Chụp **từng vùng** rồi dán lần lượt cũng được — chữ đọc được **nối thêm** vào khung, không
-  ghi đè.
+Mấy điều nên biết:
+- Dán được **nhiều ảnh**: chụp từng vùng rồi dán lần lượt, chữ **cộng dồn** chứ không ghi đè.
+  Ảnh nào hỏng thì bấm **✕** trên ảnh đó.
 - Trong lúc app đang đọc, nút *Điền vào biểu mẫu* bị khóa; đợi vài giây.
-- **Luôn soát lại bảng** trước khi điền: nhận dạng chữ không bao giờ đúng 100%.`,
-  lk: ['m1-dan-bang', 'm1-dan-chu', 'm4-ocr']
+- **\`Ctrl+V\` một ảnh ngay trên một ô** của khung ②/③/⑤ cũng mở hộp này.
+- **Luôn soát lại bảng** trước khi điền.
+
+App tự chuyển ba thứ cho khớp bản ảnh: biển số \`14A99999\` thành \`14A-999.99\` ·
+**mã giám định viên** thành **tên người** ([[m1-ma-gdv]]) · ô **Ngày nhập** của hồ sơ thành
+**Ngày giám định**. Số hồ sơ dài vào ô **Số HSBT** nguyên vẹn cả dãy.`,
+  lk: ['m1-dan-bang', 'm1-dan-khongra', 'm1-ma-gdv', 'm4-ocr']
 },
 {
   id: 'm1-dan-bang', mh: '1',
-  t: 'Bảng soát lại sau khi dán — ô tích, sửa giá trị, cảnh báo',
+  t: 'Bảng soát lại sau khi đọc ảnh — ô tích, sửa giá trị, cảnh báo',
   k: 'bang soat lai · o tich · sua gia tri · canh bao se bi thay · dien vao bieu mau · nhay xanh',
   a: `App **không bao giờ điền thẳng** vào biểu mẫu. Nhãn trên mỗi màn hình mỗi khác, đoán sai
 mà điền thẳng thì bạn không biết ô nào vừa bị thay.
@@ -570,7 +579,7 @@ mà điền thẳng thì bạn không biết ô nào vừa bị thay.
 Mỗi dòng trong bảng có:
 - **Ô tích** — bỏ tích thì dòng đó không được điền.
 - **Tên ô** sẽ được điền, kèm cảnh báo **⚠️ đang có "…" — sẽ bị thay** nếu ô đó đang có chữ.
-- **Ô nhập sửa được** — đọc sai thì sửa ngay tại đây trước khi điền.
+- **Ô nhập sửa được** — app đọc lệch chữ nào thì sửa ngay tại đây trước khi điền.
 
 Bấm **Điền vào biểu mẫu** thì chỉ những dòng **còn tích** được điền, và mỗi ô vừa đổi sẽ
 **nháy xanh** khoảng 2 giây.
@@ -580,7 +589,7 @@ hai ô đó vẫn nhập tay.
 
 Gặp **mã giám định viên lạ** thì bảng nói rõ và mời bạn **gán tên cho mã** đó ngay —
 xem [[m1-ma-gdv]].`,
-  lk: ['m1-dan-chu', 'm1-dan-anh', 'm1-ma-gdv']
+  lk: ['m1-dan-anh', 'm1-dan-khongra', 'm1-ma-gdv']
 },
 {
   id: 'm1-bocuc', mh: '1',
@@ -2351,8 +2360,8 @@ Chưa xếp kịp cũng không sao — kéo ảnh lẻ vào, chúng vào nhóm *
 
 Ngày giám định app đã điền sẵn hôm nay.
 
-> Có màn hình hồ sơ bồi thường mở sẵn? Bấm **📋 Dán thông tin từ hồ sơ** ở đầu khung ② thì
-> khỏi gõ tay — xem [[m1-dan-chu]].` },
+> Có màn hình hồ sơ bồi thường mở sẵn? Chụp màn hình rồi bấm
+> **🖼️ Dán ảnh chụp màn hình hồ sơ** ở đầu khung ② thì khỏi gõ tay — xem [[m1-dan-anh]].` },
     { t: 'Bước 3 · Chọn kiểu và bố cục',
       a: `**Khung ① · Kiểu bản ảnh** — để **Chi tiết thiệt hại** nếu đây là ảnh thiệt hại xe.
 

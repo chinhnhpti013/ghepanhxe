@@ -365,41 +365,46 @@ td{color:var(--text-2)}
   </table>
   </div>
   <div class="ex">
-    <div class="ex-h">Ví dụ · dán thông tin từ hồ sơ thay cho gõ tay từng ô</div>
-    <p>Ở đầu khung ❷ có nút <span class="btn-ex">📋 Dán thông tin từ hồ sơ</span>. Mở hồ sơ bồi
-       thường trên hệ thống, <b>copy / paste Màn hình 1 hồ sơ bồi thường</b> vào đây
-       (<b>Ctrl+V</b>) — dán được
-       <b>nhiều lần, nhiều chỗ</b> vào cùng một khung. Hai chỗ đáng copy nhất:</p>
-    <ul>
-      <li>Dòng <b>Số hồ sơ</b> ở giữa màn hình (bôi đen bằng chuột được).</li>
-      <li>Ô <b>Diễn biến tai nạn</b> — bấm vào ô, <b>Ctrl+A</b> rồi <b>Ctrl+C</b>. Câu kể trong
-          đó có sẵn <b>tên lái xe · ngày tai nạn · biển số</b>:</li>
-    </ul>
-    <pre>Số hồ sơ: 0012345/000-013/0009876/BT/013-XCG/XO/2026
-Khoảng 07h10 ngày 03/12/2026 tại Bắc Giang, anh:Nguyễn Văn Nam
-điều khiển xe 14A99999 lưu thông đường hẹp…
-Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
-    <p>Ứng dụng hiện một bảng: mỗi dòng là một ô sắp được điền, <b>sửa lại được</b>, ô nào không
-       muốn thì bỏ tích. Ô nào đang có chữ sẵn thì bảng báo rõ <i>“sẽ bị thay”</i>. Bấm
-       <span class="btn-ex">✅ Điền vào biểu mẫu</span> là xong — những ô vừa được điền
-       <b>nháy xanh một lát</b> cho dễ nhận. Biển số <code>14A99999</code> được viết lại thành
-       <code>14A-999.99</code> cho đúng lối của bản ảnh.</p>
+    <div class="ex-h">Ví dụ · chụp màn hình hồ sơ rồi dán cả ảnh, khỏi gõ tay từng ô</div>
+    <p>Ở đầu khung ❷ có nút <span class="btn-ex">🖼️ Dán ảnh chụp màn hình hồ sơ</span>. Ứng dụng
+       <b>chỉ nhận ảnh</b>, không nhận chữ — lý do ở khối ⚠️ ngay dưới. Làm thế này:</p>
+    <ol>
+      <li>Mở <b>Màn hình 1</b> của hồ sơ bồi thường trên hệ thống.</li>
+      <li>Chụp màn hình: <b>Windows + Shift + S</b> để khoanh đúng vùng có thông tin (rõ hơn),
+          hoặc <b>PrtSc</b> để lấy cả màn hình.</li>
+      <li>Bấm <span class="btn-ex">🖼️ Dán ảnh chụp màn hình hồ sơ</span> rồi <b>Ctrl+V</b> vào
+          khung. Kéo thả tệp ảnh vào khung, hoặc bấm vào khung để chọn ảnh từ máy, cũng được.</li>
+      <li>Ứng dụng đọc chữ trên ảnh rồi hiện một bảng: mỗi dòng là một ô sắp được điền,
+          <b>sửa lại được</b>, ô nào không muốn thì bỏ tích. Ô nào đang có chữ sẵn thì bảng báo rõ
+          <i>“sẽ bị thay”</i>.</li>
+      <li>Bấm <span class="btn-ex">✅ Điền vào biểu mẫu</span> — những ô vừa được điền
+          <b>nháy xanh một lát</b> cho dễ nhận.</li>
+    </ol>
+    <p>Dán được <b>nhiều ảnh</b>: chụp từng vùng rồi dán lần lượt, các ảnh <b>cộng dồn</b> chứ
+       không ghi đè. Ảnh nào đọc hỏng thì bấm dấu <b>✕</b> trên ảnh đó để bỏ riêng nó ra.</p>
     <p>Ba chỗ ứng dụng tự chuyển cho khớp bản ảnh:</p>
     <ul>
+      <li>Biển số <code>14A99999</code> viết lại thành <code>14A-999.99</code>.</li>
       <li><b>Mã giám định viên</b> thành <b>tên</b> — hồ sơ ghi <code>CHINH05</code> thì ô
           <b>Giám định viên</b> nhận <i>Nguyễn Hồng Chinh</i>. Mã chưa ai nhận thì bảng hiện nút
           <span class="btn-ex">⚙️ Gán tên cho mã…</span> để bạn đặt tên cho nó ngay — xem
           ví dụ dưới đây.</li>
       <li>Ngày ở ô <b>Ngày nhập</b> của hồ sơ thành <b>Ngày giám định</b>. Ô <i>Ngày nhập Call</i>
-          của tổng đài thì bỏ qua.</li>
-      <li><b>Số hồ sơ</b> dài của hệ thống vào ô <b>Số HSBT</b> <b>nguyên vẹn cả dãy</b>, không
-          bị cắt bớt.</li>
+          của tổng đài thì bỏ qua. <b>Số hồ sơ</b> dài của hệ thống vào ô <b>Số HSBT</b>
+          <b>nguyên vẹn cả dãy</b>, không bị cắt bớt.</li>
     </ul>
     <p>Thông tin nào không nhận ra thì bảng nói luôn là không thấy, bạn gõ tay ô đó như bình
-       thường. Khối dán có cả <b>tên lái xe · loại xe · ngày tổn thất</b> thì ba ô của khung ❺
+       thường. Ảnh có cả <b>tên lái xe · loại xe · ngày tổn thất</b> thì ba ô của khung ❺
        cũng được điền sẵn.</p>
-    <p>Nhanh hơn nữa: <b>Ctrl+V ngay trên một ô</b> của khung ❷ / ❸ cũng mở bảng này. Còn dán
-       đúng một giá trị (chỉ cái biển số chẳng hạn) thì vẫn vào thẳng ô đó như thường.</p>
+    <p><b>Ảnh không gửi đi đâu cả</b> — máy bạn tự đọc. Có một vạch chạy báo đang đọc; lần đầu
+       dùng cần mạng và chờ vài chục giây để tải bộ đọc chữ tiếng Việt, những lần sau nhanh hơn.
+       Chụp càng to càng rõ thì đọc càng đúng; chữ nào đọc lệch thì <b>sửa thẳng trong bảng</b>,
+       nhanh hơn gõ lại cả ô. <b>Luôn soát lại</b> trước khi điền.</p>
+    <p>Chữ nào đọc lệch thì <b>sửa thẳng trong bảng</b>, nhanh hơn gõ lại cả ô. Muốn biết ứng
+       dụng đọc được những gì thì mở khối <span class="btn-ex">👁 Xem chữ ứng dụng đọc được
+       trên ảnh</span> ngay dưới dải ảnh.</p>
+    <p>Nhanh hơn nữa: <b>Ctrl+V một ảnh ngay trên một ô</b> của khung ❷ / ❸ cũng mở bảng này.
+       Còn dán <b>chữ</b> vào một ô thì vẫn vào thẳng ô đó như thường.</p>
   </div>
   <div class="ex">
     <div class="ex-h">Ví dụ · tự đặt mã giám định viên để khỏi gõ tên mỗi hồ sơ</div>
@@ -418,27 +423,22 @@ Tên GĐV : Hoàng Xuân Tùng        Mã GĐV : TUNGHX</pre>
     <p>Một người có <b>nhiều mã</b> thì gõ cách nhau bằng <b>dấu phẩy</b>
        (<code>CHINH05, CHINHNH</code>). Muốn bỏ mã thì xóa trắng ô đó. Mã viết hoa hay thường
        đều được. Xóa một tên khỏi danh sách thì mã của tên đó cũng mất theo.</p>
-    <p>Đang dán dở mà gặp mã lạ, bảng soát lại hiện ngay nút
-       <span class="btn-ex">⚙️ Gán tên cho mã CHINH05</span> — bấm vào đó, gõ tên, bấm Thêm là
-       ứng dụng quay lại đúng bảng dán vừa nãy với ô <b>Giám định viên</b> đã có tên.</p>
-  </div>
-  <div class="ex">
-    <div class="ex-h">Ví dụ · chụp màn hình hồ sơ rồi dán cả ảnh vào</div>
-    <p>Không muốn copy từng ô thì <b>chụp màn hình hồ sơ</b> (phím <b>PrtSc</b>, hoặc
-       <b>Windows + Shift + S</b> để khoanh một vùng) rồi dán cả ảnh vào khung bằng
-       <b>Ctrl+V</b>. Kéo thả một tệp ảnh vào khung cũng được, hoặc bấm
-       <span class="btn-ex">🖼️ Đọc ảnh chụp màn hình</span> để chọn ảnh từ máy.</p>
-    <p>Ứng dụng <b>tự đọc chữ trên ảnh</b> rồi điền vào đúng bảng soát lại như trên — vẫn
-       sửa được, vẫn bỏ tích được trước khi điền. Có một vạch chạy báo đang đọc; lần đầu dùng
-       cần mạng và chờ vài chục giây để tải bộ đọc chữ tiếng Việt, những lần sau nhanh hơn.</p>
-    <p><b>Ảnh không gửi đi đâu cả</b> — máy bạn tự đọc. Chụp càng to càng rõ thì đọc càng đúng;
-       chữ nào đọc lệch thì sửa thẳng trong bảng, nhanh hơn gõ lại cả ô.</p>
+    <p><b>Không phải khai trước.</b> Cứ dán ảnh như thường: gặp mã chưa ai nhận, ứng dụng
+       <b>hỏi tên ngay</b> trong một hộp nhỏ — <i>“Hồ sơ ghi mã <b>CHINH05</b>…”</i>. Gõ tên
+       (hoặc bấm một tên đã có bày sẵn ở trên ô) rồi bấm
+       <span class="btn-ex">💾 Lưu tên và điền</span>: ô <b>Giám định viên</b> được điền luôn,
+       và <b>từ lần sau mã đó tự ra tên</b>. Chưa muốn khai thì bấm
+       <span class="btn-ex">Bỏ qua, tôi tự nhập</span>.</p>
+    <p>Đang soát bảng mà thấy dòng <span class="btn-ex">⚙️ Gán tên cho mã CHINH05</span> thì bấm
+       vào đó cũng ra đúng hộp ấy — lưu xong ứng dụng quay lại bảng dán vừa nãy, lúc này ô
+       <b>Giám định viên</b> đã có tên.</p>
   </div>
   <div class="warn">
-    ⚠️ <b>Bôi đen cả trang hồ sơ rồi copy thì không ăn thua.</b> Chữ nằm trong các <b>ô nhập</b>
-    của hệ thống (biển số, tên gara, ngày…) <b>không được copy theo</b> — dán ra chỉ còn tên các
-    trường. Hai cách chữa: <b>chụp màn hình rồi dán cả ảnh</b> (xem ví dụ ngay trên), hoặc copy
-    <b>từng ô</b> — bấm vào ô → <b>Ctrl+A</b> → <b>Ctrl+C</b>, dán lần lượt mấy ô vào khung.
+    ⚠️ <b>Vì sao chỉ nhận ảnh mà không nhận chữ?</b> Màn hình hồ sơ bồi thường giữ mọi giá trị
+    <b>bên trong các ô nhập</b> (biển số, tên gara, ngày…). Bôi đen cả trang rồi <b>Ctrl+C</b> thì
+    chữ trong các ô đó <b>không được copy theo</b> — dán ra chỉ còn tên các trường, không có nội
+    dung. Chụp màn hình là đường <b>duy nhất</b> lấy được trọn một hồ sơ trong một lần, nên ứng
+    dụng chỉ làm theo đường đó.
   </div>
   <div class="tip">
     💡 <b>Hai ô tự nhớ cho lần sau.</b> Ô <b>Giám định viên</b> và <b>Phòng / Khu vực</b> vừa gõ
