@@ -275,6 +275,47 @@ chk('nhãn "Mã giám định viên" ra TÊN, không ra mã',
 chk('mã lạ thì ô Giám định viên để trống, không điền mã vào bản ảnh',
   'Mã giám định viên: ABC99', {}, ['gdv']);
 
+console.log('\n── 3c. Bảng mã do NGƯỜI DÙNG tự gán (hộp ⚙️ Danh sách GĐV)');
+
+// Khối danh sách GĐV đụng DOM nên không nằm trong đoạn cắt; ở đây chỉ dựng đúng
+// cái cửa mà pstGdvName() hỏi tới, để kiểm luật "bảng người dùng thắng bảng cài sẵn".
+try {
+  globalThis.getGdvCodes = () => ({
+    CHINH05: 'GĐV Nguyễn Hồng Chinh',     // đè lên bảng cài sẵn
+    ABC99  : 'Trần Thị Mai',              // mã mà bảng cài sẵn không có
+  });
+  const t = [
+    ['CHINH05',   'GĐV Nguyễn Hồng Chinh'],   // bảng người dùng thắng
+    ['chinh 05',  'GĐV Nguyễn Hồng Chinh'],   // thường/hoa + dấu cách của OCR
+    ['ABC-99',    'Trần Thị Mai'],            // gạch nối chen giữa mã
+    ['TUNGHX',    'Hoàng Xuân Tùng'],         // không gán thì vẫn lấy bảng cài sẵn
+    ['HUNG09',    ''],                        // không bảng nào có → vẫn bỏ trống
+  ];
+  for (const [a, b] of t) {
+    const g = pstGdvVal(a);
+    if (g !== b) throw new Error(`"${a}" → "${g}" mà phải là "${b}"`);
+  }
+  ok('bảng người dùng thắng bảng cài sẵn', '5 mã');
+} catch (e) { bad('bảng mã người dùng', e); }
+
+try {
+  const o = pstParse('Mã giám định viên: ABC99');
+  if (o.gdv !== 'Trần Thị Mai') throw new Error('pstParse không lấy tên theo bảng người dùng');
+  ok('mã vừa gán có tác dụng ngay trong pstParse', 'ABC99 → Trần Thị Mai');
+} catch (e) { bad('pstParse + bảng người dùng', e); }
+
+try {
+  pstParse('Mã giám định viên: XYZ77');
+  if (_pstGdvMiss !== 'XYZ77') throw new Error('mã lạ phải được nhớ lại để mời gán tên, nhận "' + _pstGdvMiss + '"');
+  pstParse('Mã giám định viên: CHINH05');
+  if (_pstGdvMiss) throw new Error('mã đã biết thì không được báo là lạ');
+  pstParse('Giám định viên: Trần Văn Bình');
+  if (_pstGdvMiss) throw new Error('tên người thật thì không được báo là mã lạ');
+  ok('mã lạ được nhớ lại để mời gán tên', '_pstGdvMiss đặt lại mỗi lượt đọc');
+} catch (e) { bad('_pstGdvMiss', e); }
+
+delete globalThis.getGdvCodes;      // trả lại nguyên trạng cho các phép thử sau
+
 console.log('\n── 4. Biển số và mã hồ sơ');
 
 try {

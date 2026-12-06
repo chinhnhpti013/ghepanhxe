@@ -367,7 +367,8 @@ td{color:var(--text-2)}
   <div class="ex">
     <div class="ex-h">Ví dụ · dán thông tin từ hồ sơ thay cho gõ tay từng ô</div>
     <p>Ở đầu khung ❷ có nút <span class="btn-ex">📋 Dán thông tin từ hồ sơ</span>. Mở hồ sơ bồi
-       thường trên hệ thống, copy chỗ nào cũng được rồi dán vào (<b>Ctrl+V</b>) — dán được
+       thường trên hệ thống, <b>copy / paste Màn hình 1 hồ sơ bồi thường</b> vào đây
+       (<b>Ctrl+V</b>) — dán được
        <b>nhiều lần, nhiều chỗ</b> vào cùng một khung. Hai chỗ đáng copy nhất:</p>
     <ul>
       <li>Dòng <b>Số hồ sơ</b> ở giữa màn hình (bôi đen bằng chuột được).</li>
@@ -386,8 +387,9 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
     <p>Ba chỗ ứng dụng tự chuyển cho khớp bản ảnh:</p>
     <ul>
       <li><b>Mã giám định viên</b> thành <b>tên</b> — hồ sơ ghi <code>CHINH05</code> thì ô
-          <b>Giám định viên</b> nhận <i>Nguyễn Hồng Chinh</i>. Mã chưa có trong danh sách thì ô
-          đó để trống, bạn gõ tên như bình thường.</li>
+          <b>Giám định viên</b> nhận <i>Nguyễn Hồng Chinh</i>. Mã chưa ai nhận thì bảng hiện nút
+          <span class="btn-ex">⚙️ Gán tên cho mã…</span> để bạn đặt tên cho nó ngay — xem
+          ví dụ dưới đây.</li>
       <li>Ngày ở ô <b>Ngày nhập</b> của hồ sơ thành <b>Ngày giám định</b>. Ô <i>Ngày nhập Call</i>
           của tổng đài thì bỏ qua.</li>
       <li><b>Số hồ sơ</b> dài của hệ thống vào ô <b>Số HSBT</b> <b>nguyên vẹn cả dãy</b>, không
@@ -398,6 +400,27 @@ Tên Gara: Công Ty TNHH Ô Tô Minh Phát</pre>
        cũng được điền sẵn.</p>
     <p>Nhanh hơn nữa: <b>Ctrl+V ngay trên một ô</b> của khung ❷ / ❸ cũng mở bảng này. Còn dán
        đúng một giá trị (chỉ cái biển số chẳng hạn) thì vẫn vào thẳng ô đó như thường.</p>
+  </div>
+  <div class="ex">
+    <div class="ex-h">Ví dụ · tự đặt mã giám định viên để khỏi gõ tên mỗi hồ sơ</div>
+    <p>Hồ sơ bồi thường chỉ ghi <b>mã</b> giám định viên (<code>CHINH05</code>), không ghi tên.
+       Bạn dạy ứng dụng một lần mã đó là ai, từ đó dán hồ sơ nào ô <b>Giám định viên</b> cũng
+       tự có tên:</p>
+    <ol>
+      <li>Bấm nút <span class="btn-ex">⚙️</span> cạnh ô <b>Giám định viên / Thụ lý</b> ở khung ❸.</li>
+      <li>Gõ <b>tên</b> vào ô bên trái, gõ <b>mã</b> vào ô bên phải, bấm
+          <span class="btn-ex">➕ Thêm</span>.</li>
+      <li>Tên đã có sẵn trong danh sách thì gõ thẳng mã vào ô nhỏ <i>Mã trên hệ thống</i> ngay
+          dưới tên đó, rồi bấm ra ngoài.</li>
+    </ol>
+    <pre>Tên GĐV : Nguyễn Hồng Chinh      Mã GĐV : CHINH05
+Tên GĐV : Hoàng Xuân Tùng        Mã GĐV : TUNGHX</pre>
+    <p>Một người có <b>nhiều mã</b> thì gõ cách nhau bằng <b>dấu phẩy</b>
+       (<code>CHINH05, CHINHNH</code>). Muốn bỏ mã thì xóa trắng ô đó. Mã viết hoa hay thường
+       đều được. Xóa một tên khỏi danh sách thì mã của tên đó cũng mất theo.</p>
+    <p>Đang dán dở mà gặp mã lạ, bảng soát lại hiện ngay nút
+       <span class="btn-ex">⚙️ Gán tên cho mã CHINH05</span> — bấm vào đó, gõ tên, bấm Thêm là
+       ứng dụng quay lại đúng bảng dán vừa nãy với ô <b>Giám định viên</b> đã có tên.</p>
   </div>
   <div class="ex">
     <div class="ex-h">Ví dụ · chụp màn hình hồ sơ rồi dán cả ảnh vào</div>

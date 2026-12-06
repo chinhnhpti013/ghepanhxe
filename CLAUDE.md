@@ -25,7 +25,7 @@ anh-giam-dinh-vcx-theo-ten-file/
 │   └── mapping.json              ← tên file → tên thư mục gốc (chú thích)
 ├── output/                       ← PDF kết xuất
 ├── assets/tro-ly.js              ← TRỢ LÝ HƯỚNG DẪN: bộ tìm kiếm + cửa sổ chat (xem mục riêng)
-├── assets/tro-ly-kb.js           ← kho hỏi đáp của trợ lý (130 mục + 5 bài học) — CHỈ dữ liệu
+├── assets/tro-ly-kb.js           ← kho hỏi đáp của trợ lý (131 mục + 5 bài học) — CHỈ dữ liệu
 ├── assets/tro-ly.css             ← giao diện trợ lý, dùng chung cho bong bóng và trang chat
 ├── assets/logo-ptisos.png        ← huy hiệu vuông, header BẢN ẢNH
 ├── assets/logo-pti-insurance.png ← logo "pti Insurance", góc trái BIÊN BẢN
@@ -83,7 +83,7 @@ mỗi lần cập nhật hướng dẫn** để người dùng thấy nhắc.
 | Mục | Nội dung |
 |---|---|
 | *(mở đầu)* | Ứng dụng làm được gì — 4 ô `.mini` cho 4 việc, cộng khối `.ex` **💬 hỏi trợ lý** |
-| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu + bong bóng 💬 Trợ lý · **A2** 5 khung thông tin (Điện thoại GĐV ở khung ⑤) + dán thông tin từ hồ sơ (chữ hoặc ảnh chụp màn hình) + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
+| **A · Lập bản ảnh** | **A1** mở app + quy ước đọc màu + bong bóng 💬 Trợ lý · **A2** 5 khung thông tin (Điện thoại GĐV ở khung ⑤) + dán thông tin từ hồ sơ (chữ hoặc ảnh chụp màn hình) + tự đặt mã GĐV + 3 kiểu bản ảnh + bảng lưới ảnh/trang · **A3** đưa ảnh vào (kéo thả · thư mục · camera · PDF) · **A4** bảng tiền tố giấy tờ · **A5** sửa ảnh + chú thích + dải nút Thay thế/Sửa chữa/Không · **A6** xem trước & 3 nút tải + 4 mức nén · **A7** biên bản giám định & ký tay · **A8** hồ sơ · bản nháp · tạo bản mới · **A9** phím tắt |
 | **B · Công cụ file** | **B1** cách dùng + khung **⚙ Tùy chọn** đóng sẵn · **B2** bảng 11 công cụ · **B3** lưu ý Word/Excel/nén |
 | **C · Quét tài liệu** | **C1** nạp trang · **C2** cắt viền · **C3** bộ lọc (khung ⚙ **luôn hiện**) + xem to · **C4** ký & đóng dấu · **C5** xuất · chia sẻ · OCR (ngôn ngữ trong khung ⚙) |
 | **D · Xử lý video** | **D1** nạp · **D2** cắt · **D3** nén 10MB + định dạng & tiếng (trong khung ⚙) · **D4** thẻ Nâng cao (**luôn mở ở trạng thái tắt**) · **D5** xuất file |
@@ -96,7 +96,7 @@ mỗi lần cập nhật hướng dẫn** để người dùng thấy nhắc.
    localStorage, SHA-256, bitrate, unsharp, Hough… Người đọc là giám định viên.
 2. **Chỗ khó hiểu thì cho ví dụ**, trong khối **`.ex`** (nền xanh lá `--green-soft`, tiêu đề
    `.ex-h`): cây thư mục một hồ sơ · 7 file giấy tờ ra 3 trang · chú thích in ra trông thế nào ·
-   dán thông tin từ hồ sơ · chụp màn hình hồ sơ rồi dán cả ảnh ·
+   dán thông tin từ hồ sơ · tự đặt mã giám định viên · chụp màn hình hồ sơ rồi dán cả ảnh ·
    bấm nút phương án nào thì biên bản ra sao · khi nào cần bấm ✂️ · cắt video 3 phút còn 40 giây ·
    nén video 180MB xuống 10MB. **Thêm tính năng khó hiểu thì thêm một khối `.ex`.**
 3. **Không giải thích vì sao app làm thế** — phần "vì sao" thuộc CLAUDE.md. Hướng dẫn chỉ nói
@@ -165,7 +165,7 @@ nhận được thành một dòng `.pst-r` = ô tích + nhãn (kèm `⚠️ đa
 | `pstNextIsLabel` | dòng kế tiếp là **nhãn khác**, không phải giá trị? Dấu hiệu: trùng khít một nhãn · có `*`/`:` ở cuối · tên ô nằm ở **cuối** dòng (`Phone Gara`). Giá trị thì tên ô nằm ở **đầu** (`Gara Hòa Bình`) |
 | `pstLooksLabel` `pstCutLabel` | cắt phần `Nhãn khác:…` lỡ dính vào sau một giá trị |
 | `pstStory` | câu kể của ô *Diễn biến tai nạn* → tên lái xe + ngày tổn thất |
-| `PST_GDV_CODES` `pstGdvName` `pstGdvVal` | **mã giám định viên của hệ thống → TÊN người** (`CHINH05` → *Nguyễn Hồng Chinh*). Thêm người mới = thêm một dòng vào `PST_GDV_CODES` |
+| `PST_GDV_CODES` `pstGdvKey` `pstGdvName` `pstGdvVal` | **mã giám định viên của hệ thống → TÊN người** (`CHINH05` → *Nguyễn Hồng Chinh*). `PST_GDV_CODES` chỉ là bảng **cài sẵn**; bảng **người dùng tự gán** thắng nó — xem *Mã GĐV do người dùng định nghĩa* |
 | `pstBks` `pstCode` `pstDate` `pstPhone` | lọc giá trị theo hình dạng; không đúng dạng thì trả **rỗng** (ô đó không được đề nghị) |
 | `pstPicked` `pasteCount` | các dòng còn tích → nút *Điền vào biểu mẫu* bật/tắt theo số đó |
 | `pstWipe` | xóa khung dán — gọi sau khi điền xong và trong `resetApp()` |
@@ -184,7 +184,7 @@ Những gì đong được từ chính màn hình đó — **đừng thiết k�
 | Sự thật | App làm gì |
 |---|---|
 | **Giá trị nằm trong `<input>`/`<textarea>`**, nên bôi đen cả trang rồi Ctrl+C **chỉ ra tên trường**, không có nội dung | `pstNextIsLabel()` chặn lấy nhãn này làm giá trị của nhãn kia; khối kết quả nói thẳng lý do và chỉ cách copy **từng ô** (bấm vào ô → Ctrl+A → Ctrl+C). Hướng dẫn mục A2 có khối ⚠️ riêng |
-| Chữ thường copy được: dòng `Số hồ sơ: 0043216/000-013/0005678/BT/013-04/XO/2026` + `Mã giám định viên: HUNG09` **nằm cùng một dòng** | `pstCutLabel()` cắt phần `Nhãn khác:…` dính sau giá trị; nhãn `Mã giám định viên` **được nhận**, và `pstGdvVal()` đổi mã ra tên theo `PST_GDV_CODES` — mã **không có trong bảng** thì trả **rỗng** (ô đó không được đề nghị), vì bản ảnh và biên bản in tên người chứ không in mã |
+| Chữ thường copy được: dòng `Số hồ sơ: 0043216/000-013/0005678/BT/013-04/XO/2026` + `Mã giám định viên: HUNG09` **nằm cùng một dòng** | `pstCutLabel()` cắt phần `Nhãn khác:…` dính sau giá trị; nhãn `Mã giám định viên` **được nhận**, và `pstGdvVal()` đổi mã ra tên theo `PST_GDV_CODES` — mã **không có trong bảng nào** thì trả **rỗng** (ô đó không được đề nghị), vì bản ảnh và biên bản in tên người chứ không in mã, nhưng bảng soát lại **mời gán tên cho mã đó** |
 | Ô ngày của màn hình là **`Ngày nhập`** — không có ô nào tên *Ngày giám định* | `ngay` nhận thêm nhãn `ngay nhap`, kèm `no:['call']` để **`Ngày nhập Call`** (của tổng đài) không chen vào |
 | Biển số lưu **liền một dãy**: `14A99999` | `pstBks()` tách `14A-999.99` **chỉ khi** dãy 5 số không có dấu phân cách nào; `29A-12345` đã có dấu gạch thì giữ nguyên |
 | **Tên lái xe không có ô riêng** — chỉ nằm trong câu kể của ô *Diễn biến tai nạn* | `pstStory()` lấy tên giữa `anh/chị/ông/bà/lái xe/tài xế` và `điều khiển`, cộng ngày sau chữ `ngày`. Chỉ chạy khi khối chữ có từ chỉ dấu (`PST_STORY`), kẻo mọi ngày trong hồ sơ thành ngày tổn thất |
@@ -202,6 +202,33 @@ mới đến `fSdtGdv` → `rememberGdvTel()` (ngược lại thì số vừa d�
 khối dán có `\n` hoặc `\t` **và** nhận ra được ít nhất một ô; dán một giá trị lẻ thì để trình
 duyệt làm như thường. Cướp phím `Ctrl+V` rộng hơn thế là làm người dùng không dán nổi một chữ.
 Riêng **ảnh** thì cướp luôn: dán ảnh vào một ô chữ vốn chẳng làm được gì.
+
+#### Mã GĐV do NGƯỜI DÙNG định nghĩa (`pti_gdv_codes`)
+
+Hồ sơ bồi thường chỉ ghi **mã** (`CHINH05`), không ghi tên — mà bản ảnh và biên bản in tên.
+Bảng `PST_GDV_CODES` trong mã nguồn chỉ là **mức cài sẵn**; người dùng tự gán mã cho từng tên
+trong hộp **⚙️ Danh sách giám định viên** (`#gdvModal`), nên có người mới thì **không phải sửa
+mã nguồn**. Hình dạng khóa: `{ "CHINH05": "GĐV Nguyễn Hồng Chinh" }` — **một tên nhận nhiều mã**,
+nên khóa là *mã*, không phải tên.
+
+| Hàm | Việc |
+|---|---|
+| `getGdvCodes` `setGdvCodes` | đọc/ghi `pti_gdv_codes`; không phải object thì coi như rỗng |
+| `gdvCodesOf(name, map?)` | các mã đang trỏ về một tên — dựng giá trị cho ô nhập của dòng đó |
+| `gdvCodeOk(c)` | mã hợp lệ: 2–16 chữ/số và **phải có ít nhất một chữ cái** |
+| `setGdvCode(i, raw)` | gán lại **toàn bộ** mã của tên thứ `i`: tách theo dấu phẩy / khoảng trắng, bỏ hết mã cũ của tên đó rồi gán lại. Để trống = bỏ mã. Mã đang của người khác thì **chuyển sang tên này** và nói ra |
+| `pstGdvKey(v)` | chuẩn hóa mã để so khớp: viết hoa rồi bỏ mọi ký tự không phải chữ/số (OCR hay chen dấu cách hoặc gạch vào giữa mã) |
+| `pstGdvName(v)` | hỏi **bảng người dùng trước**, rồi mới tới `PST_GDV_CODES` |
+| `_pstGdvMiss` `pstGdvMissHtml()` | mã lạ gặp trong khối dán (đặt lại ở đầu `pstParse()`) → dòng mời **⚙️ Gán tên cho mã…** trong bảng soát lại |
+| `pstAddGdvCode(code)` `_gdvFromPaste` | đóng hộp dán → mở hộp GĐV với mã điền sẵn; `addGdv()` thêm xong thì **mở lại hộp dán** (chữ đã dán vẫn còn nên mã lần này ra tên) |
+
+- `pstGdvName()` hỏi `getGdvCodes` qua **`typeof ... === 'function'`**: `tests/test6.mjs` nạp
+  riêng đoạn dán, khối danh sách GĐV (đụng DOM) không có mặt ở đó.
+- **`delGdv()` phải xóa luôn mã trỏ về tên vừa xóa**, kẻo dán hồ sơ lại điền một cái tên
+  không còn trong danh sách.
+- Hai hộp `#gdvModal` và `#pasteModal` cùng lớp `.ov` và `#pasteModal` đứng **sau** trong DOM,
+  nên **không chồng lên nhau được** — phải đóng hộp dán trước khi mở hộp GĐV, rồi mở lại.
+- `openGdvMgr()` **tự hạ cờ `_gdvFromPaste`**, nên `pstAddGdvCode()` phải bật cờ **sau** khi gọi nó.
 
 #### Dán ẢNH CHỤP MÀN HÌNH hồ sơ (cùng hộp `#pasteModal`)
 
@@ -824,8 +851,8 @@ nên cửa sổ chat không được dựng mà `window.TroLy` vẫn đủ để
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
 | `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) · **hai khối tùy chọn gấp gọn** (mặc định ẩn · `scRender()` không đóng mất khối đang mở) · **khối ⚙ Bộ lọc & độ phân giải luôn hiện** (không còn `scPgOpt{On,Bd,Tag}` trong `index.html`) · **hai thẻ gấp gọn cả thân** (*Ký · ghi chú · đóng dấu* và *Chỉnh sửa file PDF*: thân đóng sẵn, đầu thẻ + chip ở lại) — 44 mục |
 | `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · **không nhớ vào localStorage**, mặc định là `đang tắt · không bắt buộc`) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) · **khối tùy chọn gấp gọn `vdEncOpt`** (mặc định ẩn · ẩn mà ô *Độ phân giải* VẪN có tác dụng — khác công tắc Nâng cao) — 82 mục |
-| `test6.mjs` | **màn hình 1 · dán thông tin từ hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · điều kiện cướp phím Ctrl+V · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa · **trọn màn hình “Tiếp nhận hồ sơ và báo giá” ra đúng 5 ô người dùng đòi** · *Ngày nhập Call* không chen vào ô Ngày giám định) · **bảng mã GĐV** (7 mã ra 7 tên · chép hoa/thường lẫn lộn · OCR chen dấu cách vào giữa mã · mã lạ trả rỗng · tên người thật giữ nguyên) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô · **ô nhập canh phải vẫn ghép đúng cột** · cột có hai ô thì không ghép) — 33 mục |
-| `test7.mjs` | **trợ lý hướng dẫn (chatbot)**: kho hỏi đáp toàn vẹn (130 mục, không trùng mã, **mọi `[[id]]` · `lk` · `{{bai:…}}` đều có đích**, không mảng nào rỗng) · bỏ dấu (kể cả `đ`) · tách từ · khái niệm đồng nghĩa · **58 câu hỏi tự do ra đúng mục, câu nào cũng *chắc*** · mọi mục tự tìm lại được bằng chính câu hỏi của nó · lọc theo mảng · **không đoán bừa** (chữ vô nghĩa và câu ngoài phạm vi phải ra *chưa chắc*; `TL_COV ≥ 0,45`; 4 câu từng bị một mục dài cướp) · markdown-lite (bảng · khối mã · trích dẫn · dòng tiếp của một mục · 4 thẻ hành động · **không lọt thẻ HTML** · dấu `*` trong `` `mã` `` không thành chữ đậm · dựng cả kho ra ~100KB HTML) · `window.TroLy` đủ hàm · ba trang đều nạp `assets/tro-ly.js` — 26 mục |
+| `test6.mjs` | **màn hình 1 · dán thông tin từ hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · điều kiện cướp phím Ctrl+V · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa · **trọn màn hình “Tiếp nhận hồ sơ và báo giá” ra đúng 5 ô người dùng đòi** · *Ngày nhập Call* không chen vào ô Ngày giám định) · **bảng mã GĐV** (7 mã ra 7 tên · chép hoa/thường lẫn lộn · OCR chen dấu cách vào giữa mã · mã lạ trả rỗng · tên người thật giữ nguyên) · **bảng mã người dùng tự gán** (thắng bảng cài sẵn · mã có gạch nối · có tác dụng ngay trong `pstParse` · `_pstGdvMiss` nhớ mã lạ và đặt lại mỗi lượt đọc) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô · **ô nhập canh phải vẫn ghép đúng cột** · cột có hai ô thì không ghép) — 36 mục |
+| `test7.mjs` | **trợ lý hướng dẫn (chatbot)**: kho hỏi đáp toàn vẹn (131 mục, không trùng mã, **mọi `[[id]]` · `lk` · `{{bai:…}}` đều có đích**, không mảng nào rỗng) · bỏ dấu (kể cả `đ`) · tách từ · khái niệm đồng nghĩa · **58 câu hỏi tự do ra đúng mục, câu nào cũng *chắc*** · mọi mục tự tìm lại được bằng chính câu hỏi của nó · lọc theo mảng · **không đoán bừa** (chữ vô nghĩa và câu ngoài phạm vi phải ra *chưa chắc*; `TL_COV ≥ 0,45`; 4 câu từng bị một mục dài cướp) · markdown-lite (bảng · khối mã · trích dẫn · dòng tiếp của một mục · 4 thẻ hành động · **không lọt thẻ HTML** · dấu `*` trong `` `mã` `` không thành chữ đậm · dựng cả kho ra ~100KB HTML) · `window.TroLy` đủ hàm · ba trang đều nạp `assets/tro-ly.js` — 26 mục |
 | `check.py` | `node --check` từng khối `<script>` · báo tên khai báo trùng giữa các khối · soát **hằng thiết kế PDF dùng chung** (`FOOTER_FS` · `FOOT_SKEW` · `SITE_URL`) khớp giữa `index.html` và `ghep_anh.py` |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 
@@ -1629,7 +1656,7 @@ bong bóng (`tro-ly.html` làm đúng vậy). Vào trang chat từ: nút `💬 T
 Hướng dẫn của `index.html`, và các liên kết trong `huong-dan.html`.
 
 #### Kho hỏi đáp (`TL_KB`)
-`130 mục` hỏi đáp · `9 mảng` chủ đề · `5 bài` học theo bước · `45` nhóm đồng nghĩa ·
+`131 mục` hỏi đáp · `9 mảng` chủ đề · `5 bài` học theo bước · `45` nhóm đồng nghĩa ·
 `44` từ bỏ qua. Mã mảng: `0` tổng quan · `1` lập bản ảnh · `2` xuất file/biên bản ·
 `3` công cụ file · `4` quét tài liệu · `5` xử lý video · `k` phím tắt · `s` sự cố · `p` Python.
 
@@ -1952,6 +1979,8 @@ section, bảng còn `min-width:430px`).
 - **Dark mode** (nút 🌙, lưu localStorage, mặc định theo hệ điều hành)
 - Danh sách GĐV lưu localStorage (`pti_gdv_list`) và danh sách **Phòng / Khu vực** (`pti_phong_list`);
   tên mới nhập được tự thêm vào. Phòng/khu vực là dòng in ở **chân mỗi trang bản ảnh** (`footerText()`)
+- **Mã GĐV của hệ thống** (`pti_gdv_codes`) do người dùng tự gán trong hộp ⚙️ Danh sách GĐV —
+  xem *Mã GĐV do người dùng định nghĩa* ở phần Dán thông tin từ hồ sơ
 - **Số điện thoại GĐV** (`pti_gdv_tel`) nhớ theo **tên GĐV** chứ không theo hồ sơ — xem
   *Nguồn dữ liệu mục I* ở phần Biên bản giám định
 - **Không có "phòng mặc định"** (hằng `PHONG_DEFAULT` đã bỏ) — lần đầu dùng app thì ô Phòng

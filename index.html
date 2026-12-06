@@ -800,6 +800,14 @@ hr.div{border:none;border-top:1px solid var(--border);margin:16px 0}
 .rec-t{font-size:.87rem;font-weight:700;color:var(--text)}
 .rec-s{font-size:.73rem;color:var(--text-3);margin-top:2px}
 .rec-a{display:flex;gap:6px;flex-shrink:0}
+/* Mã GĐV trên hệ thống — ô nhập nhỏ nằm ngay dưới tên trong hộp Danh sách GĐV */
+.gdv-add{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.gdv-add #gdvNew{flex:2 1 180px;min-width:0}
+.gdv-add .gdv-cd{flex:1 1 170px;min-width:0}
+.gdv-cl{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.gdv-cl .gdv-cd{flex:0 1 180px;min-width:0;padding:4px 8px;font-size:.76rem;
+  text-transform:uppercase;letter-spacing:.3px}
+.gdv-cl .gdv-cd::placeholder{text-transform:none;letter-spacing:0}
 
 /* ════════ TOAST ════════ */
 .toasts{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;
@@ -1648,7 +1656,8 @@ main > .foot{margin-top:auto}
             <div class="pst-row">
               <button class="btn btn-o btn-sm" id="btnPaste" onclick="openPaste()"
                       title="Dán chữ hoặc ảnh chụp màn hình hồ sơ bồi thường">📋 Dán thông tin từ hồ sơ</button>
-              <span class="pst-tx">Trên màn hình hồ sơ bồi thường, copy chỗ nào cũng được — dòng
+              <span class="pst-tx">Trên màn hình hồ sơ bồi thường, copy /paste Màn hình 1 hồ sơ
+                bồi thường — dòng
                 <i>Số hồ sơ</i>, ô <i>Diễn biến tai nạn</i>, <i>Tên Gara</i>… — hoặc <b>chụp màn hình</b>
                 rồi dán cả ảnh vào. Ứng dụng tự tách ra và điền cho <b>khung ②</b> và <b>khung ③</b>,
                 bạn soát lại trước khi điền. Hoặc <b>Ctrl+V</b> thẳng lên một ô bên dưới.</span>
@@ -3073,9 +3082,15 @@ main > .foot{margin-top:auto}
 <div class="ov hidden" id="gdvModal">
   <div class="mdl">
     <h2>⚙️ Danh sách giám định viên</h2>
-    <p>Danh sách này lưu trong trình duyệt máy này để chọn nhanh ở bước 2.</p>
-    <div class="row" style="display:flex;gap:8px;margin-bottom:14px">
+    <p>Danh sách này lưu trong trình duyệt máy này để chọn nhanh ở bước 2.
+       Gán thêm <b>mã GĐV trên hệ thống</b> (<i>CHINH05</i>, <i>TUNGHX</i>…) thì mỗi lần
+       <b>dán thông tin từ hồ sơ bồi thường</b>, mã đó tự đổi thành đúng tên ở đây.
+       Một người gán được <b>nhiều mã</b> — gõ cách nhau bằng dấu phẩy.</p>
+    <div class="gdv-add">
       <input type="text" id="gdvNew" placeholder="Nhập tên GĐV rồi bấm Thêm"
+             onkeydown="if(event.key==='Enter')addGdv()"/>
+      <input type="text" id="gdvNewCode" class="gdv-cd" spellcheck="false"
+             placeholder="Mã GĐV — vd. CHINH05 (bỏ trống cũng được)"
              onkeydown="if(event.key==='Enter')addGdv()"/>
       <button class="btn btn-p btn-sm" onclick="addGdv()">➕ Thêm</button>
     </div>
@@ -3417,7 +3432,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-05.4';
+const APP_BUILD   = '2026-12-06.1';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -3652,6 +3667,48 @@ const setGdvList = a => localStorage.setItem(GDV_KEY, JSON.stringify(a));
 /** Danh sách GĐV đổi → vẽ lại droplist nếu đang mở */
 function refreshGdvDatalist() { if (comboCur === 'fGdv') renderCombo('fGdv'); }
 
+// ──────── Mã GĐV của hệ thống → TÊN, do NGƯỜI DÙNG tự định nghĩa ────────
+// Màn hình hồ sơ bồi thường chỉ có ô "Mã giám định viên: CHINH05", không có ô tên.
+// Bảng này để người dùng tự gán mã cho từng tên trong danh sách, nên không phải
+// sửa mã nguồn mỗi khi có người mới. Nó THẮNG bảng cài sẵn PST_GDV_CODES.
+// Hình dạng: { "CHINH05": "GĐV Nguyễn Hồng Chinh" } — một tên nhận được nhiều mã.
+const GDVCODE_KEY = 'pti_gdv_codes';
+function getGdvCodes() {
+  try {
+    const o = JSON.parse(localStorage.getItem(GDVCODE_KEY));
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  } catch (_) { return {}; }
+}
+const setGdvCodes = o => { try { localStorage.setItem(GDVCODE_KEY, JSON.stringify(o)); } catch (_) {} };
+/** Các mã đang trỏ về tên này (theo đúng thứ tự đã gán) */
+function gdvCodesOf(name, map) {
+  const m = map || getGdvCodes();
+  return Object.keys(m).filter(c => m[c] === name);
+}
+/** Mã hợp lệ: 2–16 chữ/số, phải có ít nhất một chữ cái (chuẩn hóa bằng pstGdvKey) */
+const gdvCodeOk = c => /^[A-Z0-9]{2,16}$/.test(c) && /[A-Z]/.test(c);
+/** Gán lại TOÀN BỘ mã của một tên trong danh sách (ô nhập dưới mỗi dòng).
+ *  Gõ nhiều mã thì cách nhau bằng dấu phẩy; để trống là bỏ hết mã của tên đó. */
+function setGdvCode(i, raw) {
+  const name = getGdvList()[i];
+  if (!name) return;
+  const want = [], bad = [];
+  String(raw == null ? '' : raw).split(/[,;\/|]+|\s+/).forEach(t => {
+    if (!t.trim()) return;
+    const c = pstGdvKey(t);
+    if (gdvCodeOk(c)) { if (!want.includes(c)) want.push(c); } else bad.push(t.trim());
+  });
+  const map = getGdvCodes(), taken = [];
+  // Bỏ hết mã cũ của tên này rồi gán lại đúng những mã vừa gõ
+  Object.keys(map).forEach(c => { if (map[c] === name) delete map[c]; });
+  want.forEach(c => { if (map[c] && map[c] !== name) taken.push(c); map[c] = name; });
+  setGdvCodes(map); renderGdvMgr();
+  if (bad.length)        toast('Bỏ qua mã không hợp lệ: ' + bad.join(', ') + ' — mã chỉ gồm chữ và số', 'w');
+  else if (taken.length) toast('Mã ' + taken.join(', ') + ' nay trỏ về "' + name + '"', 'w');
+  else if (want.length)  toast('Đã gán mã ' + want.join(', ') + ' cho "' + name + '"', 'o');
+  else                   toast('Đã bỏ mã của "' + name + '"');
+}
+
 // ──────── Số điện thoại GĐV — nhớ theo TÊN, cùng nếp với pti_phong_last ────────
 // Biên bản giám định in "Điện thoại GĐV", mà mỗi GĐV chỉ có một số → nhớ theo tên
 // để lần sau chọn lại tên là số tự điền, khỏi gõ lại mỗi hồ sơ.
@@ -3678,11 +3735,22 @@ function fillGdvTel() {
   if (tel && tel !== cur && isOld) { el.value = tel; return; }
   if (!tel && cur && isOld) el.value = '';
 }
-function openGdvMgr() { renderGdvMgr(); openOverlay('gdvModal'); setTimeout(() => $('gdvNew').focus(), 80); }
+// Hộp này được mở từ bảng dán (gán tên cho một mã vừa gặp) → thêm xong thì quay lại
+let _gdvFromPaste = false;
+function openGdvMgr() {
+  _gdvFromPaste = false;
+  renderGdvMgr(); openOverlay('gdvModal'); setTimeout(() => $('gdvNew').focus(), 80);
+}
 function renderGdvMgr() {
-  const list = getGdvList();
+  const list = getGdvList(), map = getGdvCodes();
   $('gdvListBox').innerHTML = list.length
-    ? list.map((n,i) => `<div class="rec"><div class="rec-i"><div class="rec-t">${esc(n)}</div></div>
+    ? list.map((n,i) => `<div class="rec"><div class="rec-i"><div class="rec-t">${esc(n)}</div>
+        <label class="rec-s gdv-cl">Mã trên hệ thống:
+          <input type="text" class="gdv-cd" spellcheck="false"
+                 value="${esc(gdvCodesOf(n, map).join(', '))}"
+                 placeholder="chưa gán — vd. CHINH05"
+                 title="Mã giám định viên của hệ thống. Nhiều mã thì cách nhau bằng dấu phẩy."
+                 onchange="setGdvCode(${i}, this.value)"/></label></div>
         <div class="rec-a">
           <button class="btn btn-o btn-sm" onclick="useGdv(${i})">Chọn</button>
           <button class="btn btn-r btn-sm" onclick="delGdv(${i})">Xóa</button>
@@ -3690,17 +3758,25 @@ function renderGdvMgr() {
     : '<div class="empty"><div class="ei">👤</div><p>Chưa có tên nào. Thêm tên GĐV ở trên.</p></div>';
 }
 function addGdv() {
-  const v = $('gdvNew').value.trim();
-  if (!v) return;
-  const list = getGdvList();
-  if (list.includes(v)) { toast('Tên này đã có trong danh sách'); return; }
-  list.push(v); setGdvList(list);
-  $('gdvNew').value = '';
-  refreshGdvDatalist(); renderGdvMgr(); toast('Đã thêm "' + v + '"', 'o');
+  const v = $('gdvNew').value.trim(), code = ($('gdvNewCode').value || '').trim();
+  if (!v) { toast('Nhập tên GĐV đã', 'w'); $('gdvNew').focus(); return; }
+  const list = getGdvList(), had = list.includes(v);
+  if (had && !code) { toast('Tên này đã có trong danh sách'); return; }
+  if (!had) { list.push(v); setGdvList(list); }
+  $('gdvNew').value = ''; $('gdvNewCode').value = '';
+  refreshGdvDatalist();
+  // setGdvCode() tự vẽ lại danh sách và tự báo kết quả
+  if (code) setGdvCode(list.indexOf(v), code);
+  else { renderGdvMgr(); toast('Đã thêm "' + v + '"', 'o'); }
+  if (_gdvFromPaste) { _gdvFromPaste = false; closeModal('gdvModal'); openPaste(); }
 }
 function delGdv(i) {
   const list = getGdvList(); const n = list[i];
   list.splice(i,1); setGdvList(list);
+  // Xóa tên thì xóa luôn mã trỏ về nó, kẻo dán hồ sơ lại điền một cái tên không còn
+  const map = getGdvCodes(); let hit = false;
+  Object.keys(map).forEach(c => { if (map[c] === n) { delete map[c]; hit = true; } });
+  if (hit) setGdvCodes(map);
   refreshGdvDatalist(); renderGdvMgr(); toast('Đã xóa "' + n + '"');
 }
 function useGdv(i) {
@@ -5761,7 +5837,8 @@ function pstCode(s) {
 /** Mã giám định viên của hệ thống → TÊN người, vì bản ảnh và biên bản in tên.
  *  Màn hình hồ sơ bồi thường chỉ có ô "Mã giám định viên: CHINH05", không có ô
  *  tên — nên không có bảng này thì ô Giám định viên luôn phải nhập tay.
- *  THÊM NGƯỜI MỚI: thêm một dòng "MÃ": "Họ và tên" vào bảng dưới đây. */
+ *  Đây là bảng CÀI SẴN. Người dùng tự gán mã cho từng tên trong hộp
+ *  ⚙️ Danh sách giám định viên (khóa `pti_gdv_codes`), và bảng đó THẮNG bảng này. */
 const PST_GDV_CODES = {
   CHINH05 : 'Nguyễn Hồng Chinh',
   TUYENLM : 'Lương Minh Tuyến',
@@ -5773,10 +5850,22 @@ const PST_GDV_CODES = {
 };
 /** Một từ viết hoa không dấu, có thể kèm số — hình dạng của MÃ, không phải tên người */
 const PST_GDV_CODE_RE = /^[A-Z]{2,12}\d{0,3}$/;
-/** "CHINH05" → "Nguyễn Hồng Chinh"; không có trong bảng thì trả rỗng */
+/** Chuẩn hóa một mã để so khớp: viết hoa rồi bỏ mọi thứ không phải chữ/số —
+ *  OCR hay chen dấu cách hoặc gạch vào giữa mã ("CHINH 05", "CHINH-05"). */
+const pstGdvKey = v => String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+/** Mã gặp trong khối dán mà CHƯA có tên nào nhận — để bảng soát lại mời gán tên.
+ *  pstParse() đặt lại về rỗng ở đầu mỗi lượt đọc. */
+let _pstGdvMiss = '';
+/** "CHINH05" → "Nguyễn Hồng Chinh"; không có trong bảng nào thì trả rỗng.
+ *  Bảng người dùng tự gán (hộp ⚙️ Danh sách GĐV) được hỏi TRƯỚC bảng cài sẵn. */
 function pstGdvName(v) {
-  const t = String(v == null ? '' : v).trim().toUpperCase().replace(/\s+/g, '');
-  return Object.prototype.hasOwnProperty.call(PST_GDV_CODES, t) ? PST_GDV_CODES[t] : '';
+  const t = pstGdvKey(v);
+  if (!t) return '';
+  const own = Object.prototype.hasOwnProperty;
+  // typeof: khối danh sách GĐV không có mặt khi bộ kiểm thử nạp riêng đoạn này
+  const u = (typeof getGdvCodes === 'function') ? getGdvCodes() : {};
+  if (own.call(u, t) && u[t]) return String(u[t]).trim();
+  return own.call(PST_GDV_CODES, t) ? PST_GDV_CODES[t] : '';
 }
 /** Giá trị của ô Giám định viên: mã đã biết → tên · mã lạ → RỖNG (không đề nghị
  *  điền, vì bản ảnh in tên người) · còn lại giữ nguyên tên, bỏ số điện thoại dính kèm */
@@ -5785,7 +5874,9 @@ function pstGdvVal(v) {
   if (nm) return nm;
   const s = pstOneLine(String(v == null ? '' : v)
     .replace(/(?:\+?84|0)\s*\d[\d\s.\-]{7,12}\d/, ' '));
-  return PST_GDV_CODE_RE.test(s) ? '' : s;
+  if (!PST_GDV_CODE_RE.test(s)) return s;
+  _pstGdvMiss = s.toUpperCase();      // mã lạ — mời người dùng gán tên cho nó
+  return '';
 }
 
 /** Các ô nhận được từ khối dán. Thứ tự trong mảng = thứ tự dò nhãn VÀ thứ tự
@@ -5916,6 +6007,7 @@ function pstStory(raw) {
  *  Tách thêm ở chỗ 2+ khoảng trắng đứng trước một "Nhãn:" khác, để hai cặp
  *  nằm cùng một dòng (hay gặp khi copy bảng) không bị dính vào nhau. */
 function pstParse(raw) {
+  _pstGdvMiss = '';
   const lines = String(raw == null ? '' : raw).replace(/\r/g, '').split(/\n+/)
     .flatMap(l => l.split(/\t+|\s*\|\s*/))
     .flatMap(l => l.split(/\s{2,}(?=[^:：]{2,40}[:：])/))
@@ -5983,6 +6075,25 @@ async function pasteFromClip() {
   }
 }
 
+/** Khối dán có mã GĐV lạ → mời gán tên cho mã đó ngay, thay vì im lặng bỏ qua.
+ *  Không có dòng này thì người dùng dán xong chỉ thấy ô Giám định viên trống trơn. */
+function pstGdvMissHtml() {
+  if (!_pstGdvMiss || pstGot.gdv) return '';
+  const c = esc(_pstGdvMiss);
+  return '<div class="pst-none">Hồ sơ ghi mã giám định viên <b>' + c + '</b> nhưng chưa tên nào '
+    + 'mang mã này, nên ô <b>Giám định viên</b> để trống. '
+    + '<button class="btn btn-o btn-sm" onclick="pstAddGdvCode(&quot;' + c + '&quot;)">'
+    + '⚙️ Gán tên cho mã ' + c + '</button></div>';
+}
+/** Mở hộp Danh sách GĐV với mã đã điền sẵn; thêm tên xong thì quay lại bảng dán.
+ *  Phải đóng hộp dán trước — hai hộp cùng lớp .ov nên không chồng lên nhau được. */
+function pstAddGdvCode(code) {
+  closeModal('pasteModal');
+  openGdvMgr();
+  _gdvFromPaste = true;                       // đặt SAU openGdvMgr(), vì nó tự hạ cờ
+  $('gdvNewCode').value = String(code || '');
+}
+
 /** Đọc lại khung dán → dựng bảng soát lại */
 function pasteScan() {
   pstGot = pstParse($('pasteSrc').value);
@@ -6004,7 +6115,7 @@ function pasteScan() {
           + '(bấm vào ô → <b>Ctrl+A</b> → <b>Ctrl+C</b>).'
         : '<br><br>Hãy copy kèm <b>tên trường</b> (vd. <i>Biển số:</i>, <i>Tên Gara:</i>) chứ không '
           + 'chỉ copy mỗi nội dung, rồi dán lại.')
-      + '</div>';
+      + '</div>' + pstGdvMissHtml();
   } else {
     const miss = PST_FIELDS.filter(f => !pstGot[f.k]).map(f => f.lbl);
     box.innerHTML = hit.map(f => {
@@ -6021,7 +6132,8 @@ function pasteScan() {
         + '</div>';
     }).join('')
       + (miss.length ? '<div class="pst-none">Không thấy trong khối dán: ' + esc(miss.join(' · '))
-         + '. Những ô đó nhập tay như bình thường.</div>' : '');
+         + '. Những ô đó nhập tay như bình thường.</div>' : '')
+      + pstGdvMissHtml();
   }
   pasteCount();
 }

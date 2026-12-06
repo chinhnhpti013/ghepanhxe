@@ -433,9 +433,38 @@ hoặc gõ để lọc dần (so sánh **bỏ dấu**, nên gõ \`binh\` vẫn r
 - Nút bên cạnh để **xóa** một tên khỏi danh sách.
 - Chọn tên nào thì **số điện thoại của người đó** cũng được điền lại, nếu trước đây đã nhập.
 
+Bấm nút **⚙️** cạnh ô sẽ mở hộp **Danh sách giám định viên** — ở đó còn gán được **mã GĐV
+trên hệ thống** cho từng tên, xem [[m1-ma-gdv]].
+
 Ô **Phòng / Khu vực** làm việc y như vậy, và app nhớ **tên dùng lần gần nhất** để điền sẵn
 cho hồ sơ sau.`,
-  lk: ['m1-phong', 'm1-sdt']
+  lk: ['m1-phong', 'm1-sdt', 'm1-ma-gdv']
+},
+{
+  id: 'm1-ma-gdv', mh: '1',
+  t: 'Tự đặt mã giám định viên để mã tự đổi thành tên',
+  k: 'ma gdv · ma giam dinh vien · chinh05 · tunghx · ma thanh ten · dinh nghia ma gdv · gan ma cho ten · doi ma ra ten gdv',
+  a: `Hồ sơ bồi thường chỉ ghi **mã** giám định viên (\`CHINH05\`), không ghi tên. Bạn khai báo
+một lần mã đó ứng với tên nào, từ đó **dán hồ sơ nào ô Giám định viên cũng tự có tên**.
+
+1. Bấm **⚙️** cạnh ô **Giám định viên / Thụ lý** ở khung ③.
+2. Gõ **tên** vào ô bên trái, gõ **mã** vào ô bên phải, bấm **➕ Thêm**.
+3. Tên đã có sẵn thì gõ thẳng mã vào ô nhỏ *Mã trên hệ thống* ngay dưới tên đó, rồi bấm ra ngoài.
+
+| Tên GĐV | Mã GĐV |
+|---|---|
+| Nguyễn Hồng Chinh | \`CHINH05\` |
+| Hoàng Xuân Tùng | \`TUNGHX\` |
+
+- Một người **nhiều mã** thì gõ cách nhau bằng **dấu phẩy**: \`CHINH05, CHINHNH\`.
+- Xóa trắng ô mã là **bỏ mã** của tên đó. Xóa cả tên thì mã cũng mất theo.
+- Mã gõ hoa hay thường đều được; app chỉ giữ chữ và số.
+
+Đang dán dở mà gặp mã lạ, bảng soát lại hiện ngay nút **⚙️ Gán tên cho mã…** — bấm vào,
+gõ tên, bấm Thêm là app **quay lại đúng bảng dán vừa nãy** với ô Giám định viên đã có tên.
+
+> App có sẵn vài mã thường gặp. Mã bạn tự gán **thắng** mã cài sẵn, nên gán lại là đổi được tên.`,
+  lk: ['m1-gdv', 'm1-dan-chu', 'm1-dan-bang']
 },
 {
   id: 'm1-phong', mh: '1',
@@ -484,11 +513,12 @@ Số điện thoại được nhớ **theo tên giám định viên**, không th
 Ô vừa được điền sẽ **nháy xanh** một lúc để bạn thấy app vừa thay gì.
 
 App nhận cả ba dạng chữ hay gặp: \`Nhãn: giá trị\` · nhãn một dòng rồi giá trị ở dòng dưới ·
-nhãn và giá trị cách nhau bằng dấu Tab (copy từ bảng).
+nhãn và giá trị cách nhau bằng dấu Tab (copy từ bảng). **Mã giám định viên** trong khối dán
+được đổi thành **tên người** — gán mã cho tên ở [[m1-ma-gdv]].
 
 > Bạn cũng có thể **\`Ctrl+V\` thẳng lên một ô** của khung ②/③/⑤ — nếu khối dán là nhiều dòng
 > và app nhận ra được ít nhất một ô, hộp này sẽ tự mở.`,
-  lk: ['m1-dan-anh', 'm1-dan-khongra', 'm1-dan-bang']
+  lk: ['m1-dan-anh', 'm1-dan-khongra', 'm1-dan-bang', 'm1-ma-gdv']
 },
 {
   id: 'm1-dan-khongra', mh: '1',
@@ -545,9 +575,12 @@ Mỗi dòng trong bảng có:
 Bấm **Điền vào biểu mẫu** thì chỉ những dòng **còn tích** được điền, và mỗi ô vừa đổi sẽ
 **nháy xanh** khoảng 2 giây.
 
-Mấy ô app **không đoán**, vì màn hình hồ sơ không có: **Ngày giám định**, **Phòng / Khu vực**,
-**Loại xe** — ba ô đó vẫn nhập tay.`,
-  lk: ['m1-dan-chu', 'm1-dan-anh']
+Mấy ô app **không đoán**, vì màn hình hồ sơ không có: **Phòng / Khu vực** và **Loại xe** —
+hai ô đó vẫn nhập tay.
+
+Gặp **mã giám định viên lạ** thì bảng nói rõ và mời bạn **gán tên cho mã** đó ngay —
+xem [[m1-ma-gdv]].`,
+  lk: ['m1-dan-chu', 'm1-dan-anh', 'm1-ma-gdv']
 },
 {
   id: 'm1-bocuc', mh: '1',
