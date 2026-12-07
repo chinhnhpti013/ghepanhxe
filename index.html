@@ -1922,7 +1922,7 @@ main > .foot{margin-top:auto}
   <div class="cols">
     <div>
       <div class="card">
-        <div class="card-hd"><span class="ico">👁️</span>Preview bản ảnh<span class="sp"></span>
+        <div class="card-hd"><span class="ico">👁️</span>Xem trước bản ảnh<span class="sp"></span>
           <span class="chip chip-b" id="chipPages">0 trang</span></div>
         <div class="card-bd tight">
           <div class="pv-bar">
@@ -4117,11 +4117,23 @@ function openDB() {
       // lúc openDB() chạy lần đầu thì khối ấy có thể chưa thực thi.
       if (!db.objectStoreNames.contains('scans')) db.createObjectStore('scans', { keyPath: 'id' });
       // v4 — lịch sử xử lý video của màn hình 5. Chỉ ghi THÔNG TIN (tên file, dung
-      // lượng trước/sau, cài đặt), không giự video — mỗi video nặng hàng chục MB.
+      // lượng trước/sau, cài đặt), không giữ video — mỗi video nặng hàng chục MB.
       // Tên store ghi thẳng ở đây như 'scans': hằng VD_STORE khai ở khối script cuối.
       if (!db.objectStoreNames.contains('vlogs')) db.createObjectStore('vlogs', { keyPath: 'id' });
     };
-    req.onsuccess = () => { _db = req.result; resolve(_db); };
+    // Một tab KHÁC đang giữ bản DB cũ thì trình duyệt phát `blocked` và KHÔNG
+    // phát `success` lẫn `error` — thiếu nhánh này thì Promise treo mãi, nên hồ sơ,
+    // bản nháp, tài liệu quét và lịch sử video đều lặng lẽ không nạp mà không báo gì.
+    req.onblocked = () => reject(new Error(
+      'Một tab khác của ứng dụng đang mở bản cũ của bộ nhớ. ' +
+      'Hãy đóng các tab khác rồi tải lại trang này.'));
+    req.onsuccess = () => {
+      _db = req.result;
+      // Tab này đang giữ DB mà một tab khác xin nâng bản → nhả ra, nếu không
+      // chính tab kia sẽ bị `blocked`.
+      _db.onversionchange = () => { try { _db.close(); } catch (e) {} _db = null; };
+      resolve(_db);
+    };
     req.onerror   = () => reject(req.error || new Error('Không mở được IndexedDB'));
   });
 }

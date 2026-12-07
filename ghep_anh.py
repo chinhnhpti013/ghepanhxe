@@ -255,7 +255,10 @@ def normalize_caption(text: str) -> str:
     value = re.sub(r" {2,}", " ", value).strip()
     if not value:
         return ""
-    value = re.sub(r"^(\s*[^\w]*)([a-zà-ỹ])",
+    # [\W_] = không phải chữ và không phải số — khớp `[^\p{L}\p{N}]` của
+    # normalizeCaption() bên index.html. Dùng `[^\w]` thì dấu gạch dưới lọt vào
+    # `\w` nên chú thích mở đầu bằng "_" không được viết hoa như bản web.
+    value = re.sub(r"^(\s*[\W_]*)([a-zà-ỹ])",
                    lambda m: m.group(1) + m.group(2).upper(), value)
     return _SENTENCE_START.sub(lambda m: m.group(1) + m.group(2).upper(), value)
 

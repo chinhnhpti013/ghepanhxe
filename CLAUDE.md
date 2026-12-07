@@ -597,6 +597,14 @@ khớp bản in):
 
 **AutoCorrect chú thích** (`normalizeCaption`): gộp khoảng trắng thừa, viết hoa chữ đầu và
 chữ đầu sau dấu `. ! ? …`. Chạy khi rời ô nhập và khi áp dụng chú thích gộp.
+**KHÔNG chạy cho chú thích mặc định** lấy từ tên file / tên hạng mục — tên viết thường thì
+in ra vẫn viết thường, vì đó là tên người dùng tự đặt cho thư mục, không phải câu họ gõ.
+`tests/test8.mjs` khóa đúng điều này; đừng "sửa cho đẹp" bằng cách gọi thêm `normalizeCaption()`
+trong `defaultCapOf()`.
+
+Bản Python (`normalize_caption`) dùng `[\W_]` chứ **không** phải `[^\w]`: dấu gạch dưới nằm
+trong `\w` của Python, nên `[^\w]` làm chú thích mở đầu bằng `_` không được viết hoa, lệch
+với `[^\p{L}\p{N}]` của bản web. Đã đo trên 7 chuỗi — hai bên giờ ra **y hệt nhau**.
 
 **Mô hình dữ liệu ảnh**: `state.groups[].items[] = {id, bid, file, path, cap, rot, pa}` — sửa trực tiếp,
 **không dựng lại từ danh sách file**, nhờ vậy giữ được thứ tự chèn, ảnh đã thay, góc xoay và chú thích riêng.
@@ -611,6 +619,13 @@ tập ảnh thay đổi. Mở lại app mà còn bản nháp thì có thanh mờ
 - DB `pti_ghepanh` (**v4**) với 5 store: `records` (hồ sơ lưu tay) · `draft_meta` + `draft_blobs`
   (bản nháp tự lưu) · `scans` (tài liệu của màn hình 4) · `vlogs` (lịch sử xử lý video của
   màn hình 5 — **chỉ thông tin, không giữ video**) — xem mục riêng của từng màn hình
+- **`openDB()` phải có cả `onblocked` và `onversionchange`.** Một tab khác còn giữ bản DB cũ
+  thì `indexedDB.open()` phát **`blocked`** và **không** phát `success` lẫn `error` — thiếu
+  nhánh đó thì Promise treo mãi, nên hồ sơ, bản nháp, tài liệu quét và lịch sử video đều
+  **lặng lẽ không nạp mà không báo gì**. `onblocked` nay `reject` kèm câu mời đóng các tab
+  khác; `onversionchange` thì `close()` để chính tab này không chặn tab đang xin nâng bản.
+  App vốn khuyến khích nhiều tab (bộ đếm đếm số tab đang mở), nên đây là tình huống thật.
+  Các nhánh `onupgradeneeded` đều hỏi `contains()` trước nên nâng từ bản nào cũng chạy đúng
 - Lưu thông tin + ảnh (Blob) ngay trong trình duyệt, **không tải lên internet**
 - Mở lại / tìm kiếm (theo mã hồ sơ, BKS, ga-ra, GĐV) / xóa qua nút 🗂️
 - Hồ sơ lưu kèm `loaiXe` + `sdtGdv` (hồ sơ cũ thiếu `sdtGdv` thì lấy lại từ `pti_gdv_tel`
@@ -969,6 +984,19 @@ khối đó (và hai dòng gắn listener kéo-thả ở cuối đoạn sau) đ�
 `assets/tro-ly-kb.js` + `assets/tro-ly.js` với một DOM giả có `readyState === 'loading'`,
 nên cửa sổ chat không được dựng mà `window.TroLy` vẫn đủ để kiểm.
 
+`test8.mjs` cắt **THEO TÊN**, không theo dấu mốc: các hàm lõi của màn hình 1–2 nằm rải
+trên ba khối script và xen giữa rất nhiều mã đụng DOM, nên cắt theo đoạn là không được.
+Hàm `grab(name)` của nó dựa vào một nếp **có thật của `index.html`**: mọi khai báo
+top-level bắt đầu ở **cột 0** và khối của nó kết thúc bằng một dòng mở đầu `}` / `};` / `];`
+cũng ở cột 0 — đúng nếp mà `check.py` đã dựa vào để tìm tên trùng. Nhờ vậy không cần một
+bộ phân tích cú pháp JavaScript, và **đổi tên hàm trong app thì test báo lỗi ngay**
+(`khong tim thay khai bao "…"`) thay vì âm thầm kiểm một bản cũ. DOM giả chỉ cần
+`$(id).value`, `state`, `bb` và `esc` — đó là tất cả những gì nhóm hàm này đụng tới.
+
+> **Giữ nếp cột 0 cho các khai báo top-level.** Thụt lề một `function` top-level vào
+> trong, hoặc đóng khối bằng một dòng có thụt lề, thì `grab()` không tìm thấy chỗ kết
+> thúc và `test8.mjs` **đứng ngay ở bước nạp**. `check.py` cũng mất khả năng báo tên trùng.
+
 | File | Kiểm gì |
 |---|---|
 | `test.mjs` | hàm tiện ích · đọc ZIP · Word/Excel → PDF (pdf-lib **giả lập**, ghi lại mọi lệnh vẽ) |
@@ -978,7 +1006,8 @@ nên cửa sổ chat không được dựng mà `window.TroLy` vẫn đủ để
 | `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · **không nhớ vào localStorage**, mặc định là `đang tắt · không bắt buộc`) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) · **khối tùy chọn gấp gọn `vdEncOpt`** (mặc định ẩn · ẩn mà ô *Độ phân giải* VẪN có tác dụng — khác công tắc Nâng cao) — 82 mục |
 | `test6.mjs` | **màn hình 1 · dán ẢNH chụp màn hình hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · **hộp dán chỉ nhận ảnh** (không còn `pasteSrc` lẫn `openPaste(txt)` · có `#pstDrop`/`#pstShots` · listener không tách chữ nữa) · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa · **trọn màn hình “Tiếp nhận hồ sơ và báo giá” ra đúng 5 ô người dùng đòi** · *Ngày nhập Call* không chen vào ô Ngày giám định) · **bảng mã GĐV** (7 mã ra 7 tên · chép hoa/thường lẫn lộn · OCR chen dấu cách vào giữa mã · mã lạ trả rỗng · tên người thật giữ nguyên) · **bảng mã người dùng tự gán** (thắng bảng cài sẵn · mã có gạch nối · có tác dụng ngay trong `pstParse` · `_pstGdvMiss` nhớ mã lạ và đặt lại mỗi lượt đọc) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô · **ô nhập canh phải vẫn ghép đúng cột** · cột có hai ô thì không ghép) · **Số HSBT dài** (7 đường vào: có/không dấu hai chấm · dính mã GĐV · dấu cách quanh `/` · không nhãn · nhãn hỏng · nhãn trên giá trị dưới; `Ngày nhập Call` vẫn bị chặn; ô chữ tự do không bị cắt bừa) · **mã GĐV cùng dòng với số hồ sơ** (9 đường vào: 1 hay 2+ dấu cách · mất dấu hai chấm · nhãn trên mã dưới · mã trơ trọi · dấu cách giữa mã; mã lạ vẫn mời gán tên · 5 dòng chữ tự do không bị băm · ga-ra cần phép thử tên doanh nghiệp) · **mã hoa/thường lẫn lộn không thành tên** · **hộp hỏi tên cho mã lạ** (lưu mã + tên · chip tên đã có · một tên nhiều mã · mở từ bảng dán thì quay lại · Bỏ qua/tên trống thì không lưu) · **dãy số hồ sơ bị OCR tách rời** (6 kiểu tách · cặp ghép chỉ có nửa dãy thì vá lại từ cả khối · nửa sau cũng vá được · 5 chốt an toàn: nhãn dính liền · ngày đứng sau · dãy số bên cạnh) · **mã GĐV không có chữ số** (`SONPT` · `SonPT` · `SON PT` · nhãn nói "mã" thì chữ thường cũng là mã · tên một tiếng và tên hai tiếng không dấu **không** thành mã · `_pstGdvSrc` nhớ mã đã đọc) — 85 mục |
 | `test7.mjs` | **trợ lý hướng dẫn (chatbot)**: kho hỏi đáp toàn vẹn (131 mục, không trùng mã, **mọi `[[id]]` · `lk` · `{{bai:…}}` đều có đích**, không mảng nào rỗng) · bỏ dấu (kể cả `đ`) · tách từ · khái niệm đồng nghĩa · **59 câu hỏi tự do ra đúng mục, câu nào cũng *chắc*** · mọi mục tự tìm lại được bằng chính câu hỏi của nó · lọc theo mảng · **không đoán bừa** (chữ vô nghĩa và câu ngoài phạm vi phải ra *chưa chắc*; `TL_COV ≥ 0,45`; 4 câu từng bị một mục dài cướp) · markdown-lite (bảng · khối mã · trích dẫn · dòng tiếp của một mục · 4 thẻ hành động · **không lọt thẻ HTML** · dấu `*` trong `` `mã` `` không thành chữ đậm · dựng cả kho ra ~100KB HTML) · `window.TroLy` đủ hàm · ba trang đều nạp `assets/tro-ly.js` — 26 mục |
-| `check.py` | **chạy** `node --check` từng khối `<script>` · báo tên khai báo trùng giữa các khối · soát **hằng thiết kế PDF dùng chung** (`FOOTER_FS` · `FOOT_SKEW` · `SITE_URL`) khớp giữa `index.html` và `ghep_anh.py` |
+| `test8.mjs` | **màn hình 1–2 · phần LÕI của cả dự án**: phân trang (13 ảnh → 3 trang · ghép liên tục qua nhiều hạng mục · `chitiet` xếp y `hientruong` vì tiền tố `0.` đã bỏ · số ảnh/trang lạ lùi về mặc định · **bảng `GRID` chốt nguyên văn** và **lưới thuận chiều trang** — `cols×rows = per` một mình KHÔNG đủ, 4×3 cũng bằng 12) · số thứ tự ảnh liên tục qua các trang + `capLine` + `printNoMap` khớp nhau · **bố cục tự động `giayto`** (đúng ví dụ 7 file → 3 trang của `huong-dan.html` mục A4 · 2.x · 3.x · ≥4 · dồn chung trang khác hạng mục · tiền tố lấy từ tên thư mục · ảnh không tiền tố xuống cuối · tên máy ảnh `20261114_…` không thành tiền tố) · chú thích mặc định (`capName` bỏ chữ số · 3 nguồn `capSrc` · chú thích tự gõ thắng · `GIAYTO_NAMES` giữ "A4"/"A5" · đổi tên hạng mục thì tên đó thắng · **mặc định KHÔNG chạy AutoCorrect**) · header 3 dòng (cỡ 15/14/14 · dòng 2–3 cùng nhóm `b` · `Địa điểm tại Gara` chỉ ở `chitiet` · thiếu mã hồ sơ/ngày thì bỏ hẳn đoạn · chế độ xem trước `{…}`) · `normLoai` · `footerText` · **bảng hạng mục biên bản** (gộp theo `tên|phương án` · thứ tự ảnh · `UNGROUPED` lấy `capOf` · `bbSyncRows` giữ cả lựa chọn `—` rỗng · `bbSyncRows(true)` đặt lại) — 50 mục |
+| `check.py` | **chạy** `node --check` từng khối `<script>` · báo tên khai báo trùng giữa các khối · soát **mọi thứ dùng chung** giữa `index.html` và `ghep_anh.py`: **14 hằng** thiết kế PDF (`FOOTER_FS` · `FOOT_SKEW` · `SITE_URL` · lề · header · chân trang · chú thích · khoảng cách ô · logo · `HEAD_X` · `SEG_GAP` · `HEAD_PAD` · `LINE_SP`) · **6 bảng** (`GRID` · `PERPAGE_DEFAULT` · `GIAYTO_RULES` · `GIAYTO_BIG` · `PDF_NAME` ↔ `PDF_NAME_MAP` · `LOAI_MAP` ↔ `LOAI_GD_MAP`) · **màu in `#1976D2` ở cả 7 chỗ** (token `--print` · 3 rule CSS của trang A4 xem trước · `BLUE()` · `BLUE_HEADER` · `BLUE_CAPTION`) |
 | `check_ids.py` | mọi `$('id')` của màn hình 3, **4 và 5** có id thật · mọi `onclick=` có hàm thật |
 
 **Năm bẫy đã sửa, đừng lặp lại:**
@@ -2021,6 +2050,15 @@ Toàn bộ giao diện chạy bằng **design token** ở đầu `<style>`; mu�
 (trang hướng dẫn tự chứa CSS) nên **đổi màu phải đổi ở cả 2 file**, kể cả 3 khối của
 `huong-dan.html`: `:root`, `@media (prefers-color-scheme: dark) :root:not([data-theme="light"])`
 và `:root[data-theme="dark"]`.
+
+> **Đã từng trôi thật — soát lại khi đổi màu.** Rà soát 07/12/2026 thấy **7 token nền tối**
+> (`--brand` · `--brand-d` · `--brand-soft` · `--green` · `--green-soft` · `--red` · `--red-soft`)
+> và **2 bóng đổ nền sáng** của `huong-dan.html` lệch khỏi `index.html`. Nhìn thấy được:
+> `openGuide()` mở hướng dẫn trong **iframe ngay bên trong app** với `?theme=tối`, nên ở nền
+> tối người dùng thấy xanh/lục/đỏ của hướng dẫn khác hẳn app bao quanh nó. Bóng đổ của hướng
+> dẫn khi đó còn dùng `rgba(15,23,42)` trong khi `--text` của chính nó là `#102A43`
+> = `rgb(16,42,67)`. Đã đồng bộ. Cách soát nhanh: trích token của cả hai file bằng regex
+> `(--[a-z0-9-]+)\s*:\s*([^;}]+)` rồi so từng khóa — nhanh hơn và chắc hơn đọc bằng mắt.
 
 | Nhóm token | Giá trị sáng | Dùng ở đâu |
 |---|---|---|
