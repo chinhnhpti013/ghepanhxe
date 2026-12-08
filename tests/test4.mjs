@@ -398,7 +398,10 @@ try {
 } catch (e) { bad('scWarp', e); }
 
 console.log('\n== Bộ lọc làm rõ ==');
-for (const m of ['auto', 'gray', 'bw', 'color', 'cbw', 'none']) {
+// Chỉ 4 bộ lọc CÒN ĐƯỢC CHỌN. "bw" và "color" đã bị bỏ khỏi SC_FILTS (08/12/2026);
+// hai nhánh cùng tên trong scEnhance() chỉ còn là MỐC SO SÁNH của hai phép thử cbw
+// ngay dưới đây — xem phép thử "Hai bộ lọc ĐÃ BỎ khỏi danh sách".
+for (const m of ['auto', 'gray', 'cbw', 'none']) {
   try {
     // trang có bóng tối dần từ trái sang phải — đúng kiểu chụp bằng điện thoại
     const cv = Canvas.createCanvas(360, 480);
@@ -419,11 +422,6 @@ for (const m of ['auto', 'gray', 'bw', 'color', 'cbw', 'none']) {
       ok('none — để nguyên ảnh gốc', `nền trái/phải ${after.l.toFixed(0)}/${after.r.toFixed(0)}`);
       continue;
     }
-    if (m === 'bw') {
-      const d = cv.getContext('2d').getImageData(0, 0, 360, 480).data;
-      for (let i = 0; i < d.length; i += 4)
-        if (d[i] !== 0 && d[i] !== 255) throw new Error('"bw" ra màu trung gian: ' + d[i]);
-    }
     // nền phải sáng đều lên (bóng bị xoá), nét chữ vẫn phải tối hơn nền rõ rệt
     if (!(after.r > before.r + 25)) throw new Error('bóng chưa bị xoá: '
       + before.r.toFixed(0) + ' → ' + after.r.toFixed(0));
@@ -439,6 +437,8 @@ console.log('\n== Bộ lọc "Màu — nét rõ": nền trắng, giữ màu ==')
 try {
   // Bộ lọc này phải làm được CẢ HAI việc mà bw và color mỗi bên chỉ làm được một:
   // nền trắng tinh + chữ đen hẳn (như bw) NHƯNG con dấu đỏ vẫn còn màu (như color).
+  // bw/color KHÔNG còn trong droplist — ở đây chúng chỉ là MỐC SO SÁNH, gọi thẳng
+  // scEnhance() để chứng minh cbw đã gộp được việc của cả hai.
   const a = pageWithStamp(), b = pageWithStamp();
   globalThis.__cv = a; ev('scEnhance(__cv, "cbw")');
   globalThis.__cv = b; ev('scEnhance(__cv, "bw")');
@@ -511,17 +511,38 @@ try {
 console.log('\n== Bộ lọc mặc định của trang mới ==');
 try {
   // Ô "Bộ lọc làm rõ cho tất cả" để ở "— giữ riêng tếng trang —" (giá trị rỗng) thì
-  // trang mới phải lấy SC_FILT_DEF = 'color': bộ lọc này không ép nền ra trắng nên không
-  // bao giờ ăn mất nét chữ nhạt, con dấu đỏ hay mực bút xanh của giấy tờ xe.
+  // trang mới phải lấy SC_FILT_DEF = 'cbw' — bộ lọc GIỮ MÀU duy nhất còn lại, nên nó
+  // không ăn mất con dấu đỏ hay mực bút xanh của giấy tờ xe.
   vals.scFiltAll = '';
   const def = ev('scDefFilt()');
-  if (def !== 'color') throw new Error('bộ lọc mặc định phải là "color", đang là ' + def);
-  vals.scFiltAll = 'bw';
-  if (ev('scDefFilt()') !== 'bw')
+  if (def !== 'cbw') throw new Error('bộ lọc mặc định phải là "cbw", đang là ' + def);
+  vals.scFiltAll = 'auto';
+  if (ev('scDefFilt()') !== 'auto')
     throw new Error('chọn bộ lọc cho tất cả thì trang mới phải theo');
   vals.scFiltAll = '';
   ok('trang mới dùng bộ lọc giữ màu', ev('SC_FILTS[SC_FILT_DEF]'));
 } catch (e) { bad('scDefFilt', e); }
+
+console.log('\n== Hai bộ lọc ĐÃ BỎ khỏi danh sách ==');
+try {
+  // Người dùng yêu cầu bỏ "Đen trắng — nét nhất, nhẹ nhất" và "Màu — giữ màu, bỏ bóng
+  // tối" (08/12/2026). SC_FILTS là NGUỒN DUY NHẤT của cả 3 droplist + droplist của từng
+  // thẻ trang, nên mất khỏi bảng là mất khỏi giao diện. Đừng dựng lại.
+  const keys = ev('Object.keys(SC_FILTS)');
+  for (const k of ['bw', 'color'])
+    if (keys.indexOf(k) >= 0) throw new Error('bộ lọc "' + k + '" vẫn còn trong SC_FILTS');
+  if (keys.join(',') !== 'auto,gray,cbw,none')
+    throw new Error('danh sách bộ lọc không đúng: ' + keys.join(','));
+  // Tài liệu đã lưu từ bản cũ còn ghi filt:'bw' / 'color' thì phải lùi về mặc định,
+  // chứ không được giữ một bộ lọc không còn trong droplist (đường của scLibOpen).
+  for (const k of ['bw', 'color', 'xyz'])
+    if (ev('SC_FILTS[' + JSON.stringify(k) + '] ? ' + JSON.stringify(k) + ' : SC_FILT_DEF') !== 'cbw')
+      throw new Error('tài liệu cũ có filt:"' + k + '" không lùi về mặc định');
+  // Và không chỗ nào trong index.html viết tay <option> cho hai bộ lọc đó nữa.
+  if (/<option[^>]*value="(bw|color)"/.test(html))
+    throw new Error('index.html còn <option> viết tay cho bộ lọc đã bỏ');
+  ok('bw + color đã mất khỏi SC_FILTS và mọi droplist', 'còn lại: ' + keys.join(' · '));
+} catch (e) { bad('bộ lọc đã bỏ', e); }
 
 console.log('\n== Nạp trang & xử lý ==');
 vals.scQual = '1400';
@@ -635,7 +656,7 @@ try {
     return crypto.createHash('md5').update(b).digest('hex').slice(0, 10);
   };
   const diff = [];
-  for (const filt of ['auto', 'gray', 'bw', 'color', 'cbw'])
+  for (const filt of ['auto', 'gray', 'cbw', 'none'])
     if ((await h(filt, false)) !== (await h(filt, true))) diff.push(filt);
   if (diff.length) throw new Error('bộ nhớ làm đổi ảnh ra ở bộ lọc: ' + diff.join(', '));
   if (!ev('_scWarpCache')) throw new Error('không nhớ lại trang đã chỉnh thẳng');
@@ -644,7 +665,7 @@ try {
   ev('scn.pages[0].filt = ' + JSON.stringify(of));
   ev('scn.pages[0].dirty = true'); ev('scRunQueue()');
   await waitIdle();
-  ok('đổi bộ lọc dùng lại bản đã chỉnh thẳng — ảnh ra khớp từng byte ở cả 5 bộ lọc');
+  ok('đổi bộ lọc dùng lại bản đã chỉnh thẳng — ảnh ra khớp từng byte ở cả 4 bộ lọc');
 } catch (e) { bad('bộ nhớ trang đã chỉnh thẳng', e); }
 
 console.log('\n== Xuất PDF / JPG ==');

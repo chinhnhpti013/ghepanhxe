@@ -1536,7 +1536,7 @@ Tối đa **3000 hàng** mỗi sheet; cắt bớt thì app nói rõ ở khối k
 trong trình duyệt:
 
 - **Cắt viền** và **chỉnh thẳng** trang bị chụp xiên.
-- **Làm rõ chữ** — bỏ bóng tay, bỏ vệt sáng đèn, nền ra trắng (6 bộ lọc).
+- **Làm rõ chữ** — bỏ bóng tay, bỏ vệt sáng đèn, nền ra trắng (4 bộ lọc).
 - **Ký · ghi chú · đóng dấu** lên trang.
 - **Xuất PDF hoặc JPG**, **chia sẻ** thẳng sang Zalo / email.
 - **Đọc chữ (OCR)** thành \`.txt\`, \`.docx\` hoặc **PDF tìm kiếm được**.
@@ -1620,20 +1620,21 @@ Xoay một trang cũng đưa nó **về trọn ảnh** trên khung mới.`,
 },
 {
   id: 'm4-loc', mh: '4',
-  t: 'Sáu bộ lọc làm rõ chữ',
-  k: 'bo loc · lam ro chu · 6 bo loc · tu dong · xam · den trang · mau · mau net ro · de nguyen',
+  t: 'Bốn bộ lọc làm rõ chữ',
+  k: 'bo loc · lam ro chu · 4 bo loc · bon bo loc · tu dong · xam · mau net ro · de nguyen · mat bo loc den trang · mat bo loc mau',
   a: `Chọn trong khối **⚙ Bộ lọc & độ phân giải** — khối này nằm ở mục
 **1 · Làm cho tất cả các trang** và **luôn hiện sẵn**, không phải mở gì. Đặt được cho
 từng trang hoặc cho tất cả:
 
 | Bộ lọc | Làm gì |
 |---|---|
+| **Màu — nét rõ** *(mặc định)* | nền trắng tinh, chữ đen đậm và sắc, **giữ dấu đỏ / mực xanh**, và **xoá được vệt mờ / watermark** |
 | **Tự động** | nền trắng, chữ rõ — bản dùng chung cho giấy tờ đen trắng |
 | **Xám** | như trên nhưng giữ sắc độ xám, không ép trắng mạnh |
-| **Đen trắng** | chỉ còn đen và trắng — file nhẹ nhất, **nhưng xoá mất dấu đỏ và chữ ký bút xanh** |
-| **Màu** *(mặc định)* | giữ màu, bỏ bóng tối — **giữ được dấu đỏ, mực xanh, ảnh màu** |
-| **Màu — nét rõ** | nền trắng tinh, chữ đen đậm hơn, dấu đỏ / bút xanh rõ màu hơn, và **xoá được vệt mờ / watermark** |
 | **Để nguyên** | không xử lý gì |
+
+Trước đây còn hai lựa chọn **Đen trắng** và **Màu — giữ màu, bỏ bóng tối**; cả hai **đã được
+bỏ**. Việc của *Màu — giữ màu* nay do **Màu — nét rõ** làm, và nó còn cho nền trắng hơn.
 
 Cốt lõi của mọi bộ lọc là **chia cho nền**: app ước lượng độ sáng của chính tờ giấy rồi lấy
 ảnh chia cho nó — bóng tay, vệt sáng đèn và giấy ngà đều biến mất, nét mực giữ nguyên.`,
@@ -1643,16 +1644,12 @@ Cốt lõi của mọi bộ lọc là **chia cho nền**: app ước lượng đ
   id: 'm4-locnao', mh: '4',
   t: 'Nên chọn bộ lọc nào?',
   k: 'chon bo loc nao · nen dung loc gi · loc tot nhat · mat con dau · mat con dau do · mat chu ky · quet mat dau do',
-  a: `- **Giấy tờ xe có con dấu đỏ hoặc chữ ký bút xanh** → **Màu** *(mặc định)*. Nó không ép
-  nền ra trắng nên không bao giờ ăn mất nét chữ nhạt, dấu đỏ hay mực xanh — thứ mà giấy tờ xe
-  lúc nào cũng có.
-- **Giấy có watermark, chữ "BẢN SAO" in mờ, nền hoa văn, giấy kẻ ô mờ** → **Màu — nét rõ**.
-  Nó xoá vệt mờ mà giữ nét thật.
-- **Văn bản đen trắng thuần, cần file nhẹ nhất** → **Đen trắng**.
+  a: `- **Giấy tờ xe có con dấu đỏ hoặc chữ ký bút xanh, hoặc có watermark / chữ "BẢN SAO" in
+  mờ / nền hoa văn** → **Màu — nét rõ** *(mặc định)*. Cứ để vậy là xong cho gần như mọi
+  giấy tờ xe: nó giữ dấu đỏ và mực xanh, cho nền trắng tinh, và xoá vệt mờ mà giữ nét thật.
+- **Giấy tờ đen trắng thuần, chụp bị bóng tay hoặc vệt sáng đèn** → **Tự động**.
+- **Trang có ảnh hoặc chữ ký bút chì nhạt** → **Xám** (giữ sắc độ mềm hơn, không ép trắng mạnh).
 - **Ảnh đã đẹp sẵn** → **Để nguyên**.
-
-> **Đừng dùng Đen trắng cho giấy có dấu đỏ** — ngưỡng của nó coi mảng màu đều là nền và sẽ
-> **xoá sạch con dấu và chữ ký bút xanh**.
 
 Thử nhanh: mở **xem to** một trang rồi đổi bộ lọc ngay trong đó — xem [[m4-xemto]].`,
   lk: ['m4-loc', 'm4-xemto']
@@ -2530,14 +2527,13 @@ App **chỉnh thẳng phối cảnh**, nên trang chụp xiên ra hình chữ nh
 > Trang cần xoay thì **xoay trước, cắt sau** — xoay làm trang trở về trọn ảnh.` },
     { t: 'Bước 3 · Chọn bộ lọc đúng',
       a: `Khối **⚙ Bộ lọc & độ phân giải** ở mục **1 · Làm cho tất cả các trang** luôn hiện
-sẵn. Mặc định là **Màu** — và với giấy tờ xe thì cứ để vậy: nó **giữ được con dấu đỏ và
-chữ ký bút xanh**.
+sẵn. Mặc định là **Màu — nét rõ** — và với giấy tờ xe thì cứ để vậy: nó **giữ được con dấu
+đỏ và chữ ký bút xanh**, cho **nền trắng tinh**, và **xoá vệt mờ** (chữ "BẢN SAO" in mờ, nền
+hoa văn, giấy kẻ ô mờ).
 
 Đổi khi:
-- Giấy có **watermark / chữ "BẢN SAO" in mờ / nền hoa văn** → **Màu — nét rõ**.
-- Văn bản **đen trắng thuần**, cần file nhẹ nhất → **Đen trắng**.
-
-> ⚠️ **Đừng dùng Đen trắng cho giấy có dấu đỏ** — nó sẽ **xoá sạch con dấu và chữ ký bút xanh**.
+- Giấy **đen trắng thuần** chụp bị bóng tay hoặc vệt sáng đèn → **Tự động**.
+- Trang có **ảnh hoặc chữ ký bút chì nhạt** → **Xám**.
 
 **Bấm vào ảnh nhỏ** để xem to, và đổi bộ lọc ngay trong khung xem. Nút **⇄ Ảnh gốc** cho thấy
 bộ lọc đã làm được gì.` },

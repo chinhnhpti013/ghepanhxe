@@ -1002,7 +1002,7 @@ bộ phân tích cú pháp JavaScript, và **đổi tên hàm trong app thì tes
 | `test.mjs` | hàm tiện ích · đọc ZIP · Word/Excel → PDF (pdf-lib **giả lập**, ghi lại mọi lệnh vẽ) |
 | `test2.mjs` | 6 công cụ PDF + Office → PDF + luồng giao diện (pdf-lib **thật** + font thật) · **công tắc gấp gọn `tzOpt`** (mặc định ẩn · nhớ vào `localStorage` · `split`/`pages` luôn mở) — 23 mục |
 | `test3.mjs` | nén PDF · PDF→ảnh · ảnh→PDF · đổi định dạng ảnh (**node-canvas** + **pdfjs-dist**) — 13 mục |
-| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 6 bộ lọc (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) · **hai khối tùy chọn gấp gọn** (mặc định ẩn · `scRender()` không đóng mất khối đang mở) · **khối ⚙ Bộ lọc & độ phân giải luôn hiện** (không còn `scPgOpt{On,Bd,Tag}` trong `index.html`) · **hai thẻ gấp gọn cả thân** (*Ký · ghi chú · đóng dấu* và *Chỉnh sửa file PDF*: thân đóng sẵn, đầu thẻ + chip ở lại) — 44 mục |
+| `test4.mjs` | **màn hình 4**: ma trận phối cảnh · tìm mép giấy (kèm **bản scan sẵn: không cắt theo đường kẻ bảng**) · chỉnh thẳng · 4 bộ lọc còn được chọn (riêng `cbw` có 2 phép thử: con dấu đỏ · xoá watermark + giữ nét nguyên bản — hai phép thử này gọi thẳng `scEnhance(…,'bw'/'color')` làm mốc so sánh) · **hai bộ lọc đã bỏ** (`bw`/`color` không còn trong `SC_FILTS`, không còn `<option>` viết tay, tài liệu cũ lùi về mặc định) · nạp trang → xuất PDF/JPG · dấu & ghi chú · .txt/.docx/PDF tìm kiếm được · **nạp PDF giữ trọn trang** · **bộ nhớ trang đã chỉnh thẳng (khớp từng byte)** · xoay trang · chạy thử hai lớp phủ · **trang mới giữ trọn ảnh gốc + 🔍 dò lại cắt đúng tờ giấy** · **bộ lọc mặc định** · **thẻ Ký · ghi chú · đóng dấu** · **tải ảnh chữ ký có sẵn** (bỏ nền giấy kể cả chỗ có bóng · giữ PNG trong suốt · từ chối đuôi lạ) · **hai khối tùy chọn gấp gọn** (mặc định ẩn · `scRender()` không đóng mất khối đang mở) · **khối ⚙ Bộ lọc & độ phân giải luôn hiện** (không còn `scPgOpt{On,Bd,Tag}` trong `index.html`) · **hai thẻ gấp gọn cả thân** (*Ký · ghi chú · đóng dấu* và *Chỉnh sửa file PDF*: thân đóng sẵn, đầu thẻ + chip ở lại) — 43 mục |
 | `test5.mjs` | **màn hình 5**: mốc thời gian (kể cả bẫy làm tròn 12,999s) · đại số các đoạn cắt · luồng cắt đầu/cuối/giữa/chia/nhiều đoạn · khổ hình ra (crop · xoay · cạnh ngắn · cạnh chẵn · không phóng to) · quy dung lượng mục tiêu ra bitrate (+ kiểm ngược, sàn bitrate, tự hạ khổ hình) · dò định dạng-codec với `isTypeSupported` giả lập · đọc .srt/.vtt · danh sách việc xuất (ghép · cả loạt · mỗi đoạn một file) · tên file tự tạo · **vẽ một khung hình** bằng node-canvas (cắt khung · xoay · lật · giữ tỷ lệ · chữ · phụ đề) · chụp ảnh · lịch sử · **công tắc ẩn/hiện thẻ Nâng cao** (tắt thì cắt khung/xoay/chữ/phụ đề/tốc độ ngừng tác dụng · cài đặt không bị xóa · đầu thẻ ở lại · **không nhớ vào localStorage**, mặc định là `đang tắt · không bắt buộc`) · **nhịp khung & chất lượng** (vdAutoFps hạ 60→30 FPS để giữ khổ hình · sàn 30 FPS · vdProg giữ vạch) · **gói .zip** (đọc lại bằng tzUnzip, khớp từng byte, kiểu store · tên file · ngưỡng VD_ZIP_MAX) · **thời lượng file ra** (đã bỏ ô Chạy nhanh: không còn khóa `turbo` lẫn ô #vdTurbo · tắt tiếng không rút ngắn file · chỉ `o.speed` mới rút ngắn · dự tính thời gian xử lý = thời lượng file ra) · **khối tùy chọn gấp gọn `vdEncOpt`** (mặc định ẩn · ẩn mà ô *Độ phân giải* VẪN có tác dụng — khác công tắc Nâng cao) — 82 mục |
 | `test6.mjs` | **màn hình 1 · dán ẢNH chụp màn hình hồ sơ**: 3 dạng chữ hay gặp (nhãn:giá trị · nhãn trên/giá trị dưới · bảng có tab + 2 cặp một dòng) · 4 nhãn gài bẫy (*Điện thoại GĐV* · *Điện thoại chủ xe* · *Địa chỉ chủ xe* · *Địa điểm tổn thất*) · cả một màn hình hồ sơ 21 dòng ra đúng 10 ô · biển số (9 dạng, kể cả `29A12345` và `14B1-234.56`) · mã hồ sơ giữ nguyên dấu phân cách · ngày (6 dạng) · điện thoại (5 dạng) · **hộp dán chỉ nhận ảnh** (không còn `pasteSrc` lẫn `openPaste(txt)` · có `#pstDrop`/`#pstShots` · listener không tách chữ nữa) · **đúng màn hình hồ sơ PTI** (dòng *Số hồ sơ + Mã GĐV* · ô *Diễn biến tai nạn* ra tên lái xe · bốn nhãn chứa chữ “Gara” · bôi đen cả trang chỉ còn nhãn thì không nhận bừa · **trọn màn hình “Tiếp nhận hồ sơ và báo giá” ra đúng 5 ô người dùng đòi** · *Ngày nhập Call* không chen vào ô Ngày giám định) · **bảng mã GĐV** (7 mã ra 7 tên · chép hoa/thường lẫn lộn · OCR chen dấu cách vào giữa mã · mã lạ trả rỗng · tên người thật giữ nguyên) · **bảng mã người dùng tự gán** (thắng bảng cài sẵn · mã có gạch nối · có tác dụng ngay trong `pstParse` · `_pstGdvMiss` nhớ mã lạ và đặt lại mỗi lượt đọc) · **đọc ảnh chụp màn hình** (gộp từ thành ô · tách ô theo khoảng trống · ghép nhãn-trên/giá-trị-dưới đúng cột · giá trị cách quá xa thì không ghép · bỏ từ đọc kém · ảnh → `pstParse` ra 3 ô · **ô nhập canh phải vẫn ghép đúng cột** · cột có hai ô thì không ghép) · **Số HSBT dài** (7 đường vào: có/không dấu hai chấm · dính mã GĐV · dấu cách quanh `/` · không nhãn · nhãn hỏng · nhãn trên giá trị dưới; `Ngày nhập Call` vẫn bị chặn; ô chữ tự do không bị cắt bừa) · **mã GĐV cùng dòng với số hồ sơ** (9 đường vào: 1 hay 2+ dấu cách · mất dấu hai chấm · nhãn trên mã dưới · mã trơ trọi · dấu cách giữa mã; mã lạ vẫn mời gán tên · 5 dòng chữ tự do không bị băm · ga-ra cần phép thử tên doanh nghiệp) · **mã hoa/thường lẫn lộn không thành tên** · **hộp hỏi tên cho mã lạ** (lưu mã + tên · chip tên đã có · một tên nhiều mã · mở từ bảng dán thì quay lại · Bỏ qua/tên trống thì không lưu) · **dãy số hồ sơ bị OCR tách rời** (6 kiểu tách · cặp ghép chỉ có nửa dãy thì vá lại từ cả khối · nửa sau cũng vá được · 5 chốt an toàn: nhãn dính liền · ngày đứng sau · dãy số bên cạnh) · **mã GĐV không có chữ số** (`SONPT` · `SonPT` · `SON PT` · nhãn nói "mã" thì chữ thường cũng là mã · tên một tiếng và tên hai tiếng không dấu **không** thành mã · `_pstGdvSrc` nhớ mã đã đọc) — 85 mục |
 | `test7.mjs` | **trợ lý hướng dẫn (chatbot)**: kho hỏi đáp toàn vẹn (131 mục, không trùng mã, **mọi `[[id]]` · `lk` · `{{bai:…}}` đều có đích**, không mảng nào rỗng) · bỏ dấu (kể cả `đ`) · tách từ · khái niệm đồng nghĩa · **59 câu hỏi tự do ra đúng mục, câu nào cũng *chắc*** · mọi mục tự tìm lại được bằng chính câu hỏi của nó · lọc theo mảng · **không đoán bừa** (chữ vô nghĩa và câu ngoài phạm vi phải ra *chưa chắc*; `TL_COV ≥ 0,45`; 4 câu từng bị một mục dài cướp) · markdown-lite (bảng · khối mã · trích dẫn · dòng tiếp của một mục · 4 thẻ hành động · **không lọt thẻ HTML** · dấu `*` trong `` `mã` `` không thành chữ đậm · dựng cả kho ra ~100KB HTML) · `window.TroLy` đủ hàm · ba trang đều nạp `assets/tro-ly.js` — 26 mục |
@@ -1228,10 +1228,22 @@ trên trang, ô đen) có cực đại thấp, không chặn sàn thì nó bị 
 |---|---|
 | `auto` | chia cho nền → giãn tương phản phân vị 4,5%–90% → gamma 0,82 |
 | `gray` | như trên, phân vị 1,2%–98,5%, không gamma |
-| `bw` | ngưỡng **theo vùng** (so với mờ hộp bán kính `cạnh/90`, trừ 10) → chỉ 0 hoặc 255 |
-| `color` *(**mặc định** của trang mới, hằng `SC_FILT_DEF`)* | chia cho nền **từng kênh R/G/B** — giữ dấu đỏ, mực xanh, ảnh màu |
-| `cbw` | **Màu — nét rõ**: nền trắng tinh, nét sắc hơn `bw`, **chữ đen đậm hơn** và **dấu đỏ / mực xanh rõ màu hơn** nhưng **không ép nét thành đen tuyền**, và **vệt mờ / watermark bị xoá** |
+| `cbw` *(**mặc định** của trang mới, hằng `SC_FILT_DEF`)* | **Màu — nét rõ**: nền trắng tinh, nét sắc hơn `bw`, **chữ đen đậm hơn** và **dấu đỏ / mực xanh rõ màu hơn** nhưng **không ép nét thành đen tuyền**, và **vệt mờ / watermark bị xoá** |
 | `none` | để nguyên |
+
+> ### Hai bộ lọc ĐÃ BỎ khỏi droplist (08/12/2026) — đừng dựng lại
+> Người dùng yêu cầu bỏ **`bw`** (*Đen trắng — nét nhất, nhẹ nhất*) và **`color`**
+> (*Màu — giữ màu, bỏ bóng tối*) khỏi khối ⚙ *Bộ lọc & độ phân giải*. Vì `SC_FILTS` là
+> **nguồn duy nhất** của cả 3 droplist cộng droplist của từng thẻ trang, chỉ cần bỏ hai khoá
+> đó khỏi bảng là chúng mất khỏi toàn bộ giao diện. Danh sách còn lại: `auto` · `gray` ·
+> `cbw` · `none`.
+>
+> **Hai nhánh `mode === 'bw'` và `mode === 'color'` trong `scEnhance()` thì GIỮ** — chúng là
+> **mốc so sánh** của hai phép thử `cbw` trong `tests/test4.mjs`: `cbw` phải sắc ngang `bw`
+> (đếm điểm xám nhờ nhờ), phải giữ màu con dấu trong khi `bw` xoá sạch, phải xoá được vệt mờ
+> mà `color` còn để lại, và phải **không** ép chữ mực nhạt thành đen như `bw`. Không đường nào
+> của giao diện gọi tới chúng nữa; tài liệu đã lưu còn ghi `filt: 'bw'` / `'color'` thì
+> `scLibOpen()` lùi về `SC_FILT_DEF` như với mọi tên bộ lọc lạ.
 
 **`cbw` — cách làm:** ba việc một lượt — ① nền **trắng tinh** · ② nét chữ **đậm và sắc**
 (chữ đen đậm thêm, dấu đỏ / bút xanh rõ màu thêm, mép chữ sắc hơn — nhưng **bề dày nét không đổi**
@@ -1291,12 +1303,14 @@ chữ mực nhạt **156 → 131** (vẫn trong khoảng 95–200 mà phép th�
 > `bw` thì **xoá sạch con dấu đỏ và chữ ký bút xanh** (giữa một mảng màu đều, ngưỡng vùng coi
 > là nền) — phép thử kiểm đúng điều đó để chứng minh `cbw` khác `bw` ở chỗ nào.
 
-**Bộ lọc mặc định là `SC_FILT_DEF = 'color'`** (“Màu — giữ màu, bỏ bóng tối”), dùng bởi
+**Bộ lọc mặc định là `SC_FILT_DEF = 'cbw'`** (“Màu — nét rõ, nền trắng, xoá vệt mờ”), dùng bởi
 `scDefFilt()` khi ô *Bộ lọc làm rõ cho tất cả* để ở “giữ riêng từng trang”, và làm
-phương án dự phòng khi đọc hồ sơ cũ có tên bộ lọc lạ. Chọn `color` vì nó **không ép
-nền ra trắng** nên không bao giờ ăn mất nét chữ nhạt, con dấu đỏ hay mực bút xanh —
-thứ mà giấy tờ xe lúc nào cũng có. Đổi hằng này thì phải sửa `huong-dan.html` mục C3
-(đang ghi *mặc định của trang mới*) và dòng `.hint` dưới ô `#scFiltAll`.
+phương án dự phòng khi đọc hồ sơ cũ có tên bộ lọc lạ. Sau khi bỏ `color`, đây là bộ lọc
+**giữ màu duy nhất còn lại**, nên nó là mặc định: giấy tờ xe lúc nào cũng có con dấu đỏ và
+mực bút xanh, mà `cbw` giữ được cả hai — cộng thêm nền trắng tinh và xoá vệt mờ.
+(Trước 08/12/2026 mặc định là `color`, chọn vì nó không ép nền ra trắng.)
+Đổi hằng này thì phải sửa `huong-dan.html` mục C3 (đang ghi *mặc định của trang mới*) và
+dòng `.hint` dưới ô `#scFiltAll`.
 
 **3 droplist bộ lọc dựng từ `SC_FILTS` bằng `scFillFiltSelects()`** (`#scFiltAll` · `#scCropFilt` ·
 `#scPvFilt`, cộng droplist của từng thẻ trang do `scRender()` dựng). Trước đây 2 chỗ viết tay

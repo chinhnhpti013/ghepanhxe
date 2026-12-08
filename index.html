@@ -2299,7 +2299,7 @@ main > .foot{margin-top:auto}
               <div class="fg"><label>Bộ lọc làm rõ cho tất cả</label>
                 <!-- Danh sách bộ lọc do scFillFiltSelects() dựng từ SC_FILTS — đừng viết tay -->
                 <select id="scFiltAll" onchange="scFiltAllApply()"></select>
-                <span class="hint">trang mới nạp dùng <b>Màu — giữ màu, bỏ bóng tối</b></span></div>
+                <span class="hint">trang mới nạp dùng <b>Màu — nét rõ</b></span></div>
               <div class="fg"><label>Độ phân giải trang quét</label>
                 <select id="scQual" onchange="scReprocAll()">
                   <option value="1400">Nhẹ — cạnh dài 1400px (~150 DPI A4)</option>
@@ -3497,7 +3497,7 @@ main > .foot{margin-top:auto}
 //  CONST & UTILS
 // ════════════════════════════════════════════════════════
 const APP_VERSION = 'v2.0';
-const APP_BUILD   = '2026-12-06.5';
+const APP_BUILD   = '2026-12-08.1';
 
 const LOAI_MAP = {
   chitiet:    'Giám định chi tiết xe ô tô BKS',
@@ -11139,20 +11139,26 @@ const SC_EDGE_OUT  = .85;   // ngoài phải tối hơn mức giấy (phân vị
 const SC_EDGE_IN   = .72;   // trong phải sáng ít nhất bấy nhiêu lần mức giấy
 const SC_EDGE_OFF  = .022;  // khoảng cách lấy mẫu hai bên đường, theo cạnh ngắn ảnh thu nhỏ
 
-/* Bộ lọc của trang MỚI nạp. "Màu — giữ màu, bỏ bóng tối" là lựa chọn an toàn nhất:
-   nó không ép nền ra trắng nên không ăn mất nét chữ nhạt, con dấu đỏ hay mực bút xanh —
-   thứ mà giấy tờ xe (đăng ký, đăng kiểm, bảo hiểm) lúc nào cũng có. Muốn làm rõ mạnh hơn
-   thì đổi bộ lọc ở từng trang hoặc ở ô "Bộ lọc làm rõ cho tất cả". */
-const SC_FILT_DEF = 'color';
+/* Bộ lọc của trang MỚI nạp. "Màu — nét rõ" là bộ lọc GIỮ MÀU duy nhất còn lại sau khi
+   người dùng yêu cầu bỏ hai lựa chọn "Đen trắng" và "Màu — giữ màu, bỏ bóng tối"
+   (08/12/2026), nên nó thành mặc định: giấy tờ xe lúc nào cũng có con dấu đỏ và mực bút
+   xanh, mà nó giữ được cả hai (cộng thêm nền trắng tinh và xoá vệt mờ / watermark).
+   Muốn khác thì đổi bộ lọc ở từng trang hoặc ở ô "Bộ lọc làm rõ cho tất cả". */
+const SC_FILT_DEF = 'cbw';
 
 const SC_FILTS = {
   auto:  'Tự động — làm rõ chữ, nền trắng',
   gray:  'Xám — đen trắng mềm',
-  bw:    'Đen trắng — nét nhất, nhẹ nhất',
-  color: 'Màu — giữ màu, bỏ bóng tối',
   cbw:   'Màu — nét rõ, nền trắng, xoá vệt mờ',
   none:  'Không xử lý — ảnh gốc',
 };
+/* ĐÃ BỎ khỏi bảng này theo yêu cầu người dùng (08/12/2026) — đừng dựng lại:
+     bw    'Đen trắng — nét nhất, nhẹ nhất'
+     color 'Màu — giữ màu, bỏ bóng tối'
+   Hai nhánh cùng tên trong scEnhance() thì GIỮ: chúng là mốc so sánh của tests/test4.mjs
+   (cbw phải sắc ngang "bw" mà vẫn giữ màu như "color", và phải xoá được vệt mờ mà "color"
+   còn để lại). Không đường nào của giao diện gọi tới chúng nữa; tài liệu đã lưu còn ghi
+   filt: 'bw' / 'color' thì scLibOpen() tự lùi về SC_FILT_DEF. */
 /* BẢNG NÀY LÀ NGUỒN DUY NHẤT của 3 droplist bộ lọc (#scFiltAll, #scCropFilt, #scPvFilt và
    droplist của từng thẻ trang) — scFillFiltSelects() dựng chúng lúc nạp trang. Đừng viết tay
    <option> vào HTML nữa: trước đây 2 chỗ viết tay đã lệch nhau khi thêm bộ lọc mới. */
@@ -11716,6 +11722,9 @@ function scEnhance(cv, mode) {
   const d = img.data;
   const r = Math.max(4, Math.round(Math.max(w, h) / 16));
 
+  // ĐÃ BỎ khỏi SC_FILTS (08/12/2026) — giao diện không còn chọn được 'color'. Giữ nhánh này
+  // làm MỐC SO SÁNH cho tests/test4.mjs: nó chứng minh 'cbw' xoá được vệt mờ / watermark mà
+  // 'color' còn để lại. Đừng đưa 'color' trở lại droplist.
   if (mode === 'color') {
     for (let ch = 0; ch < 3; ch++) {
       const p = new Float32Array(w * h);
@@ -11821,6 +11830,9 @@ function scEnhance(cv, mode) {
     return;
   }
 
+  // ĐÃ BỎ khỏi SC_FILTS (08/12/2026) — giao diện không còn chọn được 'bw'. Giữ nhánh này làm
+  // MỐC SO SÁNH cho tests/test4.mjs: 'cbw' phải sắc ngang 'bw' (đếm điểm xám nhờ nhờ) nhưng
+  // vẫn giữ màu con dấu mà 'bw' xoá sạch, và không ép chữ mực nhạt thành đen như 'bw'.
   if (mode === 'bw') {
     // Ngưỡng theo VÙNG, không phải một ngưỡng chung: trang chụp lệch sáng vẫn ra đều
     const loc = scBlur(flat, w, h, Math.max(6, Math.round(Math.max(w, h) / 90)));
@@ -13423,7 +13435,7 @@ async function scOcrStart() {
     const nw = recs.reduce((s, r) => s + r.words.length, 0);
     $('scOcrTag').textContent = `${recs.length} trang · ${nw} từ · ${lang}`;
     if (!nw) $('scOcrWarn').textContent =
-      'Không đọc được chữ nào. Thử bộ lọc "Đen trắng" hoặc "Xám" cho trang, nâng độ phân giải '
+      'Không đọc được chữ nào. Thử bộ lọc "Màu — nét rõ" hoặc "Xám" cho trang, nâng độ phân giải '
       + 'lên "Nét", và kiểm tra ảnh có bị mờ / chụp xiên quá không.';
     scProgHide();
     toast(`✅ Đã nhận dạng ${recs.length} trang`, 'o');
